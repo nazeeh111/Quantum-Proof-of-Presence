@@ -58,3 +58,11 @@ python3 fastpacked.py raw/plan.json raw/source.slots raw/checked-one \
 ```
 
 This path supports only laboratory or packed-replay input. It counts the 64 allowed bytes in one pass, rejects set padding bits and then folds the two challenge bits into their XOR. The independent checker still rereads the mirrored prefix, translates slots separately and recomputes every count and decision. The spool is a consistency aid. Keep a trusted copy from the acquisition boundary. A final check against that independently stored raw recording is needed for custody. Commit the full job cost and authorize the trigger before any test data. For a deliberate timing experiment on a synthetic source, see the [paced measurement design](pace-design.md).
+
+## Full time-tag control
+
+With NumPy 2.3.5 run `python3 scripts/tagged_control.py --short` for a two-block timeout or `python3 scripts/tagged_control.py` for a full synthetic 60-million-slot tape. The long run checks for 4.8 GB of available scratch space and temporarily uses about 3.5 GB. It writes a 38-byte record for every slot, supplies a predeclared attempt to the actual streaming CLI with the parallel checker, and rechecks the original tape independently. It also tests rejection of a one-picosecond change to a send time, even though the gate output stays unchanged, and denial of the same ledger attempt twice.
+
+The input is synthetic throughout. NumPy PCG64 seed 301204 fixes a constructed order inside each simulation block, samples the first XOR challenge and computes the second from the simulated basis. One-bit outputs arriving at the deadline count. Among zero-return slots the control alternates between an absent pulse, a one arriving one picosecond too late, and a zero at the deadline. Times, ordering and the decomposition of the simulated basis are test inputs. No laboratory observations are inferred from the bins. The source and job identifiers explicitly label this control. The plan's timed-lab field selects a record grammar only.
+
+The [long-run receipt](../results/tagged-control.json) binds the generated tape and certificate. The checked prefix has 30,500,000 records, matching the synthetic histogram control. Neither the binary input nor the captured spool is published. Changing the hardware feed or gate envelope requires new physical evidence.

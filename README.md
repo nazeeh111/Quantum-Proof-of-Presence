@@ -101,6 +101,8 @@ For the printed calibration, the setting-wise constant penalty is 0.194480790350
 
 The [lab contract](docs/laboratory.md) specifies 38-byte time-tag records, packed one-byte slots, block histograms, streamed input, retries, external authentication, plan pins and chronological whole-day conversion. All slots count, including detector errors and loss. The target is the union of four-light-cone intersections. In the example a survey and clock envelope places this inside an axial interval of 76–159 m, radius 100 m and a 240 s window relative to the registered epoch. These illustrative margins are assumptions.
 
+The [full time-tag control](results/tagged-control.json) verifies a 30.5-million-slot prefix of a 60-million-slot synthetic tape. Its checker rejects a one-picosecond mutation. The [lab guide](docs/laboratory.md#full-time-tag-control) includes both the full test and a short timeout case.
+
 The checker cannot verify physical isolation, independent fresh inputs, clock or survey truth, actual entanglement, transcript custody or the absence of unlogged attempts. A fabricated transcript can pass arithmetic checks. A physical deployment must justify these premises and account separately for any failure probability.
 
 ## Reproduce and audit

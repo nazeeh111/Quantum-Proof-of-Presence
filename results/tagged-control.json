@@ -1,0 +1,12 @@
+{
+  "scope": "Synthetic time tags generated from the demo histogram. No instrument evidence.",
+  "input_slots": 60000000,
+  "record_bytes": 38,
+  "input_sha256": "6c69514f69c05f058a1a2faf1a33fcbd33ec74f123ec601274d026d23a9f36a9",
+  "plan_sha256": "17f4e79a11d92db388c83f1e719089f86688add348328850a7057ab252bed559",
+  "independently_checked_slots": 30500000,
+  "certificate_sha256": "1119d8b206322cd4edce36bf75c0cf824a609c4baa480024a5b596883af8c684",
+  "outcome": "CROSSING",
+  "one_ps_change_rejected": true,
+  "duplicate_attempt_rejected": true
+}
