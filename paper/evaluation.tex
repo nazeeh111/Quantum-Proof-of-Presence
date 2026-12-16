@@ -218,13 +218,11 @@ physical reduction in time at equal honest success remains unverified.
 
 \clearpage
 \paragraph{Reproduction.}
-Run \texttt{./replay} for a dependency-free prefix replay and
-standalone check. Use \texttt{./reproduce} for the study from aggregates
-and stored traces, or \texttt{./reproduce --full} to regenerate development
-and evaluation streams. Run \texttt{python3 scripts/verify\_diagonal.py}
-to check the additional extremal certificates. Independent checks include the deterministic
-witness, switched-input order controls, truncated records, clock gaps,
-a changed budget, tagged timing mutations and exact integer overflow
-tests. The public summaries exclude the original publisher workbook
-and raw beacon records. The experimental freeze is identified by
+Run \texttt{./replay} for a dependency-free prefix replay and standalone
+check. Use \texttt{./audit} to analyze aggregates and stored traces.
+Use \texttt{./audit --full} to regenerate the development, evaluation and
+replication streams and check the paced decisions without delays.
+Controls include altered budgets, input order, truncation, clock gaps,
+timing mutations and overflow. The public summaries exclude the original
+publisher workbook and raw beacon records. The primary freeze is
 \texttt{f296a967d420f23ac168f642a4abb4efbfd713eb}.
