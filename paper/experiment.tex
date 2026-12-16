@@ -1,0 +1,285 @@
+\section{Reconstruction and numerical audit}
+
+\subsection{A counterexample and its repair}\label{sec:counter}
+
+Treat the ten decimals in Table VII of \cite{kavuri} as literal
+instructions. Number the displayed labels $1,2$ as bits $0,1$ in that
+order. Always return $a=1$, give two ones at $y=0$, and give opposite
+answers at $y=1$. This is a deterministic local strategy. Its expectation
+for the printed constant is
+\begin{equation}
+ \frac{1.0836976498+1.0926205335+2(0.9118409194)}4
+ =\frac{40000000221}{40000000000}>1 .
+ \label{eq:counter}
+\end{equation}
+The excess $5.525\cdot10^{-9}$ exceeds the $5\cdot10^{-11}$ that ordinary
+nearest rounding of entries to ten places could account for in this
+average. This is a statement about displayed numbers. The authors'
+instance-specific tables, solver tolerances and analysis code were not
+available for verification.
+
+For that diagonal, \eqref{eq:k} gives $k_*=0.911840908350$. The same
+strategy attains one, so this constant is sharp. Direct enumeration
+gives $U_F=1$ and $L=0.921040382025$. Equations~\eqref{eq:one} and
+\eqref{eq:ns} yield the following coefficients before shrinkage.
+\begin{center}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Replies & Lower bound & $L_*$ & $c$\\
+\midrule
+Constant $k_*$ & Setting-wise & 0.805519209650 & 0.194480790350\\
+Constant $k_*$ & Coupling & 0.876960836200 & 0.123039163800\\
+Constant $k_*$ & Exact tripartite & 0.876966629975 & 0.123033370025\\
+Average & Setting-wise & 0.805519209650 & 0.194480790350\\
+Average & Local range & 0.921040382025 & 0.078959617975\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both the repair and the exact upper normalization are applied to fitted
+tables. We only assert sufficiency of \eqref{eq:k} on other diagonals.
+
+For completeness, the coupling relaxation has maximum
+$1.0394798089875$, by enumerating 64 deterministic and 288 nonlocal
+vertices. It cannot replace the tripartite upper bound. For the repaired
+example a certificate for the exact tripartite minimum is the following
+$T$, in printed order and scaled by $2\cdot10^{10}$,
+{\small
+\[
+\begin{pmatrix}
+18822324816 &17316818167 &17651311518 &19156818167\\
+20000196652 &17776818167 &16032382546 &18696818167\\
+17236818167 &15976818167 &19236818167 &20496818167\\
+19236818167 &20496118206 &17236818167 &14780324580
+\end{pmatrix}.
+\]}
+Indeed $T\leq F$ and even $\bar T_{xya}\leq k_*$ entrywise. The least
+of its 16 local means is attained for the original score by $a=0$,
+two ones at $y=0$ and opposite replies at $y=1$. Thus this bound is
+tight already for a deterministic strategy. The extra saving over
+coupling is $0.002781012$ nats at $B=480$ for this table. This exact
+diagnostic was developed after evaluation. All timing comparisons use
+the frozen bounds.
+
+\subsection{Fitting and planning}\label{sec:fit}
+
+The 19 September 2024 aggregate in Table V of \cite{kavuri} contains
+$75\,080\,425$ trials. Fit agreement counts by maximum likelihood,
+using the binary nonsignaling chart
+\begin{equation}
+ p_{xy}=(1-u_x-v_y+h_{xy},\ u_x-h_{xy},\ v_y-h_{xy},\ h_{xy}).
+\end{equation}
+Here $u_x,v_y$ are click probabilities and $h_{xy}$ is the joint
+click probability. Constrain the eight signed CHSH sums to at most
+$2\sqrt{2}$. For example $E_{00}+E_{10}+E_{01}-E_{11}$ uses
+$E_{xy}=1-2u_x-2v_y+4h_{xy}$. A damped Newton solve on the positive
+chart, with an active linear facet when necessary, gives $\widehat p$.
+Fit $q$ by minimizing $\sum_{x,y}D_{\rm KL}(\widehat p_{xy}\Vert
+q_{xy})/4$ over the local polytope, using the CHSH limit 2. Set
+$F=\widehat p/q$ cell by cell. Indeed the directional derivative toward
+any local law $l$ at the optimum gives
+$\sum_{x,y,a,b}l_{xy}(a,b)F(x,y,a,b)/4\leq1$. This motivates the
+predictor. We certify the actual quantized table separately.
+
+The maximum absolute differences from Tables VI and VII are
+$4.9\cdot10^{-11}$ and $4.8\cdot10^{-10}$ respectively for this fit
+and the agreement ratio. Under the renormalized displayed Table VI
+model with conditional disagreement probability $d=2\cdot10^{-6}$
+split uniformly over the four mismatches, the printed example has
+mean $3.79136\cdot10^{-6}$ and variance $1.13029\cdot10^{-5}$ for
+$\log_2 W$. The reported mean is $3.79135\cdot10^{-6}$. The small
+difference has no bearing on the exact test in \eqref{eq:counter}.
+
+For planning only, write $g,v_g$ for the natural-log mean and variance
+of a fixed normalized, possibly shrunk factor. The Gaussian endpoint
+approximation solves $ng-z_\eta\sqrt{n v_g}\ge H$, with
+$z_\eta=\Phi^{-1}(\eta)$ and $H=64\log 2+Bc$. Thus for $g>0$ the
+planned length is the ceiling of
+\begin{equation}
+ \left(\frac{z_\eta\sqrt{v_g}+
+ \sqrt{z_\eta^2v_g+4gH}}{2g}\right)^2 .
+ \label{eq:clt}
+\end{equation}
+For the original design problem with a \emph{rate} constraint replace
+$g$ by $g-8\cdot10^{-6}c$ and use $H=64\log 2$. We obtain $25.91$
+million trials for the unshrunk corrected basic example and about
+$48.84$ million with optimized rate-based shrinkage for the bounded
+example. Both fit inside the published 30 and 60 million slots.
+Only the fixed $B$ version is used for stopped comparisons.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Assumed disagreement law & Basic $k_*$ & Basic average & Bounded $k_*$ & Bounded average\\
+\midrule
+Uniform, $d=2\cdot10^{-6}$ & 98.40 & 94.82 & 175.40 & 144.88\\
+None & 92.02 & 92.02 & 166.24 & 141.27\\
+Table V rates, uniform split & 96.72 & 94.15 & 172.99 & 144.01\\
+One return flipped, $2\cdot10^{-6}$ & 98.40 & 94.80 & 175.40 & 144.85\\
+One return flipped, $10^{-5}$ & 131.85 & 107.26 & 222.14 & 160.76\\
+\bottomrule
+\end{tabular}
+\caption{Gaussian endpoint acquisition projections in seconds, using
+the stronger coupling and local bounds, with separate fixed shrinkage
+optimization. Values above 120 or 240 seconds miss the scheduled
+deadline. The setting-wise bounded constant baseline projects 215.29
+seconds in the first row. None of these entries measures a first crossing.}
+\label{tab:projection}
+\end{table}
+
+The model of disagreements affects the averaged factor. Uniform splitting
+is immaterial for the constant rule, which gives every disagreement
+the same score. With identical replies and zero allowance the methods
+coincide at equal tables. This removes a potential explanation for a
+basic-arm gain independent of the assumed return channels.
+
+\subsection{Predictability and arithmetic}
+
+At the beginning of a day use the first ten detector-clean minutes
+for calibration. Each subsequent instance uses the last ten available
+clean minutes, including earlier test data if continuously recorded.
+The forecast assigns disagreement mass as in Section~\ref{sec:fit}.
+Only forecasts exclude flagged minutes. The next two or four
+consecutive test minutes include every flag and any final short group.
+Fallback to the reference diagonal on an unsupported fit costs
+predictive quality. The exact tests of the resulting menu still apply.
+
+Let $F_\lambda=1+\lambda(F-1)$. We quantize to multiples of
+$10^{-10}$, require every entry in $[1/2,3/2]$, and reconstruct
+$U_F$, the extension and $c$ from those integers. The endpoint
+reconstruction uses $\lambda=1$ in the basic arm and the Gaussian
+rate objective in the bounded arm, with a refined search at resolution
+$0.001$. In the adaptive method a finite menu is committed before
+testing. With prior pseudo-counts plus all completed blocks giving
+histogram $h$, candidate $j$ maximizes
+\begin{equation}
+ N\langle h,\ell_j\rangle - \|h\|_1 B\max(C_{\rm old},c_j),
+ \qquad \ell_j=\log G_j .
+ \label{eq:adaptive}
+\end{equation}
+Use the first maximizer in menu order. This heuristic ranks the
+predicted net log score. The test retains the initial allowance and
+the greatest slope seen so far regardless of the selected candidate.
+
+The implemented log unit is $10^{-15}$ nats. Round log contributions
+down, slopes and $\log 2$ up. Integer dot products and maxima replace
+floating decisions, including the ties in \eqref{eq:adaptive}.
+The producer encloses the ratio and logarithm by adjacent values at
+70 decimal digits. The checker independently puts $u=(x-1)/(x+1)$
+and uses rational arithmetic with
+\begin{equation}
+ \left|\log x-2\sum_{\substack{1\le j\le m\\j\ {\rm odd}}}
+       \frac{u^j}{j}\right|
+ \leq \frac{2|u|^{m+2}}{(m+2)(1-u^2)},\qquad m\text{ odd}.
+\end{equation}
+It requires both endpoints to resolve the same ticks in each direction.
+An inconclusive enclosure or a discrepancy fails closed. For the same
+quantized choices, the accepted comparison loses less than
+$(N+B+70)10^{-15}$ nats to rounding. This bounds the decision error
+relative to exact arithmetic for those factors. It does not bound
+the forecasting error.
+
+\section{Localization and certificate semantics}
+
+\subsection{Geometry with measurement uncertainty}
+
+For a point with distances $d_A,d_B$ to the two verifiers the local
+time $\tau$ relative to its slot must obey
+\begin{equation}
+ \max_j(s_j+d_j/v)\leq \tau \leq \min_j(r_j-d_j/v).
+ \label{eq:cones}
+\end{equation}
+Equivalently the projected region is the intersection of spheres of
+radii $R_j=v(r_j-s_j)/2$ and two prolate ellipsoids with major axes
+$v(r_A-s_B)$ and $v(r_B-s_A)$. Let $L_e$ be the smaller major axis.
+Place $A$ at the origin and the other station at distance
+$D\in[D_-,D_+]$ on the positive axis. A conservative axial interval and
+transverse radius follow from \eqref{eq:cones},
+\begin{align}
+ x_- &= \max\{-R_A,D_- - R_B,(D_- - L_e)/2\},\\
+ x_+ &= \min\{ R_A,D_+ + R_B,(D_+ + L_e)/2\},\\
+ R_\perp &=\min\{ R_A,R_B,\tfrac12\sqrt{L_e^2-D_-^2}\}.
+\end{align}
+The earliest possible slot time is bounded below by the maximum
+of $s_A,s_B,(s_A+s_B+D_-/v)/2$. The upper analogue is the minimum
+of $r_A,r_B,(r_A+r_B-D_-/v)/2$. Enlarge the outer epoch interval
+in each direction by $e_0+(T-1)P\epsilon$ for offset bound $e_0$,
+slot stride $P$ and fractional drift bound $\epsilon$ at slot count
+$T$. Gates include relative clock and detector errors separately.
+Use outward integer rounding and enforce strict separation of the
+whole $A'$ interval from the two $B$ events.
+
+The nominal inputs from Tables I and II of \cite{kavuri} are
+$(1291.0,1429.1,2340.3,2207.7)$ ns in send--send--return--return
+order and $D=195.1$ m. The illustrative certificate expands each
+by three times its displayed error, giving send lower bounds
+$(1289.5,1427.3)$ ns, return upper bounds $(2341.8,2209.5)$ ns,
+$D\in[194.2,196.0]$ m and $A'$ measurement interval
+$[1737.6,1875.4]$ ns at distance at least 191.3 m from $B$.
+It assumes $P=4$ microseconds, $e_0=1$ ns and $\epsilon=10^{-9}$.
+This gives $[76.951,157.736]$ m axially and a radius at most
+$96.761$ m, contained in the declared $[76,159]$ m by 100 m
+cylinder during a 240 s window. The actual cone union is smaller.
+These margins are hypotheses for the example. Three reported standard
+errors do not justify a hard bound at risk $2^{-64}$. Any physical
+failure probability must be separately justified and added to the
+overall error budget.
+
+\subsection{A one-dimensional discrepancy}
+
+Let $C_A$ be the projected intersection of the $A$ sphere with the
+ellipsoid for $B$ to $A$, and define $C_B$ similarly. The comparable
+classical projection in supplement V.B of \cite{kavuri} is
+$C_A\cup C_B$ and the quantum projection is $C_A\cap C_B$.
+On the axis their lengths at the nominal inputs are $273.995$ m
+and $78.895$ m. To integrate in two and three dimensions, each body's
+squared cross-sectional radius is a quadratic
+$k(a^2-(x-b)^2)$. Split at intersections and zeros, integrate twice the
+radius for area and $\pi$ times its square for volume. Independent
+midpoint integration checks the ratios.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Classical size divided by quantum size & Table IV & Nominal & Sensitivity SD\\
+\midrule
+Ideal line segment & $2.47(2)$ & 2.473 & 0.014\\
+Comparable axial union & $4.48(2)$ & 3.473 & 0.014\\
+Comparable planar union & $4.02(3)$ & 4.021 & 0.017\\
+Comparable spatial union & $4.53(5)$ & 4.523 & 0.020\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Summing the two axial lengths without subtracting their intersection
+increases the ratio by exactly one, giving 4.473. We cannot determine
+the authors' convention from the available code. The last column
+uses 4,096 independent Gaussian perturbations of the displayed times
+and separation. The underlying span and angular error data were
+unavailable. This is a sensitivity calculation, separate from the
+interval certificate.
+
+\subsection{What can be checked offline}
+
+A canonical plan fixes the job, risk allocation, expected slots, arm,
+menu, prior, calibration identifier and digest, trust statements, gates,
+geometry, external frame and target window. SHA-256 binds a domain
+tag, the plan and the ordered frames, including histogram, first slot,
+chosen table and raw frame digest when available. The checker
+recomputes the entire sequence of choices, first eligible crossing,
+debit, enclosed region and time window, then compares the canonical
+certificate byte for byte. It accepts a correctly documented timeout
+as a valid record, separately from the decision to reject the null.
+Changing a timestamp while preserving its binary classification
+invalidates a time-tag digest.
+
+Binned data lose within-block order and the individual XOR challenges.
+A hardware-gated byte retains the six binary values per slot. The
+38-byte format also supplies slot numbers and conservative time bounds.
+The checker validates their arithmetic. It cannot establish physical
+custody, calibration honesty, freshness, coordinate truth, unrecorded
+attempts or the entanglement restriction. An authenticated external
+registration and nonrollback ledger remain essential. A party able
+to fabricate its own log can fabricate a passing record.

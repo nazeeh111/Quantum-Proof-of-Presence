@@ -1,0 +1,196 @@
+{
+  "scope": "Monte Carlo only, stationary reference model. Intervals cover all ten target quantiles simultaneously under independent histories.",
+  "root": 2026121681,
+  "n_per_arm": 2048,
+  "one_based_ranks": [
+    1981,
+    2002,
+    2020
+  ],
+  "interval_order": [
+    "lower",
+    "point",
+    "upper"
+  ],
+  "sha256": "9abf1e6da91cb96a5e95c83c326b7d457eef19c43b010009e0ac8b398263660a",
+  "basic": {
+    "fallback": 0,
+    "methods": {
+      "paper_endpoint": {
+        "timeouts": 11,
+        "acquisition": [
+          120,
+          120,
+          120
+        ],
+        "ready": [
+          160.193158,
+          160.193158,
+          160.193158
+        ],
+        "ready_minus_average": [
+          19.095529,
+          24.561022,
+          28.660142
+        ]
+      },
+      "paper_stop": {
+        "timeouts": 8,
+        "acquisition": [
+          100,
+          106,
+          110
+        ],
+        "ready": [
+          133.593304,
+          141.573261,
+          146.893231
+        ],
+        "ready_minus_average": [
+          -7.504325,
+          5.941125,
+          15.360215
+        ]
+      },
+      "constant_ns_tuned": {
+        "timeouts": 4,
+        "acquisition": [
+          98,
+          102,
+          105
+        ],
+        "ready": [
+          140.391085,
+          146.084295,
+          150.354203
+        ],
+        "ready_minus_average": [
+          -0.706544,
+          10.452159,
+          18.821187
+        ]
+      },
+      "range_adapt": {
+        "timeouts": 4,
+        "acquisition": [
+          95,
+          98,
+          102
+        ],
+        "ready": [
+          131.533016,
+          135.632136,
+          141.097629
+        ]
+      },
+      "range_fixed": {
+        "timeouts": 4,
+        "acquisition": [
+          95,
+          97,
+          102
+        ],
+        "ready": [
+          131.533016,
+          134.265763,
+          141.097629
+        ],
+        "ready_minus_average": [
+          -9.564613,
+          -1.366373,
+          9.564613
+        ]
+      }
+    }
+  },
+  "bounded": {
+    "fallback": 0,
+    "methods": {
+      "paper_endpoint": {
+        "timeouts": 0,
+        "acquisition": [
+          240,
+          240,
+          240
+        ],
+        "ready": [
+          322.127388,
+          322.127388,
+          322.127388
+        ],
+        "ready_minus_average": [
+          121.409855,
+          125.44107,
+          129.472285
+        ]
+      },
+      "paper_stop": {
+        "timeouts": 0,
+        "acquisition": [
+          212,
+          216,
+          220
+        ],
+        "ready": [
+          284.61104,
+          289.970518,
+          295.329997
+        ],
+        "ready_minus_average": [
+          83.893507,
+          93.2842,
+          102.674894
+        ]
+      },
+      "constant_ns_tuned": {
+        "timeouts": 0,
+        "acquisition": [
+          173,
+          175,
+          177
+        ],
+        "ready": [
+          233.359003,
+          236.049095,
+          238.739188
+        ],
+        "ready_minus_average": [
+          32.64147,
+          39.362777,
+          46.084085
+        ]
+      },
+      "range_adapt": {
+        "timeouts": 0,
+        "acquisition": [
+          142,
+          145,
+          148
+        ],
+        "ready": [
+          192.655103,
+          196.686318,
+          200.717533
+        ]
+      },
+      "range_fixed": {
+        "timeouts": 0,
+        "acquisition": [
+          142,
+          145,
+          148
+        ],
+        "ready": [
+          192.655103,
+          196.686318,
+          200.717533
+        ],
+        "ready_minus_average": [
+          -8.06243,
+          0.0,
+          8.06243
+        ]
+      }
+    }
+  }
+}

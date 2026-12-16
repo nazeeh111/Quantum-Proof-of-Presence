@@ -1,0 +1,98 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in,headheight=14pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Stopping a Bell position test under a fixed entanglement allowance},
+ pdfauthor={},pdfsubject={Quantum position verification and sequential inference}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\Nin}{M_{\rm in}}
+\newcommand{\dt}{\mathrm d}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\newcommand{\iv}[2]{[#1,#2]}
+\newcommand{\NA}{\ensuremath{\infty}}
+\definecolor{ink}{RGB}{16,47,60}
+\definecolor{curve}{RGB}{0,107,114}
+\definecolor{base}{RGB}{117,61,32}
+\definecolor{grid}{RGB}{204,213,216}
+\setlength\parindent{1.2em}
+\setlength\parskip{0pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\abovedisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.13}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Stopping a Bell position test under a fixed\\[4pt]
+entanglement allowance\par}
+\end{center}
+\begin{abstract}
+We study when a two-setting Bell position test can stop if an
+adversary can concentrate its entire allowance of standard robustness
+in a prefix. A compensated test retains the full allowance at every
+look. We give an explicit quantum example where prorating it violates
+the false-acceptance target by a factor exceeding $59\,000$.
+We characterize the measured symmetric diagonal of a tripartite
+nonsignaling box by a small linear program and enumerate its 180
+vertices. For a fixed agreement table, averaging the replies minimizes
+the normalized penalty from the two extrema. On a published calibration
+the coefficient is $0.07896$ for averaging and $0.12304$ for a
+strengthened constant-disagreement rule. We exhibit and repair a
+deterministic violation of the literal printed factor. An independent
+checker verifies stopped certificates using integer and rational
+arithmetic. Reapplying the published threshold to the source workbook
+reproduces $224/232$ and $102/103$ passes. In paired simulations
+at risk $2^{-64}$ and $97.725\%$ honest success the two strengthened
+rules require 145 and 176 seconds of acquisition in the bounded
+reference scenario. Projected times through independent checking are
+196.7 and 237.4 seconds from a ready start. The averaged rule never
+changes its initial factor there. A gain in physical delivery time
+remains unverified.
+\end{abstract}
+
+\section{The comparison}
+
+A successful two-setting Bell position experiment excludes an attack
+that can dispense with a nontrivial joint operation in a specified
+spacetime region, under causal and resource assumptions
+\cite{nature,kavuri}. The conclusion concerns an operation.
+It does not identify a person or imply continuous occupancy. We ask when that
+evidence can first be delivered to a separate checker. In particular, we
+keep the geometry and the adversary's \emph{total} allowance fixed when
+shortening a run.
+
+The basic experiment uses $N=30\,000\,000$ slots and zero prior
+entanglement. The bounded experiment uses $N=60\,000\,000$ and
+an average standard robustness at most $8\cdot10^{-6}$, hence a total
+$B=480$. Both target false acceptance $\alpha=2^{-64}$ and honest success
+$\eta=0.97725$. The nominal slot rate is $250\,000$ per second. These are
+the experimental parameters of \cite{nature,kavuri}. We interpret the
+resource sequence as conditional on the evolving pretrial state, as in
+supplement V.E of \cite{kavuri}. A shorter nominal protocol designed with
+the same \emph{rate} would generally give an attacker a smaller allowance.
+
+Prediction-based ratios already handle devices with memory
+\cite{pbr,simple}. Averaging the two replies, adaptive choice of factors,
+and early stopping are already present in Eq.~(17) and supplement V.F
+of \cite{kavuri}. Our contribution is a specialization of robustness
+duality \cite{vidal,regula} to this procedure, including a coupling bound, an exact description of
+the measured symmetric distributions and a prefix accounting rule. We make no priority claim for adaptive Bell testing.
+
+\input{theory}
+\input{budget}
+\input{experiment}
+\input{evaluation}
+\input{references}
+\end{document}

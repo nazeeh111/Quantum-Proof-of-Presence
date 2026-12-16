@@ -1,0 +1,28 @@
+#!/bin/sh
+# Rebuild the numerical analyses, exercise a real stopping decision and check the release.
+set -eu
+cd "$(dirname "$0")"
+PYTHON=${PYTHON:-python3}
+export PYTHON
+"$PYTHON" scripts/example.py --compare
+./reproduce "$@"
+if ! "$PYTHON" -c 'import numpy; assert numpy.__version__ == "2.3.5"' 2>/dev/null; then
+  PYTHON="$PWD/build/science/bin/python"
+fi
+"$PYTHON" -I scripts/verify_diagonal.py
+"$PYTHON" -I scripts/vertices.py
+"$PYTHON" scripts/budget_examples.py
+"$PYTHON" scripts/check_trace.py results
+"$PYTHON" scripts/check_release.py
+"$PYTHON" scripts/check_paced.py results/clock.json
+out=$(mktemp -d build/additional.XXXXXXXX)
+"$PYTHON" scripts/crosscheck.py results/simulation.csv.gz "$out/crosscheck.json"
+cmp "$out/crosscheck.json" results/crosscheck.json
+"$PYTHON" scripts/validation.py > "$out/validation.json"
+cmp "$out/validation.json" results/validation.json
+if [ "${1:-}" = "--full" ]; then
+  "$PYTHON" scripts/validation.py --generate "$out/extra.csv" --workers "${VALIDATION_WORKERS:-2}" > "$out/replication.log"
+  cmp results/validation.csv "$out/extra.csv"
+  "$PYTHON" scripts/check_paced.py results/clock.json --replay
+fi
+printf 'Additional checks complete in %s\n' "$out"

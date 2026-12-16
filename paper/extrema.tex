@@ -1,0 +1,71 @@
+\subsection{A finite check and a limit on improvement}\label{sec:vertices}
+
+The full tripartite polytope has 53,856 vertices \cite{pironio}.
+The measured symmetric problem is much smaller. Merge the end pair
+into $z\in\{0,1,*\}$ for $00,11$ and mismatch. In the $a,z$ box
+replace $*$ by an independent fair bit to form the binary marginal.
+For binary inputs and outputs a nonsignaling marginal is local
+exactly when its eight CHSH inequalities hold \cite{fine}. Thus
+Theorem~\ref{thm:diag}'s construction says that the feasible merged
+boxes are obtained by imposing just these eight cuts on the binary
+versus ternary nonsignaling polytope. They are stronger conditions
+than bipartite nonsignaling alone.
+
+\begin{proposition}\label{prop:count}
+This merged polytope has 180 vertices. The counts with least common
+denominator $1,2,3,4$ are respectively $36,32,96,16$.
+\end{proposition}
+\begin{proof}[Finite enumeration]
+Start with the 36 deterministic vertices and 72 nonlocal vertices
+of \cite{barrett}. For the latter choose two symbols from three at
+each $y$ and an odd-parity four-bit string $r$. At $x,y$ take $a$
+uniform and use index $a\oplus r_{xy}$ in the chosen pair. Write
+\[
+ E_{xy}=\sum_{a,z}(-1)^a s_z P(a,z\mid x,y),
+ \qquad (s_0,s_1,s_*)=(1,-1,0).
+\]
+The cut forms are $C=\sum_{x,y}(-1)^{r_{xy}}E_{xy}$, with $C\leq2$.
+For any two distinct forms their sum is at most four throughout the
+original polytope, since at most two signs agree. At a point where
+both are tight their sum is therefore constant on the smallest
+original face containing the point. Their restrictions impose at
+most one independent equality there. This holds pairwise for all
+tight cuts. A new vertex can consequently arise only on an old edge.
+
+Keep all old vertices passing every cut. For each cut and all old
+vertex pairs $p,q$ with $C(p)>2>C(q)$, also test
+\[
+  \frac{(2-C(q))p+(C(p)-2)q}{C(p)-C(q)} .
+\]
+Discard infeasible points and deduplicate. On a support of size $s$,
+retain a point precisely when normalizations, marginal equalities
+and tight cut rows restricted to its support have rank $s$. This is
+the active-constraint test with the zero coordinates eliminated.
+The exact integer enumeration in \texttt{scripts/vertices.py} gives
+36, 32, 64 and 48 points with supports of sizes 4, 8, 9 and 10,
+respectively, and the stated denominator counts.
+\end{proof}
+
+This check does not identify a quantum set. For example take $a$
+uniform, $z=0$ if $a=xy$ and $z=*$ otherwise. The binary marginal
+has correlators $(-1)^{xy}/2$ and meets all eight cuts. The parity
+of the actual replies, however, obeys $a\oplus z_1\oplus z_2=xy$,
+giving CHSH value four across the grouped bipartition.
+
+\begin{proposition}\label{prop:optimal}
+For a fixed positive agreement table $F$, averaging the two scores
+minimizes the normalized penalty $1-L_*/U_*$ among nonnegative
+extensions using the two extrema of the tripartite model.
+\end{proposition}
+\begin{proof}
+Every deterministic binary strategy defining $d$ is feasible with
+both ends returning $b_y$. Whatever score is used on a disagreement,
+$L_*\leq L$ and $U_*\geq U_F$. The averaged score attains both
+equalities by Lemma~\ref{lem:local} and those same strategies.
+\end{proof}
+
+In particular on an agreement-only path and a common predictable
+sequence of diagonals the averaged rule cannot cross later under
+this normalization and debit. An extension could have better log
+gains on actual mismatches. The result does not optimize the choice
+of $F$, the physical circuit bound or the acquisition time.

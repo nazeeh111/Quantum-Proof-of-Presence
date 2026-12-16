@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Bell position verification · Time to acceptance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#fafbfb;--fg:#192a31;--sub:#465860;--line:#d3dadc;--hi:#006862;--tint:#e1f2ed;--second:#665038;--band:#c6e5dc;--grid:#dce2e3;--warn:#914b0c;--surface:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#141a1c;--fg:#ecf2f3;--sub:#b9c8cb;--line:#3e4c52;--hi:#74dfc8;--second:#e4c491;--tint:#203833;--band:#25423b;--grid:#344248;--warn:#efb774;--surface:#1b2326}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1100px;margin:auto;padding:32px 36px 64px}
+header{border-bottom:1px solid var(--line);padding-bottom:20px}
+header>div,.split,.controls,.legend,.scrub,.kicker{display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+header>div,.split{justify-content:space-between}
+.kicker{font-weight:500;color:var(--hi);font-size:14px}
+h1{font-family:Georgia,serif;font-weight:400;line-height:1.1;margin:16px 0 12px;font-size:clamp(30px,4.6vw,48px)}
+h2{font-size:20px;font-weight:550;margin:0}
+p{color:var(--sub);margin:4px 0;max-width:86ch}
+.small,small{font-size:13px;color:var(--sub)}
+label{font-size:13px;font-weight:500;display:grid;gap:4px;color:var(--sub)}
+select,button,input{font:inherit;color:inherit;accent-color:var(--hi);min-width:0}
+button,select{background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--fg);padding:8px 12px;min-height:40px;font-size:14px}
+select,button{cursor:pointer}
+button:hover,button[aria-pressed=true]{background:var(--tint);border-color:var(--hi);color:var(--hi)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--hi);outline-offset:3px}
+.controls{gap:16px;padding:20px 0}
+.controls label{flex:1 1 160px}
+.controls label:last-child{flex:1.6 1 240px}
+figure{border-top:2px solid var(--fg);margin:24px 0 16px;padding-top:16px}
+.legend{gap:12px 20px;color:var(--sub);margin:16px 0 4px;font-size:14px}
+.trace:before{content:"";display:inline-block;width:28px;border-top:3px solid var(--hi);vertical-align:middle;margin-right:8px}
+.dash:before{border-top:2px dashed var(--second)}
+.target:before{border-top:2px dotted var(--warn)}
+svg{width:100%;display:block;touch-action:pan-y;cursor:crosshair;overflow:visible}
+svg text{fill:var(--sub);font:12px ui-monospace,monospace}
+.scrub{margin:8px 0 16px;gap:12px}
+.scrub input{flex:1;min-width:88px}
+.scrub output{font:14px ui-monospace,monospace;color:var(--fg);text-align:right;min-width:64px}
+table{width:100%;border-collapse:collapse;text-align:right}
+th,td{padding:12px 8px;border-bottom:1px solid var(--line)}
+th{font-weight:500}
+thead th{color:var(--sub);font-size:13px}
+th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+td small{display:block;font-size:12px;white-space:nowrap}
+tbody tr:first-child th,tbody tr:first-child .focus{color:var(--hi);font-weight:600}
+td.focus{font-size:18px}
+#note{margin:16px 0;color:var(--fg);font-size:16px}
+.info{padding:16px 0;margin-top:24px;border-top:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500}
+details p{margin:12px 0;max-width:90ch}
+.method{color:var(--sub);font-size:14px}
+footer{color:var(--sub);padding-top:16px;font-size:13px}
+@media(max-width:720px){main{padding:20px 16px 40px}.controls{display:grid;grid-template-columns:1fr 1fr;gap:12px}.controls label{min-width:0}.controls label:last-child{grid-column:1/-1}.controls label:nth-child(3){grid-column:1/-1}header>div{gap:4px}.split{gap:12px}h2{font-size:18px}.legend{font-size:13px;gap:8px 16px}.legend .trace:before{width:20px}th,td{font-size:13px;padding:8px 4px;line-height:1.35}td.focus{font-size:15px}td small{font-size:11px}th:first-child{max-width:110px}table .optional{display:none}select{padding:8px 4px}figure{margin-top:16px}}
+</style>
+<main>
+<header>
+<div><span class="kicker">Bell position verification · Simulation</span><span class="small">64 independent model days · 2,048 jobs per arm and scenario</span></div>
+<h1>Time to a checked decision</h1>
+<p>Each step estimates the fraction of simulated jobs accepted and independently checked by a deadline. Timeouts stay in the denominator. Hardware costs are projections.</p>
+</header>
+<div class="controls">
+<label>Prior entanglement<select id="arm"><option value="bounded">Bounded</option><option value="basic">None</option></select></label>
+<label>Honest devices<select id="model"><option value="reference">Reference</option><option value="drift">Drift</option><option value="stress">Stress</option></select></label>
+<label>Preparation and check<select id="clock"><option value="warm">Ready · serial</option><option value="cold">Cold · serial</option><option value="shared32">Shared over 32 jobs</option><option value="pipeline">Cold · concurrent</option></select></label>
+<label>Compare with<select id="comparison"></select></label>
+</div>
+<p class="small" id="budget"></p>
+<figure>
+<div class="split"><h2>Honest acceptance by elapsed time</h2><button id="zoom" aria-pressed="false">Focus on 90–100%</button></div>
+<div class="legend"><span class="trace">Average · adaptive</span><span id="reference" class="trace dash"></span><span class="trace target">97.725% target</span></div>
+<svg id="plot" role="img" aria-label="Step chart of cumulative acceptance"></svg>
+<div class="scrub"><label for="deadline">Check at</label><input type="range" min="0" step="0.1" id="deadline"><output id="time" for="deadline"></output></div>
+<table aria-label="Comparison of simulated outcomes"><thead><tr><th>Method</th><th>By this time</th><th>Time to target</th><th class="optional">Mean spent</th><th>Timeouts</th></tr></thead><tbody id="summary"></tbody></table>
+<p id="note" aria-live="polite"></p>
+<figcaption class="small">Shading marks the adaptive curve’s pointwise 95% whole-day interval. Brackets show bootstrap intervals for the target time where available. Times are rounded to 0.1 s. A curve that stops short of the target has no finite target time. A band at 100% cannot rule out a rare failure.</figcaption>
+</figure>
+<details class="info" open><summary>Reading the comparison</summary>
+<p class="method" id="description"></p><p id="clockNote" class="method"></p>
+<p class="method">Each policy is a separate candidate deployment. Choosing the best after testing would require a separate risk allocation. All start with 250,000 scheduled trials per second. These simulations estimate honest performance only.</p></details>
+<details class="info"><summary>What the recordings establish</summary>
+<p>The published source workbook gives 224 passes in 232 basic jobs and 102 in 103 bounded jobs. It records endpoints only. Original trial order and laboratory timing histories were unavailable.</p>
+<p>The separate two-party transfer copies a single remote output to both returns. It cannot demonstrate physical position verification. None of these curves represents a live run.</p></details>
+<footer>Fixed false acceptance budget 2<sup>−64</sup> per registered job · All evidence depends on the stated physical and resource assumptions</footer>
+<noscript>JavaScript is required to inspect the curves. The same data are included in the elapsed and simulation results.</noscript>
+</main>
+<script>
+const study=__STUDY__;
+const $=id=>document.getElementById(id);
+const names={
+ constant_ns_tuned:["Constant · coupling, tuned","Keeps a constant weight on disagreements, tightens the resource penalty using nonsignaling marginals and tunes the menu separately."],
+ paper_endpoint:["Reconstruction · endpoint","Reconstructs the published endpoint with a safe disagreement constant. Run-specific implementation details are unknown."],
+ paper_stop:["Reconstruction · early looks","Uses the same corrected factors at one-second looks with the full allowance at each look."],
+ constant_adapt:["Constant · adaptive","Tunes the constant rule with the original setting-wise resource penalty."],
+ constant_ns:["Coupling · same menu","Applies the coupling bound to the constant rule, retaining the original tuned menu."],
+ constant_ns_stop:["Coupling · fixed","Applies the coupling bound to the original per-run scalar with early looks."],
+ mean_floor:["Average · old penalty","Changes how disagreements score, keeping the setting-wise bound and original menu."],
+ range_same_menu:["Average · original menu","Uses the local range with the original constant rule’s menu."],
+ range_fixed:["Average · initial choice","Holds the first factor choice fixed for the whole run. Tests the value of within-run adaptation."],
+ range_endpoint:["Average · endpoint","Locks the initial average factor and removes early looks."],
+ no_recent_cal:["Average · design-day fit","Reuses the earlier reference fit, with no ten-minute estimate before this job. Cold-start effects need new acquisition."],
+ minute_looks:["Average · minute looks","Limits both the observation and adaptation schedule to minute boundaries."]
+};
+const modes={warm:"Ready costs assume clean history is summarized and both the source and link are ready. A separate check follows the stop.",
+cold:"Cold costs overlap optical startup, host initialization and link setup, then charge calibration, fitting, communication, processing and an independent pass.",
+shared32:"Each job bears one thirty-second of the cold overhead, plus its own fit and verification.",
+pipeline:"Cold costs with an independent checker processing committed blocks during acquisition. This is an overlap model."};
+Object.entries(names).forEach(([id,[name]])=>$("comparison").add(new Option(name,id)));
+let profiles=[],horizon=0,zoom=false,geometry,n;
+const format=new Intl.NumberFormat("en-US"),time=s=>s===null?"Unreached":s.toFixed(1)+" s",pct=k=>(100*k/n).toFixed(2)+"%";
+function state(reset){
+ const arm=$("arm").value,regime=$("model").value,mode=$("clock").value,other=$("comparison").value;
+ const row=study[arm+"_"+regime];n=row.n;
+ profiles=[row.profiles.range_adapt[mode],row.profiles[other][mode]];
+ $("reference").textContent=names[other][0];
+ $("budget").textContent=arm==="bounded"?"60 million slots · 480 total standard robustness units, charged in full at every look":"30 million slots · Zero prior standard robustness at every trial boundary";
+ $("description").textContent=names[other][1];
+ $("clockNote").textContent=modes[mode];
+ const last=Math.max(...profiles.flatMap(p=>[p.points.at(-1)[0],p.mean]),100);
+ const step=last>500?100:last>200?40:20;
+ horizon=step*Math.ceil(last*1.035/step);
+ $("deadline").max=horizon;
+ if(reset)$("deadline").value=Math.min(horizon,Math.ceil(profiles[0].time??last));
+ const [a,b]=profiles;
+ let sentence="The target is not reached by either method.";
+ if(a.time!==null&&b.time!==null){
+  const d=b.time-a.time;
+  sentence=Math.abs(d)<.05?"The target times differ by less than 0.05 s.":"The adaptive average reaches the target "+time(Math.abs(d))+(d>0?" earlier.":" later.");
+ }else if(a.time!==null||b.time!==null)sentence="Only "+(a.time!==null?"the adaptive average":"the comparison method")+" reaches the target. A matched time difference is unavailable.";
+ $("note").textContent=sentence;
+ draw();
+}
+function at(series,t){
+ let l=0,h=series.length;
+ while(l<h){const mid=(l+h)>>1;if(series[mid][0]<=t)l=mid+1;else h=mid;}
+ return series[Math.max(0,l-1)];
+}
+function draw(){
+ const plot=$("plot"),W=Math.max(284,plot.clientWidth),H=W<600?268:328,L=52,R=W-16,T=20,B=H-32;
+ const low=zoom ? 0.9 : 0;
+ const x=t=>L+(R-L)*t/horizon,y=p=>T+(B-T)*(1-p)/(1-low);
+ geometry={L,R,W};
+ const s=+$("deadline").value,clip="clip-path='url(#bounds)'";
+ let markup="<defs><clipPath id='bounds'><rect x='"+L+"' y='"+(T-2)+"' width='"+(R-L)+"' height='"+(B-T+4)+"'/></clipPath></defs>";
+ function line(a,b,c,d,color,style=""){return "<line x1='"+a+"' y1='"+b+"' x2='"+c+"' y2='"+d+"' stroke='var(--"+color+")' "+style+"/>";}
+ function text(a,b,str,anchor="middle"){return "<text x='"+a+"' y='"+b+"' text-anchor='"+anchor+"'>"+str+"</text>";}
+ for(let j=0;j<=4;j++){
+   let u=low+(1-low)*j/4;
+   markup+=line(L,y(u),R,y(u),"grid")+text(L-8,y(u)+4,(+(u*100).toFixed(1))+"%","end");
+ }
+ let ticks=W>650?6:3;
+ for(let j=0;j<=ticks;j++){
+   let t=horizon*j/ticks;
+   markup+=line(x(t),T,x(t),B,"grid")+text(x(t),B+22,Math.round(t)+(j===ticks?" s":""),j===ticks?"end":j===0?"start":"middle");
+ }
+ function path(data,column,reverse){
+   const edges=[];let prev=0;
+   for(const r of data){
+     const t=r[0],p=r[column]/n;
+     if(p!==prev){edges.push([x(t),y(prev)],[x(t),y(p)]);prev=p;}
+   }
+   edges.push([R,y(prev)]);
+   edges.unshift([L,y(0)]);
+   if(reverse) edges.reverse();
+   return edges.map(a=>a[0].toFixed(2)+" "+a[1].toFixed(2)).join("L");
+ }
+ const points=profiles[0].points;
+ markup+="<path "+clip+" d='M"+path(points,3,false)+"L"+path(points,2,true)+"Z' fill='var(--band)'/>";
+ markup+=line(L,y(.97725),R,y(.97725),"warn","stroke-dasharray='2 4' stroke-width='1.5'");
+ profiles.forEach((p,i)=>{
+  const color=i?"second":"hi";
+  markup+="<path "+clip+" d='M"+path(p.points,1,false)+"' fill='none' stroke-width='"+(i?2:2.6)+"' stroke='var(--"+color+")' "+(i?"stroke-dasharray='7 4'":"")+"/>";
+ });
+ markup+=line(x(s),T,x(s),B,"fg","stroke-opacity='.75'");
+ let rows="";
+ profiles.forEach((p,i)=>{
+   const point=at(p.points,s),val=y(point[1]/n);
+   if(val<=B+1)markup+="<circle cx='"+x(s)+"' cy='"+val+"' r='"+(i?3:5)+"' fill='var(--"+(i?"second":"hi")+")'/>";
+   const limits=p.ci?"<small>["+p.ci.map(v=>v===null?"∞":v.toFixed(1)).join(", ")+"]</small>":"";
+   rows+="<tr><th scope='row'>"+(i?$("reference").textContent:"Average · adaptive")+"</th><td>"+pct(point[1])+"<small>"+format.format(point[1])+" / "+format.format(n)+"</small></td><td class='focus'>"+time(p.time)+limits+"</td><td class='optional'>"+time(p.mean)+"</td><td>"+p.failed+"</td></tr>";
+ });
+ $("time").value=time(s);
+ $("summary").innerHTML=rows;
+ plot.setAttribute("viewBox","0 0 "+W+" "+H);
+ plot.innerHTML=markup;
+}
+$("deadline").addEventListener("input",draw);
+for(const id of ["arm","clock","model","comparison"])$(id).addEventListener("change",()=>state(true));
+$("plot").addEventListener("pointerdown",e=>{
+ const {L,R,W}=geometry;
+ const box=$("plot").getBoundingClientRect();
+ $("deadline").value=Math.max(0,Math.min(horizon,horizon*((e.clientX-box.left)*W/box.width-L)/(R-L)));draw();
+});
+$("zoom").addEventListener("click",()=>{
+ zoom=!zoom;$("zoom").setAttribute("aria-pressed",String(zoom));$("zoom").textContent=zoom?"Show full range":"Focus on 90–100%";draw();
+});
+window.addEventListener("resize",draw);
+state(true);
+</script>
+</html>

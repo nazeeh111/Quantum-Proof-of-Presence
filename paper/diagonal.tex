@@ -1,0 +1,59 @@
+\subsection{An exact optimization on the measured inputs}\label{sec:exact}
+
+The coupling relaxation can discard constraints important to the upper
+bound. Here is an exact alternative for \emph{symmetric} scores. It
+also gives a short rational certificate for each extremum. Let $F_{xyab}$
+be the score when both ends report $b$, and $H_{xya}$ the score when
+they differ. For a real table $T$, write
+$\bar T_{xya}=(T_{xya0}+T_{xya1})/2$ and use $d_T$ for the deterministic
+means in \eqref{eq:avg} with $F$ replaced by $T$.
+
+\begin{theorem}\label{thm:diag}
+The minimum of the mean score over tripartite nonsignaling boxes with
+inputs $(x,y,y)$ sampled on the diagonal is
+\begin{equation}
+ L_3=\max_T\ \min_{\mathbf a,\mathbf b}d_T(\mathbf a,\mathbf b),
+ \quad T\leq F,\qquad
+ \sum_{x=0}^1\max_a(\bar T_{xya}-H_{xya})\leq0\quad(y=0,1).
+ \label{eq:dual}
+\end{equation}
+The upper extremum follows by negating both score tables and the
+result. Neither auxiliary table has a positivity restriction.
+\end{theorem}
+
+\begin{proof}
+By symmetry take a box invariant under exchanging ends. At a fixed
+$x,y$, let $D_{xyab}$ be the probability of $a$ and two replies $b$.
+Let $h_{xya}$ be the probability of $a$ and a mismatch. Nonsignaling
+makes $\sum_a h_{xya}$ independent of $x$. The marginal with either
+end is $p_{xyab}=D_{xyab}+h_{xya}/2$. It lies in the local polytope by
+Lemma~\ref{lem:local}'s hidden-variable construction.
+
+Conversely, take any nonnegative $D,h$ with those two properties.
+On equal end inputs put mass $D$ on agreement and $h/2$ on each
+disagreement. On distinct end inputs use a single local decomposition
+of $p$ into deterministic outputs $(a_0,a_1,b_0,b_1)$ and answer both
+ends from that draw. Each marginal with one end now equals $p$ for
+either setting of the other end. On equal inputs the pair of replies
+is independent of $x$ because its disagreement masses are, and the
+one-end law is. On distinct inputs this independence holds by construction.
+This verifies every nonsignaling constraint.
+
+Minimize $4$ times the expected score, $\sum FD+\sum Hh$, over this
+description, with $p$ a simplex mixture of the 16 deterministic tables.
+Introduce multipliers $T$ on $p-D-h/2=0$ and $\nu_y$ on
+$\sum_a(h_{0ya}-h_{1ya})=0$. The infimum over $D,h\geq0$ is finite
+exactly when $T\leq F$ and $\bar T_{xya}-H_{xya}\leq(-1)^x\nu_y$.
+Eliminating $\nu_y$ gives \eqref{eq:dual}. Infimizing over the simplex
+gives $4\min d_T$. The primal is feasible and bounded, so finite linear
+programming duality proves equality.
+\end{proof}
+
+For a direct check, a proposed lower certificate supplies $T$ and
+a feasible distribution attaining $\min d_T$. Its inequalities require
+16 agreement comparisons, eight comparisons of sums over $x$ and
+16 deterministic means. A checker can also construct all eight input
+triples and test their marginals. The binary end inputs let one
+joint local decomposition supply both missing pairs of end inputs. The result concerns the full
+nonsignaling relaxation. It does not assume that every such box can
+be realized by a physical circuit.

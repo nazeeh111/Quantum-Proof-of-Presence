@@ -1,0 +1,154 @@
+\section{Software measurements and model results}
+On a shared ARM64 host under Python 3.12 on Darwin, seven repeats
+gave median costs of 0.396--0.571 seconds per packed block across
+profiles. Independent checking took 0.298--0.423 seconds per block.
+In five additional trials on 250,000 synthetic time tags the vector
+decoder took 0.020 seconds of process time but 0.275 seconds of wall
+time at the median. The independent decoder took 0.948 seconds of
+wall time at the median, twice exceeding one second. There is no
+hard real-time guarantee.
+
+For 21 unpaced synthetic blocks the median including startup fell
+from 17.39 to 11.54 seconds with concurrent independent checking.
+Certificates matched byte for byte in all five alternating pairs.
+
+\paragraph{Paced software exercise.}
+For one 60-million-slot synthetic tape, each fresh process fitted
+a summarized calibration, counted packed bytes, folded the XOR and
+streamed blocks to the checker. The clock released block $j$ no
+earlier than $j$ seconds plus 27 ms after plan preparation.
+Four cyclic orders balanced launch positions. Total seconds include
+process exit. Launch and Tail are median delays through plan
+preparation and from last scheduled release through checking.
+\begin{center}
+\small
+\input{paced}
+\end{center}
+All 16 runs crossed. Digests matched within policy. One check per
+policy reproduced the original producer's bytes. The delays simulate
+acquisition and transport. One input cannot estimate a success quantile.
+
+\clearpage
+\begin{figure}[!t]
+\centering
+\input{curves}
+\par\smallskip
+{\small\sffamily
+\textcolor{base}{Corrected early stop}\qquad
+\textcolor{ink}{Retuned coupling}\qquad
+\textcolor{curve}{Retuned average}}
+\caption{Unconditional fractions checked by each projected time
+with a ready controller, reference model. Steps show first accepted
+blocks. Shading gives pointwise 95\% whole-day intervals for the
+retuned average. The horizontal guide is 97.725\%. The two panels
+have different time scales.}
+\label{fig:curves}
+\end{figure}
+
+\paragraph{A negative result for adaptation.}
+The retuned average policy made \emph{no} within-run factor switches
+in either the reference or drift bounded-arm simulations. Locking
+its first choice reproduced all of those stopping decisions. In
+the basic reference arm it switched at least once in 282 jobs and
+took 99 seconds of acquisition at target, compared with 98 for the
+locked choice and 105 for the early-stopped reconstruction.
+The paired ready-time saving over the locked rule was $-1.37$
+seconds with interval $[-1.37,0]$. Software costs also affect the ordering
+in Fig.~\ref{fig:curves}.
+
+\paragraph{Separate simulation check.}
+Without retuning, we fixed a separate reference replication with
+PCG64 root 2026121681. Pair five policies on the first job after ten
+calibration minutes in each of 2,048 fresh independent days per arm. For $R\sim\mathrm{Binomial}(2048,3909/4000)$ exact integer
+tails give
+\[
+ \Prb(R<1981)\leq 1/400,\qquad
+ \Prb(R\geq 2020)\leq 1/400 .
+\]
+At the population quantile $q$, $\Prb(T\leq q)\geq\eta$ and
+$\Prb(T<q)\leq\eta$, with timeouts at infinity. If $q=\infty$ no
+finite time attains the target. Hence the two order statistics enclose the quantile
+except on events bounded by these tails, including ties and infinite
+times. A union bound gives simultaneous coverage of at least 95\%
+over all ten model quantiles. The frozen ready clock is increasing in
+the acquisition time. The table shows timeouts and projected seconds
+through checking.
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{replication}
+\end{center}
+Subtracting simultaneous limits gives a bounded coupling-minus-average
+interval of $[32.6,46.1]$ seconds around 39.4. In the basic arm it
+includes zero, as do both locked-minus-adaptive intervals. The limits
+cover simulation error under the specified model only.
+
+\clearpage
+\begin{table}[!t]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\input{reference}
+\caption{Reference simulation. Each row is a separate policy on the
+same 2,048 jobs per arm. Miss counts timeouts. Acq. gives the
+acquisition time at target. All other times are projected seconds
+through the independent check. Ready assumes summarized history,
+Cold charges all preparation and Share allocates it across 32 jobs.
+Pipe is a cold start with concurrent checking. The interval resamples
+model days with the software and laboratory cost inputs fixed.}
+\label{tab:reference}
+\end{table}
+
+\paragraph{Where the reduction comes from.}
+In the bounded reference model, the corrected endpoint requires
+240 seconds of acquisition. Early looks reduce the target to 215
+seconds. Strengthening the constant rule and retuning gives 176
+seconds. Averaging the replies with the old penalty takes 209 seconds
+on the original tuned menu. Replacing that penalty by the local range
+on the same menu gives 146 seconds. Retuning gives 145 seconds,
+with a day-bootstrap interval of $[143,148]$. Thus changing the
+resource bound matters even against a strengthened comparison
+(Table~\ref{tab:reference}).
+
+With the controller ready, the retuned average and coupling rules
+project 196.7 and 237.4 seconds, respectively, a paired difference
+of 40.7 seconds with interval $[36.7,43.4]$. On a cold start they
+project 828.9 and 869.7 seconds. Replacing all CPU components by
+the slowest profile median within the arm gives 829.4 and 871.1
+seconds. A 125 kB/s bottleneck increases them to 1,575.8 and
+1,647.6 seconds. These are queueing-model sensitivities. The
+reported intervals reflect random model days, with no allowance
+for unknown instrument startup or for host timing noise.
+
+\clearpage
+\begin{table}[!t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\input{drift}
+\caption{Nonstationary scenarios. Miss counts timeouts out of
+2,048. Ready is the projected target time and Spent is mean time
+through termination including timeouts, both in seconds for a ready
+controller. Infinity denotes nonattainment.}
+\label{tab:drift}
+\end{table}
+
+\paragraph{Nonattainment.}
+In the drift model the basic average rule had 40 misses, only six
+below the maximum compatible with the target. Its ready-time
+interval extends to infinity. In paired resampling with the retuned
+coupling rule, both attained in six draws, only the average rule
+attained in 1,556 and neither attained in 438. A finite comparative
+gain would be misleading. In the bounded drift model both strengthened
+rules attained the target in every bootstrap draw, with a projected
+ready-time difference of 51.5 seconds and interval $[47.5,58.2]$.
+In the stress model every policy missed the target in both arms
+(Table~\ref{tab:drift}). These outcomes are model-specific.
+
+\paragraph{Startup.}
+The design-day predictor avoids the assumed ten-minute fit window.
+The same late test groups were used for this ablation. The much shorter
+projected cold latency of this option presumes that the instrument
+can start producing those statistics without a new data history.
+It does not justify skipping physical alignment, and it is no evidence
+of performance in the first ten minutes of a new laboratory session.

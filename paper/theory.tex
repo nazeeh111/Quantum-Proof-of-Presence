@@ -1,0 +1,280 @@
+\section{Spacetime and resource model}\label{sec:model}
+
+\paragraph{Events.}
+Let $A,B$ denote stationary verifiers, $A'$ the local measurement
+apparatus, and $v$ the vacuum speed of light. In a trial of origin $t_i$,
+the challenge bits $U,V$ leave $A,B$ no earlier than $t_i+s_A,t_i+s_B$.
+Replies must enter by $t_i+r_A,t_i+r_B$. Let $C_j^+$ be the future
+light cone of the corresponding earliest send and $C_j^-$ the past
+light cone of the latest accepted response at $j$. Include boundaries
+in the target. Suppressing the index $i$, set
+\begin{equation}
+ E=C_A^+\cap C_B^+\cap C_A^-\cap C_B^-,
+ \qquad
+ \Nin=(C_A^-\cup C_B^-)\setminus(C_A^+\cup C_B^+).
+ \label{eq:cut}
+\end{equation}
+All scored trials have disjoint causal stages as required in
+supplement V.B of \cite{kavuri}. The target of a stopped run is
+$\bigcup_{i\le T}E_i$. Taking a spatial projection first and ignoring
+the slot boundaries would lose information about time.
+
+\paragraph{Trust.}
+We assume the finite-dimensional spacetime circuit and isolation
+conditions of supplement II of \cite{kavuri}. In particular the verifiers'
+classical processing, gating, timing, survey, randomness and authenticated
+logging are trusted. The laboratories cannot relay adversarial signals.
+The only external quantum system entering $A'$ during a trial is the
+permitted source input. The setting and outcome of $A'$ cannot leak
+to the adversary during the trial. Its whole measurement interval is
+outside the future of the $B$ send and outside the past of the $B$ deadline.
+The source and measurement internals are untrusted. The source location
+and emission path matter when justifying the resource bound.
+
+The fresh bits $X,U,V$ are conditionally independent, uniform and
+independent of incoming systems, where $X$ selects the measurement at $A'$.
+The prover is instructed to measure in a basis selected by $Y=U\oplus V$.
+Let $a$ be the gated outcome of $A'$ and $z_1,z_2$ the two local replies.
+They are binary. Each station uses a fixed gate and locks a zero on a
+miss. An invalid or late reply is zero. No slot is selected by its settings,
+detection or agreement. Broken trusted timing, missing settings or a
+sequence gap invalidate the affected deployment. No fair-sampling
+assumption is used.
+
+\paragraph{Null.}
+In each scored diamond the joint operation is absent or removable in
+the sense of Eq.~(21) of \cite{kavuri}. More precisely a removable map
+is a convex mixture, using prior shared classical randomness, of maps
+of the form
+\begin{equation}
+ (D_1\otimes D_2)\circ\Pi\circ(S_A\otimes S_B).
+ \label{eq:removable}
+\end{equation}
+Each $S_j$ produces two outputs and the wiring $\Pi$ brings one from
+each side to each $D_k$. These maps can be performed at the two starts
+and two ends of the circuit. Fixed product-basis readout followed by
+classical processing and separable preparation is included. A rejection
+has the operational interpretation of an input-dependent quantum action
+somewhere in the scored region under this null. It does not certify the
+particular intended gate, a slot or a complete device model.
+
+\paragraph{Cut and allowance.}
+The state $\rho_i$ on leaving $\Nin$ is partitioned as
+$Q_{A'}J_A\mid J_B$, following Eq.~(3) of \cite{kavuri}. Include all
+relevant source, apparatus and memory systems. Route each direct input
+from $\Nin$ to the diamond through a start, using the \emph{same}
+assignment in the cut and in \eqref{eq:removable}. Tracing out such an
+input would, for example, hide a Bell pair across the cut if the other
+half were at the opposite start. Direct outputs can similarly be routed
+through an end. The permitted within-trial exchange can be quantum.
+There is no assumption of a memory reset.
+
+Write $\HH_{i-1}$ for the admissible classical pretrial history,
+including previous calibration, controls and outcomes. Unmeasured
+quantum memory belongs in the conditional state. The predictable
+resource $R_i=\RR(\rho_i)$ is the standard robustness
+\begin{equation}
+ \RR(\rho)=\inf\{r\geq0:\rho=(1+r)\sigma-r\tau,\quad
+                   \sigma,\tau\text{ separable across the cut}\}.
+ \label{eq:robust}
+\end{equation}
+In particular, using arbitrary noise in place of $\tau$ changes the
+measure. A pure bipartite state with Schmidt coefficients $s_j$ has
+$\RR=(\sum_j s_j)^2-1$ \cite{vidal}. We neither count qubits nor
+replace $\sum_i R_i\le B$ by a constraint on a single unconditional
+state. A bound on the mean \emph{across histories} is insufficient
+for the pathwise reasoning below.
+
+\section{Bounds for Bell factors}\label{sec:bounds}
+
+We use the spacetime reduction of supplement V.B--C of \cite{kavuri}
+as a physical premise of the statistical argument. For separable inputs
+the expectation of any bounded nonnegative score on $(X,Y,a,z_1,z_2)$
+is bounded above by the supremum over a tripartite nonsignaling box
+with inputs $(X,Y,Y)$ on the measured diagonal. A lower bound on all
+such boxes applies too, by applying the upper reduction to a constant
+minus the score.
+
+To recall why the counterfactual inputs matter, remove
+\eqref{eq:removable} and group the remaining operations into two starts
+and two ends with one simultaneous exchange. On a separable component
+the $B$ start can supply independent banks of its outgoing states for
+each challenge, with a classical selection index. Fix a maximizing $U$
+without changing the law of $(X,Y)$, then simulate the corresponding
+$V=U\oplus Y$. The ends can now act on a setting-independent state
+shared with $A'$, with measurements selected by $Y$. Their measurements
+extend to separate end inputs. The reduction bounds an expectation.
+It does not reconstruct unobserved trials or require observed frequencies
+to obey exact nonsignaling constraints.
+
+\subsection{Average of the two replies}
+
+Let $F(x,y,a,b)>0$ be a pretrial table. For deterministic assignments
+$\mathbf a,\mathbf b\in\{0,1\}^2$, define
+\begin{align}
+ d(\mathbf a,\mathbf b)&=\tfrac14\sum_{x,y}F(x,y,a_x,b_y),
+ &L&=\min d,\quad U_F=\max d,\\
+ W_{\rm av}(x,y,a,z_1,z_2)&=\tfrac12\bigl(F(x,y,a,z_1)+F(x,y,a,z_2)\bigr).
+ \label{eq:avg}
+\end{align}
+
+\begin{lemma}\label{lem:local}
+On separable inputs the mean of $W_{\rm av}$ lies in $[L,U_F]$.
+\end{lemma}
+\begin{proof}
+Symmetrize the tripartite extension by swapping the ends with
+probability one half. The average score is unchanged. The two
+$A'$--end marginals coincide and are two-shareable
+\cite{masanes,kavuri}. Directly, query the ends at distinct inputs $0,1$.
+Their joint output $(b_0,b_1)$ has a law independent of $x$. Sample
+this pair as the hidden variable and sample $a$ conditionally on
+$x,b_0,b_1$. Returning $b_y$ gives the desired marginal by nonsignaling
+and symmetry. Resolve the remaining randomization into deterministic
+assignments. The diagonal expectation is then a convex combination of
+the 16 displayed vertex values. Apply the two directions of the reduction.
+\end{proof}
+
+\begin{proposition}\label{prop:affine}
+Suppose a positive score $W$ has separable expectation in $[L_*,U_F]$.
+For $G=W/U_F$ and $c=1-L_*/U_F$,
+\begin{equation}
+ \E[G_i\mid\HH_{i-1}]\leq 1+c_i R_i .
+ \label{eq:one}
+\end{equation}
+\end{proposition}
+\begin{proof}
+Hold the pretrial circuit, controls and cut fixed. Probabilities are
+linear in the input density matrix. Substitution of \eqref{eq:robust}
+bounds the expectation of $W$ by $(1+r)U_F-rL_*$. Take the infimum
+and divide by $U_F$. Both components must obey the separable bounds.
+This is the two-sided witness principle of standard robustness
+duality \cite{regula}.
+\end{proof}
+
+\subsection{Constant disagreement and a stronger comparison}
+
+Let $W_k=F(x,y,a,z_1)$ when $z_1=z_2$, and $W_k=k$ otherwise.
+A sufficient condition for the same upper bound is
+\begin{equation}
+ 0< k\leq k_*=\min_y\frac14\sum_x\min_a
+                     \{F(x,y,a,0)+F(x,y,a,1)\}.
+ \label{eq:k}
+\end{equation}
+At fixed $y$ the disagreement probability of the extended box is
+independent of $x$. On disagreement the averaged score is the
+half-sum in \eqref{eq:k}. Averaging over the unrestricted conditional
+law of $a$ and then uniform $x$ shows that the replacement cannot
+increase the expectation. Use $L_{\rm pt}=\frac14\sum_{x,y}
+\min_{a,z_1,z_2}W_k$ for the setting-wise lower bound of
+Eq.~(27) in \cite{kavuri}. We strengthen this baseline by
+computing a relaxed cost. Barrett et al.~\cite{barrett} characterize
+the two-input vertices. The formula below evaluates the extremum
+without listing them.
+
+\begin{proposition}\label{prop:coupling}
+Combine the replies into one output $z=(z_1,z_2)$ at input $y$.
+Relax the tripartite extension to a nonsignaling box for $a,z$
+at $x,y$. For $D_y(i,j)=\min_z\{W_k(0,y,i,z)+W_k(1,y,j,z)\}$,
+the exact minimum over this relaxation is
+\begin{align}
+ L_{\rm corner}&=\tfrac14 \min_{i,j}\sum_y D_y(i,j),\\
+ L_{\rm half}&=\tfrac18\sum_y\min\{D_y(0,0)+D_y(1,1),
+                              D_y(0,1)+D_y(1,0)\},\\
+ L_{\rm ns}&=\min(L_{\rm corner},L_{\rm half}).
+ \label{eq:ns}
+\end{align}
+In particular $L_{\rm ns}\geq L_{\rm pt}$.
+\end{proposition}
+\begin{proof}
+For each $y$ draw $z$ first, since its law is independent of $x$.
+Couple hypothetical outputs $a_0,a_1$ conditionally on $z$, for example
+independently. Their one-bit probabilities $p,q$ of outcome one are
+common to both $y$ values. The cost at this $y$, summed over $x$,
+is bounded below by $\E D_y(a_0,a_1)$. Conversely any two couplings
+with common marginals give a box in the relaxation by drawing the
+pair at $y$, emitting a minimizing $z$, and returning $a_x$.
+
+At each $y$ the mass on $(1,1)$ ranges from $\max(0,p+q-1)$ to
+$\min(p,q)$. The other masses are determined. The objective is affine
+in this mass, so choose one endpoint according to the sign of its
+coefficient. Each minimum is affine in $(p,q)$ on each of the four
+triangles cut out by the two diagonals of the unit square. Their sum
+attains a minimum at a corner or at the center. At the center one may
+choose equal or opposite outputs with equal marginal probabilities,
+independently for each $y$. These are exactly the two displayed cases.
+The setting-wise minimum drops all marginal constraints.
+\end{proof}
+
+Tightness here concerns the relaxation. No assertion about attainability
+by a quantum spacetime circuit is needed. For a common predictable
+sequence of tables and a common $k$, the improved constant-rule debit
+is no larger on \emph{every} prefix. It can therefore only advance or
+preserve the first crossing on the same sequence. This ordering need
+not hold when the predictor itself changes in response to the debit.
+
+\input{diagonal}
+\input{extrema}
+
+\section{Adaptive use of the allowance}\label{sec:stopping}
+
+\begin{theorem}\label{thm:stop}
+At each trial let the table and its extension be measurable before
+the new inputs. Suppose \eqref{eq:one} holds with $c_i\geq0$.
+For $S_t=\sum_{i\leq t}\log G_i$ and $C_t=\max_{i\leq t} c_i$,
+\begin{equation}
+ \Prb\left\{\exists t\leq N:\ S_t-B C_t\geq\log(1/\alpha),
+                   \quad\sum_{i\leq t}R_i\leq B\right\}\leq\alpha .
+ \label{eq:stop}
+\end{equation}
+All logarithms in the test are natural. The result holds under the
+null of Section~\ref{sec:model}, with arbitrary admissible dependence
+between trials.
+\end{theorem}
+\begin{proof}
+Set $M_0=1$ and
+\[
+ M_t=\prod_{i\leq t}G_i\exp(-c_iR_i).
+\]
+Conditioning on $\HH_{t-1}$, the multiplier has expectation at most
+$(1+c_tR_t)e^{-c_tR_t}\leq1$. Thus $M$ is a nonnegative
+supermartingale. At any look in the event of \eqref{eq:stop},
+$\sum_{i\leq t}c_iR_i\leq B C_t$, so $M_t\geq1/\alpha$. Stopping
+$M$ at its first such level or $N$ gives expectation at most one.
+Nonnegativity gives the claim, the finite-horizon form of Ville's
+inequality \cite{anytime}. The visible debited score need not itself
+generate a supermartingale.
+\end{proof}
+
+A full nominal allowance covers every prefix by nonnegativity. It also
+covers an adversary constrained to the same average at the stopped
+length. In contrast, using $t B/N$ in place of $B$ demands an additional
+prefix premise. For example, $R_1=B$ and all later $R_i=0$ is admissible
+under the original total. An abstract first multiplier $1+cB$
+saturates the conditional moment bound. Debiting $cB/N$ against its
+log need not yield an expected factor below one. Equation~\eqref{eq:stop}
+is a joint-event bound. It does not provide the same probability
+conditional on a favorable postselected resource history.
+
+\paragraph{Calibration and selection.}
+Earlier clean files may be chosen using arbitrary earlier diagnostics.
+They yield predictions only. Every tested detector error, loss and
+disagreement is scored with the already chosen factor. For a block,
+the committed function of strictly earlier slots fixes the table for
+all its slots. A buffered implementation may evaluate that function
+later, provided it reads no current or future data in doing so. No
+physical control depends on this calculation. Inspect at block ends. A predeclared short record
+uses factors one for the remaining nominal slots and retains the full
+debit. An unexpected truncation gives no new acceptance opportunity.
+Extra trials beyond $N$ are ignored in order. A failure of the trusted
+record path aborts. A later fit may use the suffix of a stopped run only
+if recording really continued.
+
+\paragraph{Restarts.}
+Reserve $K$ attempts per job and use $\alpha/K$ per attempt, including
+abandoned starts. Conditional validity at each start and a union bound
+give at most $\alpha$ for any success. Each attempt still allows $B$.
+The implementation uses powers of two up to 64, with $K=1$ in the
+comparisons. Selection among completed tests is outside this guarantee
+unless separately charged. A local counter alone cannot establish
+that an operator did not roll back storage, withhold attempts or change
+the job identifier.

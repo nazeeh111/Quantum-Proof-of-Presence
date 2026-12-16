@@ -1,0 +1,23 @@
+{
+  "scope": "Mathematical controls for weakened hypotheses, not device recordings.",
+  "exact_projector_branches": 128,
+  "factor_win": "9/8",
+  "factor_loss": "5/8",
+  "slope": "1/4",
+  "prorated": {
+    "active_slots": 480,
+    "sufficient_wins": 461,
+    "full_charge_nats": 120,
+    "false_accept_lower": 3.232981973662682e-15,
+    "multiple_of_2^-64_lower_integer": 59637,
+    "correct_full_debit_first_look": "TIMEOUT",
+    "full_allowance_all_wins": "TIMEOUT"
+  },
+  "mean_only": {
+    "chance": "1/20",
+    "active_slots_if_selected": 9600,
+    "expected_resource": 480,
+    "sufficient_wins": 8000,
+    "false_accept_lower": "29/640"
+  }
+}

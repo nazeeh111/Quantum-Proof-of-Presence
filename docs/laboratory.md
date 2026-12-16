@@ -47,3 +47,14 @@ The producer also accepts `-` for stdin. Tee the logger to authenticated storage
 The manifest enforces file counts, continuity including calibration and group boundaries, and hashes before fitting. `--swapped` is a secondary diagnostic. Per-instance merged inputs are written in the requested private output. Each certificate is checked against the merged input. For separate inspection use the checker with each plan, trace, certificate and the containing block.slots as `--raw`. This pipeline is tested on constructed packed days.
 
 The optional `--parallel` switch pipes each committed frame to an isolated checker process as it arrives. The checker uses its own decoder, log enclosures and policy selection. A raw input is mirrored to captured.raw so the child can validate each block before the end. The producer publishes certificate.json only if the child exits successfully. Retain the independent external plan pin even when using this local consistency check. With `timed-lab`, `--arrays` enables optional integer NumPy decoding in both programs. The default standard-library decoder can be used for a separate audit. Protect the spool and its retention in the same way as the original input.
+
+## Optional single-pass packed reader
+
+With NumPy 2.3.5 installed, run the following after registering a one-byte plan. The adapter expects an externally supplied plan digest and always launches the unchanged checker as a separate process. Use a fresh output directory.
+
+```sh
+python3 fastpacked.py raw/plan.json raw/source.slots raw/checked-one \
+  --pin "$REGISTERED_SHA256" --ledger raw/registry.sqlite
+```
+
+This path supports only laboratory or packed-replay input. It counts the 64 allowed bytes in one pass, rejects set padding bits and then folds the two challenge bits into their XOR. The independent checker still rereads the mirrored prefix, translates slots separately and recomputes every count and decision. The spool is a consistency aid. Keep a trusted copy from the acquisition boundary. A final check against that independently stored raw recording is needed for custody. Commit the full job cost and authorize the trigger before any test data. For a deliberate timing experiment on a synthetic source, see the [paced measurement design](pace-design.md).

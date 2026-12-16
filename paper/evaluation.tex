@@ -1,0 +1,230 @@
+\section{Evidence from the published experiment}\label{sec:data}
+
+\subsection{A threshold audit}
+
+The two sheets of the Fig.~4 source workbook of \cite{nature} contain
+one log product per instance and the authors' decision. We separately
+read the numeric cells and reapplied the 64-bit threshold. Two parsers
+agreed on all 335 decisions. The extended product already includes the
+bounded-resource adjustment. We do not subtract it a second time.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrl@{}}
+\toprule
+2024 series & Passes & Rate & Median bits & Block interval\\
+\midrule
+20 September, basic & $224/232$ & 96.55\% & 99.11 & $[93.97,98.71]\%$\\
+7 October, bounded & $102/103$ & 99.03\% & 130.14 & $[97.09,100]\%$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The basic run indices below threshold, counting from one, were
+1, 38, 39, 58, 79, 106, 115 and 229. Only the final bounded group
+failed. The paper reports insufficient remaining data for that group.
+The intervals use 2,000 circular block resamples \cite{circb} of
+the ordered indicators, with lengths six and four instances respectively
+to span the calibration history. Doubling the lengths gave the same
+rounded endpoints. Each arm covers just one day. These are descriptive
+sensitivity intervals and cannot characterize between-day variation.
+The basic point estimate misses $\eta$. The bounded point estimate
+exceeds it, with an interval extending below it.
+
+The data availability statement points to
+\href{https://doi.org/10.18434/mds2-4322}{NIST 10.18434/mds2-4322}.
+The DOI and institutional record did not resolve during this study.
+We could not independently recover the original trial sequence,
+per-instance fits, detector flags, reversed-day results or acquisition
+timestamps. The 64-bit threshold audit is therefore a narrower
+replication than rerunning the experiment.
+
+\subsection{An endpoint implication and its limits}
+
+Here is a retrospective diagnostic, separate from the frozen comparison.
+Suppose a published record contains $m$ real slots, with a fixed
+nonnegative terminal debit $D$ in bits, and each pre-debit factor is
+at most four. The latter holds for a nonnegative valid factor of
+the uniform two-setting experiment. Any cell can be realized at its
+setting by a local deterministic strategy with that setting occurring
+with probability $1/4$. A larger factor would by itself push the mean
+above one. Let $H$ be the displayed terminal bits and allow absolute
+error $e$ bits. Paying the full debit at any look gives, for $0\le r\le m$,
+\begin{equation}
+ \sum_{i\le m-r}\log_2 G_i-D \ \geq\ H-e-2r .
+ \label{eq:lead}
+\end{equation}
+Neutral padding adds no raw log gain. Thus a score at least
+$64+e+2r$ implies a possible threshold decision by $m-r$ if every
+slot is eligible. This conclusion also requires that the actual score
+and debit have the stated semantics.
+
+Even allowing $e=1$ bit, at least 101 of 103 bounded endpoints
+clear this sufficient condition for $r=12$ and all 102 passes do for
+$r=9$. Twelve slots correspond to 48 microseconds on the nominal
+clock. No one-second advance follows from this bound. These are
+conditional inequalities on the reported scores, with no evidence
+that the original implementation satisfied a particular arithmetic
+error bound. They do not recover the time of the first hit, account
+for receipt latency or attest to an actual decision.
+
+Order matters even with the entire histogram known. In a synthetic
+basic test take 1,000 copies of the printed diagonal factor
+$1.0836976498$ and 100 copies of $0.7390162290$. The same 72.3301-bit
+endpoint allows first hits at slots 552 or 1,029 according to which
+type comes first. With 140 adverse copies the endpoint is 54.8772 bits.
+The favorable-first path crosses and the reverse ordering never does.
+These are constructed controls, unrelated to the trial order in the
+published experiment.
+
+\subsection{Chronological two-party diagnostic}
+
+We reserved rounds 28293--28297 of the Colorado randomness beacon
+\cite{curby} before decoding them. A separate parser reconciled the
+first 15 million slots per round, retaining all zeros. Use round
+28293 alone for training. Map the two recorded settings to $X,Y$
+and copy the single remote outcome to both replies. This tests a
+hypothetical perfect return channel. The two challenge bits, second
+reply, causal deadlines and geometry of a position experiment are
+missing. The gaps between requests were about 749--839 seconds.
+The following times count blocks of 250,000 slots. Elapsed
+seconds between consecutive pulses are unavailable.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Rounds and arm & Endpoint & Constant stop & Coupling, tuned & Average, tuned\\
+\midrule
+28294--28295, basic & 120 & 16 & 16 & 16\\
+28296--28297, basic & 120 & 12 & 12 & 12\\
+28294--28297, bounded & 240 & 31 & 26 & 23\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All recorded diagnostic crossings were independently checked. The
+bounded average rule reached 65.92 debited bits at 5.75 million slots.
+Locking its first choice gave the same crossing in each group.
+The bounded group reuses both basic groups. With one or two overlapping
+estimates this exercise cannot estimate an honest position-test
+success curve or establish soundness.
+
+\section{Paired evaluation design}
+
+\paragraph{Freeze and estimand.}
+Reserve both complete position-test days for evaluation. The aggregate
+results of \cite{kavuri} were public. Keep all pulse outcomes and
+workbook rows out of tuning. Use separate PCG64 roots 160919 and
+241007 for development and evaluation, with separate streams by arm,
+day and scenario. The policy, simulation, timing inputs and scoring
+code were hashed and committed before the final run. Define the
+acceptance time $T$ to be infinite on any timeout and otherwise the
+time at which the first authorized acceptance has also been checked.
+The empirical target is
+\begin{equation}
+ q_\eta=\inf\{s:\ \widehat{\Prb}(T\leq s)\geq0.97725\}.
+\end{equation}
+A missed target has $q_\eta=\infty$. No finite speed ratio is inferred
+if either method misses. Mean time spent counts the entire scheduled
+wait for a timeout.
+
+\paragraph{Calibration and ablations.}
+Each method sees the same continuous record, allowance, target
+region, window relative to the first test sync and $\alpha$.
+Test at one-second block boundaries unless the rule is endpoint-only
+or the one-minute ablation. The paper reconstruction is evaluated
+at the endpoint and with legal early stopping. Tune the constant
+rule with both lower bounds and the averaged rule with the local
+range separately. For each family and arm, compare four three-element
+menus and prior sizes of 1, 15 and 60 million. Rank by unconditional
+acquisition target, then failures, restricted total time spent, then
+grid order. Pool 16 development days of 16 groups in each of the
+reference and drift scenarios. These are predictor-selection criteria
+only. All candidates are checked mathematically.
+
+For the bounded arm the development search selects shrinkage
+$\{0.400,0.500,0.600\}$ for the original constant penalty,
+$\{0.375,0.475,0.575\}$ for the coupling penalty and
+$\{0.450,0.550,0.650\}$ for the average rule, all with 15 million
+pseudo-counts. The corresponding basic choices are
+$\{0.800,0.900,1.000\}$ with one million for both constant rules
+and $\{0.700,0.825,0.950\}$ with 15 million for the average.
+Ablations keep the initial choice fixed, remove early stopping,
+retain the older lower bound or menu, coarsen looks, or use the
+design-day predictor without a recent fit.
+
+\paragraph{Honest models.}
+Each final scenario has 64 independent days of 32 groups per arm.
+Draw conditional multinomial counts in one-second bins. The reference
+scenario uses the displayed Table VI law. In the drift and stress
+models a two-state Markov chain changes regime before each minute,
+starting healthy. Entry and persistence probabilities are $(0.045,0.80)$
+and $(0.085,0.88)$ respectively. In the degraded state independently
+erase clicks at each station with probabilities 0.012 or 0.055 and
+flip one return with probability $1.5\cdot10^{-6}$ or $5\cdot10^{-6}$.
+An independent minute outage forces all outputs to zero with probability
+0.002 or 0.02. Outages remain in testing. These parameters specify sensitivities. Actual drift is unknown. A live change to hardware
+feedback, gating, rate, alignment, restarting or acquisition after a
+stop needs new observations.
+
+\paragraph{Uncertainty.}
+Resample whole independent simulated days in 2,000 paired draws,
+keeping rolling fits, all timeouts and within-day dependence.
+Report pointwise 95\% percentile intervals. Rank 2,002 of 2,048
+determines attainment. Keep infinite quantiles and record both,
+one or neither method attaining in each draw. Suppress paired target
+intervals unless both methods attain in all draws. A degenerate
+bootstrap band at one cannot rule out rare failures. For zero failed
+days among 64, the exact one-sided 95\% upper bound on the model
+probability of any failure in a new day is $1-0.05^{1/64}=0.0457$.
+This is separate from the security probability.
+
+\paragraph{Clocks.}
+Start host, link and optics together. Assume five seconds for link setup,
+30 for optical readiness, 10 MB/s throughput and 2 ms latency.
+The gate round trip is inside the slot. Each packed second takes
+$s=0.025$ seconds to serialize. For acquisition completion $a_j$ and
+processing cost $f$, transmission and processing finish at
+\begin{equation}
+ u_j=\max(a_j,u_{j-1})+s,\qquad
+ d_j=\max(u_j+0.002,d_{j-1})+f .
+\end{equation}
+The source continues while the controller processes earlier data.
+Processing $j$ normally finishes during $j+1$. This delivery delay
+does not affect predictability. Physical shutdown or feedback before
+the next block requires new measurements.
+
+Charge the time back to the tenth usable calibration file, including
+outages, then fit. Ready assumes prepared hardware and summarized
+history. Shared allocates initial overhead over 32 jobs. Serial checking
+adds checker startup and a fresh pass over the consumed prefix, even
+on timeout. One sensitivity queues the checker after each processed
+frame, assuming adequate local bandwidth. Faster decisions need not
+increase throughput under continuous recording.
+
+\input{results}
+
+\section{Scope of the evidence}
+
+The analytic improvement is in the resource penalty and its use at
+a stopping time. The published endpoint audit, the two-party transfer,
+and the paired simulation answer different empirical questions.
+Only the mathematical argument bounds false acceptance under the
+specified assumptions. The evaluation supplies no authenticated
+position-test recording with all raw slots, surveyed uncertainty
+bounds and an independent live completion clock. Consequently a
+physical reduction in time at equal honest success remains unverified.
+
+\clearpage
+\paragraph{Reproduction.}
+Run \texttt{./replay} for a dependency-free prefix replay and
+standalone check. Use \texttt{./reproduce} for the study from aggregates
+and stored traces, or \texttt{./reproduce --full} to regenerate development
+and evaluation streams. Run \texttt{python3 scripts/verify\_diagonal.py}
+to check the additional extremal certificates. Independent checks include the deterministic
+witness, switched-input order controls, truncated records, clock gaps,
+a changed budget, tagged timing mutations and exact integer overflow
+tests. The public summaries exclude the original publisher workbook
+and raw beacon records. The experimental freeze is identified by
+\texttt{f296a967d420f23ac168f642a4abb4efbfd713eb}.

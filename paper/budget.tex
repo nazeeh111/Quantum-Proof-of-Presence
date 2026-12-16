@@ -1,0 +1,63 @@
+\subsection{A counterexample at the nominal allowance}\label{sec:prorate}
+
+The warning about proration can be made quantitative within the Bell
+model. Use the averaged score with agreement weights $9/8$ on a CHSH
+win $a\oplus b=xy$ and $5/8$ on a loss. A deterministic binary table
+wins one or three of four settings, so $U_F=1$, $L=3/4$ and $c=1/4$.
+Consider an ideal circuit with time for one simultaneous exchange of
+classical messages between the starts and opposite ends.
+
+For an active trial prepare a Bell pair locally on the $A$ side with
+one qubit at $A'$. Supply one fresh Bell pair across the cut. A fresh
+pair can be distributed between consecutive trials. Do not store a
+stockpile at earlier cuts. Write $X_P,Z_P$ for the Pauli matrices and
+$H_P$ for the Hadamard. The first start applies $H_P^U$ to the local
+partner of $A'$ and teleports it \cite{teleport}, obtaining the label
+$(r,s)$ of $X_P^r Z_P^s$. Simultaneously the second start measures its
+qubit with $Z_P$ for $V=0$ or $X_P$ for $V=1$, getting bit $t$. Exchange
+the classical data including $V$. Both ends return
+$b=t\oplus r$ for $V=0$ and $b=t\oplus s$ otherwise. The local
+measurements commute. The effective observable on the original partner
+is selected by $U\oplus V$. No joint operation is required in the
+target. The robustness at this cut is one.
+
+At the nominal 195.1 m separation of \cite{kavuri} a signal at
+light speed takes $650.784$ ns. In the ideal point-station limit, send
+the messages at 1,500 ns and receive them at 2,150.784 ns. Both
+sends precede the opposite challenge's possible arrival. Each
+reception leaves time to answer locally (about 190 ns at $A$ and
+57 ns at $B$), but too little time to reach the other deadline.
+All four operations can therefore lie strictly outside the target.
+The strict margins allow small displacements outside the laboratories.
+Between a previous deadline and the next pair of challenges there
+is more than a light-crossing time to distribute the fresh pair.
+
+With $A'$ measuring $(Z_P+(-1)^x X_P)/\sqrt2$, the Bell correlator
+is $(-1)^{xy}/\sqrt2$. Fresh independent trials therefore win with
+$p=1/2+\sqrt2/4>17/20$. Spend the full allowance on the first
+480 trials. At a look there, 461 wins suffice for
+\[
+ (9/8)^{461}(5/8)^{19}>2^{65},\qquad
+ cB\,480/N=0.00096<\log 2 .
+\]
+The same example works at a one-second look if the subsequent
+249,520 factors are committed to one, since the prorated charge is
+then only $1/2$ nat. This illustration changes the factor at a
+preassigned slot within the second. The benchmark policies instead
+hold the factor throughout the block. By binomial stochastic monotonicity the false
+acceptance probability of either prorated rule is at least
+\begin{equation}
+ \binom{480}{461}(17/20)^{461}(3/20)^{19}
+ > 59\,637\cdot 2^{-64}.
+\end{equation}
+With the full charge of 120 nats even 480 wins do not cross there.
+This example uses a legal alternative score to distinguish the two
+rules. It is not an estimate for the fitted experimental tables.
+
+An expectation-only allowance also fails. With pretrial probability
+$1/20$ activate 9,600 trials, otherwise none. The expected resource is
+480. On the selected histories, 8,000 wins suffice even after paying
+120 nats. The mean win count there is at least 8,160 and the variance
+at most 2,400. Chebyshev's inequality gives unconditional crossing
+probability at least $(1-2400/160^2)/20=29/640$. These histories exceed
+the pathwise budget in Theorem~\ref{thm:stop}.

@@ -1,0 +1,21 @@
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+Arm & Policy & \multicolumn{3}{c}{Drift} & \multicolumn{3}{c}{Stress}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+& & Miss & Ready & Spent & Miss & Ready & Spent\\
+\midrule
+Basic & Reconstructed endpoint & 104 & $\infty$ & 160.2 & 1108 & $\infty$ & 160.2\\
+ & Same, early looks & 95 & $\infty$ & 100.0 & 1082 & $\infty$ & 131.4\\
+ & Coupling, retuned & 75 & $\infty$ & 107.8 & 1083 & $\infty$ & 141.2\\
+ & Range, retuned & 40 & 163.0 & 99.6 & 1077 & $\infty$ & 135.2\\
+ & Range, locked & 44 & 164.3 & 99.5 & 1075 & $\infty$ & 135.2\\
+ & Range, design day & 43 & 164.3 & 99.3 & 1031 & $\infty$ & 129.4\\
+\midrule
+Bounded & Reconstructed endpoint & 143 & $\infty$ & 322.1 & 1332 & $\infty$ & 322.1\\
+ & Same, early looks & 143 & $\infty$ & 255.8 & 1324 & $\infty$ & 298.5\\
+ & Coupling, retuned & 6 & 287.2 & 207.4 & 1070 & $\infty$ & 273.4\\
+ & Range, retuned & 0 & 235.7 & 167.1 & 927 & $\infty$ & 249.4\\
+ & Range, locked & 0 & 235.7 & 167.1 & 939 & $\infty$ & 249.6\\
+ & Range, design day & 0 & 234.8 & 165.5 & 874 & $\infty$ & 237.8\\
+\bottomrule
+\end{tabular}
