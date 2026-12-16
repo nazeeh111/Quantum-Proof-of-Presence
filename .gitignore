@@ -1,0 +1,16 @@
+.local/
+*.env
+.env*
+.venv/
+__pycache__/
+.DS_Store
+.stackplus-review/
+research-runs/
+raw/
+build/
+*.key
+*.pem
+*.aux
+*.log
+*.out
+*.synctex.gz
