@@ -1,0 +1,98 @@
+{
+  "scope": "Retrospective audit of public arXiv v2 figures only. Plotted bins have no trial order.",
+  "prefix": "https://arxiv.org/html/2601.16892v2/",
+  "sources": {
+    "tradeoff_basic.svg": "a79f7add994283930a93007a9547378b68c69205ff9123e28019afb9a4f7d5cb",
+    "tradeoff_ent.svg": "bb9769d896ddc077afd920ff4e86650495d09a136a6aba7ac211a454b51ed30d",
+    "histogram_final.svg": "f96cc2fb45ba278315b666f9c58785616dbe04a8541533731d6007068de83ac2",
+    "histogram_reversed.svg": "d8bede091adb5a994e4b630c05d88e946655c34f973398da18383d402b77af50"
+  },
+  "figure14_bits": [
+    {
+      "sigma": 1,
+      "vertices": 214,
+      "max_abs_error": 0.000788907,
+      "graph_interpolated_seconds": 83.75245
+    },
+    {
+      "sigma": 2,
+      "vertices": 198,
+      "max_abs_error": 0.000781215,
+      "graph_interpolated_seconds": 103.63003
+    },
+    {
+      "sigma": 3,
+      "vertices": 182,
+      "max_abs_error": 0.000789348,
+      "graph_interpolated_seconds": 127.62927
+    }
+  ],
+  "figure15_rate": [
+    {
+      "sigma": 1,
+      "vertices": 51,
+      "max_abs_error": 2.03757e-10,
+      "graph_interpolated_seconds": 163.04578
+    },
+    {
+      "sigma": 2,
+      "vertices": 51,
+      "max_abs_error": 7.00291e-10,
+      "graph_interpolated_seconds": 195.39853
+    },
+    {
+      "sigma": 3,
+      "vertices": 51,
+      "max_abs_error": 1.52177e-09,
+      "graph_interpolated_seconds": 230.61741
+    }
+  ],
+  "figure16": {
+    "basic": {
+      "total": 232,
+      "right_of_cut": 224,
+      "left_of_cut": 8,
+      "adjacent": [
+        0,
+        0
+      ],
+      "columns": 80,
+      "edge_index": 12
+    },
+    "bounded": {
+      "total": 103,
+      "right_of_cut": 102,
+      "left_of_cut": 1,
+      "adjacent": [
+        0,
+        0
+      ],
+      "columns": 33,
+      "edge_index": 8
+    }
+  },
+  "figure17": {
+    "basic": {
+      "total": 205,
+      "right_of_cut": 205,
+      "left_of_cut": 0,
+      "adjacent": [
+        0,
+        0
+      ],
+      "columns": 80,
+      "edge_index": 12
+    },
+    "bounded": {
+      "total": 116,
+      "right_of_cut": 106,
+      "left_of_cut": 10,
+      "adjacent": [
+        4,
+        8
+      ],
+      "columns": 33,
+      "edge_index": 8
+    }
+  }
+}

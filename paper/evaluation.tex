@@ -20,24 +20,25 @@ bounded-resource adjustment. We do not subtract it a second time.
 \end{tabular}
 \end{center}
 
-The basic run indices below threshold, counting from one, were
-1, 38, 39, 58, 79, 106, 115 and 229. Only the final bounded group
-failed. The paper reports insufficient remaining data for that group.
+Basic failures were 1, 38, 39, 58, 79, 106, 115 and 229, counting
+from one. Only the incomplete final bounded group failed.
 The intervals use 2,000 circular block resamples \cite{circb} of
-the ordered indicators, with lengths six and four instances respectively
-to span the calibration history. Doubling the lengths gave the same
-rounded endpoints. Each arm covers just one day. These are descriptive
-sensitivity intervals and cannot characterize between-day variation.
-The basic point estimate misses $\eta$. The bounded point estimate
-exceeds it, with an interval extending below it.
+the ordered indicators with lengths six and four to span calibration.
+Doubling the lengths gave the same rounded endpoints. These are
+one-day sensitivity intervals. Only the bounded estimate exceeds
+$\eta$, and its interval extends below it.
 
-The data availability statement points to
-\href{https://doi.org/10.18434/mds2-4322}{NIST 10.18434/mds2-4322}.
-The DOI and institutional record did not resolve during this study.
-We could not independently recover the original trial sequence,
-per-instance fits, detector flags, reversed-day results or acquisition
-timestamps. The 64-bit threshold audit is therefore a narrower
-replication than rerunning the experiment.
+We also extracted bar heights from the vector outlines and fills
+of Figs.~16--17 in \cite{kavuri}. All 80 basic primary bins match
+the workbook. In the reversed analyses the right sides of the cuts
+contain 205 of 205 basic and 106 of 116 bounded instances. The latter
+count assumes ties are binned consistently with the decision rule.
+Individual reversed scores were unavailable.
+
+The cited \href{https://doi.org/10.18434/mds2-4322}{NIST dataset
+10.18434/mds2-4322} did not resolve here. We could not independently
+recover trial order, per-instance fits, detector flags or timestamps.
+This audit reproduces aggregate decisions only.
 
 \subsection{An endpoint implication and its limits}
 

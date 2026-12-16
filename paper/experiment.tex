@@ -180,6 +180,15 @@ $(N+B+70)10^{-15}$ nats to rounding. This bounds the decision error
 relative to exact arithmetic for those factors. It does not bound
 the forecasting error.
 
+\paragraph{Planning-curve check.}
+As a separate audit of Figs.~14--15 in \cite{kavuri} use the printed
+factor only for planning, with $z=1,2,3$. Evaluate the basic log
+threshold and numerically maximize the feasible robustness rate over
+shrinkage at each plotted duration. Maximum absolute differences
+were below $0.0008$ bits at 594 basic points and $1.6\cdot10^{-9}$
+in average robustness at 153 bounded points. These are endpoint
+projections, without any allowance for checker latency.
+
 \section{Localization and certificate semantics}
 
 \subsection{Geometry with measurement uncertainty}
