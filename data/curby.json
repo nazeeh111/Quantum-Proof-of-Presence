@@ -1,0 +1,40 @@
+{
+  "manifest": "https://github.com/christosgeorgitzikis47/cross-trial-bell-bound/blob/fabfb634e22742c8e1664cf9338243fa6236ffc0/results/curby_manifest.json",
+  "records": [
+    {
+      "round": 28293,
+      "bytes": 9004252,
+      "sha256": "eb5872a8e8e6c9a9395826de0c854e61245914392c1afbe130877319be70af41",
+      "url": "https://random.colorado.edu/api/curbyq/round/28293/data",
+      "requested_utc": "2025-08-22T18:36:39.761Z"
+    },
+    {
+      "round": 28294,
+      "bytes": 8996240,
+      "sha256": "9e6fb8e2396640a8241d4bb1bec63535cc635258e142cbfa383799c028fc0936",
+      "url": "https://random.colorado.edu/api/curbyq/round/28294/data",
+      "requested_utc": "2025-08-22T18:49:10.826Z"
+    },
+    {
+      "round": 28295,
+      "bytes": 9002084,
+      "sha256": "a8c8b850ea0601feafbd6078ce67595a106a96954c0c75becb56fc1a3f11dfff",
+      "url": "https://random.colorado.edu/api/curbyq/round/28295/data",
+      "requested_utc": "2025-08-22T19:01:40.124Z"
+    },
+    {
+      "round": 28296,
+      "bytes": 9002564,
+      "sha256": "f29896b99b13c8b4d0612d6ea56ed3189ec924ab5125c40564adfff97cbea747",
+      "url": "https://random.colorado.edu/api/curbyq/round/28296/data",
+      "requested_utc": "2025-08-22T19:14:40.826Z"
+    },
+    {
+      "round": 28297,
+      "bytes": 9003748,
+      "sha256": "7c24d1527360231e9889728144eba7bf8545b09eb566c2a61a190883ad38188f",
+      "url": "https://random.colorado.edu/api/curbyq/round/28297/data",
+      "requested_utc": "2025-08-22T19:28:40.318Z"
+    }
+  ]
+}

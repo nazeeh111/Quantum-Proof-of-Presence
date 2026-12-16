@@ -1,27 +1,27 @@
 """The independent checker must reconstruct decisions and fail closed on mutations."""
 
-from copy import deepcopy
 import io
-from pathlib import Path
 import tempfile
 import unittest
+from copy import deepcopy
+from pathlib import Path
 
 import check
 from qpv.__main__ import allocate, binned
 from qpv.core import (
+    SCALE,
     Stream,
-    parse,
-    wire,
-    table,
-    verify,
     geometry,
     histogram,
-    packed_frames,
-    SCALE,
     log_tick,
+    packed_frames,
+    parse,
+    table,
     validate,
+    verify,
+    wire,
 )
-from qpv.design import plan, ROOT, DIAG
+from qpv.design import DIAG, ROOT, plan
 
 
 class Checks(unittest.TestCase):

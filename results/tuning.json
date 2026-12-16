@@ -1,0 +1,813 @@
+{
+  "seed": 160919,
+  "days_per_regime": 16,
+  "instances_per_day": 16,
+  "basic": {
+    "constant": [
+      {
+        "steps": [
+          600,
+          750,
+          900
+        ],
+        "pseudo": 1000000,
+        "fail": 11,
+        "target_s": 120,
+        "restricted_sum_s": 37390
+      },
+      {
+        "steps": [
+          600,
+          750,
+          900
+        ],
+        "pseudo": 15000000,
+        "fail": 13,
+        "target_s": null,
+        "restricted_sum_s": 37009
+      },
+      {
+        "steps": [
+          600,
+          750,
+          900
+        ],
+        "pseudo": 60000000,
+        "fail": 12,
+        "target_s": null,
+        "restricted_sum_s": 37002
+      },
+      {
+        "steps": [
+          700,
+          825,
+          950
+        ],
+        "pseudo": 1000000,
+        "fail": 12,
+        "target_s": null,
+        "restricted_sum_s": 37285
+      },
+      {
+        "steps": [
+          700,
+          825,
+          950
+        ],
+        "pseudo": 15000000,
+        "fail": 14,
+        "target_s": null,
+        "restricted_sum_s": 36953
+      },
+      {
+        "steps": [
+          700,
+          825,
+          950
+        ],
+        "pseudo": 60000000,
+        "fail": 15,
+        "target_s": null,
+        "restricted_sum_s": 36893
+      },
+      {
+        "steps": [
+          800,
+          900,
+          1000
+        ],
+        "pseudo": 1000000,
+        "fail": 10,
+        "target_s": 119,
+        "restricted_sum_s": 37154
+      },
+      {
+        "steps": [
+          800,
+          900,
+          1000
+        ],
+        "pseudo": 15000000,
+        "fail": 13,
+        "target_s": null,
+        "restricted_sum_s": 36973
+      },
+      {
+        "steps": [
+          800,
+          900,
+          1000
+        ],
+        "pseudo": 60000000,
+        "fail": 14,
+        "target_s": null,
+        "restricted_sum_s": 36932
+      },
+      {
+        "steps": [
+          850,
+          975,
+          1100
+        ],
+        "pseudo": 1000000,
+        "fail": 11,
+        "target_s": 120,
+        "restricted_sum_s": 37184
+      },
+      {
+        "steps": [
+          850,
+          975,
+          1100
+        ],
+        "pseudo": 15000000,
+        "fail": 12,
+        "target_s": null,
+        "restricted_sum_s": 36999
+      },
+      {
+        "steps": [
+          850,
+          975,
+          1100
+        ],
+        "pseudo": 60000000,
+        "fail": 15,
+        "target_s": null,
+        "restricted_sum_s": 36907
+      }
+    ],
+    "range": [
+      {
+        "steps": [
+          600,
+          750,
+          900
+        ],
+        "pseudo": 1000000,
+        "fail": 8,
+        "target_s": 113,
+        "restricted_sum_s": 35920
+      },
+      {
+        "steps": [
+          600,
+          750,
+          900
+        ],
+        "pseudo": 15000000,
+        "fail": 8,
+        "target_s": 111,
+        "restricted_sum_s": 35624
+      },
+      {
+        "steps": [
+          600,
+          750,
+          900
+        ],
+        "pseudo": 60000000,
+        "fail": 8,
+        "target_s": 111,
+        "restricted_sum_s": 35624
+      },
+      {
+        "steps": [
+          700,
+          825,
+          950
+        ],
+        "pseudo": 1000000,
+        "fail": 8,
+        "target_s": 111,
+        "restricted_sum_s": 35774
+      },
+      {
+        "steps": [
+          700,
+          825,
+          950
+        ],
+        "pseudo": 15000000,
+        "fail": 8,
+        "target_s": 111,
+        "restricted_sum_s": 35470
+      },
+      {
+        "steps": [
+          700,
+          825,
+          950
+        ],
+        "pseudo": 60000000,
+        "fail": 8,
+        "target_s": 114,
+        "restricted_sum_s": 35440
+      },
+      {
+        "steps": [
+          800,
+          900,
+          1000
+        ],
+        "pseudo": 1000000,
+        "fail": 8,
+        "target_s": 111,
+        "restricted_sum_s": 35620
+      },
+      {
+        "steps": [
+          800,
+          900,
+          1000
+        ],
+        "pseudo": 15000000,
+        "fail": 8,
+        "target_s": 114,
+        "restricted_sum_s": 35437
+      },
+      {
+        "steps": [
+          800,
+          900,
+          1000
+        ],
+        "pseudo": 60000000,
+        "fail": 9,
+        "target_s": 115,
+        "restricted_sum_s": 35431
+      },
+      {
+        "steps": [
+          850,
+          975,
+          1100
+        ],
+        "pseudo": 1000000,
+        "fail": 8,
+        "target_s": 111,
+        "restricted_sum_s": 35634
+      },
+      {
+        "steps": [
+          850,
+          975,
+          1100
+        ],
+        "pseudo": 15000000,
+        "fail": 8,
+        "target_s": 111,
+        "restricted_sum_s": 35532
+      },
+      {
+        "steps": [
+          850,
+          975,
+          1100
+        ],
+        "pseudo": 60000000,
+        "fail": 9,
+        "target_s": 115,
+        "restricted_sum_s": 35453
+      }
+    ],
+    "constant_ns": [
+      {
+        "steps": [
+          600,
+          750,
+          900
+        ],
+        "pseudo": 1000000,
+        "fail": 11,
+        "target_s": 120,
+        "restricted_sum_s": 37390
+      },
+      {
+        "steps": [
+          600,
+          750,
+          900
+        ],
+        "pseudo": 15000000,
+        "fail": 13,
+        "target_s": null,
+        "restricted_sum_s": 37009
+      },
+      {
+        "steps": [
+          600,
+          750,
+          900
+        ],
+        "pseudo": 60000000,
+        "fail": 12,
+        "target_s": null,
+        "restricted_sum_s": 37002
+      },
+      {
+        "steps": [
+          700,
+          825,
+          950
+        ],
+        "pseudo": 1000000,
+        "fail": 12,
+        "target_s": null,
+        "restricted_sum_s": 37285
+      },
+      {
+        "steps": [
+          700,
+          825,
+          950
+        ],
+        "pseudo": 15000000,
+        "fail": 14,
+        "target_s": null,
+        "restricted_sum_s": 36953
+      },
+      {
+        "steps": [
+          700,
+          825,
+          950
+        ],
+        "pseudo": 60000000,
+        "fail": 15,
+        "target_s": null,
+        "restricted_sum_s": 36893
+      },
+      {
+        "steps": [
+          800,
+          900,
+          1000
+        ],
+        "pseudo": 1000000,
+        "fail": 10,
+        "target_s": 119,
+        "restricted_sum_s": 37154
+      },
+      {
+        "steps": [
+          800,
+          900,
+          1000
+        ],
+        "pseudo": 15000000,
+        "fail": 13,
+        "target_s": null,
+        "restricted_sum_s": 36973
+      },
+      {
+        "steps": [
+          800,
+          900,
+          1000
+        ],
+        "pseudo": 60000000,
+        "fail": 14,
+        "target_s": null,
+        "restricted_sum_s": 36932
+      },
+      {
+        "steps": [
+          850,
+          975,
+          1100
+        ],
+        "pseudo": 1000000,
+        "fail": 11,
+        "target_s": 120,
+        "restricted_sum_s": 37184
+      },
+      {
+        "steps": [
+          850,
+          975,
+          1100
+        ],
+        "pseudo": 15000000,
+        "fail": 12,
+        "target_s": null,
+        "restricted_sum_s": 36999
+      },
+      {
+        "steps": [
+          850,
+          975,
+          1100
+        ],
+        "pseudo": 60000000,
+        "fail": 15,
+        "target_s": null,
+        "restricted_sum_s": 36907
+      }
+    ]
+  },
+  "bounded": {
+    "constant": [
+      {
+        "steps": [
+          350,
+          450,
+          550
+        ],
+        "pseudo": 1000000,
+        "fail": 31,
+        "target_s": null,
+        "restricted_sum_s": 97098
+      },
+      {
+        "steps": [
+          350,
+          450,
+          550
+        ],
+        "pseudo": 15000000,
+        "fail": 31,
+        "target_s": null,
+        "restricted_sum_s": 97086
+      },
+      {
+        "steps": [
+          350,
+          450,
+          550
+        ],
+        "pseudo": 60000000,
+        "fail": 31,
+        "target_s": null,
+        "restricted_sum_s": 97086
+      },
+      {
+        "steps": [
+          400,
+          500,
+          600
+        ],
+        "pseudo": 1000000,
+        "fail": 30,
+        "target_s": null,
+        "restricted_sum_s": 96645
+      },
+      {
+        "steps": [
+          400,
+          500,
+          600
+        ],
+        "pseudo": 15000000,
+        "fail": 30,
+        "target_s": null,
+        "restricted_sum_s": 96630
+      },
+      {
+        "steps": [
+          400,
+          500,
+          600
+        ],
+        "pseudo": 60000000,
+        "fail": 30,
+        "target_s": null,
+        "restricted_sum_s": 96630
+      },
+      {
+        "steps": [
+          475,
+          575,
+          675
+        ],
+        "pseudo": 1000000,
+        "fail": 35,
+        "target_s": null,
+        "restricted_sum_s": 97095
+      },
+      {
+        "steps": [
+          475,
+          575,
+          675
+        ],
+        "pseudo": 15000000,
+        "fail": 34,
+        "target_s": null,
+        "restricted_sum_s": 97067
+      },
+      {
+        "steps": [
+          475,
+          575,
+          675
+        ],
+        "pseudo": 60000000,
+        "fail": 34,
+        "target_s": null,
+        "restricted_sum_s": 97067
+      },
+      {
+        "steps": [
+          500,
+          625,
+          750
+        ],
+        "pseudo": 1000000,
+        "fail": 45,
+        "target_s": null,
+        "restricted_sum_s": 98630
+      },
+      {
+        "steps": [
+          500,
+          625,
+          750
+        ],
+        "pseudo": 15000000,
+        "fail": 41,
+        "target_s": null,
+        "restricted_sum_s": 98666
+      },
+      {
+        "steps": [
+          500,
+          625,
+          750
+        ],
+        "pseudo": 60000000,
+        "fail": 42,
+        "target_s": null,
+        "restricted_sum_s": 98969
+      }
+    ],
+    "range": [
+      {
+        "steps": [
+          450,
+          550,
+          650
+        ],
+        "pseudo": 1000000,
+        "fail": 0,
+        "target_s": 169,
+        "restricted_sum_s": 62610
+      },
+      {
+        "steps": [
+          450,
+          550,
+          650
+        ],
+        "pseudo": 15000000,
+        "fail": 0,
+        "target_s": 169,
+        "restricted_sum_s": 62574
+      },
+      {
+        "steps": [
+          450,
+          550,
+          650
+        ],
+        "pseudo": 60000000,
+        "fail": 0,
+        "target_s": 169,
+        "restricted_sum_s": 62574
+      },
+      {
+        "steps": [
+          500,
+          625,
+          750
+        ],
+        "pseudo": 1000000,
+        "fail": 0,
+        "target_s": 171,
+        "restricted_sum_s": 61879
+      },
+      {
+        "steps": [
+          500,
+          625,
+          750
+        ],
+        "pseudo": 15000000,
+        "fail": 0,
+        "target_s": 171,
+        "restricted_sum_s": 61791
+      },
+      {
+        "steps": [
+          500,
+          625,
+          750
+        ],
+        "pseudo": 60000000,
+        "fail": 0,
+        "target_s": 171,
+        "restricted_sum_s": 61791
+      },
+      {
+        "steps": [
+          575,
+          675,
+          775
+        ],
+        "pseudo": 1000000,
+        "fail": 0,
+        "target_s": 172,
+        "restricted_sum_s": 61933
+      },
+      {
+        "steps": [
+          575,
+          675,
+          775
+        ],
+        "pseudo": 15000000,
+        "fail": 0,
+        "target_s": 172,
+        "restricted_sum_s": 61818
+      },
+      {
+        "steps": [
+          575,
+          675,
+          775
+        ],
+        "pseudo": 60000000,
+        "fail": 0,
+        "target_s": 172,
+        "restricted_sum_s": 61818
+      },
+      {
+        "steps": [
+          650,
+          750,
+          850
+        ],
+        "pseudo": 1000000,
+        "fail": 0,
+        "target_s": 177,
+        "restricted_sum_s": 62609
+      },
+      {
+        "steps": [
+          650,
+          750,
+          850
+        ],
+        "pseudo": 15000000,
+        "fail": 0,
+        "target_s": 176,
+        "restricted_sum_s": 62382
+      },
+      {
+        "steps": [
+          650,
+          750,
+          850
+        ],
+        "pseudo": 60000000,
+        "fail": 0,
+        "target_s": 176,
+        "restricted_sum_s": 62381
+      }
+    ],
+    "constant_ns": [
+      {
+        "steps": [
+          375,
+          475,
+          575
+        ],
+        "pseudo": 1000000,
+        "fail": 1,
+        "target_s": 211,
+        "restricted_sum_s": 78284
+      },
+      {
+        "steps": [
+          375,
+          475,
+          575
+        ],
+        "pseudo": 15000000,
+        "fail": 1,
+        "target_s": 211,
+        "restricted_sum_s": 78274
+      },
+      {
+        "steps": [
+          375,
+          475,
+          575
+        ],
+        "pseudo": 60000000,
+        "fail": 1,
+        "target_s": 211,
+        "restricted_sum_s": 78274
+      },
+      {
+        "steps": [
+          425,
+          550,
+          675
+        ],
+        "pseudo": 1000000,
+        "fail": 2,
+        "target_s": 212,
+        "restricted_sum_s": 77260
+      },
+      {
+        "steps": [
+          425,
+          550,
+          675
+        ],
+        "pseudo": 15000000,
+        "fail": 1,
+        "target_s": 212,
+        "restricted_sum_s": 77225
+      },
+      {
+        "steps": [
+          425,
+          550,
+          675
+        ],
+        "pseudo": 60000000,
+        "fail": 1,
+        "target_s": 212,
+        "restricted_sum_s": 77225
+      },
+      {
+        "steps": [
+          500,
+          625,
+          750
+        ],
+        "pseudo": 1000000,
+        "fail": 2,
+        "target_s": 217,
+        "restricted_sum_s": 77814
+      },
+      {
+        "steps": [
+          500,
+          625,
+          750
+        ],
+        "pseudo": 15000000,
+        "fail": 2,
+        "target_s": 217,
+        "restricted_sum_s": 77691
+      },
+      {
+        "steps": [
+          500,
+          625,
+          750
+        ],
+        "pseudo": 60000000,
+        "fail": 2,
+        "target_s": 217,
+        "restricted_sum_s": 77691
+      },
+      {
+        "steps": [
+          575,
+          700,
+          825
+        ],
+        "pseudo": 1000000,
+        "fail": 5,
+        "target_s": 230,
+        "restricted_sum_s": 79226
+      },
+      {
+        "steps": [
+          575,
+          700,
+          825
+        ],
+        "pseudo": 15000000,
+        "fail": 4,
+        "target_s": 229,
+        "restricted_sum_s": 78969
+      },
+      {
+        "steps": [
+          575,
+          700,
+          825
+        ],
+        "pseudo": 60000000,
+        "fail": 4,
+        "target_s": 229,
+        "restricted_sum_s": 78972
+      }
+    ]
+  }
+}

@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""Stand-alone Bell-XOR/1 checker. No producer imports or floating point."""
+"""Stand-alone Bell-XOR/2 checker. No producer imports or floating point."""
 
 import argparse
-from contextlib import ExitStack
-from fractions import Fraction as F
-from functools import lru_cache
-from itertools import product
 import hashlib
 import json
 import math
 import re
+import struct
 import sys
+from contextlib import ExitStack
+from fractions import Fraction as F
+from functools import lru_cache
+from itertools import product
 
 TRUST = [
     "Kavuri-v2-II-VB-VE-finite-dimensional-relativistic-circuit",
@@ -97,7 +98,9 @@ def factors(diagonal, mode):
     weights = {}
     for x, y, a, b, c in product(bit, repeat=5):
         pair = (f[x, y, a, b] + f[x, y, a, c]) / 2
-        weights[x, y, a, b, c] = constant if mode == "constant" and b != c else pair
+        weights[x, y, a, b, c] = (
+            constant if mode in ("constant", "constant_ns") and b != c else pair
+        )
     low = (
         min(v)
         if mode == "range"
@@ -107,6 +110,30 @@ def factors(diagonal, mode):
         )
         / 4
     )
+    if mode == "constant_ns":
+        # Independently enumerate local choices and binary couplings at half marginals.
+        labels = [(0, 0), (1, 1), (0, 1)]
+
+        def loss(y, i, j, z):
+            return weights[(0, y, i) + z] + weights[(1, y, j) + z]
+
+        deterministic = min(
+            (loss(0, i, j, a) + loss(1, i, j, b)) / 4
+            for i, j in product(bit, repeat=2)
+            for a, b in product(labels, repeat=2)
+        )
+        mixed = (
+            sum(
+                min(
+                    loss(y, 0, i, a) + loss(y, 1, 1 - i, b)
+                    for i in bit
+                    for a, b in product(labels, repeat=2)
+                )
+                for y in bit
+            )
+            / 8
+        )
+        low = min(deterministic, mixed)
     ticks = [None] * 32
     for (x, y, a, b, c), w in weights.items():
         ticks[x + 2 * y + 4 * a + 8 * b + 16 * c] = ln_bounds(w / high)[0]
@@ -176,7 +203,35 @@ def enclosure(g, count):
     )
 
 
-def check(plan_path, transcript_path, cert_path, raw_path=None, pin=None):
+def array_symbols(block, seen, gates):
+    """Independent fast check from byte columns. A slow standard-library path is retained."""
+    import numpy as np
+
+    b = np.frombuffer(block, dtype="u1").reshape(-1, 38)
+    ids = b[:, :8].copy().view("<u8").flatten()
+    ensure(np.all(ids == np.arange(seen, seen + len(b))), "clock sequence")
+    bits = b[:, 8:14]
+    ensure(bits.max() <= 1, "bit")
+    cols = b[:, 14:].copy().view("<i4")
+    for j in (0, 1):
+        ensure(
+            cols[:, j].min() >= gates[j] and cols[:, j].max() <= gates[j + 2], "send"
+        )
+    ensure(
+        cols[:, 2].min() >= gates[4]
+        and cols[:, 3].max() <= gates[5]
+        and np.all(cols[:, 3] >= cols[:, 2])
+        and cols[:, 4:].min() >= -1,
+        "measurement",
+    )
+    result = bits[:, 0] + 2 * np.bitwise_xor(bits[:, 1], bits[:, 2]) + 4 * bits[:, 3]
+    for j, flag in enumerate((8, 16)):
+        accept = np.logical_and(cols[:, 4 + j] != -1, cols[:, 4 + j] <= gates[2 + j])
+        result[accept] += flag * bits[accept, 4 + j]
+    return result.tobytes()
+
+
+def check(plan_path, transcript_path, cert_path, raw_path=None, pin=None, arrays=False):
     p, encoded = single(plan_path)
     root = hashlib.sha256(encoded).hexdigest()
     ensure(pin is None or root == pin, "unexpected plan digest")
@@ -185,12 +240,12 @@ def check(plan_path, transcript_path, cert_path, raw_path=None, pin=None):
         and set(p)
         == set(
             "version job source source_sha256 evidence arm schedule extension "
-            "candidates prior block attempt slots geometry assumptions claim".split()
+            "candidates prior block expected_slots attempt slots geometry assumptions claim".split()
         ),
         "plan fields",
     )
     ensure(
-        p["version"] == "bell-xor/1"
+        p["version"] == "bell-xor/2"
         and p["assumptions"] == TRUST
         and p["claim"]
         == "reject-all-scored-diamonds-removable-Eq21-conditional-on-assumptions",
@@ -206,18 +261,27 @@ def check(plan_path, transcript_path, cert_path, raw_path=None, pin=None):
     ensure(
         p["arm"] in ["basic", "bounded"]
         and p["schedule"] in ["adaptive", "anytime", "endpoint"]
-        and p["extension"] in ["range", "constant", "floor"],
+        and p["extension"] in ["range", "constant", "floor", "constant_ns"],
         "hypothesis",
     )
     ensure(
-        p["evidence"] in ("simulation", "laboratory", "binned-replay", "packed-replay"),
+        p["evidence"]
+        in (
+            "simulation",
+            "laboratory",
+            "binned-replay",
+            "packed-replay",
+            "two-party-surrogate",
+            "timed-lab",
+        ),
         "origin",
     )
-    packing = p["evidence"] in ("laboratory", "packed-replay")
+    packing = p["evidence"] in ("laboratory", "packed-replay", "timed-lab")
     ensure(
         packing == (raw_path is not None), "supply raw bytes exactly for packed inputs"
     )
     n, B = (60000000, 480) if p["arm"] == "bounded" else (30000000, 0)
+    scheduled = vector([p["expected_slots"]], 1, 1, n)[0]
     enclosure(p["geometry"], n)
     size = vector([p["block"]], 1, 1, 15000000)[0]
     slots, attempt = vector([p["slots"], p["attempt"]], 2, 1, 64)
@@ -232,7 +296,7 @@ def check(plan_path, transcript_path, cert_path, raw_path=None, pin=None):
     )
     bets = [factors(d, p["extension"]) for d in p["candidates"]]
     rolling = hashlib.sha256()
-    rolling.update(b"bell-xor/1\0")
+    rolling.update(b"bell-xor/2\0")
     rolling.update(encoded)
     seen = frames = value = cost = 0
     final = False
@@ -244,19 +308,23 @@ def check(plan_path, transcript_path, cert_path, raw_path=None, pin=None):
         + [255] * 192
     )
     with ExitStack() as context:
-        source = context.enter_context(open(transcript_path, "rb"))
+        source = (
+            sys.stdin.buffer
+            if transcript_path == "-"
+            else context.enter_context(open(transcript_path, "rb"))
+        )
         raw = context.enter_context(open(raw_path, "rb")) if packing else None
         while True:
             b = source.readline(65537)
             if not b:
                 break
-            ensure(not final and seen < n, "data after stop or short block")
+            ensure(not final and seen < scheduled, "data after stop or short block")
             row = decode(b)
             ensure(
                 set(row) == {"first", "choice", "counts", "packed_sha256"},
                 "frame fields",
             )
-            expected = min(n - seen, size)
+            expected = min(scheduled - seen, size)
             freq = vector(row["counts"], 32, 0, size)
             m = sum(freq)
             ensure(
@@ -276,13 +344,44 @@ def check(plan_path, transcript_path, cert_path, raw_path=None, pin=None):
                 type(row["choice"]) is int and row["choice"] == pick, "lookahead choice"
             )
             if packing:
-                block = raw.read(m)
+                timed = p["evidence"] == "timed-lab"
+                want = 38 * m if timed else m
+                block = raw.read(want)
                 ensure(
-                    len(block) == m
+                    len(block) == want
                     and hashlib.sha256(block).hexdigest() == row["packed_sha256"],
                     "raw bytes",
                 )
-                reduced = block.translate(decode_bytes)
+                if timed and arrays:
+                    reduced = array_symbols(block, seen, p["geometry"]["gates_ps"])
+                elif timed:
+                    times = p["geometry"]["gates_ps"]
+                    symbols = bytearray()
+                    for ix in range(m):
+                        start = 38 * ix
+                        ensure(
+                            int.from_bytes(block[start : start + 8], "little")
+                            == ix + seen,
+                            "clock sequence",
+                        )
+                        x, u, v, a, za, zb = block[start + 8 : start + 14]
+                        ensure(max(x, u, v, a, za, zb) <= 1, "bit")
+                        ta, tb, beg, end, ra, rb = struct.unpack_from(
+                            "<iiiiii", block, start + 14
+                        )
+                        ensure(
+                            times[0] <= ta <= times[2]
+                            and times[1] <= tb <= times[3]
+                            and times[4] <= beg <= end <= times[5]
+                            and min(ra, rb) >= -1,
+                            "untrusted timing",
+                        )
+                        qa = int(za and ra != -1 and ra <= times[2])
+                        qb = int(zb and rb != -1 and rb <= times[3])
+                        symbols.append(x + 2 * (u ^ v) + 4 * a + 8 * qa + 16 * qb)
+                    reduced = symbols
+                else:
+                    reduced = block.translate(decode_bytes)
                 ensure([reduced.count(k) for k in range(32)] == freq, "raw histogram")
             else:
                 ensure(row["packed_sha256"] is None, "unexpected raw commitment")
@@ -298,13 +397,20 @@ def check(plan_path, transcript_path, cert_path, raw_path=None, pin=None):
                 p["schedule"] != "endpoint" and value >= threshold + cost * B
             )
     ensure(seen > 0, "empty transcript")
-    status = "CROSSING" if value >= threshold + cost * B else "TIMEOUT"
+    eligible = m == expected and (p["schedule"] != "endpoint" or seen == scheduled)
+    status = "CROSSING" if eligible and value >= threshold + cost * B else "TIMEOUT"
+    reason = (
+        "threshold"
+        if status == "CROSSING"
+        else ("premature-eof" if seen < scheduled else "scheduled-end")
+    )
     required = dict(
         plan=p,
         plan_sha256=root,
         chain_sha256=rolling.hexdigest(),
         frames=frames,
         status=status,
+        reason=reason,
         consumed=seen,
         nominal_n=n,
         max_total_standard_robustness=B,
@@ -330,9 +436,14 @@ def main():
     )
     ap.add_argument("--pin", help="independently registered SHA-256 of canonical plan")
     ap.add_argument("--require-crossing", action="store_true")
+    ap.add_argument(
+        "--arrays",
+        action="store_true",
+        help="NumPy vectorization for time-tag verification",
+    )
     a = ap.parse_args()
     try:
-        result = check(a.plan, a.trace, a.certificate, a.raw, a.pin)
+        result = check(a.plan, a.trace, a.certificate, a.raw, a.pin, a.arrays)
         ensure(not a.require_crossing or result["status"] == "CROSSING", "no crossing")
         print(
             "CHECKED",

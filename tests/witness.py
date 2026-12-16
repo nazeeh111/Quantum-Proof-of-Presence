@@ -1,9 +1,9 @@
 """Independent rational checks on the printed reference numbers. No inference from raw trials."""
 
 import json
-from pathlib import Path
 from fractions import Fraction as Q
 from itertools import product
+from pathlib import Path
 
 ref = json.loads(
     (Path(__file__).resolve().parents[1] / "data/reference.json").read_text()

@@ -1,0 +1,54 @@
+{
+  "basic": {
+    "constant": {
+      "steps": [
+        800,
+        900,
+        1000
+      ],
+      "pseudo": 1000000
+    },
+    "range": {
+      "steps": [
+        700,
+        825,
+        950
+      ],
+      "pseudo": 15000000
+    },
+    "constant_ns": {
+      "steps": [
+        800,
+        900,
+        1000
+      ],
+      "pseudo": 1000000
+    }
+  },
+  "bounded": {
+    "constant": {
+      "steps": [
+        400,
+        500,
+        600
+      ],
+      "pseudo": 15000000
+    },
+    "range": {
+      "steps": [
+        450,
+        550,
+        650
+      ],
+      "pseudo": 15000000
+    },
+    "constant_ns": {
+      "steps": [
+        375,
+        475,
+        575
+      ],
+      "pseudo": 15000000
+    }
+  }
+}

@@ -1,12 +1,13 @@
 """Consume the first crossing or available prefix without fetching another frame."""
 
 import argparse
-from hashlib import sha256
-from pathlib import Path
 import sqlite3
 import sys
+from hashlib import sha256
+from pathlib import Path
 
-from .core import packed_frames, parse, verify, require, validate, wire
+from .core import packed_frames, parse, require, validate, verify, wire
+from .lab import timed_frames
 
 
 def allocate(db, p):
@@ -43,7 +44,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("plan", type=Path)
     parser.add_argument(
-        "input", help="packed bytes or one canonical histogram per line, - for stdin"
+        "input",
+        help="packed bytes, timed slots or one canonical histogram per line, - for stdin",
     )
     parser.add_argument("out", type=Path)
     parser.add_argument(
@@ -51,19 +53,42 @@ def main():
         type=Path,
         help="persistent SQLite attempt registry, required in lab mode",
     )
+    parser.add_argument(
+        "--parallel",
+        action="store_true",
+        help="check frames concurrently and preserve raw prefix",
+    )
+    parser.add_argument(
+        "--arrays", action="store_true", help="use NumPy for timed-lab decoding"
+    )
     args = parser.parse_args()
     with args.plan.open("rb") as f:
         p = parse(f.read(65537))
     validate(p)
     packed = p["evidence"] in ("packed-replay", "laboratory")
-    require(p["evidence"] != "laboratory" or args.ledger, "missing attempt registry")
+    require(
+        p["evidence"] not in ("laboratory", "timed-lab") or args.ledger,
+        "missing attempt registry",
+    )
     args.out.mkdir(parents=True, exist_ok=False)
     if args.ledger:
         allocate(args.ledger, p)
+    require(not args.arrays or p["evidence"] == "timed-lab", "arrays require time tags")
+
+    def decoder(f):
+        if p["evidence"] == "timed-lab":
+            return timed_frames(f, p, args.arrays)
+        return packed_frames(f, p) if packed else binned(f)
+
     with sys.stdin.buffer if args.input == "-" else open(args.input, "rb") as f:
-        with (args.out / "trace.jsonl").open("xb") as sink:
-            cert = verify(p, packed_frames(f, p) if packed else binned(f), sink)
-    (args.out / "certificate.json").write_bytes(wire(cert))
+        if args.parallel:
+            from .parallel import joined
+
+            cert = joined(args.plan, p, f, decoder, args.out, args.arrays)
+        else:
+            with (args.out / "trace.jsonl").open("xb") as sink:
+                cert = verify(p, decoder(f), sink)
+            (args.out / "certificate.json").write_bytes(wire(cert))
     print(
         p["evidence"], cert["status"], cert["consumed"], "slots", cert["chain_sha256"]
     )

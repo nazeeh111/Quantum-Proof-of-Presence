@@ -14,3 +14,11 @@ build/
 *.log
 *.out
 *.synctex.gz
+
+.ruff_cache/
+*.slots
+*.tags
+*.sqlite*
+*.raw
+*.bin
+*.xlsx

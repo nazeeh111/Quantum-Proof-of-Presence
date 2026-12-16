@@ -1,0 +1,2 @@
+# Scientific reconstruction and simulation only. Core and checker are stdlib.
+numpy==2.3.5

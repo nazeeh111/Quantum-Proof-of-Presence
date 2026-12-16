@@ -1,9 +1,9 @@
 """Design-side reference data and policies. These imports are unnecessary for checking."""
 
-from pathlib import Path
 import json
+from pathlib import Path
 
-from .core import SCALE, ASSUMPTIONS, CLAIM, digest, wire, validate
+from .core import ASSUMPTIONS, CLAIM, SCALE, digest, validate, wire
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = (ROOT / "data" / "reference.json").read_bytes()
@@ -49,6 +49,7 @@ def plan(
     prior=None,
     evidence="simulation",
     block=RATE,
+    expected_slots=None,
     job="demo",
     source="Kavuri-v2-V-to-VII",
     source_hash=None,
@@ -64,7 +65,7 @@ def plan(
     if prior is None:
         prior = [round(5_000_000 * q) for q in law()]
     p = dict(
-        version="bell-xor/1",
+        version="bell-xor/2",
         arm=arm,
         source=source,
         source_sha256=source_hash or digest(DATA),
@@ -78,6 +79,9 @@ def plan(
         attempt=attempt,
         slots=slots,
         block=block,
+        expected_slots=(60000000 if arm == "bounded" else 30000000)
+        if expected_slots is None
+        else expected_slots,
         assumptions=ASSUMPTIONS.copy(),
         claim=CLAIM,
     )

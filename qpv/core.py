@@ -1,11 +1,11 @@
 """Integer scoring for binary Bell traces. Only the predictor is trained."""
 
-from decimal import Decimal, localcontext, ROUND_FLOOR, ROUND_CEILING
+import json
+import re
+from decimal import ROUND_CEILING, ROUND_FLOOR, Decimal, localcontext
 from functools import lru_cache
 from hashlib import sha256
 from itertools import product
-import json
-import re
 
 UNIT = 10**15  # natural-log ticks
 SCALE = 10**10  # integer diagonal factors
@@ -84,9 +84,16 @@ def log_tick(n, d, up=False):
 
 
 def table(diag, extension):
-    """F is row major with columns a+2*z. Returns log ticks and a slope ceiling."""
     require(ints(diag, 16, SCALE // 2, SCALE * 3 // 2), "factor range")
-    require(extension in ("range", "floor", "constant"), "extension")
+    require(extension in ("range", "floor", "constant", "constant_ns"), "extension")
+    logs, c = _compiled(tuple(diag), extension)
+    return list(logs), c
+
+
+@lru_cache(maxsize=8192)
+def _compiled(values, extension):
+    """F is row major with columns a+2*z. Returns log ticks and a slope ceiling."""
+    diag = list(values)
 
     def f(row, a, z):
         return diag[4 * row + a + 2 * z]
@@ -108,15 +115,32 @@ def table(diag, extension):
     for j in range(32):
         row, a, u, v = j % 4, (j >> 2) & 1, (j >> 3) & 1, j >> 4
         w = 2 * (f(row, a, u) + f(row, a, v))
-        weights.append(k4 if extension == "constant" and u != v else w)
+        weights.append(k4 if extension in ("constant", "constant_ns") and u != v else w)
     lower4 = (
         4 * min(local)
         if extension == "range"
         else sum(min(weights[r::4]) for r in range(4))
     )
+    low8 = 2 * lower4
+    if extension == "constant_ns":
+        # Couple hypothetical A' outputs for x=0,1 at a fixed y given the reply pair.
+        # Minimize over the common A' marginals. See docs/soundness.md.
+        cost = [
+            [
+                min(
+                    weights[2 * y + 4 * i + 8 * v] + weights[2 * y + 1 + 4 * j + 8 * v]
+                    for v in range(4)
+                )
+                for i, j in product(range(2), repeat=2)
+            ]
+            for y in range(2)
+        ]
+        corners = [2 * (a + b) for a, b in zip(*cost, strict=True)]
+        centre = sum(min(row[0] + row[3], row[1] + row[2]) for row in cost)
+        low8 = min(centre, *corners)
     return (
         [log_tick(w, upper) for w in weights],
-        ceiling((4 * upper - lower4) * UNIT, 4 * upper),
+        ceiling((8 * upper - low8) * UNIT, 8 * upper),
     )
 
 
@@ -225,12 +249,12 @@ def validate(plan):
         and set(plan)
         == set(
             "version job source source_sha256 evidence arm schedule extension candidates prior "
-            "block attempt slots geometry assumptions claim".split()
+            "block expected_slots attempt slots geometry assumptions claim".split()
         ),
         "plan schema",
     )
     require(
-        plan["version"] == "bell-xor/1"
+        plan["version"] == "bell-xor/2"
         and plan["assumptions"] == ASSUMPTIONS
         and plan["claim"] == CLAIM,
         "unknown trust model",
@@ -246,7 +270,14 @@ def validate(plan):
     )
     require(
         plan["evidence"]
-        in ("simulation", "binned-replay", "packed-replay", "laboratory")
+        in (
+            "simulation",
+            "two-party-surrogate",
+            "binned-replay",
+            "packed-replay",
+            "laboratory",
+            "timed-lab",
+        )
         and plan["arm"] in ("basic", "bounded"),
         "unsupported experiment",
     )
@@ -266,6 +297,7 @@ def validate(plan):
         "calibration",
     )
     n = 30000000 if plan["arm"] == "basic" else 60000000
+    require(ints([plan["expected_slots"]], 1, 1, n), "availability")
     geometry(plan, n)
     return n, [table(f, plan["extension"]) for f in plan["candidates"]]
 
@@ -279,12 +311,13 @@ class Stream:
 
     def __init__(self, p):
         self.limit, self.menu = validate(p)
+        self.expected = p["expected_slots"]
         self.p = p
         self.budget = 480 if p["arm"] == "bounded" else 0
         self.cut = (63 + p["slots"].bit_length()) * log_tick(2, 1, True)
         self.history = p["prior"][:]
         self.score = self.slope = self.n = self.frames = 0
-        self.chain = sha256(b"bell-xor/1\0" + wire(p))
+        self.chain = sha256(b"bell-xor/2\0" + wire(p))
         self.accepted = False
         self.short = False
 
@@ -304,16 +337,16 @@ class Stream:
 
     def take(self, counts, raw_hash, choice):
         require(
-            not self.accepted and not self.short and self.n < self.limit, "past stop"
+            not self.accepted and not self.short and self.n < self.expected, "past stop"
         )
         require(
             ints(counts, 32, 0, self.p["block"]) and choice == self.next_choice(),
             "counts or choice",
         )
         m = sum(counts)
-        want = min(self.p["block"], self.limit - self.n)
+        want = min(self.p["block"], self.expected - self.n)
         require(0 < m <= want, "wrong frame size")
-        packed = self.p["evidence"] in ("packed-replay", "laboratory")
+        packed = self.p["evidence"] in ("packed-replay", "laboratory", "timed-lab")
         require(
             (
                 packed
@@ -337,18 +370,26 @@ class Stream:
         self.n += m
         self.frames += 1
         self.short = m < want
-        look = self.p["schedule"] != "endpoint" or self.n == self.limit or self.short
-        self.accepted = look and self.score - self.budget * self.slope >= self.cut
+        look = self.p["schedule"] != "endpoint" or self.n == self.expected
+        self.accepted = (
+            not self.short
+            and look
+            and self.score - self.budget * self.slope >= self.cut
+        )
         return record
 
     def finish(self):
         require(self.n > 0, "no data")
-        # A predeclared shorter recording may end exactly at a frame boundary.
-        accepted = self.accepted or (
-            self.p["schedule"] == "endpoint"
-            and self.score - self.budget * self.slope >= self.cut
+        accepted = self.accepted
+        reason = (
+            "threshold"
+            if accepted
+            else "scheduled-end"
+            if self.n == self.expected
+            else "premature-eof"
         )
         return {
+            "reason": reason,
             "plan": self.p,
             "plan_sha256": digest(wire(self.p)),
             "chain_sha256": self.chain.hexdigest(),
@@ -368,7 +409,7 @@ class Stream:
 
 
 def packed_frames(src, p):
-    n = 30000000 if p["arm"] == "basic" else 60000000
+    n = p["expected_slots"]
     while n:
         size = min(n, p["block"])
         buf = bytearray()
@@ -388,7 +429,7 @@ def packed_frames(src, p):
 def verify(p, frames, sink):
     stream = Stream(p)
     it = iter(frames)
-    while stream.n < stream.limit and not stream.accepted and not stream.short:
+    while stream.n < stream.expected and not stream.accepted and not stream.short:
         choice = stream.next_choice()
         item = next(it, None)
         if item is None:

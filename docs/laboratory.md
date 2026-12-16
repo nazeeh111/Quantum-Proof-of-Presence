@@ -1,0 +1,49 @@
+# Laboratory contract and failure modes
+
+The checker validates a conditional statistical computation. A fabricated laptop log can pass it. It cannot authenticate a laboratory. Require trusted, independently time-stamped session registration, identity and custody of the verifier stations, independent fresh random settings, isolated laboratories, classical gates and clocks, uncertainty bounds on every event, complete sequential logging, a rollback-resistant ledger and the physical robustness bound on the conditional state at every trial boundary. The source and measurement devices themselves need no model. Source location, emission timing, direct target inputs and any memory or side channels have to be covered by the resource argument in [the proof](soundness.md).
+
+The code supplies no secret key, RNG driver, trigger control, clock-discipline daemon or instrument credentials. Commission first with known patterns. Then measure latency, drift and geometry independently. A Gaussian error bar does not provide a hard causal bound. Set the envelope expansively enough to cover the whole session, or budget and disclose a separate failure probability. Do not absorb an unallocated tail probability into the 2^-64 claim.
+
+## Register before the first test input
+
+Agree on the coordinate frame, six hard event bounds, separation interval, external epoch and clock model, target cylinder, time window, normalized binary gates, calibration, expected length and attempt count. Register canonical bytes of the plan, enrolled independent checker version, acquisition specification and a nonce-bound job ID outside the device under test. Give the checker the expected plan digest independently. The producer's own digest is no evidence of advance commitment. Authenticate the plan, contiguous frame hashes and terminal digest over a trusted external channel or append-only log. Include failed runs. Authenticate ledger completion separately.
+
+The calibration menu may be arbitrary if precommitted. Never relabel the simulation fixture as a real deployment. For a new plan call `qpv.design.plan` with your surveyed geometry, arm, source identifiers, committed integer candidates and nonnegative prior. Use `qpv.core.wire` for canonical bytes. The 64-character lowercase `source_sha256` identifies the calibration manifest or enrolled predictor source. It is a binding label. No fitting code or optimizer forms part of the checker. It validates the menu and selects entries independently.
+
+A single attempt uses `slots=1, attempt=1`. For retries register a power of two K in [1,64], pay 2^-64/K for attempts 1 through K, and keep the same job identifier and K. Allocate before obtaining any new test outcomes. Starting an abandoned, corrupt or timed-out stream spends a slot. Never reset on a crash. The CLI reserves attempts by SQLite immediate transaction before opening the acquisition input. Do not arm physical triggers before reservation. A local database guards against accidental repeats only. With always-running input, reserve externally first. A fleet-wide risk statement needs a fleet-wide allocation.
+
+## Canonical JSON and stream formats
+
+Use one ASCII line per JSON record, sorted object keys, no spaces, a single LF and integer numbers. See [the simulation fixture](../data/demo.plan). Version bell-xor/2 adds expected_slots and a fixed reason for stopping. Re-enroll before using new software. Earlier v1 demo plans are deliberately incompatible. `CROSSING` means threshold at an authorized look. `TIMEOUT` includes exhausting the planned prefix without crossing and unplanned EOF. Malformed, inconsistent or empty streams abort. Discard output from unsuccessful commands. Impose a physical read deadline in the instrument supervisor. Log and charge a stalled or missing stream as a failure. Only a predeclared short tail can contribute a terminal look with neutral padding. Never drop holes within an instance.
+
+1. In **timed-lab** mode stream little-endian records `<Q6B6i` of 38 bytes each. Field order is slot number from zero, six unsigned binary bytes X,U,V,A,Z1,Z2, then six signed 32-bit bounds in ps relative to that slot's sync. The bounds are two earliest challenge sends, earliest A' setting, latest A' outcome and latest reply arrivals 1 and 2 including measurement error. Use -1 for absent or invalid replies. A' output is already gated with no-click mapped to zero. Lock a zero by the deadline on a miss. Times beyond a deadline can never change that port's output. Each end acts independently of the other port's flags. Gaps, nonbinary settings, invalid trusted timing and torn records abort. The checker recomputes the gates, slot order and frame hash from the input.
+2. For **laboratory** or **packed-replay** the trusted logger supplies one byte per scheduled slot, least-significant bit first X,U,V,A,Z1,Z2 with two zero padding bits. Timing, slot numbering and any invalid or duplicate pulse handling are trusted here. Preserve a separate authenticated timing audit. Use X as the local setting and Y = U xor V as the remote setting requested of the honest prover. Keep A' isolated. This adapter consumes a merged ordered stream after local gates.
+3. For **simulation**, **binned-replay** or **two-party-surrogate** supply 32 nonnegative counts per line, index X+2Y+4A+8Z1+16Z2. The collapsed form loses within-block order and the individual challenges. Only complete block boundaries (and the declared terminal partial block) are observable. Such data cannot establish the laboratory facts or recover a finer crossing.
+
+Each frame has a zero-based contiguous `first`, a 32-cell histogram, a predictable `choice` and a SHA-256 of the raw frame bytes or null for binned evidence. The certificate binds SHA-256 of the ASCII domain tag `bell-xor/2`, one zero byte, the canonical plan and each canonical frame in order. Only that prefix is attested. A longer raw recording can be retained. Canonical re-encoding and bytewise comparison prevent alternate numeric, duplicate-key and boolean encodings. Keep sensitive raw data, traces and certificates private.
+
+## Timing
+
+Use the verifier-rest frame, with A at the origin and B on the positive axis. `d_mm` gives the full interval of separations. `aprime_min_mm` lower-bounds the B distance throughout local measurement. `gates_ps` gives earliest sends sA,sB, latest accepted replies rA,rB, earliest A' setting and latest A' outcome. These are hard event bounds including local clock skew and jitter. The epoch offset and drift refer to the common external clock. For k consumed slots enlarge the absolute window at both ends by the offset plus the ceiling of (k−1) × period × drift_ppb / 10^9. Bound the minimum separation of neighboring syncs after subtracting fractional drift. All activity must be compatible with trial ordering.
+
+A named epoch and `t0_ps` place slot zero. `target_mm` is [axial lower, axial upper, transverse radius]. `window_ps` is the predeclared interval. Check containment for the entire nominal horizon first. The certificate also tightens the window using the prefix length. The cylinder is an outer enclosure. Exact membership requires both future and both past cones in the same slot. The fixture uses three times the displayed errors from Tables I and II as illustrative hard margins, plus 1 ppb epoch drift and a 1 ns offset. They are unvalidated assumptions.
+
+## Commands
+
+Use a new output directory. With an enrolled plan and ledger, run
+
+```sh
+python3 -m qpv raw/plan.json raw/acquisition.tags raw/attempt-one --ledger raw/registry.sqlite
+python3 -I check.py raw/plan.json raw/attempt-one/trace.jsonl raw/attempt-one/certificate.json \
+  --raw raw/acquisition.tags --pin "$REGISTERED_SHA256" --require-crossing
+```
+
+The producer also accepts `-` for stdin. Tee the logger to authenticated storage at the trusted boundary. A valid timeout returns a successful check unless `--require-crossing` is passed. Require this option and a trusted external pin plus all physical approvals before interpreting a crossing.
+
+## Whole-day conversion
+
+`python -m qpv.recordings raw/day.json build/day` requires a JSON object with date (2024-09-20 or 2024-10-07), geometry as above and a records array in acquisition order. Here window endpoints are offsets from the instance start. The adapter sets t0 to each instance's first file start and translates both window endpoints. Each entry has integer index from zero, file named 0000.slots, 0001.slots and so on, lowercase sha256, boolean detector_error and absolute start_ps. All files must be adjacent to the manifest. Verify clocks, provenance, source numbering and errors during vendor-specific conversion. No native NIST file format is assumed. Unavailable metadata, unresolved sync gaps or missing slots prevent complete matched replay.
+
+The manifest enforces file counts, continuity including calibration and group boundaries, and hashes before fitting. `--swapped` is a secondary diagnostic. Per-instance merged inputs are written in the requested private output. Each certificate is checked against the merged input. For separate inspection use the checker with each plan, trace, certificate and the containing block.slots as `--raw`. This pipeline is tested on constructed packed days.
+
+The optional `--parallel` switch pipes each committed frame to an isolated checker process as it arrives. The checker uses its own decoder, log enclosures and policy selection. A raw input is mirrored to captured.raw so the child can validate each block before the end. The producer publishes certificate.json only if the child exits successfully. Retain the independent external plan pin even when using this local consistency check. With `timed-lab`, `--arrays` enables optional integer NumPy decoding in both programs. The default standard-library decoder can be used for a separate audit. Protect the spool and its retention in the same way as the original input.

@@ -1,0 +1,30 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+PYTHON=${PYTHON:-python3}
+export PYTHON
+./scripts/smoke.sh
+"$PYTHON" tests/witness.py
+if [ "${1:-}" = "--smoke" ]; then
+  "$PYTHON" -m unittest discover -s tests -v
+  exit 0
+fi
+if ! "$PYTHON" -c 'import numpy; assert numpy.__version__ == "2.3.5"' 2>/dev/null; then
+  if command -v uv >/dev/null 2>&1; then
+    export UV_CACHE_DIR="$PWD/build/uv-cache"
+    uv venv --allow-existing --python 3.12 build/science
+    uv pip install --python build/science/bin/python -r requirements.txt
+  else
+    "$PYTHON" -m venv build/science
+    build/science/bin/python -m pip install -r requirements.txt
+  fi
+  PYTHON="$PWD/build/science/bin/python"
+fi
+"$PYTHON" -m unittest discover -s tests -v
+out=$(mktemp -d build/study.XXXXXXXX)
+case "${1:-}" in
+  --full) shift; set -- --retune --simulate "$@" ;;
+esac
+"$PYTHON" -m qpv.reproduce --out "$out" "$@"
+"$PYTHON" scripts/regress.py "$out"
+printf 'Study and rechecked certificates in %s\n' "$out"
