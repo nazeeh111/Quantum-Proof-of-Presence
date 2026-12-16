@@ -1,0 +1,38 @@
+{
+  "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-026-11247-3/MediaObjects/41586_2026_11247_MOESM3_ESM.xlsx",
+  "sha256": "2cb29773af2ad3b39530e79cbd84d4be80879c3a5a6d98c7aec2eafdba294e26",
+  "scope": "64-bit endpoint threshold audit only",
+  "basic": {
+    "n": 232,
+    "first_id": 1,
+    "accepted": 224,
+    "failure_ordinals_1based": [
+      1,
+      38,
+      39,
+      58,
+      79,
+      106,
+      115,
+      229
+    ],
+    "unmatched_result_cells_1based": [],
+    "minimum_bits": 44.946528,
+    "maximum_bits": 171.458279,
+    "median_bits": 99.110283,
+    "min_distance_to_threshold_bits": 2.61744
+  },
+  "bounded": {
+    "n": 103,
+    "first_id": 1,
+    "accepted": 102,
+    "failure_ordinals_1based": [
+      103
+    ],
+    "unmatched_result_cells_1based": [],
+    "minimum_bits": 26.636765,
+    "maximum_bits": 200.443296,
+    "median_bits": 130.137769,
+    "min_distance_to_threshold_bits": 19.421704
+  }
+}

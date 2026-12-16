@@ -1,0 +1,283 @@
+{
+  "scope": "unmatched CURBy single-return replay with hypothetical perfect fanout",
+  "pulse_order": [
+    28293,
+    28294,
+    28295,
+    28296,
+    28297
+  ],
+  "available_per_pulse": [
+    15191016,
+    15182571,
+    15186766,
+    15190447,
+    15190485
+  ],
+  "request_gaps_s": [
+    751.065,
+    749.298,
+    780.702,
+    839.492
+  ],
+  "consumed_per_pulse": 15000000,
+  "groups": [
+    {
+      "arm": "basic",
+      "rounds": [
+        28294,
+        28295
+      ],
+      "calibration_rounds": [
+        28293
+      ],
+      "fallback": false,
+      "methods": {
+        "paper_endpoint": {
+          "status": "CROSSING",
+          "prefix": 30000000,
+          "trace": "de69152b3f254ed162783b5e9449efdad9fc86726585088431d2d220f24c76cf",
+          "net_bits_lower": 533.8562449788087
+        },
+        "paper_stop": {
+          "status": "CROSSING",
+          "prefix": 4000000,
+          "trace": "51575654d515373d5cd00d54250a177d149b997c61fcaaaa63d05855744eefea",
+          "net_bits_lower": 68.28864313101508
+        },
+        "constant_adapt": {
+          "status": "CROSSING",
+          "prefix": 4000000,
+          "trace": "f48432ba44c66e789b23b0b4a3a5c08a30ad3471f65757d65728b2f3c765d16c",
+          "net_bits_lower": 68.50731440881289
+        },
+        "constant_ns": {
+          "status": "CROSSING",
+          "prefix": 4000000,
+          "trace": "6da1fec9ce1807a9c100362494a5ebb1db149d2b3066dd7a70a3716535d9cdaa",
+          "net_bits_lower": 68.50731440881289
+        },
+        "constant_ns_tuned": {
+          "status": "CROSSING",
+          "prefix": 4000000,
+          "trace": "6da1fec9ce1807a9c100362494a5ebb1db149d2b3066dd7a70a3716535d9cdaa",
+          "net_bits_lower": 68.50731440881289
+        },
+        "constant_ns_stop": {
+          "status": "CROSSING",
+          "prefix": 4000000,
+          "trace": "47bef17c83c17dd7af99d32c34169148415250390cfa48b1f2300448a4e59d94",
+          "net_bits_lower": 68.28864313101508
+        },
+        "mean_floor": {
+          "status": "CROSSING",
+          "prefix": 4000000,
+          "trace": "55ab4673d46af8adb4c47a4899c15108b04c70e98836c16d8b35946093abcbeb",
+          "net_bits_lower": 68.50731440881289
+        },
+        "range_same_menu": {
+          "status": "CROSSING",
+          "prefix": 4000000,
+          "trace": "40cbaf50f6429d435828476b097cd0d48d0889b72ec0bd5414e0843e3c9253d8",
+          "net_bits_lower": 68.50731440881289
+        },
+        "range_adapt": {
+          "status": "CROSSING",
+          "prefix": 4000000,
+          "trace": "04a424f89e309c1162c6a2e530fd4d589710dfceb909e7f98ee88139ad77c8be",
+          "net_bits_lower": 68.80409900277128
+        },
+        "range_fixed": {
+          "status": "CROSSING",
+          "prefix": 4000000,
+          "trace": "6efed4d41b52f8ab0afa7c22843f203497ee59963b53b1e2b275bff8618b0c8b",
+          "net_bits_lower": 68.80409900277128
+        },
+        "range_endpoint": {
+          "status": "CROSSING",
+          "prefix": 30000000,
+          "trace": "772982c242fb4315aed5b2de99cce93cf2eb528769773fed36c99f5282d5afaa",
+          "net_bits_lower": 537.0136555294608
+        },
+        "no_recent_cal": {
+          "status": "CROSSING",
+          "prefix": 5500000,
+          "trace": "1c92d04a6d6b5e5dcb1bd5d5bddcd215534a9219f2bc8748ae36e4af5e16c0bf",
+          "net_bits_lower": 76.10847177814644
+        }
+      }
+    },
+    {
+      "arm": "basic",
+      "rounds": [
+        28296,
+        28297
+      ],
+      "calibration_rounds": [
+        28293
+      ],
+      "fallback": false,
+      "methods": {
+        "paper_endpoint": {
+          "status": "CROSSING",
+          "prefix": 30000000,
+          "trace": "5e0cc734298ecde45a5c1530d27c35284a3d41a0fbac596699c5069f42fde473",
+          "net_bits_lower": 553.72282184557
+        },
+        "paper_stop": {
+          "status": "CROSSING",
+          "prefix": 3000000,
+          "trace": "d0e4ae2c677c3fdfc7321a7288f1cfd7fea77da6e74906d7d35bbc28df7da21f",
+          "net_bits_lower": 66.53463781293259
+        },
+        "constant_adapt": {
+          "status": "CROSSING",
+          "prefix": 3000000,
+          "trace": "05183024780283b977277474ff55df77d45bf83c18e957c08916e3a9e43ef80a",
+          "net_bits_lower": 66.53463781293259
+        },
+        "constant_ns": {
+          "status": "CROSSING",
+          "prefix": 3000000,
+          "trace": "a58a082fe05bb2c3bc7bb7f7babe532463e02d8069f6db76f38d8ce8b54bcde2",
+          "net_bits_lower": 66.53463781293259
+        },
+        "constant_ns_tuned": {
+          "status": "CROSSING",
+          "prefix": 3000000,
+          "trace": "a58a082fe05bb2c3bc7bb7f7babe532463e02d8069f6db76f38d8ce8b54bcde2",
+          "net_bits_lower": 66.53463781293259
+        },
+        "constant_ns_stop": {
+          "status": "CROSSING",
+          "prefix": 3000000,
+          "trace": "b314188fb67640532f9c96329aaa3c3ac0211a4bbd8682a2999fe51561923fee",
+          "net_bits_lower": 66.53463781293259
+        },
+        "mean_floor": {
+          "status": "CROSSING",
+          "prefix": 3000000,
+          "trace": "8a24a9f07edb38220ed2b5cc025f1081f84736afb5fa25aa38acc9b77a62c7ee",
+          "net_bits_lower": 66.53463781293259
+        },
+        "range_same_menu": {
+          "status": "CROSSING",
+          "prefix": 3000000,
+          "trace": "4fb3e1f672c879185c7cd00470bf006039eae5cb051bddd3037ffcbe7fe61563",
+          "net_bits_lower": 66.53463781293259
+        },
+        "range_adapt": {
+          "status": "CROSSING",
+          "prefix": 3000000,
+          "trace": "e6fba819b052f3ce6b50a36857da20f565c95a59a38a263eafb74ff9e31b39f6",
+          "net_bits_lower": 66.20770380323782
+        },
+        "range_fixed": {
+          "status": "CROSSING",
+          "prefix": 3000000,
+          "trace": "6333033eee78f74218695e2edbc34feac6a9db1b792f1e74b71f169dd188e242",
+          "net_bits_lower": 66.20770380323782
+        },
+        "range_endpoint": {
+          "status": "CROSSING",
+          "prefix": 30000000,
+          "trace": "0455bd02f3d8c1de82d5f6820eac6a8b29cc8ca90218e9251c81e6a0e2f535bf",
+          "net_bits_lower": 555.9361080508183
+        },
+        "no_recent_cal": {
+          "status": "CROSSING",
+          "prefix": 3750000,
+          "trace": "47e6ca2c1b978c26e5a064db65e0ee78c58ac9a45589cb9f266bb47c17616b76",
+          "net_bits_lower": 69.19576789203909
+        }
+      }
+    },
+    {
+      "arm": "bounded",
+      "rounds": [
+        28294,
+        28295,
+        28296,
+        28297
+      ],
+      "calibration_rounds": [
+        28293
+      ],
+      "fallback": false,
+      "methods": {
+        "paper_endpoint": {
+          "status": "CROSSING",
+          "prefix": 60000000,
+          "trace": "26256e64c1a7dbff407ee5815060b8418f3bfb209978c403da14aca068fe8b26",
+          "net_bits_lower": 1002.6086889161662
+        },
+        "paper_stop": {
+          "status": "CROSSING",
+          "prefix": 7750000,
+          "trace": "97aa1386857a833611100debd9f25ba0c11a5e096bc621f2ff26e07b3abe50a9",
+          "net_bits_lower": 64.84639370819944
+        },
+        "constant_adapt": {
+          "status": "CROSSING",
+          "prefix": 7500000,
+          "trace": "00545a88d110cd10edaf416b078a6421579a58bd7febc6cd308a66de7af335fe",
+          "net_bits_lower": 65.03548447554702
+        },
+        "constant_ns": {
+          "status": "CROSSING",
+          "prefix": 6500000,
+          "trace": "39b10f533391d6a6acf2f90599248fa2633d0738d72a2d029367f66c0e121233",
+          "net_bits_lower": 72.28134953744782
+        },
+        "constant_ns_tuned": {
+          "status": "CROSSING",
+          "prefix": 6500000,
+          "trace": "f3a78e0b3540f1dec53dc4825adaca531766d2a2906ce689fe2afc17b6826b52",
+          "net_bits_lower": 71.14504765278637
+        },
+        "constant_ns_stop": {
+          "status": "CROSSING",
+          "prefix": 6500000,
+          "trace": "afbfd1ef726e9555a29af1df46853525b186ed4a3c8df906fe93ca4f415ad197",
+          "net_bits_lower": 75.31038260786276
+        },
+        "mean_floor": {
+          "status": "CROSSING",
+          "prefix": 7500000,
+          "trace": "a935965514ddd1194b74375d05ce0791b6e499435cd92e4df06ad836d12414cc",
+          "net_bits_lower": 65.03548447554702
+        },
+        "range_same_menu": {
+          "status": "CROSSING",
+          "prefix": 5750000,
+          "trace": "3865297cee4bab3365d69575d07b9c1c8d93b828229d33a4a9512d69ec8aed2d",
+          "net_bits_lower": 64.3415580261244
+        },
+        "range_adapt": {
+          "status": "CROSSING",
+          "prefix": 5750000,
+          "trace": "03f9ab6c9f6b204a46ab7c7c71f70f4d94f373353e9c1abcc14d79128084939e",
+          "net_bits_lower": 65.92482259013781
+        },
+        "range_fixed": {
+          "status": "CROSSING",
+          "prefix": 5750000,
+          "trace": "028e6c4fd1b74432abc7c17dfc52a9fba247bc0eb2273996e7ea51d953415dbf",
+          "net_bits_lower": 65.92482259013781
+        },
+        "range_endpoint": {
+          "status": "CROSSING",
+          "prefix": 60000000,
+          "trace": "977c0f93dcc50f7ebe33f1ae6048b9f895cddd914e7f50270480c71ebb0d1a14",
+          "net_bits_lower": 966.7113284114743
+        },
+        "no_recent_cal": {
+          "status": "CROSSING",
+          "prefix": 6250000,
+          "trace": "5143c3472bd731ede9c37b2427e2cc7e9e99c732c7677df07ca6f728ae5cf455",
+          "net_bits_lower": 68.19757559668233
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "reference_uniform": {
+    "constant": {
+      "gain_bits": 3.7913624885849285e-06,
+      "variance_bits2": 1.1302862489863862e-05,
+      "slope": 0.19448079035,
+      "basic_unscaled_n": 25907439,
+      "basic_planned": {
+        "lambda_permille": 804,
+        "trials": 24601016
+      },
+      "bounded_planned": {
+        "lambda_permille": 555,
+        "trials": 53822623
+      }
+    },
+    "constant_ns": {
+      "gain_bits": 3.7913624885849285e-06,
+      "variance_bits2": 1.1302862489863862e-05,
+      "slope": 0.1230391638,
+      "basic_unscaled_n": 25907439,
+      "basic_planned": {
+        "lambda_permille": 804,
+        "trials": 24601016
+      },
+      "bounded_planned": {
+        "lambda_permille": 614,
+        "trials": 43849200
+      }
+    },
+    "floor": {
+      "gain_bits": 3.937495742204193e-06,
+      "variance_bits2": 1.128601730793995e-05,
+      "slope": 0.19448079035,
+      "basic_unscaled_n": 24741814,
+      "basic_planned": {
+        "lambda_permille": 819,
+        "trials": 23705804
+      },
+      "bounded_planned": {
+        "lambda_permille": 564,
+        "trials": 52333426
+      }
+    },
+    "range": {
+      "gain_bits": 3.937495742204193e-06,
+      "variance_bits2": 1.128601730793995e-05,
+      "slope": 0.078959617975,
+      "basic_unscaled_n": 24741814,
+      "basic_planned": {
+        "lambda_permille": 819,
+        "trials": 23705804
+      },
+      "bounded_planned": {
+        "lambda_permille": 672,
+        "trials": 36218958
+      }
+    }
+  },
+  "none": {
+    "constant": {
+      "gain_bits": 4.0576625237553855e-06,
+      "variance_bits2": 1.1267427241268162e-05,
+      "slope": 0.19448079035,
+      "basic_unscaled_n": 23853160,
+      "basic_planned": {
+        "lambda_permille": 833,
+        "trials": 23005697
+      },
+      "bounded_planned": {
+        "lambda_permille": 571,
+        "trials": 51166548
+      }
+    },
+    "constant_ns": {
+      "gain_bits": 4.0576625237553855e-06,
+      "variance_bits2": 1.1267427241268162e-05,
+      "slope": 0.1230391638,
+      "basic_unscaled_n": 23853160,
+      "basic_planned": {
+        "lambda_permille": 833,
+        "trials": 23005697
+      },
+      "bounded_planned": {
+        "lambda_permille": 631,
+        "trials": 41561146
+      }
+    },
+    "floor": {
+      "gain_bits": 4.0576625237553855e-06,
+      "variance_bits2": 1.1267427241268162e-05,
+      "slope": 0.19448079035,
+      "basic_unscaled_n": 23853160,
+      "basic_planned": {
+        "lambda_permille": 833,
+        "trials": 23005697
+      },
+      "bounded_planned": {
+        "lambda_permille": 571,
+        "trials": 51166548
+      }
+    },
+    "range": {
+      "gain_bits": 4.0576625237553855e-06,
+      "variance_bits2": 1.1267427241268162e-05,
+      "slope": 0.078959617975,
+      "basic_unscaled_n": 23853160,
+      "basic_planned": {
+        "lambda_permille": 833,
+        "trials": 23005697
+      },
+      "bounded_planned": {
+        "lambda_permille": 681,
+        "trials": 35318705
+      }
+    }
+  },
+  "observed_frequency_only": {
+    "constant": {
+      "gain_bits": 3.859034399337617e-06,
+      "variance_bits2": 1.1293858133243896e-05,
+      "slope": 0.19448079035,
+      "basic_unscaled_n": 25354475,
+      "basic_planned": {
+        "lambda_permille": 812,
+        "trials": 24180327
+      },
+      "bounded_planned": {
+        "lambda_permille": 560,
+        "trials": 53125364
+      }
+    },
+    "constant_ns": {
+      "gain_bits": 3.859034399337617e-06,
+      "variance_bits2": 1.1293858133243896e-05,
+      "slope": 0.1230391638,
+      "basic_unscaled_n": 25354475,
+      "basic_planned": {
+        "lambda_permille": 812,
+        "trials": 24180327
+      },
+      "bounded_planned": {
+        "lambda_permille": 619,
+        "trials": 43248092
+      }
+    },
+    "floor": {
+      "gain_bits": 3.965789986897598e-06,
+      "variance_bits2": 1.128257617702282e-05,
+      "slope": 0.19448079035,
+      "basic_unscaled_n": 24527421,
+      "basic_planned": {
+        "lambda_permille": 822,
+        "trials": 23538109
+      },
+      "bounded_planned": {
+        "lambda_permille": 565,
+        "trials": 52053556
+      }
+    },
+    "range": {
+      "gain_bits": 3.965789986897598e-06,
+      "variance_bits2": 1.128257617702282e-05,
+      "slope": 0.078959617975,
+      "basic_unscaled_n": 24527421,
+      "basic_planned": {
+        "lambda_permille": 822,
+        "trials": 23538109
+      },
+      "bounded_planned": {
+        "lambda_permille": 674,
+        "trials": 36003150
+      }
+    }
+  },
+  "one_flip": {
+    "constant": {
+      "gain_bits": 3.7913624885849297e-06,
+      "variance_bits2": 1.1302862489863864e-05,
+      "slope": 0.19448079035,
+      "basic_unscaled_n": 25907439,
+      "basic_planned": {
+        "lambda_permille": 804,
+        "trials": 24601016
+      },
+      "bounded_planned": {
+        "lambda_permille": 555,
+        "trials": 53822623
+      }
+    },
+    "constant_ns": {
+      "gain_bits": 3.7913624885849297e-06,
+      "variance_bits2": 1.1302862489863864e-05,
+      "slope": 0.1230391638,
+      "basic_unscaled_n": 25907439,
+      "basic_planned": {
+        "lambda_permille": 804,
+        "trials": 24601016
+      },
+      "bounded_planned": {
+        "lambda_permille": 614,
+        "trials": 43849200
+      }
+    },
+    "floor": {
+      "gain_bits": 3.938479811857848e-06,
+      "variance_bits2": 1.1283043862941703e-05,
+      "slope": 0.19448079035,
+      "basic_unscaled_n": 24733003,
+      "basic_planned": {
+        "lambda_permille": 819,
+        "trials": 23700022
+      },
+      "bounded_planned": {
+        "lambda_permille": 564,
+        "trials": 52326877
+      }
+    },
+    "range": {
+      "gain_bits": 3.938479811857848e-06,
+      "variance_bits2": 1.1283043862941703e-05,
+      "slope": 0.078959617975,
+      "basic_unscaled_n": 24733003,
+      "basic_planned": {
+        "lambda_permille": 819,
+        "trials": 23700022
+      },
+      "bounded_planned": {
+        "lambda_permille": 672,
+        "trials": 36212903
+      }
+    }
+  },
+  "one_flip_high": {
+    "constant": {
+      "gain_bits": 2.726162347903112e-06,
+      "variance_bits2": 1.1444602065932495e-05,
+      "slope": 0.19448079035,
+      "basic_unscaled_n": 38969427,
+      "basic_planned": {
+        "lambda_permille": 697,
+        "trials": 32962727
+      },
+      "bounded_planned": {
+        "lambda_permille": 498,
+        "trials": 67285310
+      }
+    },
+    "constant_ns": {
+      "gain_bits": 2.726162347903112e-06,
+      "variance_bits2": 1.1444602065932495e-05,
+      "slope": 0.1230391638,
+      "basic_unscaled_n": 38969427,
+      "basic_planned": {
+        "lambda_permille": 697,
+        "trials": 32962727
+      },
+      "bounded_planned": {
+        "lambda_permille": 545,
+        "trials": 55536112
+      }
+    },
+    "floor": {
+      "gain_bits": 3.4617489642676882e-06,
+      "variance_bits2": 1.1345510065545489e-05,
+      "slope": 0.19448079035,
+      "basic_unscaled_n": 28960202,
+      "basic_planned": {
+        "lambda_permille": 771,
+        "trials": 26814624
+      },
+      "bounded_planned": {
+        "lambda_permille": 538,
+        "trials": 57457625
+      }
+    },
+    "range": {
+      "gain_bits": 3.4617489642676882e-06,
+      "variance_bits2": 1.1345510065545489e-05,
+      "slope": 0.078959617975,
+      "basic_unscaled_n": 28960202,
+      "basic_planned": {
+        "lambda_permille": 771,
+        "trials": 26814624
+      },
+      "bounded_planned": {
+        "lambda_permille": 639,
+        "trials": 40190876
+      }
+    }
+  }
+}

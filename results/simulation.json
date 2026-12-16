@@ -1,0 +1,6512 @@
+{
+  "basic_reference": {
+    "instances": 2048,
+    "days": 64,
+    "outage_minutes": 0,
+    "fallbacks": 0,
+    "methods": {
+      "paper_endpoint": {
+        "target_s": 120.0,
+        "target_ci": [
+          120.0,
+          120.0
+        ],
+        "timeout": 10,
+        "days_with_failure": 9,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2038,
+        "success": 0.9951171875,
+        "success_ci": [
+          0.991699,
+          0.998047
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 160.193158,
+            "mean_spent": 160.193158,
+            "mean_deadline": 160.193158,
+            "ci": [
+              160.193158,
+              160.193158
+            ]
+          },
+          "cold": {
+            "q": 792.42918,
+            "mean_spent": 792.42918,
+            "mean_deadline": 792.42918,
+            "ci": [
+              792.42918,
+              792.42918
+            ]
+          },
+          "shared32": {
+            "q": 179.950534,
+            "mean_spent": 179.950534,
+            "mean_deadline": 179.950534
+          },
+          "slow_link": {
+            "q": 1514.37918,
+            "mean_spent": 1514.37918,
+            "mean_deadline": 1514.37918
+          },
+          "long_start": {
+            "q": 1362.42918,
+            "mean_spent": 1362.42918,
+            "mean_deadline": 1362.42918
+          },
+          "pipeline": {
+            "q": 751.403992,
+            "mean_spent": 751.403992,
+            "mean_deadline": 751.403992
+          },
+          "matched_cpu": {
+            "q": 805.000376,
+            "mean_spent": 805.000376,
+            "mean_deadline": 805.000376
+          }
+        }
+      },
+      "paper_stop": {
+        "target_s": 105.0,
+        "target_ci": [
+          102.0,
+          107.0
+        ],
+        "timeout": 6,
+        "days_with_failure": 6,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2042,
+        "success": 0.9970703125,
+        "success_ci": [
+          0.994629,
+          0.999023
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 140.243268,
+            "mean_spent": 92.680443,
+            "mean_deadline": 160.193158,
+            "ci": [
+              136.25329,
+              142.903253
+            ]
+          },
+          "cold": {
+            "q": 772.47929,
+            "mean_spent": 724.916465,
+            "mean_deadline": 792.42918,
+            "ci": [
+              768.489312,
+              775.139275
+            ]
+          },
+          "shared32": {
+            "q": 160.000644,
+            "mean_spent": 112.437819,
+            "mean_deadline": 179.950534
+          },
+          "slow_link": {
+            "q": 1479.42929,
+            "mean_spent": 1396.104746,
+            "mean_deadline": 1514.37918
+          },
+          "long_start": {
+            "q": 1342.47929,
+            "mean_spent": 1294.916465,
+            "mean_deadline": 1362.42918
+          },
+          "pipeline": {
+            "q": 736.403992,
+            "mean_spent": 700.642273,
+            "mean_deadline": 751.403992
+          },
+          "matched_cpu": {
+            "q": 783.650839,
+            "mean_spent": 732.751096,
+            "mean_deadline": 805.000376
+          }
+        }
+      },
+      "constant_adapt": {
+        "target_s": 101.0,
+        "target_ci": [
+          99.0,
+          103.0
+        ],
+        "timeout": 3,
+        "days_with_failure": 3,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2045,
+        "success": 0.99853515625,
+        "success_ci": [
+          0.996582,
+          1.0
+        ],
+        "mean_changes": 8.06640625,
+        "changed": 1839,
+        "time": {
+          "warm": {
+            "q": 142.224325,
+            "mean_spent": 98.316556,
+            "mean_deadline": 168.756907,
+            "ci": [
+              139.431421,
+              145.017228
+            ]
+          },
+          "cold": {
+            "q": 774.546952,
+            "mean_spent": 730.639183,
+            "mean_deadline": 801.079534,
+            "ci": [
+              771.754048,
+              777.339855
+            ]
+          },
+          "shared32": {
+            "q": 161.984407,
+            "mean_spent": 118.076638,
+            "mean_deadline": 188.516989
+          },
+          "slow_link": {
+            "q": 1477.496952,
+            "mean_spent": 1402.1468,
+            "mean_deadline": 1523.029534
+          },
+          "long_start": {
+            "q": 1344.546952,
+            "mean_spent": 1300.639183,
+            "mean_deadline": 1371.079534
+          },
+          "pipeline": {
+            "q": 732.547182,
+            "mean_spent": 701.104799,
+            "mean_deadline": 751.547182
+          },
+          "matched_cpu": {
+            "q": 777.957629,
+            "mean_spent": 733.205607,
+            "mean_deadline": 805.000376
+          }
+        }
+      },
+      "constant_ns": {
+        "target_s": 101.0,
+        "target_ci": [
+          99.0,
+          103.0
+        ],
+        "timeout": 3,
+        "days_with_failure": 3,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2045,
+        "success": 0.99853515625,
+        "success_ci": [
+          0.996582,
+          1.0
+        ],
+        "mean_changes": 8.06640625,
+        "changed": 1839,
+        "time": {
+          "warm": {
+            "q": 144.660993,
+            "mean_spent": 99.908971,
+            "mean_deadline": 171.70374,
+            "ci": [
+              141.814388,
+              147.507598
+            ]
+          },
+          "cold": {
+            "q": 777.015387,
+            "mean_spent": 732.263366,
+            "mean_deadline": 804.058135,
+            "ci": [
+              774.168782,
+              779.861992
+            ]
+          },
+          "shared32": {
+            "q": 164.422068,
+            "mean_spent": 119.670046,
+            "mean_deadline": 191.464815
+          },
+          "slow_link": {
+            "q": 1479.965387,
+            "mean_spent": 1403.770983,
+            "mean_deadline": 1526.008135
+          },
+          "long_start": {
+            "q": 1347.015387,
+            "mean_spent": 1302.263366,
+            "mean_deadline": 1374.058135
+          },
+          "pipeline": {
+            "q": 732.643844,
+            "mean_spent": 701.201461,
+            "mean_deadline": 751.643844
+          },
+          "matched_cpu": {
+            "q": 777.957629,
+            "mean_spent": 733.205607,
+            "mean_deadline": 805.000376
+          }
+        }
+      },
+      "constant_ns_tuned": {
+        "target_s": 101.0,
+        "target_ci": [
+          99.0,
+          103.0
+        ],
+        "timeout": 3,
+        "days_with_failure": 3,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2045,
+        "success": 0.99853515625,
+        "success_ci": [
+          0.996582,
+          1.0
+        ],
+        "mean_changes": 8.06640625,
+        "changed": 1839,
+        "time": {
+          "warm": {
+            "q": 144.660993,
+            "mean_spent": 99.908971,
+            "mean_deadline": 171.70374,
+            "ci": [
+              141.814388,
+              147.507598
+            ]
+          },
+          "cold": {
+            "q": 777.015387,
+            "mean_spent": 732.263366,
+            "mean_deadline": 804.058135,
+            "ci": [
+              774.168782,
+              779.861992
+            ]
+          },
+          "shared32": {
+            "q": 164.422068,
+            "mean_spent": 119.670046,
+            "mean_deadline": 191.464815
+          },
+          "slow_link": {
+            "q": 1479.965387,
+            "mean_spent": 1403.770983,
+            "mean_deadline": 1526.008135
+          },
+          "long_start": {
+            "q": 1347.015387,
+            "mean_spent": 1302.263366,
+            "mean_deadline": 1374.058135
+          },
+          "pipeline": {
+            "q": 732.643844,
+            "mean_spent": 701.201461,
+            "mean_deadline": 751.643844
+          },
+          "matched_cpu": {
+            "q": 777.957629,
+            "mean_spent": 733.205607,
+            "mean_deadline": 805.000376
+          }
+        }
+      },
+      "constant_ns_stop": {
+        "target_s": 105.0,
+        "target_ci": [
+          102.0,
+          107.0
+        ],
+        "timeout": 6,
+        "days_with_failure": 6,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2042,
+        "success": 0.9970703125,
+        "success_ci": [
+          0.994629,
+          0.999023
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 150.354203,
+            "mean_spent": 99.454459,
+            "mean_deadline": 171.70374,
+            "ci": [
+              146.084295,
+              153.200808
+            ]
+          },
+          "cold": {
+            "q": 782.708597,
+            "mean_spent": 731.808854,
+            "mean_deadline": 804.058135,
+            "ci": [
+              778.43869,
+              785.555202
+            ]
+          },
+          "shared32": {
+            "q": 170.115278,
+            "mean_spent": 119.215534,
+            "mean_deadline": 191.464815
+          },
+          "slow_link": {
+            "q": 1489.658597,
+            "mean_spent": 1402.997135,
+            "mean_deadline": 1526.008135
+          },
+          "long_start": {
+            "q": 1352.708597,
+            "mean_spent": 1301.808854,
+            "mean_deadline": 1374.058135
+          },
+          "pipeline": {
+            "q": 736.643844,
+            "mean_spent": 700.882125,
+            "mean_deadline": 751.643844
+          },
+          "matched_cpu": {
+            "q": 783.650839,
+            "mean_spent": 732.751096,
+            "mean_deadline": 805.000376
+          }
+        }
+      },
+      "mean_floor": {
+        "target_s": 98.0,
+        "target_ci": [
+          96.0,
+          100.0
+        ],
+        "timeout": 1,
+        "days_with_failure": 1,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2047,
+        "success": 0.99951171875,
+        "success_ci": [
+          0.998535,
+          1.0
+        ],
+        "mean_changes": 7.646484375,
+        "changed": 1799,
+        "time": {
+          "warm": {
+            "q": 135.632136,
+            "mean_spent": 93.468712,
+            "mean_deadline": 165.692348,
+            "ci": [
+              132.89939,
+              138.364883
+            ]
+          },
+          "cold": {
+            "q": 767.947606,
+            "mean_spent": 725.784182,
+            "mean_deadline": 798.007819,
+            "ci": [
+              765.21486,
+              770.680353
+            ]
+          },
+          "shared32": {
+            "q": 155.391995,
+            "mean_spent": 113.22857,
+            "mean_deadline": 185.452207
+          },
+          "slow_link": {
+            "q": 1467.897606,
+            "mean_spent": 1394.876272,
+            "mean_deadline": 1519.957819
+          },
+          "long_start": {
+            "q": 1337.947606,
+            "mean_spent": 1295.784182,
+            "mean_deadline": 1368.007819
+          },
+          "pipeline": {
+            "q": 729.516066,
+            "mean_spent": 698.658156,
+            "mean_deadline": 751.516066
+          },
+          "matched_cpu": {
+            "q": 773.687722,
+            "mean_spent": 729.767581,
+            "mean_deadline": 805.000376
+          }
+        }
+      },
+      "range_same_menu": {
+        "target_s": 98.0,
+        "target_ci": [
+          96.0,
+          100.0
+        ],
+        "timeout": 1,
+        "days_with_failure": 1,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2047,
+        "success": 0.99951171875,
+        "success_ci": [
+          0.998535,
+          1.0
+        ],
+        "mean_changes": 7.646484375,
+        "changed": 1799,
+        "time": {
+          "warm": {
+            "q": 135.632136,
+            "mean_spent": 93.468712,
+            "mean_deadline": 165.692348,
+            "ci": [
+              132.89939,
+              138.364883
+            ]
+          },
+          "cold": {
+            "q": 767.947606,
+            "mean_spent": 725.784182,
+            "mean_deadline": 798.007819,
+            "ci": [
+              765.21486,
+              770.680353
+            ]
+          },
+          "shared32": {
+            "q": 155.391995,
+            "mean_spent": 113.22857,
+            "mean_deadline": 185.452207
+          },
+          "slow_link": {
+            "q": 1467.897606,
+            "mean_spent": 1394.876272,
+            "mean_deadline": 1519.957819
+          },
+          "long_start": {
+            "q": 1337.947606,
+            "mean_spent": 1295.784182,
+            "mean_deadline": 1368.007819
+          },
+          "pipeline": {
+            "q": 729.516066,
+            "mean_spent": 698.658156,
+            "mean_deadline": 751.516066
+          },
+          "matched_cpu": {
+            "q": 773.687722,
+            "mean_spent": 729.767581,
+            "mean_deadline": 805.000376
+          }
+        }
+      },
+      "range_adapt": {
+        "target_s": 99.0,
+        "target_ci": [
+          97.0,
+          100.0
+        ],
+        "timeout": 2,
+        "days_with_failure": 2,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2046,
+        "success": 0.9990234375,
+        "success_ci": [
+          0.997559,
+          1.0
+        ],
+        "mean_changes": 0.642578125,
+        "changed": 282,
+        "time": {
+          "warm": {
+            "q": 136.998509,
+            "mean_spent": 92.898278,
+            "mean_deadline": 165.692348,
+            "ci": [
+              134.265763,
+              138.364883
+            ]
+          },
+          "cold": {
+            "q": 769.31398,
+            "mean_spent": 725.213748,
+            "mean_deadline": 798.007819,
+            "ci": [
+              766.581233,
+              770.680353
+            ]
+          },
+          "shared32": {
+            "q": 156.758368,
+            "mean_spent": 112.658136,
+            "mean_deadline": 185.452207
+          },
+          "slow_link": {
+            "q": 1470.26398,
+            "mean_spent": 1393.888358,
+            "mean_deadline": 1519.957819
+          },
+          "long_start": {
+            "q": 1339.31398,
+            "mean_spent": 1295.213748,
+            "mean_deadline": 1368.007819
+          },
+          "pipeline": {
+            "q": 730.516066,
+            "mean_spent": 698.240675,
+            "mean_deadline": 751.516066
+          },
+          "matched_cpu": {
+            "q": 775.111024,
+            "mean_spent": 729.17338,
+            "mean_deadline": 805.000376
+          }
+        }
+      },
+      "range_fixed": {
+        "target_s": 98.0,
+        "target_ci": [
+          96.0,
+          100.0
+        ],
+        "timeout": 3,
+        "days_with_failure": 3,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2045,
+        "success": 0.99853515625,
+        "success_ci": [
+          0.996582,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 135.632136,
+            "mean_spent": 92.813547,
+            "mean_deadline": 165.692348,
+            "ci": [
+              132.89939,
+              138.364883
+            ]
+          },
+          "cold": {
+            "q": 767.947606,
+            "mean_spent": 725.129017,
+            "mean_deadline": 798.007819,
+            "ci": [
+              765.21486,
+              770.680353
+            ]
+          },
+          "shared32": {
+            "q": 155.391995,
+            "mean_spent": 112.573405,
+            "mean_deadline": 185.452207
+          },
+          "slow_link": {
+            "q": 1467.897606,
+            "mean_spent": 1393.741615,
+            "mean_deadline": 1519.957819
+          },
+          "long_start": {
+            "q": 1337.947606,
+            "mean_spent": 1295.129017,
+            "mean_deadline": 1368.007819
+          },
+          "pipeline": {
+            "q": 729.516066,
+            "mean_spent": 698.178663,
+            "mean_deadline": 751.516066
+          },
+          "matched_cpu": {
+            "q": 773.687722,
+            "mean_spent": 729.085119,
+            "mean_deadline": 805.000376
+          }
+        }
+      },
+      "range_endpoint": {
+        "target_s": 120.0,
+        "target_ci": [
+          120.0,
+          120.0
+        ],
+        "timeout": 3,
+        "days_with_failure": 3,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2045,
+        "success": 0.99853515625,
+        "success_ci": [
+          0.996582,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 165.692348,
+            "mean_spent": 165.692348,
+            "mean_deadline": 165.692348,
+            "ci": [
+              165.692348,
+              165.692348
+            ]
+          },
+          "cold": {
+            "q": 798.007819,
+            "mean_spent": 798.007819,
+            "mean_deadline": 798.007819,
+            "ci": [
+              798.007819,
+              798.007819
+            ]
+          },
+          "shared32": {
+            "q": 185.452207,
+            "mean_spent": 185.452207,
+            "mean_deadline": 185.452207
+          },
+          "slow_link": {
+            "q": 1519.957819,
+            "mean_spent": 1519.957819,
+            "mean_deadline": 1519.957819
+          },
+          "long_start": {
+            "q": 1368.007819,
+            "mean_spent": 1368.007819,
+            "mean_deadline": 1368.007819
+          },
+          "pipeline": {
+            "q": 751.516066,
+            "mean_spent": 751.516066,
+            "mean_deadline": 751.516066
+          },
+          "matched_cpu": {
+            "q": 805.000376,
+            "mean_spent": 805.000376,
+            "mean_deadline": 805.000376
+          }
+        }
+      },
+      "no_recent_cal": {
+        "target_s": 99.0,
+        "target_ci": [
+          97.0,
+          100.0
+        ],
+        "timeout": 2,
+        "days_with_failure": 2,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2046,
+        "success": 0.9990234375,
+        "success_ci": [
+          0.997559,
+          1.0
+        ],
+        "mean_changes": 0.65771484375,
+        "changed": 265,
+        "time": {
+          "warm": {
+            "q": 136.967645,
+            "mean_spent": 92.794691,
+            "mean_deadline": 165.661483,
+            "ci": [
+              134.234898,
+              138.334018
+            ]
+          },
+          "cold": {
+            "q": 168.723701,
+            "mean_spent": 124.550748,
+            "mean_deadline": 197.41754,
+            "ci": [
+              165.990955,
+              170.090074
+            ]
+          },
+          "shared32": {
+            "q": 137.960021,
+            "mean_spent": 93.787068,
+            "mean_deadline": 166.65386
+          },
+          "slow_link": {
+            "q": 268.698701,
+            "mean_spent": 192.197134,
+            "mean_deadline": 318.39254
+          },
+          "long_start": {
+            "q": 738.723701,
+            "mean_spent": 694.550748,
+            "mean_deadline": 767.41754
+          },
+          "pipeline": {
+            "q": 129.925787,
+            "mean_spent": 97.597174,
+            "mean_deadline": 150.925787
+          },
+          "matched_cpu": {
+            "q": 174.398617,
+            "mean_spent": 128.385221,
+            "mean_deadline": 204.28797
+          }
+        }
+      },
+      "minute_looks": {
+        "target_s": 120.0,
+        "target_ci": [
+          120.0,
+          120.0
+        ],
+        "timeout": 2,
+        "days_with_failure": 2,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2046,
+        "success": 0.9990234375,
+        "success_ci": [
+          0.997559,
+          1.0
+        ],
+        "mean_changes": 0.04248046875,
+        "changed": 87,
+        "time": {
+          "warm": {
+            "q": 165.692348,
+            "mean_spent": 137.55093,
+            "mean_deadline": 165.692348,
+            "ci": [
+              165.692348,
+              165.692348
+            ]
+          },
+          "cold": {
+            "q": 798.007819,
+            "mean_spent": 769.8664,
+            "mean_deadline": 798.007819,
+            "ci": [
+              798.007819,
+              798.007819
+            ]
+          },
+          "shared32": {
+            "q": 185.452207,
+            "mean_spent": 157.310788,
+            "mean_deadline": 185.452207
+          },
+          "slow_link": {
+            "q": 1519.957819,
+            "mean_spent": 1471.220697,
+            "mean_deadline": 1519.957819
+          },
+          "long_start": {
+            "q": 1368.007819,
+            "mean_spent": 1339.8664,
+            "mean_deadline": 1368.007819
+          },
+          "pipeline": {
+            "q": 751.516066,
+            "mean_spent": 730.920363,
+            "mean_deadline": 751.516066
+          },
+          "matched_cpu": {
+            "q": 805.000376,
+            "mean_spent": 775.686461,
+            "mean_deadline": 805.000376
+          }
+        }
+      }
+    },
+    "paired_vs": {
+      "paper_endpoint": {
+        "cold": {
+          "gain_s": 23.1152,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            21.748827,
+            25.847947
+          ],
+          "spent_reduction_ci": [
+            66.546256,
+            67.903956
+          ],
+          "success_difference_ci": [
+            0.001465,
+            0.006836
+          ]
+        },
+        "warm": {
+          "gain_s": 23.194649,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            21.828276,
+            25.927396
+          ],
+          "spent_reduction_ci": [
+            66.625705,
+            67.983405
+          ],
+          "success_difference_ci": [
+            0.001465,
+            0.006836
+          ]
+        }
+      },
+      "paper_stop": {
+        "cold": {
+          "gain_s": 3.16531,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            0.541705,
+            5.861676
+          ],
+          "spent_reduction_ci": [
+            -0.49144,
+            -0.073886
+          ],
+          "success_difference_ci": [
+            0.000488,
+            0.003906
+          ]
+        },
+        "warm": {
+          "gain_s": 3.244759,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            0.621154,
+            5.941125
+          ],
+          "spent_reduction_ci": [
+            -0.411992,
+            0.005562
+          ],
+          "success_difference_ci": [
+            0.000488,
+            0.003906
+          ]
+        }
+      },
+      "constant_adapt": {
+        "cold": {
+          "gain_s": 5.232972,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            5.172815,
+            8.025875
+          ],
+          "spent_reduction_ci": [
+            5.223022,
+            5.657343
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.001465
+          ]
+        },
+        "warm": {
+          "gain_s": 5.225816,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            5.165659,
+            8.018719
+          ],
+          "spent_reduction_ci": [
+            5.215865,
+            5.650186
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.001465
+          ]
+        }
+      },
+      "constant_ns": {
+        "cold": {
+          "gain_s": 7.701407,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            7.587549,
+            10.548013
+          ],
+          "spent_reduction_ci": [
+            6.840516,
+            7.284934
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.001465
+          ]
+        },
+        "warm": {
+          "gain_s": 7.662484,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            7.548625,
+            10.509088
+          ],
+          "spent_reduction_ci": [
+            6.801591,
+            7.246009
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.001465
+          ]
+        }
+      },
+      "constant_ns_tuned": {
+        "cold": {
+          "gain_s": 7.701407,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            7.587549,
+            10.548013
+          ],
+          "spent_reduction_ci": [
+            6.840516,
+            7.284934
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.001465
+          ]
+        },
+        "warm": {
+          "gain_s": 7.662484,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            7.548625,
+            10.509088
+          ],
+          "spent_reduction_ci": [
+            6.801591,
+            7.246009
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.001465
+          ]
+        }
+      },
+      "constant_ns_stop": {
+        "cold": {
+          "gain_s": 13.394617,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            10.491084,
+            16.241223
+          ],
+          "spent_reduction_ci": [
+            6.385392,
+            6.840541
+          ],
+          "success_difference_ci": [
+            0.000488,
+            0.003906
+          ]
+        },
+        "warm": {
+          "gain_s": 13.355694,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            10.452159,
+            16.202298
+          ],
+          "spent_reduction_ci": [
+            6.346467,
+            6.801617
+          ],
+          "success_difference_ci": [
+            0.000488,
+            0.003906
+          ]
+        }
+      },
+      "range_fixed": {
+        "cold": {
+          "gain_s": -1.366374,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            -1.366373,
+            0.0
+          ],
+          "spent_reduction_ci": [
+            -0.122093,
+            -0.049371
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.001465
+          ]
+        },
+        "warm": {
+          "gain_s": -1.366373,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            -1.366373,
+            0.0
+          ],
+          "spent_reduction_ci": [
+            -0.122093,
+            -0.049371
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.001465
+          ]
+        }
+      }
+    }
+  },
+  "basic_drift": {
+    "instances": 2048,
+    "days": 64,
+    "outage_minutes": 6,
+    "fallbacks": 0,
+    "methods": {
+      "paper_endpoint": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 104,
+        "days_with_failure": 46,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 1944,
+        "success": 0.94921875,
+        "success_ci": [
+          0.936523,
+          0.960449
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 160.193158,
+            "mean_deadline": 160.193158,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 793.36668,
+            "mean_deadline": 793.36668,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 179.979831,
+            "mean_deadline": 179.979831
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1516.25418,
+            "mean_deadline": 1516.25418
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1363.36668,
+            "mean_deadline": 1363.36668
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 752.341492,
+            "mean_deadline": 752.341492
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 805.937876,
+            "mean_deadline": 805.937876
+          }
+        }
+      },
+      "paper_stop": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 95,
+        "days_with_failure": 45,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 1953,
+        "success": 0.95361328125,
+        "success_ci": [
+          0.940918,
+          0.964844
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 100.017483,
+            "mean_deadline": 160.193158,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 733.191004,
+            "mean_deadline": 793.36668,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 119.804155,
+            "mean_deadline": 179.979831
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1410.833387,
+            "mean_deadline": 1516.25418
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1303.191004,
+            "mean_deadline": 1363.36668
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 707.096375,
+            "mean_deadline": 752.341492
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 741.540388,
+            "mean_deadline": 805.937876
+          }
+        }
+      },
+      "constant_adapt": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 75,
+        "days_with_failure": 37,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 1973,
+        "success": 0.96337890625,
+        "success_ci": [
+          0.95166,
+          0.973633
+        ],
+        "mean_changes": 8.08935546875,
+        "changed": 1842,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 106.095228,
+            "mean_deadline": 168.756907,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 739.355355,
+            "mean_deadline": 802.017034,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 125.884607,
+            "mean_deadline": 188.546286
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1417.370785,
+            "mean_deadline": 1524.904534
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1309.355355,
+            "mean_deadline": 1372.017034
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 707.612611,
+            "mean_deadline": 752.484682
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 742.071347,
+            "mean_deadline": 805.937876
+          }
+        }
+      },
+      "constant_ns": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 75,
+        "days_with_failure": 37,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 1973,
+        "success": 0.96337890625,
+        "success_ci": [
+          0.95166,
+          0.973633
+        ],
+        "mean_changes": 8.08935546875,
+        "changed": 1842,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 107.837211,
+            "mean_deadline": 171.70374,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 741.129105,
+            "mean_deadline": 804.995635,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 127.627582,
+            "mean_deadline": 191.494112
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1419.144535,
+            "mean_deadline": 1527.883135
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1311.129105,
+            "mean_deadline": 1374.995635
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 707.709273,
+            "mean_deadline": 752.581344
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 742.071347,
+            "mean_deadline": 805.937876
+          }
+        }
+      },
+      "constant_ns_tuned": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 75,
+        "days_with_failure": 37,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 1973,
+        "success": 0.96337890625,
+        "success_ci": [
+          0.95166,
+          0.973633
+        ],
+        "mean_changes": 8.08935546875,
+        "changed": 1842,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 107.837211,
+            "mean_deadline": 171.70374,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 741.129105,
+            "mean_deadline": 804.995635,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 127.627582,
+            "mean_deadline": 191.494112
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1419.144535,
+            "mean_deadline": 1527.883135
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1311.129105,
+            "mean_deadline": 1374.995635
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 707.709273,
+            "mean_deadline": 752.581344
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 742.071347,
+            "mean_deadline": 805.937876
+          }
+        }
+      },
+      "constant_ns_stop": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 95,
+        "days_with_failure": 45,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 1953,
+        "success": 0.95361328125,
+        "success_ci": [
+          0.940918,
+          0.964844
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 107.306252,
+            "mean_deadline": 171.70374,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 740.598147,
+            "mean_deadline": 804.995635,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 127.096624,
+            "mean_deadline": 191.494112
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1418.24053,
+            "mean_deadline": 1527.883135
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1310.598147,
+            "mean_deadline": 1374.995635
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 707.336226,
+            "mean_deadline": 752.581344
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 741.540388,
+            "mean_deadline": 805.937876
+          }
+        }
+      },
+      "mean_floor": {
+        "target_s": 117.0,
+        "target_ci": [
+          112.0,
+          null
+        ],
+        "timeout": 37,
+        "days_with_failure": 25,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2011,
+        "success": 0.98193359375,
+        "success_ci": [
+          0.974609,
+          0.988281
+        ],
+        "mean_changes": 7.73828125,
+        "changed": 1801,
+        "time": {
+          "warm": {
+            "q": 161.593228,
+            "mean_spent": 100.112435,
+            "mean_deadline": 165.692348,
+            "ci": [
+              154.761362,
+              null
+            ]
+          },
+          "cold": {
+            "q": 807.452007,
+            "mean_spent": 733.365406,
+            "mean_deadline": 798.945319,
+            "ci": [
+              791.175952,
+              null
+            ]
+          },
+          "shared32": {
+            "q": 181.353087,
+            "mean_spent": 119.901591,
+            "mean_deadline": 185.481504
+          },
+          "slow_link": {
+            "q": 1552.402007,
+            "mean_spent": 1408.2573,
+            "mean_deadline": 1521.832819
+          },
+          "long_start": {
+            "q": 1377.452007,
+            "mean_spent": 1303.365406,
+            "mean_deadline": 1368.945319
+          },
+          "pipeline": {
+            "q": 774.516066,
+            "mean_spent": 704.45796,
+            "mean_deadline": 752.453566
+          },
+          "matched_cpu": {
+            "q": 812.338184,
+            "mean_spent": 737.625612,
+            "mean_deadline": 805.937876
+          }
+        }
+      },
+      "range_same_menu": {
+        "target_s": 117.0,
+        "target_ci": [
+          112.0,
+          null
+        ],
+        "timeout": 37,
+        "days_with_failure": 25,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2011,
+        "success": 0.98193359375,
+        "success_ci": [
+          0.974609,
+          0.988281
+        ],
+        "mean_changes": 7.73828125,
+        "changed": 1801,
+        "time": {
+          "warm": {
+            "q": 161.593228,
+            "mean_spent": 100.112435,
+            "mean_deadline": 165.692348,
+            "ci": [
+              154.761362,
+              null
+            ]
+          },
+          "cold": {
+            "q": 807.452007,
+            "mean_spent": 733.365406,
+            "mean_deadline": 798.945319,
+            "ci": [
+              791.175952,
+              null
+            ]
+          },
+          "shared32": {
+            "q": 181.353087,
+            "mean_spent": 119.901591,
+            "mean_deadline": 185.481504
+          },
+          "slow_link": {
+            "q": 1552.402007,
+            "mean_spent": 1408.2573,
+            "mean_deadline": 1521.832819
+          },
+          "long_start": {
+            "q": 1377.452007,
+            "mean_spent": 1303.365406,
+            "mean_deadline": 1368.945319
+          },
+          "pipeline": {
+            "q": 774.516066,
+            "mean_spent": 704.45796,
+            "mean_deadline": 752.453566
+          },
+          "matched_cpu": {
+            "q": 812.338184,
+            "mean_spent": 737.625612,
+            "mean_deadline": 805.937876
+          }
+        }
+      },
+      "range_adapt": {
+        "target_s": 118.0,
+        "target_ci": [
+          114.0,
+          null
+        ],
+        "timeout": 40,
+        "days_with_failure": 25,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2008,
+        "success": 0.98046875,
+        "success_ci": [
+          0.972168,
+          0.987793
+        ],
+        "mean_changes": 0.92919921875,
+        "changed": 374,
+        "time": {
+          "warm": {
+            "q": 162.959602,
+            "mean_spent": 99.554677,
+            "mean_deadline": 165.692348,
+            "ci": [
+              157.494109,
+              null
+            ]
+          },
+          "cold": {
+            "q": 817.01662,
+            "mean_spent": 732.807648,
+            "mean_deadline": 798.945319,
+            "ci": [
+              792.542326,
+              null
+            ]
+          },
+          "shared32": {
+            "q": 182.71946,
+            "mean_spent": 119.343833,
+            "mean_deadline": 185.481504
+          },
+          "slow_link": {
+            "q": 1568.96662,
+            "mean_spent": 1407.291339,
+            "mean_deadline": 1521.832819
+          },
+          "long_start": {
+            "q": 1387.01662,
+            "mean_spent": 1302.807648,
+            "mean_deadline": 1368.945319
+          },
+          "pipeline": {
+            "q": 781.516066,
+            "mean_spent": 704.049757,
+            "mean_deadline": 752.453566
+          },
+          "matched_cpu": {
+            "q": 822.301302,
+            "mean_spent": 737.044615,
+            "mean_deadline": 805.937876
+          }
+        }
+      },
+      "range_fixed": {
+        "target_s": 119.0,
+        "target_ci": [
+          114.0,
+          null
+        ],
+        "timeout": 44,
+        "days_with_failure": 29,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2004,
+        "success": 0.978515625,
+        "success_ci": [
+          0.970703,
+          0.98584
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 164.325975,
+            "mean_spent": 99.487293,
+            "mean_deadline": 165.692348,
+            "ci": [
+              157.494109,
+              null
+            ]
+          },
+          "cold": {
+            "q": 834.779473,
+            "mean_spent": 732.740263,
+            "mean_deadline": 798.945319,
+            "ci": [
+              795.275072,
+              null
+            ]
+          },
+          "shared32": {
+            "q": 184.085833,
+            "mean_spent": 119.276448,
+            "mean_deadline": 185.481504
+          },
+          "slow_link": {
+            "q": 1599.729473,
+            "mean_spent": 1407.174638,
+            "mean_deadline": 1521.832819
+          },
+          "long_start": {
+            "q": 1404.779473,
+            "mean_spent": 1302.740263,
+            "mean_deadline": 1368.945319
+          },
+          "pipeline": {
+            "q": 794.516066,
+            "mean_spent": 704.000441,
+            "mean_deadline": 752.453566
+          },
+          "matched_cpu": {
+            "q": 840.804234,
+            "mean_spent": 736.974423,
+            "mean_deadline": 805.937876
+          }
+        }
+      },
+      "range_endpoint": {
+        "target_s": null,
+        "target_ci": [
+          120.0,
+          null
+        ],
+        "timeout": 49,
+        "days_with_failure": 30,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 1999,
+        "success": 0.97607421875,
+        "success_ci": [
+          0.967773,
+          0.983887
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 165.692348,
+            "mean_deadline": 165.692348,
+            "ci": [
+              165.692348,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 798.945319,
+            "mean_deadline": 798.945319,
+            "ci": [
+              858.007819,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 185.481504,
+            "mean_deadline": 185.481504
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1521.832819,
+            "mean_deadline": 1521.832819
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1368.945319,
+            "mean_deadline": 1368.945319
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 752.453566,
+            "mean_deadline": 752.453566
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 805.937876,
+            "mean_deadline": 805.937876
+          }
+        }
+      },
+      "no_recent_cal": {
+        "target_s": 119.0,
+        "target_ci": [
+          113.0,
+          null
+        ],
+        "timeout": 43,
+        "days_with_failure": 27,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2005,
+        "success": 0.97900390625,
+        "success_ci": [
+          0.970703,
+          0.986328
+        ],
+        "mean_changes": 1.08251953125,
+        "changed": 443,
+        "time": {
+          "warm": {
+            "q": 164.29511,
+            "mean_spent": 99.328998,
+            "mean_deadline": 165.661483,
+            "ci": [
+              156.096871,
+              null
+            ]
+          },
+          "cold": {
+            "q": 196.051167,
+            "mean_spent": 131.085054,
+            "mean_deadline": 197.41754,
+            "ci": [
+              187.852927,
+              null
+            ]
+          },
+          "shared32": {
+            "q": 165.287487,
+            "mean_spent": 100.321374,
+            "mean_deadline": 166.65386
+          },
+          "slow_link": {
+            "q": 316.026167,
+            "mean_spent": 203.513667,
+            "mean_deadline": 318.39254
+          },
+          "long_start": {
+            "q": 766.051167,
+            "mean_spent": 701.085054,
+            "mean_deadline": 767.41754
+          },
+          "pipeline": {
+            "q": 149.925787,
+            "mean_spent": 102.3794,
+            "mean_deadline": 150.925787
+          },
+          "matched_cpu": {
+            "q": 202.864667,
+            "mean_spent": 135.191776,
+            "mean_deadline": 204.28797
+          }
+        }
+      },
+      "minute_looks": {
+        "target_s": 120.0,
+        "target_ci": [
+          120.0,
+          null
+        ],
+        "timeout": 45,
+        "days_with_failure": 28,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2003,
+        "success": 0.97802734375,
+        "success_ci": [
+          0.969727,
+          0.985352
+        ],
+        "mean_changes": 0.06396484375,
+        "changed": 131,
+        "time": {
+          "warm": {
+            "q": 165.692348,
+            "mean_spent": 143.915774,
+            "mean_deadline": 165.692348,
+            "ci": [
+              165.692348,
+              null
+            ]
+          },
+          "cold": {
+            "q": 858.007819,
+            "mean_spent": 777.168744,
+            "mean_deadline": 798.945319,
+            "ci": [
+              798.007819,
+              null
+            ]
+          },
+          "shared32": {
+            "q": 187.327207,
+            "mean_spent": 163.704929,
+            "mean_deadline": 185.481504
+          },
+          "slow_link": {
+            "q": 1639.957819,
+            "mean_spent": 1484.118744,
+            "mean_deadline": 1521.832819
+          },
+          "long_start": {
+            "q": 1428.007819,
+            "mean_spent": 1347.168744,
+            "mean_deadline": 1368.945319
+          },
+          "pipeline": {
+            "q": 811.516066,
+            "mean_spent": 736.516066,
+            "mean_deadline": 752.453566
+          },
+          "matched_cpu": {
+            "q": 865.000376,
+            "mean_spent": 783.253993,
+            "mean_deadline": 805.937876
+          }
+        }
+      }
+    },
+    "paired_vs": {
+      "paper_endpoint": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 1562,
+          "other_only": 0,
+          "neither": 438,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            59.049217,
+            61.976111
+          ],
+          "success_difference_ci": [
+            0.023926,
+            0.039551
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 1562,
+          "other_only": 0,
+          "neither": 438,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            59.128665,
+            62.05556
+          ],
+          "success_difference_ci": [
+            0.023926,
+            0.039551
+          ]
+        }
+      },
+      "paper_stop": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 1562,
+          "other_only": 0,
+          "neither": 438,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            0.169751,
+            0.619271
+          ],
+          "success_difference_ci": [
+            0.02002,
+            0.034668
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 1562,
+          "other_only": 0,
+          "neither": 438,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            0.2492,
+            0.69872
+          ],
+          "success_difference_ci": [
+            0.02002,
+            0.034668
+          ]
+        }
+      },
+      "constant_adapt": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 6,
+          "range_only": 1556,
+          "other_only": 0,
+          "neither": 438,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            6.287047,
+            6.817268
+          ],
+          "success_difference_ci": [
+            0.011719,
+            0.023438
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 6,
+          "range_only": 1556,
+          "other_only": 0,
+          "neither": 438,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            6.279891,
+            6.810111
+          ],
+          "success_difference_ci": [
+            0.011719,
+            0.023438
+          ]
+        }
+      },
+      "constant_ns": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 6,
+          "range_only": 1556,
+          "other_only": 0,
+          "neither": 438,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            8.043026,
+            8.612565
+          ],
+          "success_difference_ci": [
+            0.011719,
+            0.023438
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 6,
+          "range_only": 1556,
+          "other_only": 0,
+          "neither": 438,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            8.004102,
+            8.573641
+          ],
+          "success_difference_ci": [
+            0.011719,
+            0.023438
+          ]
+        }
+      },
+      "constant_ns_tuned": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 6,
+          "range_only": 1556,
+          "other_only": 0,
+          "neither": 438,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            8.043026,
+            8.612565
+          ],
+          "success_difference_ci": [
+            0.011719,
+            0.023438
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 6,
+          "range_only": 1556,
+          "other_only": 0,
+          "neither": 438,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            8.004102,
+            8.573641
+          ],
+          "success_difference_ci": [
+            0.011719,
+            0.023438
+          ]
+        }
+      },
+      "constant_ns_stop": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 1562,
+          "other_only": 0,
+          "neither": 438,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            7.524659,
+            8.074603
+          ],
+          "success_difference_ci": [
+            0.02002,
+            0.034668
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 1562,
+          "other_only": 0,
+          "neither": 438,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            7.485734,
+            8.035679
+          ],
+          "success_difference_ci": [
+            0.02002,
+            0.034668
+          ]
+        }
+      },
+      "range_fixed": {
+        "cold": {
+          "gain_s": 17.762853,
+          "both_finite_draws": 1263,
+          "range_only": 299,
+          "other_only": 2,
+          "neither": 436,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            -0.110084,
+            -0.023351
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.004395
+          ]
+        },
+        "warm": {
+          "gain_s": 1.366373,
+          "both_finite_draws": 1263,
+          "range_only": 299,
+          "other_only": 2,
+          "neither": 436,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            -0.110084,
+            -0.023351
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.004395
+          ]
+        }
+      }
+    }
+  },
+  "basic_stress": {
+    "instances": 2048,
+    "days": 64,
+    "outage_minutes": 77,
+    "fallbacks": 0,
+    "methods": {
+      "paper_endpoint": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1108,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 940,
+        "success": 0.458984375,
+        "success_ci": [
+          0.416504,
+          0.499023
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 160.193158,
+            "mean_deadline": 160.193158,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 803.67918,
+            "mean_deadline": 803.67918,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 180.302097,
+            "mean_deadline": 180.302097
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1536.87918,
+            "mean_deadline": 1536.87918
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1373.67918,
+            "mean_deadline": 1373.67918
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 762.653992,
+            "mean_deadline": 762.653992
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 816.250376,
+            "mean_deadline": 816.250376
+          }
+        }
+      },
+      "paper_stop": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1082,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 966,
+        "success": 0.4716796875,
+        "success_ci": [
+          0.428223,
+          0.512207
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 131.359332,
+            "mean_deadline": 160.193158,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 774.845354,
+            "mean_deadline": 803.67918,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 151.46827,
+            "mean_deadline": 180.302097
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1486.365666,
+            "mean_deadline": 1536.87918
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1344.845354,
+            "mean_deadline": 1373.67918
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 740.974304,
+            "mean_deadline": 762.653992
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 785.393623,
+            "mean_deadline": 816.250376
+          }
+        }
+      },
+      "constant_adapt": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1083,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 965,
+        "success": 0.47119140625,
+        "success_ci": [
+          0.427734,
+          0.511719
+        ],
+        "mean_changes": 5.0869140625,
+        "changed": 1744,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 138.792518,
+            "mean_deadline": 168.756907,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 782.365144,
+            "mean_deadline": 812.329534,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 158.904162,
+            "mean_deadline": 188.868552
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1494.107625,
+            "mean_deadline": 1545.529534
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1352.365144,
+            "mean_deadline": 1382.329534
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 741.339662,
+            "mean_deadline": 762.797182
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 785.709835,
+            "mean_deadline": 816.250376
+          }
+        }
+      },
+      "constant_ns": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1083,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 965,
+        "success": 0.47119140625,
+        "success_ci": [
+          0.427734,
+          0.511719
+        ],
+        "mean_changes": 5.0869140625,
+        "changed": 1744,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 141.163199,
+            "mean_deadline": 171.70374,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 784.767594,
+            "mean_deadline": 815.308135,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 161.275836,
+            "mean_deadline": 191.816378
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1496.510074,
+            "mean_deadline": 1548.508135
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1354.767594,
+            "mean_deadline": 1385.308135
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 741.436324,
+            "mean_deadline": 762.893844
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 785.709835,
+            "mean_deadline": 816.250376
+          }
+        }
+      },
+      "constant_ns_tuned": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1083,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 965,
+        "success": 0.47119140625,
+        "success_ci": [
+          0.427734,
+          0.511719
+        ],
+        "mean_changes": 5.0869140625,
+        "changed": 1744,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 141.163199,
+            "mean_deadline": 171.70374,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 784.767594,
+            "mean_deadline": 815.308135,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 161.275836,
+            "mean_deadline": 191.816378
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1496.510074,
+            "mean_deadline": 1548.508135
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1354.767594,
+            "mean_deadline": 1385.308135
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 741.436324,
+            "mean_deadline": 762.893844
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 785.709835,
+            "mean_deadline": 816.250376
+          }
+        }
+      },
+      "constant_ns_stop": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1082,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 966,
+        "success": 0.4716796875,
+        "success_ci": [
+          0.428223,
+          0.512207
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 140.846987,
+            "mean_deadline": 171.70374,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 784.451382,
+            "mean_deadline": 815.308135,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 160.959624,
+            "mean_deadline": 191.816378
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1495.971694,
+            "mean_deadline": 1548.508135
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1354.451382,
+            "mean_deadline": 1385.308135
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 741.214156,
+            "mean_deadline": 762.893844
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 785.393623,
+            "mean_deadline": 816.250376
+          }
+        }
+      },
+      "mean_floor": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1067,
+        "days_with_failure": 63,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 981,
+        "success": 0.47900390625,
+        "success_ci": [
+          0.43457,
+          0.519531
+        ],
+        "mean_changes": 5.46826171875,
+        "changed": 1709,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 134.672739,
+            "mean_deadline": 165.692348,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 778.23821,
+            "mean_deadline": 809.257819,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 154.78416,
+            "mean_deadline": 185.803769
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1488.736061,
+            "mean_deadline": 1542.457819
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1348.23821,
+            "mean_deadline": 1379.257819
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 740.063917,
+            "mean_deadline": 762.766066
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 783.938352,
+            "mean_deadline": 816.250376
+          }
+        }
+      },
+      "range_same_menu": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1067,
+        "days_with_failure": 63,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 981,
+        "success": 0.47900390625,
+        "success_ci": [
+          0.43457,
+          0.519531
+        ],
+        "mean_changes": 5.46826171875,
+        "changed": 1709,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 134.672739,
+            "mean_deadline": 165.692348,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 778.23821,
+            "mean_deadline": 809.257819,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 154.78416,
+            "mean_deadline": 185.803769
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1488.736061,
+            "mean_deadline": 1542.457819
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1348.23821,
+            "mean_deadline": 1379.257819
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 740.063917,
+            "mean_deadline": 762.766066
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 783.938352,
+            "mean_deadline": 816.250376
+          }
+        }
+      },
+      "range_adapt": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1077,
+        "days_with_failure": 63,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 971,
+        "success": 0.47412109375,
+        "success_ci": [
+          0.429199,
+          0.515625
+        ],
+        "mean_changes": 3.25830078125,
+        "changed": 1008,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 135.20848,
+            "mean_deadline": 165.692348,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 778.773951,
+            "mean_deadline": 809.257819,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 155.319901,
+            "mean_deadline": 185.803769
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1489.663892,
+            "mean_deadline": 1542.457819
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1348.773951,
+            "mean_deadline": 1379.257819
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 740.456007,
+            "mean_deadline": 762.766066
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 784.496414,
+            "mean_deadline": 816.250376
+          }
+        }
+      },
+      "range_fixed": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1075,
+        "days_with_failure": 63,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 973,
+        "success": 0.47509765625,
+        "success_ci": [
+          0.430176,
+          0.516113
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 135.197138,
+            "mean_deadline": 165.692348,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 778.762609,
+            "mean_deadline": 809.257819,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 155.308559,
+            "mean_deadline": 185.803769
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1489.644249,
+            "mean_deadline": 1542.457819
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1348.762609,
+            "mean_deadline": 1379.257819
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 740.447706,
+            "mean_deadline": 762.766066
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 784.4846,
+            "mean_deadline": 816.250376
+          }
+        }
+      },
+      "range_endpoint": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1102,
+        "days_with_failure": 63,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 946,
+        "success": 0.4619140625,
+        "success_ci": [
+          0.418457,
+          0.502441
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 165.692348,
+            "mean_deadline": 165.692348,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 809.257819,
+            "mean_deadline": 809.257819,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 185.803769,
+            "mean_deadline": 185.803769
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1542.457819,
+            "mean_deadline": 1542.457819
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1379.257819,
+            "mean_deadline": 1379.257819
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 762.766066,
+            "mean_deadline": 762.766066
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 816.250376,
+            "mean_deadline": 816.250376
+          }
+        }
+      },
+      "no_recent_cal": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1031,
+        "days_with_failure": 63,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 1017,
+        "success": 0.49658203125,
+        "success_ci": [
+          0.45459,
+          0.535645
+        ],
+        "mean_changes": 1.8251953125,
+        "changed": 1135,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 129.448588,
+            "mean_deadline": 165.661483,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 161.204645,
+            "mean_deadline": 197.41754,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 130.440965,
+            "mean_deadline": 166.65386
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 255.676715,
+            "mean_deadline": 318.39254
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 731.204645,
+            "mean_deadline": 767.41754
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 124.422857,
+            "mean_deadline": 150.925787
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 166.566284,
+            "mean_deadline": 204.28797
+          }
+        }
+      },
+      "minute_looks": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1083,
+        "days_with_failure": 63,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 965,
+        "success": 0.47119140625,
+        "success_ci": [
+          0.426758,
+          0.512207
+        ],
+        "mean_changes": 0.37451171875,
+        "changed": 767,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 156.725524,
+            "mean_deadline": 165.692348,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 800.290994,
+            "mean_deadline": 809.257819,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 176.836945,
+            "mean_deadline": 185.803769
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1526.928494,
+            "mean_deadline": 1542.457819
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1370.290994,
+            "mean_deadline": 1379.257819
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 756.203566,
+            "mean_deadline": 762.766066
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 806.909954,
+            "mean_deadline": 816.250376
+          }
+        }
+      }
+    },
+    "paired_vs": {
+      "paper_endpoint": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            21.609388,
+            28.053626
+          ],
+          "success_difference_ci": [
+            0.009766,
+            0.020996
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            21.688836,
+            28.133074
+          ],
+          "success_difference_ci": [
+            0.009766,
+            0.020996
+          ]
+        }
+      },
+      "paper_stop": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            -4.227568,
+            -3.572788
+          ],
+          "success_difference_ci": [
+            -0.000488,
+            0.005859
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            -4.14812,
+            -3.493339
+          ],
+          "success_difference_ci": [
+            -0.000488,
+            0.005859
+          ]
+        }
+      },
+      "constant_adapt": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            3.341307,
+            3.911758
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.005859
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            3.334151,
+            3.904601
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.005859
+          ]
+        }
+      },
+      "constant_ns": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            5.763132,
+            6.297665
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.005859
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            5.724208,
+            6.25874
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.005859
+          ]
+        }
+      },
+      "constant_ns_tuned": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            5.763132,
+            6.297665
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.005859
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            5.724208,
+            6.25874
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.005859
+          ]
+        }
+      },
+      "constant_ns_stop": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            5.476666,
+            5.932656
+          ],
+          "success_difference_ci": [
+            -0.000488,
+            0.005859
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            5.437742,
+            5.893732
+          ],
+          "success_difference_ci": [
+            -0.000488,
+            0.005859
+          ]
+        }
+      },
+      "range_fixed": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            -0.022684,
+            -0.0
+          ],
+          "success_difference_ci": [
+            -0.002441,
+            0.0
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            -0.022684,
+            0.0
+          ],
+          "success_difference_ci": [
+            -0.002441,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "bounded_reference": {
+    "instances": 2048,
+    "days": 64,
+    "outage_minutes": 0,
+    "fallbacks": 0,
+    "methods": {
+      "paper_endpoint": {
+        "target_s": 240.0,
+        "target_ci": [
+          240.0,
+          240.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 322.127388,
+            "mean_spent": 322.127388,
+            "mean_deadline": 322.127388,
+            "ci": [
+              322.127388,
+              322.127388
+            ]
+          },
+          "cold": {
+            "q": 954.408698,
+            "mean_spent": 954.408698,
+            "mean_deadline": 954.408698,
+            "ci": [
+              954.408698,
+              954.408698
+            ]
+          },
+          "shared32": {
+            "q": 341.886179,
+            "mean_spent": 341.886179,
+            "mean_deadline": 341.886179
+          },
+          "slow_link": {
+            "q": 1796.358698,
+            "mean_spent": 1796.358698,
+            "mean_deadline": 1796.358698
+          },
+          "long_start": {
+            "q": 1524.408698,
+            "mean_spent": 1524.408698,
+            "mean_deadline": 1524.408698
+          },
+          "pipeline": {
+            "q": 871.423819,
+            "mean_spent": 871.423819,
+            "mean_deadline": 871.423819
+          },
+          "matched_cpu": {
+            "q": 957.168934,
+            "mean_spent": 957.168934,
+            "mean_deadline": 957.168934
+          }
+        }
+      },
+      "paper_stop": {
+        "target_s": 215.0,
+        "target_ci": [
+          213.0,
+          216.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 288.630649,
+            "mean_spent": 243.053494,
+            "mean_deadline": 322.127388,
+            "ci": [
+              285.95091,
+              289.970518
+            ]
+          },
+          "cold": {
+            "q": 920.911959,
+            "mean_spent": 875.334805,
+            "mean_deadline": 954.408698,
+            "ci": [
+              918.23222,
+              922.251829
+            ]
+          },
+          "shared32": {
+            "q": 308.38944,
+            "mean_spent": 262.812285,
+            "mean_deadline": 341.886179
+          },
+          "slow_link": {
+            "q": 1737.861959,
+            "mean_spent": 1658.268691,
+            "mean_deadline": 1796.358698
+          },
+          "long_start": {
+            "q": 1490.911959,
+            "mean_spent": 1445.334805,
+            "mean_deadline": 1524.408698
+          },
+          "pipeline": {
+            "q": 846.423819,
+            "mean_spent": 812.407705,
+            "mean_deadline": 871.423819
+          },
+          "matched_cpu": {
+            "q": 923.542779,
+            "mean_spent": 877.789534,
+            "mean_deadline": 957.168934
+          }
+        }
+      },
+      "constant_adapt": {
+        "target_s": 215.0,
+        "target_ci": [
+          213.0,
+          218.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 280.422805,
+            "mean_spent": 235.959011,
+            "mean_deadline": 312.88322,
+            "ci": [
+              277.825972,
+              284.318055
+            ]
+          },
+          "cold": {
+            "q": 912.745147,
+            "mean_spent": 868.281353,
+            "mean_deadline": 945.205562,
+            "ci": [
+              910.148314,
+              916.640397
+            ]
+          },
+          "shared32": {
+            "q": 300.182878,
+            "mean_spent": 255.719084,
+            "mean_deadline": 332.643293
+          },
+          "slow_link": {
+            "q": 1729.695147,
+            "mean_spent": 1650.986724,
+            "mean_deadline": 1787.155562
+          },
+          "long_start": {
+            "q": 1482.745147,
+            "mean_spent": 1438.281353,
+            "mean_deadline": 1515.205562
+          },
+          "pipeline": {
+            "q": 846.487381,
+            "mean_spent": 812.242752,
+            "mean_deadline": 871.487381
+          },
+          "matched_cpu": {
+            "q": 923.542779,
+            "mean_spent": 877.48217,
+            "mean_deadline": 957.168934
+          }
+        }
+      },
+      "constant_ns": {
+        "target_s": 176.0,
+        "target_ci": [
+          173.0,
+          178.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 237.394142,
+            "mean_spent": 194.120169,
+            "mean_deadline": 323.4771,
+            "ci": [
+              233.359003,
+              240.084234
+            ]
+          },
+          "cold": {
+            "q": 869.674993,
+            "mean_spent": 826.40102,
+            "mean_deadline": 955.757951,
+            "ci": [
+              865.639854,
+              872.365085
+            ]
+          },
+          "shared32": {
+            "q": 257.152918,
+            "mean_spent": 213.878946,
+            "mean_deadline": 343.235877
+          },
+          "slow_link": {
+            "q": 1647.624993,
+            "mean_spent": 1572.178168,
+            "mean_deadline": 1797.707951
+          },
+          "long_start": {
+            "q": 1439.674993,
+            "mean_spent": 1396.40102,
+            "mean_deadline": 1525.757951
+          },
+          "pipeline": {
+            "q": 807.409898,
+            "mean_spent": 775.237046,
+            "mean_deadline": 871.409898
+          },
+          "matched_cpu": {
+            "q": 871.085976,
+            "mean_spent": 827.812003,
+            "mean_deadline": 957.168934
+          }
+        }
+      },
+      "constant_ns_tuned": {
+        "target_s": 176.0,
+        "target_ci": [
+          173.0,
+          179.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 237.394142,
+            "mean_spent": 195.329922,
+            "mean_deadline": 323.4771,
+            "ci": [
+              233.359003,
+              241.42928
+            ]
+          },
+          "cold": {
+            "q": 869.674993,
+            "mean_spent": 827.610773,
+            "mean_deadline": 955.757951,
+            "ci": [
+              865.639854,
+              873.710131
+            ]
+          },
+          "shared32": {
+            "q": 257.152918,
+            "mean_spent": 215.088699,
+            "mean_deadline": 343.235877
+          },
+          "slow_link": {
+            "q": 1647.624993,
+            "mean_spent": 1574.287336,
+            "mean_deadline": 1797.707951
+          },
+          "long_start": {
+            "q": 1439.674993,
+            "mean_spent": 1397.610773,
+            "mean_deadline": 1525.757951
+          },
+          "pipeline": {
+            "q": 807.409898,
+            "mean_spent": 776.13646,
+            "mean_deadline": 871.409898
+          },
+          "matched_cpu": {
+            "q": 871.085976,
+            "mean_spent": 829.021756,
+            "mean_deadline": 957.168934
+          }
+        }
+      },
+      "constant_ns_stop": {
+        "target_s": 176.0,
+        "target_ci": [
+          173.0,
+          179.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 237.394142,
+            "mean_spent": 195.016648,
+            "mean_deadline": 323.4771,
+            "ci": [
+              233.359003,
+              241.42928
+            ]
+          },
+          "cold": {
+            "q": 869.674993,
+            "mean_spent": 827.297498,
+            "mean_deadline": 955.757951,
+            "ci": [
+              865.639854,
+              873.710131
+            ]
+          },
+          "shared32": {
+            "q": 257.152918,
+            "mean_spent": 214.775424,
+            "mean_deadline": 343.235877
+          },
+          "slow_link": {
+            "q": 1647.624993,
+            "mean_spent": 1573.741151,
+            "mean_deadline": 1797.707951
+          },
+          "long_start": {
+            "q": 1439.674993,
+            "mean_spent": 1397.297498,
+            "mean_deadline": 1525.757951
+          },
+          "pipeline": {
+            "q": 807.409898,
+            "mean_spent": 775.90355,
+            "mean_deadline": 871.409898
+          },
+          "matched_cpu": {
+            "q": 871.085976,
+            "mean_spent": 828.708481,
+            "mean_deadline": 957.168934
+          }
+        }
+      },
+      "mean_floor": {
+        "target_s": 209.0,
+        "target_ci": [
+          207.0,
+          211.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 282.685575,
+            "mean_spent": 238.49246,
+            "mean_deadline": 324.341464,
+            "ci": [
+              279.998098,
+              285.373051
+            ]
+          },
+          "cold": {
+            "q": 914.864249,
+            "mean_spent": 870.671135,
+            "mean_deadline": 956.520139,
+            "ci": [
+              912.176773,
+              917.551726
+            ]
+          },
+          "shared32": {
+            "q": 302.441158,
+            "mean_spent": 258.248044,
+            "mean_deadline": 344.097048
+          },
+          "slow_link": {
+            "q": 1725.814249,
+            "mean_spent": 1648.732951,
+            "mean_deadline": 1798.470139
+          },
+          "long_start": {
+            "q": 1484.864249,
+            "mean_spent": 1440.671135,
+            "mean_deadline": 1526.520139
+          },
+          "pipeline": {
+            "q": 841.017625,
+            "mean_spent": 808.129441,
+            "mean_deadline": 872.017625
+          },
+          "matched_cpu": {
+            "q": 915.472501,
+            "mean_spent": 871.236374,
+            "mean_deadline": 957.168934
+          }
+        }
+      },
+      "range_same_menu": {
+        "target_s": 146.0,
+        "target_ci": [
+          144.0,
+          148.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 198.030057,
+            "mean_spent": 160.491334,
+            "mean_deadline": 324.341464,
+            "ci": [
+              195.34258,
+              200.717533
+            ]
+          },
+          "cold": {
+            "q": 830.208731,
+            "mean_spent": 792.670009,
+            "mean_deadline": 956.520139,
+            "ci": [
+              827.521255,
+              832.896208
+            ]
+          },
+          "shared32": {
+            "q": 217.78564,
+            "mean_spent": 180.246918,
+            "mean_deadline": 344.097048
+          },
+          "slow_link": {
+            "q": 1578.158731,
+            "mean_spent": 1512.683973,
+            "mean_deadline": 1798.470139
+          },
+          "long_start": {
+            "q": 1400.208731,
+            "mean_spent": 1362.670009,
+            "mean_deadline": 1526.520139
+          },
+          "pipeline": {
+            "q": 778.017625,
+            "mean_spent": 750.08159,
+            "mean_deadline": 872.017625
+          },
+          "matched_cpu": {
+            "q": 830.734589,
+            "mean_spent": 793.15933,
+            "mean_deadline": 957.168934
+          }
+        }
+      },
+      "range_adapt": {
+        "target_s": 145.0,
+        "target_ci": [
+          143.0,
+          148.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 196.686318,
+            "mean_spent": 157.971824,
+            "mean_deadline": 324.341464,
+            "ci": [
+              193.998841,
+              200.717533
+            ]
+          },
+          "cold": {
+            "q": 828.864993,
+            "mean_spent": 790.150499,
+            "mean_deadline": 956.520139,
+            "ci": [
+              826.177516,
+              832.896208
+            ]
+          },
+          "shared32": {
+            "q": 216.441902,
+            "mean_spent": 177.727408,
+            "mean_deadline": 344.097048
+          },
+          "slow_link": {
+            "q": 1575.814993,
+            "mean_spent": 1508.289464,
+            "mean_deadline": 1798.470139
+          },
+          "long_start": {
+            "q": 1398.864993,
+            "mean_spent": 1360.150499,
+            "mean_deadline": 1526.520139
+          },
+          "pipeline": {
+            "q": 777.017625,
+            "mean_spent": 748.20659,
+            "mean_deadline": 872.017625
+          },
+          "matched_cpu": {
+            "q": 829.389542,
+            "mean_spent": 790.637368,
+            "mean_deadline": 957.168934
+          }
+        }
+      },
+      "range_fixed": {
+        "target_s": 145.0,
+        "target_ci": [
+          143.0,
+          148.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 196.686318,
+            "mean_spent": 157.971824,
+            "mean_deadline": 324.341464,
+            "ci": [
+              193.998841,
+              200.717533
+            ]
+          },
+          "cold": {
+            "q": 828.864993,
+            "mean_spent": 790.150499,
+            "mean_deadline": 956.520139,
+            "ci": [
+              826.177516,
+              832.896208
+            ]
+          },
+          "shared32": {
+            "q": 216.441902,
+            "mean_spent": 177.727408,
+            "mean_deadline": 344.097048
+          },
+          "slow_link": {
+            "q": 1575.814993,
+            "mean_spent": 1508.289464,
+            "mean_deadline": 1798.470139
+          },
+          "long_start": {
+            "q": 1398.864993,
+            "mean_spent": 1360.150499,
+            "mean_deadline": 1526.520139
+          },
+          "pipeline": {
+            "q": 777.017625,
+            "mean_spent": 748.20659,
+            "mean_deadline": 872.017625
+          },
+          "matched_cpu": {
+            "q": 829.389542,
+            "mean_spent": 790.637368,
+            "mean_deadline": 957.168934
+          }
+        }
+      },
+      "range_endpoint": {
+        "target_s": 240.0,
+        "target_ci": [
+          240.0,
+          240.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 324.341464,
+            "mean_spent": 324.341464,
+            "mean_deadline": 324.341464,
+            "ci": [
+              324.341464,
+              324.341464
+            ]
+          },
+          "cold": {
+            "q": 956.520139,
+            "mean_spent": 956.520139,
+            "mean_deadline": 956.520139,
+            "ci": [
+              956.520139,
+              956.520139
+            ]
+          },
+          "shared32": {
+            "q": 344.097048,
+            "mean_spent": 344.097048,
+            "mean_deadline": 344.097048
+          },
+          "slow_link": {
+            "q": 1798.470139,
+            "mean_spent": 1798.470139,
+            "mean_deadline": 1798.470139
+          },
+          "long_start": {
+            "q": 1526.520139,
+            "mean_spent": 1526.520139,
+            "mean_deadline": 1526.520139
+          },
+          "pipeline": {
+            "q": 872.017625,
+            "mean_spent": 872.017625,
+            "mean_deadline": 872.017625
+          },
+          "matched_cpu": {
+            "q": 957.168934,
+            "mean_spent": 957.168934,
+            "mean_deadline": 957.168934
+          }
+        }
+      },
+      "no_recent_cal": {
+        "target_s": 145.0,
+        "target_ci": [
+          143.0,
+          148.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 195.857668,
+            "mean_spent": 157.051317,
+            "mean_deadline": 323.512814,
+            "ci": [
+              193.170191,
+              199.888883
+            ]
+          },
+          "cold": {
+            "q": 227.613724,
+            "mean_spent": 188.807374,
+            "mean_deadline": 355.268871,
+            "ci": [
+              224.926248,
+              231.64494
+            ]
+          },
+          "shared32": {
+            "q": 196.850045,
+            "mean_spent": 158.043694,
+            "mean_deadline": 324.505191
+          },
+          "slow_link": {
+            "q": 373.588724,
+            "mean_spent": 305.902979,
+            "mean_deadline": 596.243871
+          },
+          "long_start": {
+            "q": 797.613724,
+            "mean_spent": 758.807374,
+            "mean_deadline": 925.268871
+          },
+          "pipeline": {
+            "q": 175.766357,
+            "mean_spent": 146.886962,
+            "mean_deadline": 270.766357
+          },
+          "matched_cpu": {
+            "q": 227.994607,
+            "mean_spent": 189.150486,
+            "mean_deadline": 355.773998
+          }
+        }
+      },
+      "minute_looks": {
+        "target_s": 180.0,
+        "target_ci": [
+          180.0,
+          180.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 243.717162,
+            "mean_spent": 191.949116,
+            "mean_deadline": 324.341464,
+            "ci": [
+              243.717162,
+              243.717162
+            ]
+          },
+          "cold": {
+            "q": 875.895836,
+            "mean_spent": 824.12779,
+            "mean_deadline": 956.520139,
+            "ci": [
+              875.895836,
+              875.895836
+            ]
+          },
+          "shared32": {
+            "q": 263.472745,
+            "mean_spent": 211.704699,
+            "mean_deadline": 344.097048
+          },
+          "slow_link": {
+            "q": 1657.845836,
+            "mean_spent": 1567.5524,
+            "mean_deadline": 1798.470139
+          },
+          "long_start": {
+            "q": 1445.895836,
+            "mean_spent": 1394.12779,
+            "mean_deadline": 1526.520139
+          },
+          "pipeline": {
+            "q": 812.017625,
+            "mean_spent": 773.492234,
+            "mean_deadline": 872.017625
+          },
+          "matched_cpu": {
+            "q": 876.46616,
+            "mean_spent": 824.647729,
+            "mean_deadline": 957.168934
+          }
+        }
+      }
+    },
+    "paired_vs": {
+      "paper_endpoint": {
+        "cold": {
+          "gain_s": 125.543705,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            121.51249,
+            128.231182
+          ],
+          "spent_reduction_ci": [
+            163.353406,
+            165.130841
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "warm": {
+          "gain_s": 125.44107,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            121.409854,
+            128.128546
+          ],
+          "spent_reduction_ci": [
+            163.25077,
+            165.028206
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "paper_stop": {
+        "cold": {
+          "gain_s": 92.046966,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            88.015751,
+            94.734443
+          ],
+          "spent_reduction_ci": [
+            84.595235,
+            85.788938
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "warm": {
+          "gain_s": 91.944331,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            87.913115,
+            94.631807
+          ],
+          "spent_reduction_ci": [
+            84.492599,
+            85.686302
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "constant_adapt": {
+        "cold": {
+          "gain_s": 83.880154,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            79.894261,
+            87.775404
+          ],
+          "spent_reduction_ci": [
+            77.562673,
+            78.717566
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "warm": {
+          "gain_s": 83.736487,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            79.750593,
+            87.631737
+          ],
+          "spent_reduction_ci": [
+            77.419006,
+            78.573899
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "constant_ns": {
+        "cold": {
+          "gain_s": 40.81,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            36.777477,
+            43.498784
+          ],
+          "spent_reduction_ci": [
+            35.877919,
+            36.645767
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "warm": {
+          "gain_s": 40.707824,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            36.6753,
+            43.396608
+          ],
+          "spent_reduction_ci": [
+            35.775743,
+            36.543591
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "constant_ns_tuned": {
+        "cold": {
+          "gain_s": 40.81,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            36.778785,
+            43.5014
+          ],
+          "spent_reduction_ci": [
+            37.053904,
+            37.87718
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "warm": {
+          "gain_s": 40.707824,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            36.676608,
+            43.399224
+          ],
+          "spent_reduction_ci": [
+            36.951728,
+            37.775004
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "constant_ns_stop": {
+        "cold": {
+          "gain_s": 40.81,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            36.778785,
+            43.500092
+          ],
+          "spent_reduction_ci": [
+            36.746357,
+            37.571752
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "warm": {
+          "gain_s": 40.707824,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            36.676608,
+            43.397916
+          ],
+          "spent_reduction_ci": [
+            36.644181,
+            37.469576
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "range_fixed": {
+        "cold": {
+          "gain_s": 0.0,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            0.0,
+            0.0
+          ],
+          "spent_reduction_ci": [
+            0.0,
+            0.0
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "warm": {
+          "gain_s": 0.0,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            0.0,
+            0.0
+          ],
+          "spent_reduction_ci": [
+            0.0,
+            0.0
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "bounded_drift": {
+    "instances": 2048,
+    "days": 64,
+    "outage_minutes": 12,
+    "fallbacks": 0,
+    "methods": {
+      "paper_endpoint": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 143,
+        "days_with_failure": 52,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 1905,
+        "success": 0.93017578125,
+        "success_ci": [
+          0.916992,
+          0.943848
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 322.127388,
+            "mean_deadline": 322.127388,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 955.287604,
+            "mean_deadline": 955.287604,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 341.913644,
+            "mean_deadline": 341.913644
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1798.11651,
+            "mean_deadline": 1798.11651
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1525.287604,
+            "mean_deadline": 1525.287604
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 872.302725,
+            "mean_deadline": 872.302725
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 958.047841,
+            "mean_deadline": 958.047841
+          }
+        }
+      },
+      "paper_stop": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 143,
+        "days_with_failure": 52,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 1905,
+        "success": 0.93017578125,
+        "success_ci": [
+          0.916992,
+          0.943848
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 255.76132,
+            "mean_deadline": 322.127388,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 888.921536,
+            "mean_deadline": 955.287604,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 275.547576,
+            "mean_deadline": 341.913644
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1682.218704,
+            "mean_deadline": 1798.11651
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1458.921536,
+            "mean_deadline": 1525.287604
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 822.770987,
+            "mean_deadline": 872.302725
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 891.425363,
+            "mean_deadline": 958.047841
+          }
+        }
+      },
+      "constant_adapt": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 144,
+        "days_with_failure": 53,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 1904,
+        "success": 0.9296875,
+        "success_ci": [
+          0.916504,
+          0.943359
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 247.834324,
+            "mean_deadline": 312.88322,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 881.035572,
+            "mean_deadline": 946.084468,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 267.621863,
+            "mean_deadline": 332.670759
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1673.765846,
+            "mean_deadline": 1788.913374
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1451.035572,
+            "mean_deadline": 1516.084468
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 822.267654,
+            "mean_deadline": 872.366287
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 890.662863,
+            "mean_deadline": 958.047841
+          }
+        }
+      },
+      "constant_ns": {
+        "target_s": 213.0,
+        "target_ci": [
+          208.0,
+          218.0
+        ],
+        "timeout": 6,
+        "days_with_failure": 5,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2042,
+        "success": 0.9970703125,
+        "success_ci": [
+          0.994141,
+          0.999512
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 287.160852,
+            "mean_spent": 206.140863,
+            "mean_deadline": 323.4771,
+            "ci": [
+              280.435621,
+              293.886083
+            ]
+          },
+          "cold": {
+            "q": 924.294808,
+            "mean_spent": 839.30062,
+            "mean_deadline": 956.636858,
+            "ci": [
+              916.751611,
+              928.857027
+            ]
+          },
+          "shared32": {
+            "q": 306.919629,
+            "mean_spent": 225.927105,
+            "mean_deadline": 343.263343
+          },
+          "slow_link": {
+            "q": 1743.771888,
+            "mean_spent": 1594.893686,
+            "mean_deadline": 1799.465764
+          },
+          "long_start": {
+            "q": 1494.294808,
+            "mean_spent": 1409.30062,
+            "mean_deadline": 1526.636858
+          },
+          "pipeline": {
+            "q": 849.409898,
+            "mean_spent": 785.052964,
+            "mean_deadline": 872.288804
+          },
+          "matched_cpu": {
+            "q": 925.705791,
+            "mean_spent": 840.711603,
+            "mean_deadline": 958.047841
+          }
+        }
+      },
+      "constant_ns_tuned": {
+        "target_s": 213.0,
+        "target_ci": [
+          208.0,
+          218.0
+        ],
+        "timeout": 6,
+        "days_with_failure": 5,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2042,
+        "success": 0.9970703125,
+        "success_ci": [
+          0.994141,
+          0.999512
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 287.160852,
+            "mean_spent": 207.389365,
+            "mean_deadline": 323.4771,
+            "ci": [
+              280.435621,
+              293.886083
+            ]
+          },
+          "cold": {
+            "q": 923.476842,
+            "mean_spent": 840.549122,
+            "mean_deadline": 956.636858,
+            "ci": [
+              916.751611,
+              928.857027
+            ]
+          },
+          "shared32": {
+            "q": 306.919629,
+            "mean_spent": 227.175608,
+            "mean_deadline": 343.263343
+          },
+          "slow_link": {
+            "q": 1743.771888,
+            "mean_spent": 1597.070411,
+            "mean_deadline": 1799.465764
+          },
+          "long_start": {
+            "q": 1493.476842,
+            "mean_spent": 1410.549122,
+            "mean_deadline": 1526.636858
+          },
+          "pipeline": {
+            "q": 848.409898,
+            "mean_spent": 785.981187,
+            "mean_deadline": 872.288804
+          },
+          "matched_cpu": {
+            "q": 924.887825,
+            "mean_spent": 841.960105,
+            "mean_deadline": 958.047841
+          }
+        }
+      },
+      "constant_ns_stop": {
+        "target_s": 215.0,
+        "target_ci": [
+          209.0,
+          219.0
+        ],
+        "timeout": 6,
+        "days_with_failure": 5,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 2042,
+        "success": 0.9970703125,
+        "success_ci": [
+          0.994141,
+          0.999512
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 289.850945,
+            "mean_spent": 207.798527,
+            "mean_deadline": 323.4771,
+            "ci": [
+              281.780667,
+              295.23113
+            ]
+          },
+          "cold": {
+            "q": 924.821888,
+            "mean_spent": 840.958284,
+            "mean_deadline": 956.636858,
+            "ci": [
+              918.096657,
+              930.202073
+            ]
+          },
+          "shared32": {
+            "q": 309.609721,
+            "mean_spent": 227.58477,
+            "mean_deadline": 343.263343
+          },
+          "slow_link": {
+            "q": 1746.116934,
+            "mean_spent": 1597.783773,
+            "mean_deadline": 1799.465764
+          },
+          "long_start": {
+            "q": 1494.821888,
+            "mean_spent": 1410.958284,
+            "mean_deadline": 1526.636858
+          },
+          "pipeline": {
+            "q": 850.409898,
+            "mean_spent": 786.285386,
+            "mean_deadline": 872.288804
+          },
+          "matched_cpu": {
+            "q": 926.232871,
+            "mean_spent": 842.369267,
+            "mean_deadline": 958.047841
+          }
+        }
+      },
+      "mean_floor": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 75,
+        "days_with_failure": 39,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 1973,
+        "success": 0.96337890625,
+        "success_ci": [
+          0.954102,
+          0.972656
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 249.917517,
+            "mean_deadline": 324.341464,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 882.975098,
+            "mean_deadline": 957.399045,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 269.700566,
+            "mean_deadline": 344.124514
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1670.418262,
+            "mean_deadline": 1800.227952
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1452.975098,
+            "mean_deadline": 1527.399045
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 817.510789,
+            "mean_deadline": 872.896531
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 883.551457,
+            "mean_deadline": 958.047841
+          }
+        }
+      },
+      "range_same_menu": {
+        "target_s": 175.0,
+        "target_ci": [
+          170.0,
+          177.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 236.99847,
+            "mean_spent": 169.830578,
+            "mean_deadline": 324.341464,
+            "ci": [
+              230.279778,
+              239.685946
+            ]
+          },
+          "cold": {
+            "q": 870.520883,
+            "mean_spent": 802.888159,
+            "mean_deadline": 957.399045,
+            "ci": [
+              865.145929,
+              877.239575
+            ]
+          },
+          "shared32": {
+            "q": 256.754053,
+            "mean_spent": 189.613628,
+            "mean_deadline": 344.124514
+          },
+          "slow_link": {
+            "q": 1651.283964,
+            "mean_spent": 1530.731225,
+            "mean_deadline": 1800.227952
+          },
+          "long_start": {
+            "q": 1440.520883,
+            "mean_spent": 1372.888159,
+            "mean_deadline": 1527.399045
+          },
+          "pipeline": {
+            "q": 813.017625,
+            "mean_spent": 757.910691,
+            "mean_deadline": 872.896531
+          },
+          "matched_cpu": {
+            "q": 871.085976,
+            "mean_spent": 803.38657,
+            "mean_deadline": 958.047841
+          }
+        }
+      },
+      "range_adapt": {
+        "target_s": 174.0,
+        "target_ci": [
+          168.0,
+          177.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 235.654731,
+            "mean_spent": 167.126042,
+            "mean_deadline": 324.341464,
+            "ci": [
+              227.592301,
+              239.685946
+            ]
+          },
+          "cold": {
+            "q": 870.520883,
+            "mean_spent": 800.183623,
+            "mean_deadline": 957.399045,
+            "ci": [
+              865.145929,
+              877.239575
+            ]
+          },
+          "shared32": {
+            "q": 255.410315,
+            "mean_spent": 186.909092,
+            "mean_deadline": 344.124514
+          },
+          "slow_link": {
+            "q": 1650.814621,
+            "mean_spent": 1526.013994,
+            "mean_deadline": 1800.227952
+          },
+          "long_start": {
+            "q": 1440.520883,
+            "mean_spent": 1370.183623,
+            "mean_deadline": 1527.399045
+          },
+          "pipeline": {
+            "q": 812.017625,
+            "mean_spent": 755.897996,
+            "mean_deadline": 872.896531
+          },
+          "matched_cpu": {
+            "q": 871.085976,
+            "mean_spent": 800.679402,
+            "mean_deadline": 958.047841
+          }
+        }
+      },
+      "range_fixed": {
+        "target_s": 174.0,
+        "target_ci": [
+          168.0,
+          177.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 235.654731,
+            "mean_spent": 167.126042,
+            "mean_deadline": 324.341464,
+            "ci": [
+              227.592301,
+              239.685946
+            ]
+          },
+          "cold": {
+            "q": 870.520883,
+            "mean_spent": 800.183623,
+            "mean_deadline": 957.399045,
+            "ci": [
+              865.145929,
+              877.239575
+            ]
+          },
+          "shared32": {
+            "q": 255.410315,
+            "mean_spent": 186.909092,
+            "mean_deadline": 344.124514
+          },
+          "slow_link": {
+            "q": 1650.814621,
+            "mean_spent": 1526.013994,
+            "mean_deadline": 1800.227952
+          },
+          "long_start": {
+            "q": 1440.520883,
+            "mean_spent": 1370.183623,
+            "mean_deadline": 1527.399045
+          },
+          "pipeline": {
+            "q": 812.017625,
+            "mean_spent": 755.897996,
+            "mean_deadline": 872.896531
+          },
+          "matched_cpu": {
+            "q": 871.085976,
+            "mean_spent": 800.679402,
+            "mean_deadline": 958.047841
+          }
+        }
+      },
+      "range_endpoint": {
+        "target_s": 240.0,
+        "target_ci": [
+          240.0,
+          240.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 324.341464,
+            "mean_spent": 324.341464,
+            "mean_deadline": 324.341464,
+            "ci": [
+              324.341464,
+              324.341464
+            ]
+          },
+          "cold": {
+            "q": 956.520139,
+            "mean_spent": 957.399045,
+            "mean_deadline": 957.399045,
+            "ci": [
+              956.520139,
+              956.520139
+            ]
+          },
+          "shared32": {
+            "q": 344.097048,
+            "mean_spent": 344.124514,
+            "mean_deadline": 344.124514
+          },
+          "slow_link": {
+            "q": 1798.470139,
+            "mean_spent": 1800.227952,
+            "mean_deadline": 1800.227952
+          },
+          "long_start": {
+            "q": 1526.520139,
+            "mean_spent": 1527.399045,
+            "mean_deadline": 1527.399045
+          },
+          "pipeline": {
+            "q": 872.017625,
+            "mean_spent": 872.896531,
+            "mean_deadline": 872.896531
+          },
+          "matched_cpu": {
+            "q": 957.168934,
+            "mean_spent": 958.047841,
+            "mean_deadline": 958.047841
+          }
+        }
+      },
+      "no_recent_cal": {
+        "target_s": 174.0,
+        "target_ci": [
+          167.0,
+          177.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 234.826081,
+            "mean_spent": 165.51595,
+            "mean_deadline": 323.512814,
+            "ci": [
+              225.419912,
+              238.857296
+            ]
+          },
+          "cold": {
+            "q": 266.582137,
+            "mean_spent": 197.272007,
+            "mean_deadline": 355.268871,
+            "ci": [
+              257.175969,
+              270.613353
+            ]
+          },
+          "shared32": {
+            "q": 235.818458,
+            "mean_spent": 166.508327,
+            "mean_deadline": 324.505191
+          },
+          "slow_link": {
+            "q": 441.557137,
+            "mean_spent": 320.666929,
+            "mean_deadline": 596.243871
+          },
+          "long_start": {
+            "q": 836.582137,
+            "mean_spent": 767.272007,
+            "mean_deadline": 925.268871
+          },
+          "pipeline": {
+            "q": 204.766357,
+            "mean_spent": 153.186278,
+            "mean_deadline": 270.766357
+          },
+          "matched_cpu": {
+            "q": 267.000947,
+            "mean_spent": 197.623358,
+            "mean_deadline": 355.773998
+          }
+        }
+      },
+      "minute_looks": {
+        "target_s": 180.0,
+        "target_ci": [
+          180.0,
+          180.0
+        ],
+        "timeout": 0,
+        "days_with_failure": 0,
+        "zero_failures_95pct_upper_day_failure": 0.045729702330762456,
+        "accepted": 2048,
+        "success": 1.0,
+        "success_ci": [
+          1.0,
+          1.0
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": 243.717162,
+            "mean_spent": 203.208173,
+            "mean_deadline": 324.341464,
+            "ci": [
+              243.717162,
+              243.717162
+            ]
+          },
+          "cold": {
+            "q": 935.895836,
+            "mean_spent": 836.265754,
+            "mean_deadline": 957.399045,
+            "ci": [
+              875.895836,
+              935.895836
+            ]
+          },
+          "shared32": {
+            "q": 265.347745,
+            "mean_spent": 222.991223,
+            "mean_deadline": 344.124514
+          },
+          "slow_link": {
+            "q": 1777.845836,
+            "mean_spent": 1588.948176,
+            "mean_deadline": 1800.227952
+          },
+          "long_start": {
+            "q": 1505.895836,
+            "mean_spent": 1406.265754,
+            "mean_deadline": 1527.399045
+          },
+          "pipeline": {
+            "q": 872.017625,
+            "mean_spent": 782.750047,
+            "mean_deadline": 872.896531
+          },
+          "matched_cpu": {
+            "q": 936.46616,
+            "mean_spent": 836.796652,
+            "mean_deadline": 958.047841
+          }
+        }
+      }
+    },
+    "paired_vs": {
+      "paper_endpoint": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 2000,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            153.561438,
+            156.598628
+          ],
+          "success_difference_ci": [
+            0.055664,
+            0.083008
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 2000,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            153.458802,
+            156.495992
+          ],
+          "success_difference_ci": [
+            0.055664,
+            0.083008
+          ]
+        }
+      },
+      "paper_stop": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 2000,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            88.044614,
+            89.478707
+          ],
+          "success_difference_ci": [
+            0.055664,
+            0.083008
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 2000,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            87.941978,
+            89.376071
+          ],
+          "success_difference_ci": [
+            0.055664,
+            0.083008
+          ]
+        }
+      },
+      "constant_adapt": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 2000,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            80.188764,
+            81.547254
+          ],
+          "success_difference_ci": [
+            0.056641,
+            0.083496
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 2000,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            80.045096,
+            81.403586
+          ],
+          "success_difference_ci": [
+            0.056641,
+            0.083496
+          ]
+        }
+      },
+      "constant_ns": {
+        "cold": {
+          "gain_s": 53.773925,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            47.575774,
+            56.929629
+          ],
+          "spent_reduction_ci": [
+            38.582204,
+            39.641712
+          ],
+          "success_difference_ci": [
+            0.000488,
+            0.005859
+          ]
+        },
+        "warm": {
+          "gain_s": 51.506121,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            47.473598,
+            58.228736
+          ],
+          "spent_reduction_ci": [
+            38.480028,
+            39.539536
+          ],
+          "success_difference_ci": [
+            0.000488,
+            0.005859
+          ]
+        }
+      },
+      "constant_ns_tuned": {
+        "cold": {
+          "gain_s": 52.955959,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            47.574466,
+            56.991098
+          ],
+          "spent_reduction_ci": [
+            39.811937,
+            40.900181
+          ],
+          "success_difference_ci": [
+            0.000488,
+            0.005859
+          ]
+        },
+        "warm": {
+          "gain_s": 51.506121,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            47.47229,
+            58.227429
+          ],
+          "spent_reduction_ci": [
+            39.709761,
+            40.798005
+          ],
+          "success_difference_ci": [
+            0.000488,
+            0.005859
+          ]
+        }
+      },
+      "constant_ns_stop": {
+        "cold": {
+          "gain_s": 54.301005,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            48.919513,
+            58.334836
+          ],
+          "spent_reduction_ci": [
+            40.150278,
+            41.408687
+          ],
+          "success_difference_ci": [
+            0.000488,
+            0.005859
+          ]
+        },
+        "warm": {
+          "gain_s": 54.196214,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            48.816028,
+            59.572475
+          ],
+          "spent_reduction_ci": [
+            40.048102,
+            41.306511
+          ],
+          "success_difference_ci": [
+            0.000488,
+            0.005859
+          ]
+        }
+      },
+      "range_fixed": {
+        "cold": {
+          "gain_s": 0.0,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            0.0,
+            0.0
+          ],
+          "spent_reduction_ci": [
+            0.0,
+            0.0
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.0
+          ]
+        },
+        "warm": {
+          "gain_s": 0.0,
+          "both_finite_draws": 2000,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 0,
+          "gain_interval_if_all_finite": [
+            0.0,
+            0.0
+          ],
+          "spent_reduction_ci": [
+            0.0,
+            0.0
+          ],
+          "success_difference_ci": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    }
+  },
+  "bounded_stress": {
+    "instances": 2048,
+    "days": 64,
+    "outage_minutes": 175,
+    "fallbacks": 0,
+    "methods": {
+      "paper_endpoint": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1332,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 716,
+        "success": 0.349609375,
+        "success_ci": [
+          0.315918,
+          0.383789
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 322.127388,
+            "mean_deadline": 322.127388,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 967.475104,
+            "mean_deadline": 967.475104,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 342.294504,
+            "mean_deadline": 342.294504
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1822.49151,
+            "mean_deadline": 1822.49151
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1537.475104,
+            "mean_deadline": 1537.475104
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 884.490225,
+            "mean_deadline": 884.490225
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 970.235341,
+            "mean_deadline": 970.235341
+          }
+        }
+      },
+      "paper_stop": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1324,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 724,
+        "success": 0.353515625,
+        "success_ci": [
+          0.320801,
+          0.387207
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 298.46639,
+            "mean_deadline": 322.127388,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 943.814107,
+            "mean_deadline": 967.475104,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 318.633507,
+            "mean_deadline": 342.294504
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1781.171334,
+            "mean_deadline": 1822.49151
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1513.814107,
+            "mean_deadline": 1537.475104
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 866.831045,
+            "mean_deadline": 884.490225
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 946.482927,
+            "mean_deadline": 970.235341
+          }
+        }
+      },
+      "constant_adapt": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1214,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 834,
+        "success": 0.4072265625,
+        "success_ci": [
+          0.374512,
+          0.439453
+        ],
+        "mean_changes": 1.28466796875,
+        "changed": 795,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 285.783845,
+            "mean_deadline": 312.88322,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 931.172594,
+            "mean_deadline": 958.271968,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 305.952244,
+            "mean_deadline": 333.051618
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1765.317906,
+            "mean_deadline": 1813.288374
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1501.172594,
+            "mean_deadline": 1528.271968
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 863.682693,
+            "mean_deadline": 884.553787
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 942.162755,
+            "mean_deadline": 970.235341
+          }
+        }
+      },
+      "constant_ns": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1063,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 985,
+        "success": 0.48095703125,
+        "success_ci": [
+          0.44873,
+          0.513184
+        ],
+        "mean_changes": 1.7333984375,
+        "changed": 789,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 272.171599,
+            "mean_deadline": 323.4771,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 917.518856,
+            "mean_deadline": 968.824358,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 292.338701,
+            "mean_deadline": 343.644202
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1734.39122,
+            "mean_deadline": 1823.840764
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1487.518856,
+            "mean_deadline": 1538.824358
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 846.332261,
+            "mean_deadline": 884.476304
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 918.929839,
+            "mean_deadline": 970.235341
+          }
+        }
+      },
+      "constant_ns_tuned": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1070,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 978,
+        "success": 0.4775390625,
+        "success_ci": [
+          0.444336,
+          0.510254
+        ],
+        "mean_changes": 1.7333984375,
+        "changed": 723,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 273.412877,
+            "mean_deadline": 323.4771,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 918.760134,
+            "mean_deadline": 968.824358,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 293.579979,
+            "mean_deadline": 343.644202
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1736.555349,
+            "mean_deadline": 1823.840764
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1488.760134,
+            "mean_deadline": 1538.824358
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 847.255113,
+            "mean_deadline": 884.476304
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 920.171117,
+            "mean_deadline": 970.235341
+          }
+        }
+      },
+      "constant_ns_stop": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1210,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 838,
+        "success": 0.4091796875,
+        "success_ci": [
+          0.373535,
+          0.443848
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 280.363377,
+            "mean_deadline": 323.4771,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 925.710634,
+            "mean_deadline": 968.824358,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 300.530479,
+            "mean_deadline": 343.644202
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1748.67333,
+            "mean_deadline": 1823.840764
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1495.710634,
+            "mean_deadline": 1538.824358
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 852.422593,
+            "mean_deadline": 884.476304
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 927.121617,
+            "mean_deadline": 970.235341
+          }
+        }
+      },
+      "mean_floor": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 1177,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 871,
+        "success": 0.42529296875,
+        "success_ci": [
+          0.39209,
+          0.458496
+        ],
+        "mean_changes": 1.078125,
+        "changed": 718,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 293.079863,
+            "mean_deadline": 324.341464,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 938.324944,
+            "mean_deadline": 969.586545,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 313.243772,
+            "mean_deadline": 344.505373
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1770.076702,
+            "mean_deadline": 1824.602952
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1508.324944,
+            "mean_deadline": 1539.586545
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 861.819383,
+            "mean_deadline": 885.084031
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 938.943313,
+            "mean_deadline": 970.235341
+          }
+        }
+      },
+      "range_same_menu": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 946,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 1102,
+        "success": 0.5380859375,
+        "success_ci": [
+          0.505859,
+          0.569336
+        ],
+        "mean_changes": 1.1572265625,
+        "changed": 437,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 252.469832,
+            "mean_deadline": 324.341464,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 897.714913,
+            "mean_deadline": 969.586545,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 272.633741,
+            "mean_deadline": 344.505373
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1699.244991,
+            "mean_deadline": 1824.602952
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1467.714913,
+            "mean_deadline": 1539.586545
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 831.597703,
+            "mean_deadline": 885.084031
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 898.293757,
+            "mean_deadline": 970.235341
+          }
+        }
+      },
+      "range_adapt": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 927,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 1121,
+        "success": 0.54736328125,
+        "success_ci": [
+          0.51709,
+          0.577148
+        ],
+        "mean_changes": 1.67919921875,
+        "changed": 635,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 249.376872,
+            "mean_deadline": 324.341464,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 894.621953,
+            "mean_deadline": 969.586545,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 269.540781,
+            "mean_deadline": 344.505373
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1693.850273,
+            "mean_deadline": 1824.602952
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1464.621953,
+            "mean_deadline": 1539.586545
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 829.295945,
+            "mean_deadline": 885.084031
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 895.197786,
+            "mean_deadline": 970.235341
+          }
+        }
+      },
+      "range_fixed": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 939,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 1109,
+        "success": 0.54150390625,
+        "success_ci": [
+          0.510742,
+          0.572266
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 249.64457,
+            "mean_deadline": 324.341464,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 894.889651,
+            "mean_deadline": 969.586545,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 269.808479,
+            "mean_deadline": 344.505373
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1694.31719,
+            "mean_deadline": 1824.602952
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1464.889651,
+            "mean_deadline": 1539.586545
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 829.495164,
+            "mean_deadline": 885.084031
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 895.465744,
+            "mean_deadline": 970.235341
+          }
+        }
+      },
+      "range_endpoint": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 964,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 1084,
+        "success": 0.529296875,
+        "success_ci": [
+          0.49707,
+          0.561523
+        ],
+        "mean_changes": 0.0,
+        "changed": 0,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 324.341464,
+            "mean_deadline": 324.341464,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 969.586545,
+            "mean_deadline": 969.586545,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 344.505373,
+            "mean_deadline": 344.505373
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1824.602952,
+            "mean_deadline": 1824.602952
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1539.586545,
+            "mean_deadline": 1539.586545
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 885.084031,
+            "mean_deadline": 885.084031
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 970.235341,
+            "mean_deadline": 970.235341
+          }
+        }
+      },
+      "no_recent_cal": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 874,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 1174,
+        "success": 0.5732421875,
+        "success_ci": [
+          0.543945,
+          0.602539
+        ],
+        "mean_changes": 2.1357421875,
+        "changed": 871,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 237.751074,
+            "mean_deadline": 323.512814,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 269.50713,
+            "mean_deadline": 355.268871,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 238.743451,
+            "mean_deadline": 324.505191
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 446.658888,
+            "mean_deadline": 596.243871
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 839.50713,
+            "mean_deadline": 925.268871
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 206.943114,
+            "mean_deadline": 270.766357
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 269.928787,
+            "mean_deadline": 355.773998
+          }
+        }
+      },
+      "minute_looks": {
+        "target_s": null,
+        "target_ci": [
+          null,
+          null
+        ],
+        "timeout": 941,
+        "days_with_failure": 64,
+        "zero_failures_95pct_upper_day_failure": null,
+        "accepted": 1107,
+        "success": 0.54052734375,
+        "success_ci": [
+          0.508789,
+          0.571777
+        ],
+        "mean_changes": 0.3349609375,
+        "changed": 495,
+        "time": {
+          "warm": {
+            "q": null,
+            "mean_spent": 269.699603,
+            "mean_deadline": 324.341464,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "cold": {
+            "q": null,
+            "mean_spent": 914.944684,
+            "mean_deadline": 969.586545,
+            "ci": [
+              null,
+              null
+            ]
+          },
+          "shared32": {
+            "q": null,
+            "mean_spent": 289.863512,
+            "mean_deadline": 344.505373
+          },
+          "slow_link": {
+            "q": null,
+            "mean_spent": 1729.297028,
+            "mean_deadline": 1824.602952
+          },
+          "long_start": {
+            "q": null,
+            "mean_spent": 1484.944684,
+            "mean_deadline": 1539.586545
+          },
+          "pipeline": {
+            "q": null,
+            "mean_spent": 844.419969,
+            "mean_deadline": 885.084031
+          },
+          "matched_cpu": {
+            "q": null,
+            "mean_spent": 915.540297,
+            "mean_deadline": 970.235341
+          }
+        }
+      }
+    },
+    "paired_vs": {
+      "paper_endpoint": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            67.764267,
+            77.760289
+          ],
+          "success_difference_ci": [
+            0.181641,
+            0.213867
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            67.661631,
+            77.657654
+          ],
+          "success_difference_ci": [
+            0.181641,
+            0.213867
+          ]
+        }
+      },
+      "paper_stop": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            46.192226,
+            52.157384
+          ],
+          "success_difference_ci": [
+            0.178711,
+            0.208984
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            46.089591,
+            52.054748
+          ],
+          "success_difference_ci": [
+            0.178711,
+            0.208984
+          ]
+        }
+      },
+      "constant_adapt": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            33.647896,
+            39.400503
+          ],
+          "success_difference_ci": [
+            0.126465,
+            0.15332
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            33.504229,
+            39.256836
+          ],
+          "success_difference_ci": [
+            0.126465,
+            0.15332
+          ]
+        }
+      },
+      "constant_ns": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            21.566402,
+            24.230549
+          ],
+          "success_difference_ci": [
+            0.057129,
+            0.076172
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            21.464226,
+            24.128373
+          ],
+          "success_difference_ci": [
+            0.057129,
+            0.076172
+          ]
+        }
+      },
+      "constant_ns_tuned": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            22.779889,
+            25.491215
+          ],
+          "success_difference_ci": [
+            0.059082,
+            0.080566
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            22.677713,
+            25.389039
+          ],
+          "success_difference_ci": [
+            0.059082,
+            0.080566
+          ]
+        }
+      },
+      "constant_ns_stop": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            29.549586,
+            32.614808
+          ],
+          "success_difference_ci": [
+            0.125977,
+            0.150391
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            29.44741,
+            32.512631
+          ],
+          "success_difference_ci": [
+            0.125977,
+            0.150391
+          ]
+        }
+      },
+      "range_fixed": {
+        "cold": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            0.144347,
+            0.393017
+          ],
+          "success_difference_ci": [
+            0.00293,
+            0.008789
+          ]
+        },
+        "warm": {
+          "gain_s": null,
+          "both_finite_draws": 0,
+          "range_only": 0,
+          "other_only": 0,
+          "neither": 2000,
+          "gain_interval_if_all_finite": null,
+          "spent_reduction_ci": [
+            0.144347,
+            0.393017
+          ],
+          "success_difference_ci": [
+            0.00293,
+            0.008789
+          ]
+        }
+      }
+    }
+  }
+}

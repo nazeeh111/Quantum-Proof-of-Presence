@@ -1,0 +1,113 @@
+{
+  "scope": "conditional, retrospective. Assume all nonnegative pre-debit factors at most four, full terminal debit paid at every look and stated maximum absolute score error in bits.",
+  "basic": {
+    "0.000001": {
+      "required_passes": 227,
+      "latest_common_lead_slots_at_target": null,
+      "all_passes_lead_slots": 1,
+      "prefix_lower_counts_at_lead_slots": {
+        "0": 224,
+        "1": 224,
+        "5": 211,
+        "8": 194,
+        "9": 185,
+        "10": 182,
+        "15": 139,
+        "20": 105,
+        "25": 75,
+        "30": 48,
+        "50": 1,
+        "100": 0,
+        "250000": 0
+      }
+    },
+    "1": {
+      "required_passes": 227,
+      "latest_common_lead_slots_at_target": null,
+      "all_passes_lead_slots": 0,
+      "prefix_lower_counts_at_lead_slots": {
+        "0": 224,
+        "1": 223,
+        "5": 209,
+        "8": 189,
+        "9": 183,
+        "10": 175,
+        "15": 132,
+        "20": 102,
+        "25": 73,
+        "30": 45,
+        "50": 1,
+        "100": 0,
+        "250000": 0
+      }
+    }
+  },
+  "bounded": {
+    "0.000001": {
+      "required_passes": 101,
+      "latest_common_lead_slots_at_target": 12,
+      "all_passes_lead_slots": 9,
+      "prefix_lower_counts_at_lead_slots": {
+        "0": 102,
+        "1": 102,
+        "5": 102,
+        "8": 102,
+        "9": 102,
+        "10": 101,
+        "15": 98,
+        "20": 92,
+        "25": 84,
+        "30": 59,
+        "50": 6,
+        "100": 0,
+        "250000": 0
+      }
+    },
+    "1": {
+      "required_passes": 101,
+      "latest_common_lead_slots_at_target": 12,
+      "all_passes_lead_slots": 9,
+      "prefix_lower_counts_at_lead_slots": {
+        "0": 102,
+        "1": 102,
+        "5": 102,
+        "8": 102,
+        "9": 102,
+        "10": 101,
+        "15": 98,
+        "20": 91,
+        "25": 84,
+        "30": 57,
+        "50": 6,
+        "100": 0,
+        "250000": 0
+      }
+    }
+  },
+  "synthetic_order_control": [
+    {
+      "positive_first": true,
+      "negative_trials": 100,
+      "terminal_bits": 72.330098,
+      "first_hit": 552
+    },
+    {
+      "positive_first": false,
+      "negative_trials": 100,
+      "terminal_bits": 72.330098,
+      "first_hit": 1029
+    },
+    {
+      "positive_first": true,
+      "negative_trials": 140,
+      "terminal_bits": 54.877216,
+      "first_hit": 552
+    },
+    {
+      "positive_first": false,
+      "negative_trials": 140,
+      "terminal_bits": 54.877216,
+      "first_hit": null
+    }
+  ]
+}
