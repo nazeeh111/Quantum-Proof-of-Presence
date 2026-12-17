@@ -2,11 +2,9 @@
 
 \subsection{A threshold audit}
 
-The two sheets of the Fig.~4 source workbook of \cite{nature} contain
-one log product per instance and the authors' decision. We separately
-read the numeric cells and reapplied the 64-bit threshold. Two parsers
-agreed on all 335 decisions. The extended product already includes the
-bounded-resource adjustment. We do not subtract it a second time.
+We reapplied the 64-bit threshold to the Fig.~4 workbook
+of \cite{nature}. Two parsers agreed with all 335 decisions.
+The bounded product already includes its resource adjustment.
 
 \begin{center}
 \small
@@ -28,11 +26,10 @@ Doubling the lengths gave the same rounded endpoints. These are
 one-day sensitivity intervals. Only the bounded estimate exceeds
 $\eta$, and its interval extends below it.
 
-We also extracted bar heights from the vector outlines and fills
-of Figs.~16--17 in \cite{kavuri}. All 80 basic primary bins match
-the workbook. In the reversed analyses the right sides of the cuts
-contain 205 of 205 basic and 106 of 116 bounded instances. The latter
-count assumes ties are binned consistently with the decision rule.
+Both outlines and fills of Figs.~16--17 in \cite{kavuri} give the same
+counts. All 80 primary basic bins match the workbook. On the reversed
+days the right-hand bins contain 205/205 basic and 106/116 bounded
+instances. The latter count assumes consistent handling of ties.
 Individual reversed scores were unavailable.
 
 The cited \href{https://doi.org/10.18434/mds2-4322}{NIST dataset
@@ -40,6 +37,7 @@ The cited \href{https://doi.org/10.18434/mds2-4322}{NIST dataset
 recover trial order, per-instance fits, detector flags or timestamps.
 This audit reproduces aggregate decisions only.
 
+\clearpage
 \subsection{An endpoint implication and its limits}
 
 Here is a retrospective diagnostic, separate from the frozen comparison.
@@ -111,6 +109,7 @@ The bounded group reuses both basic groups. With one or two overlapping
 estimates this exercise cannot estimate an honest position-test
 success curve or establish soundness.
 
+\clearpage
 \section{Paired evaluation design}
 
 \paragraph{Freeze and estimand.}
@@ -181,6 +180,7 @@ days among 64, the exact one-sided 95\% upper bound on the model
 probability of any failure in a new day is $1-0.05^{1/64}=0.0457$.
 This is separate from the security probability.
 
+\clearpage
 \paragraph{Clocks.}
 Start host, link and optics together. Assume five seconds for link setup,
 30 for optical readiness, 10 MB/s throughput and 2 ms latency.

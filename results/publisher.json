@@ -1,0 +1,50 @@
+{
+  "source": "https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-026-11247-3/MediaObjects/41586_2026_11247_MOESM1_ESM.pdf",
+  "sha256": "67a911f9f7029967ca37a156314ee82b68ad40ebaabfdab6f15b01b7fd0293d5",
+  "pages": 77,
+  "pdf_pages_checked": [
+    18,
+    20,
+    22,
+    23,
+    34,
+    66,
+    67,
+    68
+  ],
+  "checked": "S1 six events, S2 station separation and A-prime distances, S4 four ratios, S5\u2013S7 calibration rows and mismatch, classical union in S7\u2013S8 equations and discussion.",
+  "calibration_entries": 53,
+  "displayed_expectation": "40000000221/40000000000",
+  "table_s4": [
+    2.47,
+    4.48,
+    4.02,
+    4.53
+  ],
+  "geometry": {
+    "units": "metres for lengths, dimensionless size ratios",
+    "nominal_exact": {
+      "overlap": "788953169891/10000000000",
+      "union": "2739953169891/10000000000",
+      "ideal_over_overlap": "1951000000000/788953169891",
+      "union_over_overlap": "2739953169891/788953169891",
+      "sum_over_overlap": "3528906339782/788953169891"
+    },
+    "nominal_ratios": [
+      2.4728970925733726,
+      3.4728970925733726,
+      4.472897092573373
+    ],
+    "box_corners": 32,
+    "same_axial_lengths_after_ellipsoid_swap": true,
+    "union_ratio_exact_box": [
+      "549969264201/161569264201",
+      "390008574111/110008574111"
+    ],
+    "union_ratio_box": [
+      3.403922564856219,
+      3.5452561517384686
+    ],
+    "scope": "Symmetric ranges of three times each displayed uncertainty. This is a sensitivity check."
+  }
+}

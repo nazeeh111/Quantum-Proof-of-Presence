@@ -2,9 +2,9 @@
 
 \subsection{A counterexample and its repair}\label{sec:counter}
 
-Treat the ten decimals in Table VII of \cite{kavuri} as literal
-instructions. Number the displayed labels $1,2$ as bits $0,1$ in that
-order. Always return $a=1$, give two ones at $y=0$, and give opposite
+We matched all 53 entries of Tables S5--S7 of \cite{nature} to
+Tables V--VII of \cite{kavuri}, including the mismatch constant.
+Treat the ten decimals in Table S7 literally. Label $1,2$ as bits $0,1$. Always return $a=1$, give two ones at $y=0$, and give opposite
 answers at $y=1$. This is a deterministic local strategy. Its expectation
 for the printed constant is
 \begin{equation}
@@ -12,11 +12,10 @@ for the printed constant is
  =\frac{40000000221}{40000000000}>1 .
  \label{eq:counter}
 \end{equation}
-The excess $5.525\cdot10^{-9}$ exceeds the $5\cdot10^{-11}$ that ordinary
-nearest rounding of entries to ten places could account for in this
-average. This is a statement about displayed numbers. The authors'
-instance-specific tables, solver tolerances and analysis code were not
-available for verification.
+Nearest rounding to ten places can change this average by at most
+$5\cdot10^{-11}$, less than the excess of $5.525\cdot10^{-9}$.
+The conclusion concerns the displayed numbers. Run-specific tables,
+solver tolerances and the authors' analysis code were unavailable.
 
 For that diagonal, \eqref{eq:k} gives $k_*=0.911840908350$. The same
 strategy attains one, so this constant is sharp. Direct enumeration
@@ -36,14 +35,11 @@ Average & Local range & 0.921040382025 & 0.078959617975\\
 \bottomrule
 \end{tabular}
 \end{center}
-Both the repair and the exact upper normalization are applied to fitted
-tables. We only assert sufficiency of \eqref{eq:k} on other diagonals.
-
-For completeness, the coupling relaxation has maximum
-$1.0394798089875$, by enumerating 64 deterministic and 288 nonlocal
-vertices. It cannot replace the tripartite upper bound. For the repaired
-example a certificate for the exact tripartite minimum is the following
-$T$, in printed order and scaled by $2\cdot10^{10}$,
+For other diagonals use $k_*$ as a sufficient choice and normalize by
+$U_F$. The relaxation's 64 deterministic and 288 nonlocal vertices
+give a maximum of $1.0394798089875$ here, so we use only its lower bound.
+For the repaired example the following $T$, in printed order and
+scaled by $2\cdot10^{10}$, certifies the tripartite minimum.
 {\small
 \[
 \begin{pmatrix}
@@ -128,11 +124,9 @@ seconds in the first row. None of these entries measures a first crossing.}
 \label{tab:projection}
 \end{table}
 
-The model of disagreements affects the averaged factor. Uniform splitting
-is immaterial for the constant rule, which gives every disagreement
-the same score. With identical replies and zero allowance the methods
-coincide at equal tables. This removes a potential explanation for a
-basic-arm gain independent of the assumed return channels.
+Only averaging depends on how disagreement mass is distributed.
+With identical replies, zero allowance and equal tables the scores
+coincide.
 
 \subsection{Predictability and arithmetic}
 
@@ -181,13 +175,12 @@ relative to exact arithmetic for those factors. It does not bound
 the forecasting error.
 
 \paragraph{Planning-curve check.}
-As a separate audit of Figs.~14--15 in \cite{kavuri} use the printed
-factor only for planning, with $z=1,2,3$. Evaluate the basic log
-threshold and numerically maximize the feasible robustness rate over
-shrinkage at each plotted duration. Maximum absolute differences
-were below $0.0008$ bits at 594 basic points and $1.6\cdot10^{-9}$
-in average robustness at 153 bounded points. These are endpoint
-projections, without any allowance for checker latency.
+For Figs.~14--15 in \cite{kavuri} use the printed factor for planning
+with $z=1,2,3$. Compute the basic log threshold and maximize the
+robustness rate numerically over shrinkage at each duration.
+Absolute differences were below $0.0008$ bits at 594 basic points
+and $1.6\cdot10^{-9}$ in robustness at 153 bounded points.
+These endpoint projections omit checker latency.
 
 \section{Localization and certificate semantics}
 
@@ -219,40 +212,42 @@ $T$. Gates include relative clock and detector errors separately.
 Use outward integer rounding and enforce strict separation of the
 whole $A'$ interval from the two $B$ events.
 
-The nominal inputs from Tables I and II of \cite{kavuri} are
-$(1291.0,1429.1,2340.3,2207.7)$ ns in send--send--return--return
-order and $D=195.1$ m. The illustrative certificate expands each
-by three times its displayed error, giving send lower bounds
-$(1289.5,1427.3)$ ns, return upper bounds $(2341.8,2209.5)$ ns,
-$D\in[194.2,196.0]$ m and $A'$ measurement interval
-$[1737.6,1875.4]$ ns at distance at least 191.3 m from $B$.
-It assumes $P=4$ microseconds, $e_0=1$ ns and $\epsilon=10^{-9}$.
-This gives $[76.951,157.736]$ m axially and a radius at most
-$96.761$ m, contained in the declared $[76,159]$ m by 100 m
-cylinder during a 240 s window. The actual cone union is smaller.
-These margins are hypotheses for the example. Three reported standard
-errors do not justify a hard bound at risk $2^{-64}$. Any physical
-failure probability must be separately justified and added to the
-overall error budget.
+Tables S1--S2 of \cite{nature} give sends $(1291.0,1429.1)$ ns,
+returns $(2340.3,2207.7)$ ns and $D=195.1$ m. Expanding by three
+times the displayed uncertainties gives sends no earlier than
+$(1289.5,1427.3)$ ns, returns by $(2341.8,2209.5)$ ns and
+$D\in[194.2,196.0]$ m. Assume $A'$ stays at least 191.3 m from $B$
+throughout $[1737.6,1875.4]$ ns. With $P=4$ microseconds, $e_0=1$ ns and
+$\epsilon=10^{-9}$ we get $[76.951,157.736]$ m axially and a radius
+at most 96.761 m, within the declared $[76,159]$ m by 100 m cylinder
+and 240 s window. These illustrative margins cannot justify hard
+bounds at risk $2^{-64}$. Any physical failure probability requires
+separate justification and addition to the overall error budget.
 
 \subsection{A one-dimensional discrepancy}
 
-Let $C_A$ be the projected intersection of the $A$ sphere with the
-ellipsoid for $B$ to $A$, and define $C_B$ similarly. The comparable
-classical projection in supplement V.B of \cite{kavuri} is
-$C_A\cup C_B$ and the quantum projection is $C_A\cap C_B$.
-On the axis their lengths at the nominal inputs are $273.995$ m
-and $78.895$ m. To integrate in two and three dimensions, each body's
-squared cross-sectional radius is a quadratic
-$k(a^2-(x-b)^2)$. Split at intersections and zeros, integrate twice the
-radius for area and $\pi$ times its square for volume. Independent
-midpoint integration checks the ratios.
+Equations S7--S8 of \cite{nature} specify two response sets $C_A,C_B$.
+The classical projection is their union and the quantum projection
+their intersection. Put $L_A=v(r_A-s_B)$, $L_B=v(r_B-s_A)$.
+Assume $D\leq\min(L_A,L_B)$, positive overlap and spacelike
+separation within each pair of sends and deadlines. Clipping each
+sphere to its incoming ellipsoid on the axis gives
+\[
+ C_A=[(D-L_A)/2,R_A],\qquad C_B=[D-R_B,(D+L_B)/2].
+\]
+The send separation selects these endpoints. The deadline separation
+orders both left and both right endpoints from $A$ to $B$. Thus with
+$S=R_A+R_B=(L_A+L_B)/2$, the lengths are $S$ and $S-D$ for union
+and intersection. Their ratio $1+D/(S-D)$ exceeds the ideal-line
+ratio by exactly one. It increases with $D$ and decreases with $S$.
+Over the stated symmetric uncertainty ranges it lies in
+$[3.4039,3.5453]$, excluding the printed 4.48.
 
 \begin{center}
 \small
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-Classical size divided by quantum size & Table IV & Nominal & Sensitivity SD\\
+Classical size divided by quantum size & Table S4 & Nominal & Sensitivity SD\\
 \midrule
 Ideal line segment & $2.47(2)$ & 2.473 & 0.014\\
 Comparable axial union & $4.48(2)$ & 3.473 & 0.014\\
@@ -262,33 +257,29 @@ Comparable spatial union & $4.53(5)$ & 4.523 & 0.020\\
 \end{tabular}
 \end{center}
 
-Summing the two axial lengths without subtracting their intersection
-increases the ratio by exactly one, giving 4.473. We cannot determine
-the authors' convention from the available code. The last column
-uses 4,096 independent Gaussian perturbations of the displayed times
-and separation. The underlying span and angular error data were
-unavailable. This is a sensitivity calculation, separate from the
-interval certificate.
+Swapping the ellipsoids exchanges the roles of send and deadline
+separation, preserving both axial lengths. Nominally they are 273.995
+and 78.895 m. Counting the overlap twice would give 4.473. The
+discrepancy's cause is unknown.
+For area and volume split the quadratic squared radii at intersections
+and zeros, integrating twice the radius or $\pi$ times its square.
+Midpoint quadrature checks the ratios. The last column uses 4,096
+independent Gaussian perturbations. The underlying survey covariances
+were unavailable. This sensitivity check is separate from certification.
 
 \subsection{What can be checked offline}
 
-A canonical plan fixes the job, risk allocation, expected slots, arm,
-menu, prior, calibration identifier and digest, trust statements, gates,
-geometry, external frame and target window. SHA-256 binds a domain
-tag, the plan and the ordered frames, including histogram, first slot,
-chosen table and raw frame digest when available. The checker
-recomputes the entire sequence of choices, first eligible crossing,
-debit, enclosed region and time window, then compares the canonical
-certificate byte for byte. It accepts a correctly documented timeout
-as a valid record, separately from the decision to reject the null.
-Changing a timestamp while preserving its binary classification
-invalidates a time-tag digest.
+The plan commits to the job, risk, schedule, calibration digest, menu,
+assumptions, gates, frame, region and window. SHA-256 binds a domain
+tag, plan and ordered blocks with start slot, counts, choice and raw
+digest where available. The checker reconstructs all choices, the first
+hit, debit and enclosure, then compares certificate bytes. A valid
+timeout carries no rejection. A timing change invalidates the raw
+digest even if it preserves the outcome.
 
-Binned data lose within-block order and the individual XOR challenges.
-A hardware-gated byte retains the six binary values per slot. The
-38-byte format also supplies slot numbers and conservative time bounds.
-The checker validates their arithmetic. It cannot establish physical
-custody, calibration honesty, freshness, coordinate truth, unrecorded
-attempts or the entanglement restriction. An authenticated external
-registration and nonrollback ledger remain essential. A party able
-to fabricate its own log can fabricate a passing record.
+Bins lose within-block order and individual challenges. One byte
+retains all six bits. The 38-byte format adds slot numbers and time
+bounds. The checker cannot establish custody, calibration honesty,
+freshness, location, absence of hidden attempts or the entanglement
+restriction. Require authenticated acquisition, external registration
+and a nonrollback ledger. Fabricated logs can pass.

@@ -1,9 +1,13 @@
 """Recheck public figure inputs when available and keep missing evidence explicit."""
 
 import argparse
+import hashlib
+import importlib.util
 import json
 from pathlib import Path
+from urllib.request import urlopen
 
+import publisher_audit
 from figure_audit import HASH, ROOT, audit
 
 
@@ -12,6 +16,25 @@ def main():
     ap.add_argument("--source", type=Path, default=ROOT / "raw")
     ap.add_argument("--fetch", action="store_true")
     opts, _ = ap.parse_known_args()
+    pdf = opts.source / "nature-supp.pdf"
+    if opts.fetch and not pdf.exists():
+        with urlopen(publisher_audit.SUPPLEMENT, timeout=120) as res:
+            payload = res.read(10_000_001)
+        if hashlib.sha256(payload).hexdigest() != publisher_audit.HASH:
+            raise SystemExit("journal supplement hash")
+        pdf.parent.mkdir(exist_ok=True, parents=True)
+        with pdf.open("xb") as dest:
+            dest.write(payload)
+    if pdf.is_file():
+        if hashlib.sha256(pdf.read_bytes()).hexdigest() != publisher_audit.HASH:
+            raise SystemExit("journal supplement hash")
+        if importlib.util.find_spec("pypdf") is None:
+            print("Supplement hash checked. Digit extraction requires pypdf.")
+        else:
+            source = publisher_audit.journal(pdf)
+            if source != json.loads((ROOT / "results/publisher.json").read_bytes()):
+                raise SystemExit("publisher values differ")
+            print("Matched the journal tables including all 53 calibration entries.")
     present = [file for file in HASH if (opts.source / file).is_file()]
     if not present and not opts.fetch:
         print("No arXiv SVG inputs. Using the stored figure summaries only.")
