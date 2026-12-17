@@ -13,6 +13,7 @@ fi
 "$PYTHON" -I scripts/vertices.py
 "$PYTHON" scripts/budget_examples.py
 "$PYTHON" scripts/check_trace.py results
+"$PYTHON" -I scripts/all_certificates.py --summary-only
 "$PYTHON" scripts/check_release.py
 "$PYTHON" scripts/check_optional.py "$@"
 "$PYTHON" scripts/check_paced.py results/clock.json
@@ -25,5 +26,6 @@ if [ "${1:-}" = "--full" ]; then
   "$PYTHON" scripts/validation.py --generate "$out/extra.csv" --workers "${VALIDATION_WORKERS:-2}" > "$out/replication.log"
   cmp results/validation.csv "$out/extra.csv"
   "$PYTHON" scripts/check_paced.py results/clock.json --replay
+  "$PYTHON" -I scripts/all_certificates.py --workers "${VALIDATION_WORKERS:-2}"
 fi
 printf 'Additional checks complete in %s\n' "$out"

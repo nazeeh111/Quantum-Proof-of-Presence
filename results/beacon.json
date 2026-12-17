@@ -1,0 +1,195 @@
+{
+  "scope": "Two-party transfer only. Public-key attribution, timing and apparatus remain trust assumptions.",
+  "pins": {
+    "CURBy-Q": "bafyriqhijw5soalbtppuwwjbskfiriqy6swa5qd5trgbzx4nypnu7mp7iyhx7m2iin2nxnglmngvjgirzb7bvlisxq3uygoik7ozbybxnftiw",
+    "Bell": "bafyriqe3zxf5g4ifgqhea5zozxpdcfi5qcpkfpogtxzbizmmuxdjuzuq44a2cifbr7xplo4kcfsdz2c5pxfxektavrqxxb3nvbmclxz7qiz6e"
+  },
+  "signature": "RS256",
+  "chain_records": 2,
+  "curby_pulses": 15,
+  "bell_pulses": 10,
+  "curby_adjacent_links": 14,
+  "bell_adjacent_links": 9,
+  "rows": [
+    {
+      "round": 28293,
+      "curby_indices": [
+        84632,
+        84633,
+        84634
+      ],
+      "bell_indices": [
+        59304,
+        59305
+      ],
+      "curby_cids": [
+        "bafyriqagclcbcn4pfpu4q7ahtgigq4h2yubedb3fw44lwfgsd4ovx5h6c5mklrtpzv45rbwnxkl4ksbocyhtyfaodcdlqzqj66ix3y2zpots6",
+        "bafyriqclfdzu47ubyemae57z4crwlaya3pz24v55bykcqatuyigc537n7s7safyigziz7biuico6bfwaclhfiwyemsxyegigjt2p2yita2q4u",
+        "bafyriqe6hmexudhbsdmzucftyntek3k4442pxtrof4obgzjjn3fnib4qsly5a3bitnart3l3vmxg7ljwt47tvk63umxjxdhmvgnk265oq5tqg"
+      ],
+      "bell_cids": [
+        "bafyriqfaeq7bn5m2savgz3cvlmbneslaie2uz2xi72mn2jldge3zpz4xdzfh3kmrkcoeqpeeu2y2e4ubac7fpm6p75d4ffxkz5ojcu6d25wps",
+        "bafyriqci2h3bahp3s3l2yxby7st6325a56od5kuterll72x72mkmzywmapjnfbccqwcfsbskpunz3juuc5zqu6cafsvkvays3ymknti3umxb6"
+      ],
+      "data_sha3_512": "eb7a66987a1a7083ae23d977276b42b8ca92039f308ad0f4f7c43b894cda0b1696a4af2fcf72d7db394c6ad571e2c2d7ee411e3aabf838d552f0480aa75e0027",
+      "reported_margins_ns": [
+        31.5,
+        55.9
+      ],
+      "reported_uncertainties_ns": [
+        3.5,
+        3.5
+      ],
+      "request_to_queued_ms": 200471,
+      "queued_to_result_ms": 420519,
+      "request_to_result_ms": 620990,
+      "result_to_precommit_ms": 20428,
+      "precommit_to_release_ms": 47585,
+      "request_to_release_ms": 689003
+    },
+    {
+      "round": 28294,
+      "curby_indices": [
+        84635,
+        84636,
+        84637
+      ],
+      "bell_indices": [
+        59306,
+        59307
+      ],
+      "curby_cids": [
+        "bafyriqd7m66mtwir7q3i56kojgsuzfcnypzi5zbyxeprlp72dirggwua5xob5uggydwe2hvm2jfupp3blwqyaimhbxkwqrxwmqtd3iw3v4tsc",
+        "bafyriqh45j43pkt34gjvb555b2dl5wvzawl7xuvbg5cx7f5efxsszfsdpgrbvyr3clbvpmyeeyj3k6lck7jafxhejsdkqybbc7en6zxt4syfw",
+        "bafyriqdzi34buhrqvfwc7k4dax4k5jxjkdj2oadxvzogzgf2tlmoqv5wfskv7q5zs7opruqlbylo4ixryyqhncvf5hqoejhbgot6u72utswgu"
+      ],
+      "bell_cids": [
+        "bafyriqeeyu52yzmfcv2od6pqygsifu5yjnkqxaof2i6lp3ndppi5opbju2yvi5mizwsj2hebx5xuhokfpi4rj2iiwtg65fdo2yjs6zxf3du6y",
+        "bafyriqauyu3avzimf4mpv2ck4rn3hostbdj2nw4l7flrcie33nxg4iba6e3ym7du2ov436hjroehnsx2dr75b5jchov5mkiz4y4hg425y7u2w"
+      ],
+      "data_sha3_512": "316e680b91e800d852827039371acd0fa6ef19f90062cdacaddebfc86f89ffa48ff1a9ee9ca75d0cb4655924c0d3a7a7ad3c83dd6dec9fb62caf232eba3e74c6",
+      "reported_margins_ns": [
+        31.6,
+        55.7
+      ],
+      "reported_uncertainties_ns": [
+        3.5,
+        3.5
+      ],
+      "request_to_queued_ms": 201565,
+      "queued_to_result_ms": 433740,
+      "request_to_result_ms": 635305,
+      "result_to_precommit_ms": 11686,
+      "precommit_to_release_ms": 40350,
+      "request_to_release_ms": 687341
+    },
+    {
+      "round": 28295,
+      "curby_indices": [
+        84638,
+        84639,
+        84640
+      ],
+      "bell_indices": [
+        59308,
+        59309
+      ],
+      "curby_cids": [
+        "bafyriqczovy2hwdvjrjrmavxerasxahlxcckkfl3knvpxcghxjr4qle2wdahnce3v6mo6dxcgby3u43tm2ruktwkb5kxx2swdjvib2bsvnyes",
+        "bafyriqhc2vbrhed3dvziikmbanyahiwxz4auoewramhvyh7wm7dwm4swj5dqmixzb7eopfspz4zxq3ljqkp22sr5fpxl5fhwpd7rgmvnfkism",
+        "bafyriqajljyiaq3f23lpla4shk5joxg7pbitgoq2p5t5yv2ruptsfpeoxzdaj2c6kww6efuutnccdidzrjrdnsnq6cx5lsj6ise32oiphingm"
+      ],
+      "bell_cids": [
+        "bafyriqdvbpjcxf3j4ivitejxmgrqxivwf26fbaxmyrz6x5pt4ugnckb56hpftknnntvogzoqnsrjifcqlxnriqe7mhzlknu65vvcx7ofdjdb4",
+        "bafyriqci5tb7owfx72rauqyqbkkoqsa2gngie5u2elgkkmjlbytkxw7ldt4hvacqd2qg2vj3m3gtj652rqn75ywvpcun7lc2izxhvoiw34kmq"
+      ],
+      "data_sha3_512": "127da12009112e381a39c9455985b30aaaaa6fb9194478156d4308a1a97845aa8f0ef401181c61664d567ba2bd97841940efab7f18606aef7778c0c0411208fe",
+      "reported_margins_ns": [
+        31.8,
+        55.8
+      ],
+      "reported_uncertainties_ns": [
+        3.5,
+        3.5
+      ],
+      "request_to_queued_ms": 198227,
+      "queued_to_result_ms": 466569,
+      "request_to_result_ms": 664796,
+      "result_to_precommit_ms": 14561,
+      "precommit_to_release_ms": 39352,
+      "request_to_release_ms": 718709
+    },
+    {
+      "round": 28296,
+      "curby_indices": [
+        84641,
+        84642,
+        84643
+      ],
+      "bell_indices": [
+        59310,
+        59311
+      ],
+      "curby_cids": [
+        "bafyriqh5k6y76nuvr6727trrh5v2mknywbaeknpsrc76rxfieljm4apfqtq5wjrs7uuc7b3r6ahoczspbkoklmtelkko2n7akkw42piplmbzi",
+        "bafyriqcbslghvza53t4mqrstogdmuspxfoqzsvhic4aiq6ty6og74evqxzx2e2i3nhsr7mzuigap63n2bzgt2qfe32j7hb6kgyr3ohpej6bwi",
+        "bafyriqalx3lvj572tndzumvgfw5oxenjsod5kyg45ofkcdizh7wsui7fzrovxndeov6epnn2eabgdyhve4dv4tovqouxxk5li3xcpiqmhcbm2"
+      ],
+      "bell_cids": [
+        "bafyriqbwgyhkwq2z2og6tlcvmtdu4atmi4lyki6duvoyyaff4tfwvdzm4x5tehfixmtzcq4il4sjwkupakhsab4kjqnz75yrr6blyaygdj44a",
+        "bafyriqa54eemaibb532s5o2iurqgsawxdvrczytzwwx4qnwtmyx6tywfpho7u42l5jbgwyesu3cdrplpp7xvzdtugvv76umgq4f5ugajrxj3g"
+      ],
+      "data_sha3_512": "a07688d2e12320a25fb3da1505795190a37195bbbcbd9bd688986988659ed277eb4acda90fe8e3618cd301d4dacd5311ea1db5c5b4d2206f4effc4880fff7a77",
+      "reported_margins_ns": [
+        31.6,
+        55.8
+      ],
+      "reported_uncertainties_ns": [
+        3.5,
+        3.5
+      ],
+      "request_to_queued_ms": 201563,
+      "queued_to_result_ms": 519732,
+      "request_to_result_ms": 721295,
+      "result_to_precommit_ms": 9365,
+      "precommit_to_release_ms": 47274,
+      "request_to_release_ms": 777934
+    },
+    {
+      "round": 28297,
+      "curby_indices": [
+        84644,
+        84645,
+        84646
+      ],
+      "bell_indices": [
+        59312,
+        59313
+      ],
+      "curby_cids": [
+        "bafyriqdxut7znfobli3gwij6iu2yod5ye2bgmgfzvjzyue7sojfc2oquut67i3mazb7abhocg3kdbgm2sxxgnx4gt7wqqtduwy2vch25bsxbw",
+        "bafyriqb6ms4rpm7s4xaahc5xpx5qa2mcrtvdiwzbaffojtm2iwe4t5oxr4y4mgqj5xoig5gw7z3547cna5tano3zz3yq4wlxqidptr347x35e",
+        "bafyriqgv3jrmyy5tezzsyh5r5kpswm274ofbz655xwpu4u4szkwnxk3mgtlq7l7zaupcbgknnyhanjsk42smv7tmnrrbdxmqqygscbyc7jwno"
+      ],
+      "bell_cids": [
+        "bafyriqbhnezwrtruocv46t5aqnxzxae5rdikcjy2euqpjlrrutn4ckb5e7pdzg7o5a3aeo3u32ubmpzd2simmyp2gowexhigpxyxhaghmktqg",
+        "bafyriqabhxmvznu4klz3bugl5hjqjq535f75fbum7ktsqphshkt3kkxhy4xyczhkaecesckmasz7zknriruyjsuv4mmux3mfmzyznr6ofozv6"
+      ],
+      "data_sha3_512": "dd376b2d4754de41b4e9e7e2b654e5520978039e6aea21ebe2730c65e7598ed9913737e24580d09c11881e6c5736c06d6297364d39be393ea71d441f1ddfccde",
+      "reported_margins_ns": [
+        31.6,
+        55.7
+      ],
+      "reported_uncertainties_ns": [
+        3.5,
+        3.5
+      ],
+      "request_to_queued_ms": 202303,
+      "queued_to_result_ms": 561334,
+      "request_to_result_ms": 763637,
+      "result_to_precommit_ms": 10707,
+      "precommit_to_release_ms": 63494,
+      "request_to_release_ms": 837838
+    }
+  ]
+}

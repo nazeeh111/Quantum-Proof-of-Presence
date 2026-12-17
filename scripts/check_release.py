@@ -149,6 +149,7 @@ def report(tmp):
         script.write_text(js)
         subprocess.run([node, "--check", str(script)], check=True)
         print("JavaScript syntax checked")
+        subprocess.run([node, "scripts/check_lookup.cjs", str(script)], check=True)
     print("Report data and controls checked across", points, "displayed steps")
 
 

@@ -47,7 +47,7 @@ Reapplying the 64-bit threshold to the publisher's workbook agrees with all 335 
 * The independent [fit](results/calibration.json) to 75,080,425 earlier trials matches the displayed probability and ratio tables to maximum differences of 4.9 × 10⁻¹¹ and 4.8 × 10⁻¹⁰. The [six planning curves](results/figure_audit.json) agree at 747 plotted points to within 0.0008 bits or 1.6 × 10⁻⁹ in robustness rate.
 * A [deterministic strategy](tests/witness.py) gives expectation 1.000000005525 for the literal ten-decimal example in both [Supplementary Table S7](https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-026-11247-3/MediaObjects/41586_2026_11247_MOESM1_ESM.pdf#page=68) and [preprint v2, Table VII](https://arxiv.org/pdf/2601.16892v2). The implementation recomputes a sufficient disagreement value, 0.911840908350 on that diagonal. This does not establish a defect in the authors' undisclosed run-specific code.
 * The [geometry audit](results/geometry.json) gives an axial classical-union ratio of 3.473, compared with 4.48 in Tables S4 and IV. The [exact axial identity](results/publisher.json) puts the ratio between 3.4039 and 3.5453 throughout the illustrative uncertainty box. Summing the lengths without subtracting the overlap gives 4.473 at nominal inputs. The cause of the discrepancy remains unresolved.
-* [An endpoint bound](docs/endpoints.md) can exclude only a short suffix under explicit additional assumptions. A separate [two-party transfer](results/surrogate.json) uses five consecutive Colorado beacon pulses with large request gaps. Neither yields the missing QPV acceptance curve.
+* [An endpoint bound](docs/endpoints.md) can exclude only a short suffix under explicit additional assumptions. A separate [two-party transfer](results/surrogate.json) uses five consecutive Colorado beacon rounds. [All 27 signed records](docs/beacon.md) and the five file commitments verified under pinned keys. Request to randomness release took 687–838 seconds per round. Neither source yields the missing QPV acceptance curve.
 
 ## How much time the model predicts
 
@@ -75,6 +75,10 @@ The [supplementary design](https://github.com/nazeeh111/Quantum-Proof-of-Presenc
 | Locked minus adaptive average | −1.4 [−9.6, 9.6] | 0.0 [−8.1, 8.1] |
 
 The [replication](results/validation.json) separates the bounded average from the stronger constant comparator. It leaves the basic comparison inconclusive. An interval including zero cannot prove equivalence. See the [job-level records](results/validation.csv).
+
+### Complete certificate comparison
+
+An [exhaustive post-evaluation audit](docs/certificate-audit.md) replayed all 159,744 main and 20,480 replication policy outcomes through the streaming implementation and the independent checker. All 180,224 matched, including 29,417 timeouts. The [receipt](results/certificates.json) binds the regenerated prefixes across 512 batches. The original outcome tables did not contain individual test-stream hashes. Policies on the same input share observations, and multiple tests add no independent laboratory evidence.
 
 ### Measured software timing
 
@@ -110,8 +114,9 @@ The checker cannot verify physical isolation, independent fresh inputs, clock or
 | Command | Scope |
 |---|---|
 | `./replay` | Two offline prefix decisions with positive and negative checks |
-| `./audit` | Scientific reproduction, both replays, exact bounds, artifact checks and 156 independently checked model decisions |
-| `./audit --full --workers 4` | Also regenerate the main and supplementary simulations and verify all four timed decisions. Supports the original input options below. |
+| `./audit` | Scientific reproduction, both replays, exact bounds, artifact checks, 156 independently checked model decisions and the full receipt summary |
+| `./audit --full --workers 4` | Also regenerate the main and supplementary simulations, verify all four timed decisions and independently replay all 180,224 policy outcomes. Supports the original input options below. |
+| `python3 -I scripts/all_certificates.py --batch 0` | Check the first batch of 416 simulated outcomes with NumPy installed. Omit `--batch 0` for all 512 batches. |
 | `./reproduce` | Frozen input hashes, tests, fits, geometry, secondary replay and analysis from aggregate and model records |
 | `./reproduce --full --workers 4` | Also regenerate development and held-out streams and compare all decisions and curves |
 | `./reproduce --full --source DIR --workers 4` | Additionally decode the publisher workbook and five original beacon binaries from [verified paths](docs/provenance.md). Add `--fetch` to try the public hosts. |
@@ -119,10 +124,10 @@ The checker cannot verify physical isolation, independent fresh inputs, clock or
 | `python3 scripts/report.py` | Generate the offline report from stored curve points |
 | `./scripts/paper.sh` | Regenerate the tables and vector figure, bundle the source and compile the extracted bundle with pdfLaTeX |
 
-Provide the original workbook, beacon files, four [arXiv plots](docs/figures.md) and optional [publisher supplement](docs/provenance.md#version-of-record) together for a single source-level run with `./audit --full --workers 4 --source DIR`. Use `--fetch` to try to download missing files. The supplement comparison needs pypdf 6.21.4 to check individual digits. Without the original files the default run checks stored summaries and derived counts.
+Provide the original workbook, beacon files, four [arXiv plots](docs/figures.md) and optional [publisher supplement](docs/provenance.md#version-of-record) together for a single source-level run with `./audit --full --workers 4 --source DIR`. Use `--fetch` to try to download missing files. The supplement comparison needs pypdf 6.21.4 to check individual digits. A [signed beacon check](docs/beacon.md) additionally needs the beacon metadata and the optional cryptography package. Without original inputs the default run checks stored summaries and derived counts.
 
 The full audit also regenerates the separate 4,096-job validation sample and the paced tape. It checks the saved observations and replays the four decisions without imposing delays. To remeasure the host run `python3 scripts/paced.py build/new-clock.json`. The complete paced run takes roughly an hour here.
 
-The scientific pipeline uses NumPy 2.3.5. Use Python 3.12 and set `PYTHON` to a compatible interpreter for an offline run. Otherwise the script tries to install the pin under `build/`. A full run can take hours. Measurements vary by host. Raw publisher and laboratory files, credentials and scratch outputs are excluded.
+The scientific pipeline uses NumPy 2.3.5. Use Python 3.12 and set `PYTHON` to a compatible interpreter for an offline run. Otherwise the script tries to install the pin under `build/`. A full run can take hours. Set `VALIDATION_WORKERS=4` to use four workers in the additional replication and certificate checks. Measurements vary by host. Raw publisher and laboratory files, credentials and scratch outputs are excluded.
 
 [Chronological reservation](https://github.com/nazeeh111/Quantum-Proof-of-Presence/commit/2263be02366a2c7b0d1978ddee78092ef5630efa) · [Secondary reservation](https://github.com/nazeeh111/Quantum-Proof-of-Presence/commit/1f59bcc2decbe81c4b58230bebcd31302d5e8727) · [Policy and analysis freeze](https://github.com/nazeeh111/Quantum-Proof-of-Presence/commit/f296a967d420f23ac168f642a4abb4efbfd713eb)

@@ -7,6 +7,7 @@ import json
 from pathlib import Path
 from urllib.request import urlopen
 
+import beacon_proof
 import publisher_audit
 from figure_audit import HASH, ROOT, audit
 
@@ -16,6 +17,20 @@ def main():
     ap.add_argument("--source", type=Path, default=ROOT / "raw")
     ap.add_argument("--fetch", action="store_true")
     opts, _ = ap.parse_known_args()
+    if (opts.source / "beacon").is_dir() or opts.fetch:
+        if importlib.util.find_spec("cryptography") is None:
+            print(
+                "Beacon metadata verification skipped. Install cryptography to check signatures."
+            )
+        else:
+            receipt = beacon_proof.audit(opts.source, opts.fetch)
+            if receipt != json.loads((ROOT / "results/beacon.json").read_bytes()):
+                raise SystemExit("different beacon receipt")
+            print(
+                "Verified two beacon chain records, 25 signed pulses and five data commitments."
+            )
+    else:
+        print("No signed beacon inputs supplied. Skipped their signature checks.")
     pdf = opts.source / "nature-supp.pdf"
     if opts.fetch and not pdf.exists():
         with urlopen(publisher_audit.SUPPLEMENT, timeout=120) as res:
