@@ -12,6 +12,7 @@ fi
 "$PYTHON" -I scripts/verify_diagonal.py
 "$PYTHON" -I scripts/vertices.py
 "$PYTHON" scripts/budget_examples.py
+./power-check
 "$PYTHON" scripts/check_trace.py results
 "$PYTHON" -I scripts/all_certificates.py --summary-only
 "$PYTHON" scripts/check_release.py

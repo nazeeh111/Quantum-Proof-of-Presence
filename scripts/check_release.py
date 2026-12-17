@@ -78,7 +78,7 @@ def paper():
         keys = set(re.findall(r"\\bibitem\{([^}]+)\}", alltex))
         cited = {
             item
-            for group in re.findall(r"\\cite\{([^}]+)\}", alltex)
+            for group in re.findall(r"\\cite(?:\[[^\]]+\])?\{([^}]+)\}", alltex)
             for item in group.split(",")
         }
         require(keys == cited, "citation coverage")

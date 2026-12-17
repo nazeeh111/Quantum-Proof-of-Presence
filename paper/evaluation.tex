@@ -86,8 +86,8 @@ and copy the single remote outcome to both replies. This tests a
 hypothetical perfect return channel. The two challenge bits, second
 reply, causal deadlines and geometry of a position experiment are
 missing. The gaps between requests were about 749--839 seconds.
-The following times count blocks of 250,000 slots. Elapsed
-seconds between consecutive pulses are unavailable.
+The entries below count blocks of 250,000 slots. Neither detector
+exposure duration nor a QPV delivery time can be read from them.
 
 \begin{center}
 \small
@@ -102,7 +102,11 @@ Rounds and arm & Endpoint & Constant stop & Coupling, tuned & Average, tuned\\
 \end{tabular}
 \end{center}
 
-All recorded diagnostic crossings were independently checked. The
+We verified 25 signed pulses and both chain records against public
+client identifiers. Bell results, precommitments and releases match
+the five file hashes. The reported request-to-release intervals span
+687--838 seconds. Signatures do not attest the clocks or detector
+behavior. All diagnostic crossings were independently checked. The
 bounded average rule reached 65.92 debited bits at 5.75 million slots.
 Locking its first choice gave the same crossing in each group.
 The bounded group reuses both basic groups. With one or two overlapping
@@ -206,10 +210,52 @@ increase throughput under continuous recording.
 
 \input{results}
 
+\paragraph{Implementation check.}
+After evaluation, we regenerated all 159,744 main and 20,480
+replication policy outcomes and checked each streamed certificate.
+All decisions matched, including 29,417 timeouts. The implementations
+share the model and the plan generator. The original outcome tables
+lack hashes of individual test streams. The new digests bind the
+regenerated prefixes for future comparisons.
+
+\input{power}
+
+\clearpage
+\paragraph{How to read the numerical bounds.}
+The lower bounds for the average of the normal CDF terms
+in \eqref{eq:np} are 0.034198 for $\mathcal C$ and 0.037334 for
+$\mathcal G$. Subtract the respective error and $1/128$ to bound
+failure below. The success bounds on the previous page use unrounded
+intermediate values. The signed comparisons were found by seeking
+small relative entropy from $P$, then checked for feasibility.
+No numerical optimality of the witnesses is assumed.
+
 \section{Scope of the evidence}
 
-The analytic improvement is in the resource penalty and its use at
-a stopping time. The published endpoint audit, the two-party transfer,
+\paragraph{Translation to a shared cost model.}
+Suppose the two procedures inspect at whole seconds and incur the
+same deterministic ready, serial-check costs. For each component take
+the largest of the measured bounded-arm profile medians, charging
+even the fixed score for the fit. The controller finishes a block in
+less than one second. The projected delivery time for a crossing
+at second $j$ is
+\[
+ f(j)=0.828650+0.027+0.539286+0.640561+
+         (1+0.345046)j
+\]
+in seconds, with coefficients shown to six decimals. The fixed
+average suffices by $f(147)\simeq199.8$ seconds, while the constant
+class falls short through $f(164)\simeq222.6$ seconds. A common
+fixed startup cost shifts both endpoints equally. A policy with
+different processing, communication or readiness costs requires a
+different comparison. These projections are separate from the
+simulated times in Table~2.
+
+\paragraph{Limits.}
+
+The improved resource penalty holds at a stopping time. The
+acquisition separation applies only to the stated classes and
+the explicit honest law of Section~\ref{sec:power}. The published endpoint audit, the two-party transfer,
 and the paired simulation answer different empirical questions.
 Only the mathematical argument bounds false acceptance under the
 specified assumptions. The evaluation supplies no authenticated
@@ -217,13 +263,14 @@ position-test recording with all raw slots, surveyed uncertainty
 bounds and an independent live completion clock. Consequently a
 physical reduction in time at equal honest success remains unverified.
 
-\clearpage
 \paragraph{Reproduction.}
 Run \texttt{./replay} for a dependency-free prefix replay and standalone
-check. Use \texttt{./audit} to analyze aggregates and stored traces.
+check. Use \texttt{./power-check} for the finite-model bounds and
+\texttt{./audit} to analyze aggregates and stored traces.
 Use \texttt{./audit --full} to regenerate the development, evaluation and
-replication streams and check the paced decisions without delays.
+replication streams, independently check all simulated certificates
+and replay the paced decisions without delays.
 Controls include altered budgets, input order, truncation, clock gaps,
 timing mutations and overflow. The public summaries exclude the original
-publisher workbook and raw beacon records. The primary freeze is
+publisher workbook and raw beacon records. The main policy and evaluation freeze is
 \texttt{f296a967d420f23ac168f642a4abb4efbfd713eb}.

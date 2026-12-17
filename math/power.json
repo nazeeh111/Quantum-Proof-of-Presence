@@ -1,0 +1,12 @@
+{
+  "model": "Stationary agreement law from S6 with two last-unit adjustments. Mismatch probability 1/500000.",
+  "reference_edits": [[2, 0, -1], [3, 3, 1]],
+  "witness_columns": ["a0_00", "a0_11", "a0_mismatch", "a1_00", "a1_11", "a1_mismatch"],
+  "witness_denominator": 120000000000,
+  "plus": [
+    [119935017900,17922996,1095978,16732773,29230353,0],
+    [119889746940,13869084,1095978,62003733,33284265,0],
+    [119908681250,45355624,0,11159100,33985746,818280],
+    [119828206532,76505470,0,91633818,2835900,818280]
+  ]
+}

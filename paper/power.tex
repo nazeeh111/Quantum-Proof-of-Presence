@@ -1,0 +1,257 @@
+\clearpage
+\section{An acquisition-time separation under an explicit law}\label{sec:power}
+
+The simulation suggests a question about the entire family of
+constant-disagreement scores. Could a different predictive fit close
+the gap? We give an example where even an arbitrary adaptive fit in
+that family is insufficient. This post-evaluation theorem uses a
+specified independent honest law. The apparatus could follow a
+different law. The security theorem in Section~\ref{sec:stopping}
+requires no honest model.
+
+\paragraph{Test classes.}
+Take one attempt, the same $N=60\,000\,000$, $B=480$ and
+$\alpha=2^{-64}$. A procedure chooses a nonnegative table $G_i$
+of $(X,Y,a,z_1,z_2)$ and $c_i\geq0$ before each slot. Allow arbitrary
+randomization, initial calibration and dependence on all past data.
+Acceptance must imply a crossing of the score
+threshold in \eqref{eq:stop}, namely $S_t-B C_t\geq\log(1/\alpha)$. The score may be zero,
+with $\log 0=-\infty$. Require at every history
+\begin{equation}
+       1-c_i\leq\E_p G_i\leq1\qquad(p\in\mathcal D),
+       \label{eq:powerclass}
+\end{equation}
+where $\mathcal D$ is the convex hull of local assignments $a=a_x$,
+$z_1=b_y$, $z_2=b'_y$ with uniform settings.
+Write $\mathcal G$ for this class with arbitrary score tables and
+$\mathcal C\subset\mathcal G$ for the restriction to one common
+score on all disagreements in a slot. Both classes include procedures
+with no security proof. Our calibrated nonsignaling procedures satisfy
+the local requirements. Thus a converse for this larger family applies
+also to its sound members.
+\paragraph{Honest law $P$.}
+Draw slots independently of each other, pretrial information and
+private test randomness. Use uniform independent $X,U,V$, with
+$Y=U\oplus V$. With probability $d=1/500\,000$, draw $a,z_1$
+independently fair and set $z_2=1-z_1$. Otherwise use equal replies
+$b$ and the following conditional law $J$ of $(a,b)$. All four-row
+arrays in this section have row index $x+2y$. Here columns are $a+2b$.
+\[
+ 10^{10} J=\begin{pmatrix}
+ 9994906521&1264110&1261772&2567597\\
+ 9991117479&5053152&885493&2943876\\
+ 9992478450&802128&3689843&3029579\\
+ 9985476132&7804446&6526840&192582
+ \end{pmatrix}.
+\]
+Subtracting one last unit from the third row's first entry in Table~S6
+of \cite{nature} and adding one to the fourth row's last entry
+give exact normalization and nonsignaling. The earlier simulation
+instead renormalized each row.
+
+\begin{theorem}\label{thm:gap}
+Under $P$ at $250\,000$ slots per second, a fixed averaged factor
+reaches success probability at least $0.977651$ by 147 seconds of
+acquisition. Every procedure in $\mathcal C$ has success probability
+at most $0.976793$ through 164 seconds. Every procedure in
+$\mathcal G$ has success probability at most $0.974302$ through
+137 seconds.
+\end{theorem}
+
+\clearpage
+At target $0.97725$ this is a separation of more than 17 seconds
+from $\mathcal C$, or at least 18 seconds for whole-second looks.
+Within $\mathcal G$ the earliest attainable target at whole seconds
+is between 138 and 147 inclusive. These are bounds on a model's
+acquisition clock, with no inference about computational overhead.
+
+\subsection{Achievability and a comparison principle}
+
+\paragraph{A quantum realization of the honest law.}
+On the agreement branch take a Bell pair $\lvert\Phi^+\rangle$
+with probability $w=343697/920000000$. Measure the observable
+$Z_P\cos t+X_P\sin t$ at angles $(0,2\theta)$ and
+$(\theta,-\theta)$ for the two parties, where $\cos\theta=3/5$.
+The correlators are $(3/5,3/5,3/5,-117/125)$. Call the resulting
+binary law $J_{\rm B}$. For every deterministic assignment winning
+three of the four CHSH settings there is one unique losing cell.
+Assign it the value of $J-wJ_{\rm B}$ at that cell. These eight
+nonnegative weights sum to $1-w$ and reconstruct the residual table
+entrywise. The mismatch branch is classical. The construction
+realizes the conditional output probabilities. Laboratory timing and
+source behavior are separate assumptions.
+
+\paragraph{The positive procedure.}
+Use \eqref{eq:avg} with $10^{10}F$ equal to
+\[
+ \begin{pmatrix}
+ 10000086726&9254495139&9236676243&10544034724\\
+ 10000063912&9838622985&8710524327&10602033468\\
+ 10000051872&8692693392&9804734733&10550326320\\
+ 9999797490&10161238417&10195114629&8303605489
+ \end{pmatrix}.
+\]
+This shrinks the displayed agreement entries toward one by using
+$1+0.65(F_{\rm S7}-1)$, rounding to the nearest $10^{-10}$ with
+ties upward. Normalize by $U_F=40000000001/40000000000$.
+Use the minimum deterministic mean for the slope. With the rounding
+of Section~5 the 480-unit debit plus threshold is
+$68\,996\,820\,383\,220\,704$ ticks of $10^{-15}$ nats.
+Inspect every second. Failure by 147 seconds implies a sum below
+this threshold in the experiment continued to that time. The rule
+obeys the security bound of Theorem~\ref{thm:stop}.
+
+\paragraph{A common comparison law.}
+Use the full 32 symbols for $\mathcal G$ and the 17 symbols
+identified below for $\mathcal C$. Let $D$ be the compact convex projection of
+$\mathcal D$ onto this alphabet. Write $r=B/n$ for a proposed deadline of $n$ slots.
+The set of probability vectors $q$ satisfying $\E_qG\leq1+rc$
+simultaneously for all tables and slopes in \eqref{eq:powerclass}
+is exactly
+\begin{equation}
+  \Delta\cap\big((1+r)D-rD\big),\label{eq:signedset}
+\end{equation}
+where $\Delta$ is the probability simplex. The same holds with
+$\exp(rc)$ as upper bound. Indeed a signed combination gives the
+linear bound. Conversely if $q$ lies outside the signed set, strict
+separation gives a vector $h$ with
+$q\cdot h>(1+r)M-rm$, where $M,m$ are the extreme means of $h$
+on $D$. For small $s>0$, $G=1+s(h-M)$ is nonnegative and
+$c=s(M-m)$ works on $D$. Its mean under $q$ exceeds even
+$\exp(rc)$ by the strict first-order inequality.
+
+\clearpage
+\subsection{From the one-slot comparison to a deadline}
+
+Use independent draws from a strictly positive $q$ in
+\eqref{eq:signedset}. Within a projected symbol draw the remaining
+labels with their conditional honest law, including a fair $U$ and
+$V=U\oplus Y$. Give the initial history and private randomization
+their honest distributions. Call the resulting comparison law $Q$.
+It may have nonuniform settings and need not be physical.
+
+At every history the next table still satisfies \eqref{eq:powerclass}.
+Hence $(\prod_{i\leq t}G_i)\exp(-r\sum_{i\leq t}c_i)$ is a nonnegative
+supermartingale under $Q$. For $t\leq n$,
+$r\sum_{i\leq t}c_i\leq B C_t$. Thus $Q(A)\leq\alpha$ for the
+event $A$ of acceptance by $n$. Later draws can always be appended
+to a stopped experiment. This is a simple-law deadline reduction
+as in \cite{clerico}, applied here with a common signed comparison.
+
+Write $p$ for the honest probabilities of the projected symbol $Z_i$.
+The path log likelihood ratio is $L_n=\sum_{i=1}^n\log(p(Z_i)/q(Z_i))$
+because all conditional fillings cancel. For $K>0$ and an integer $m>0$,
+\begin{align}
+ P(A^c)&\geq\E_P\min(1,K e^{-L_n})-K\alpha\notag\\
+       &\geq\frac{1}{m}\sum_{j=1}^m P\{L_n\leq\log(Km/j)\}
+                      -K\alpha .\label{eq:np}
+\end{align}
+The expectation on $A$ is at most $KQ(A)$ and on $A^c$ at most
+$P(A^c)$. The first line is a fixed-multiplier binary testing bound
+\cite{elkayam}. Rounding the minimum down to a multiple of $1/m$
+gives the second. Use $K=2^{57}$ so that $K\alpha=1/128$.
+
+\paragraph{Witness for $\mathcal C$.}
+Put $n=41\,000\,000$. Project to 17 symbols retaining the 16 agreement
+cells $(x,y,a,b)$ and one symbol for all mismatches. In a merged reply
+$z$, let $0,1$ denote equal replies and $2$ a mismatch. A mismatch
+can be split fairly over the orientations using shared randomness
+before choosing the local response functions.
+Use $q=(1+r)p_+-rp_-$, taking the projected images of the following
+two local laws. For the negative term take
+$(a_0,a_1,z_0,z_1)=(0,0,1,2)$, with subscripts indexing the
+settings. For the positive term take this mixture with weights in
+units of $10^{-10}$.
+\begin{center}
+\begin{tabular}{@{}cr@{\qquad}cr@{}}
+\toprule
+Assignment & Weight & Assignment & Weight\\
+\midrule
+1021&16230&1001&1407325\\
+1112&142985&0110&1491557\\
+1111&234348&0001&3785674\\
+1011&1156443&0100&5190871\\
+1110&920190&0000&9985654377\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each setting pair has mass $1/4$ before projection. All 17 entries of
+$q$ are positive. Without projection the signed combination has
+negative entries. Thus this particular comparison does not extend
+automatically to general mismatch scores. Even the best predictable
+choice of a new constant in every slot is covered.
+
+\clearpage
+\paragraph{Witness for $\mathcal G$.}
+Put $n=34\,250\,000$. Retain every label. Define $Q$ with uniform
+settings and the honest mismatch branch. On agreement use a binary law
+in the chart of Eq.~(15). Take
+\[
+  \begin{aligned}
+ 10^{10}(u_0,u_1,v_0,v_1)&=(3794858,7896968,3795462,6618309),\\
+ 10^{10}(h_{00},h_{10},h_{01})&=(2403762,2742011,2838223)
+ \end{aligned}
+\]
+and
+\[
+ h_{11}=h_{00}+h_{10}+h_{01}-u_0-v_0-\frac{r+d/2}{1-d}.
+\]
+All cells of the full law have positive probability. With the same
+symmetrized negative law as above, now on the full alphabet, set
+$p_+=(q+rp_-)/(1+r)$. This positive law is itself local.
+For each $y,z$ in the merged representation put
+$w=p_+(z\mid y)$ and $p_i=p_+(a=1,z\mid x=i,y)$.
+The $z$ marginal is independent of $x$. Couple the potential
+outputs $(a_0,a_1)$ with masses on $00,01,10,11$ given by
+\[
+ (w-p_0-p_1+t,\ p_1-t,\ p_0-t,\ t),\qquad
+ t=\begin{cases}
+ \max(0,p_0+p_1-w)& y=0,\\
+ \min(p_0,p_1)& y=1 .
+ \end{cases}
+\]
+All entries are nonnegative. At either $y$ the sum of $t$ over $z$
+is $82896118507393/685009600000000000$.
+The single-output marginals are common, so the joint law of
+$(a_0,a_1)$ agrees. Draw the two potential merged replies independently
+conditional on this pair and fix fair mismatch orientations in advance.
+This gives 12 nonzero merged assignments and a local representation
+of the full law. Conditional on $(x,y,a)$ and mismatch, the orientations
+are equiprobable under $P$ and $Q$, so 24
+likelihood cells suffice even for asymmetric scores.
+
+\subsection{Arithmetic of the probability bounds}
+
+Round each log likelihood ratio up in ticks and each cutoff in
+\eqref{eq:np} down. The event with these changes is a subset of
+the event in that equation. For the achieved procedure use the
+actual floored log factors. If the independent one-slot variable has
+mean $g$, variance $v$ and standardized third absolute central
+moment $\beta_3$, the Berry--Esseen error in the CDF of the
+standardized sum is bounded by
+$0.3328(\beta_3+0.429)/\sqrt n$ \cite[Theorem~1]{shevtsova}.
+For achievability we use the weaker $\beta_3/(2\sqrt n)$.
+The bounds below include directed rounding. The means and standard
+deviations of the sums are in nats, truncated to six decimals.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Test & $ng$ & $\sqrt{nv}$ & Error at most & $m$ & Success bound\\
+\midrule
+Average &88.085973&8.998702&0.005401&---&$\geq0.977651$\\
+$\mathcal C$ &60.356870&10.862814&0.003179&128&$\leq0.976793$\\
+$\mathcal G$ &59.739669&10.775622&0.003824&64&$\leq0.974302$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For the first row bound the CDF at the gate from above. For the
+last two rows insert lower CDF bounds into \eqref{eq:np}. Each
+computation uses rational moments, integer square roots on a
+$10^{-6}$ grid and the log series in Eq.~(18). To enclose
+$\Phi(-x)$ integrate the degree 30 and 31 Taylor polynomials
+of $\exp(-u)$ with $u=t^2/2$ for $0\leq t\leq x<3$.
+Taylor's remainder fixes the signs. Machin's identity bounds
+$1/\sqrt{2\pi}$ between $0.39894228$ and $0.39894229$.
+This proves Theorem~\ref{thm:gap}. The calculations are executable
+in \texttt{scripts/power.py}, \texttt{power\_limits.py} and \texttt{local\_response.py}.

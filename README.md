@@ -49,6 +49,18 @@ Reapplying the 64-bit threshold to the publisher's workbook agrees with all 335 
 * The [geometry audit](results/geometry.json) gives an axial classical-union ratio of 3.473, compared with 4.48 in Tables S4 and IV. The [exact axial identity](results/publisher.json) puts the ratio between 3.4039 and 3.5453 throughout the illustrative uncertainty box. Summing the lengths without subtracting the overlap gives 4.473 at nominal inputs. The cause of the discrepancy remains unresolved.
 * [An endpoint bound](docs/endpoints.md) can exclude only a short suffix under explicit additional assumptions. A separate [two-party transfer](results/surrogate.json) uses five consecutive Colorado beacon rounds. [All 27 signed records](docs/beacon.md) and the five file commitments verified under pinned keys. Request to randomness release took 687–838 seconds per round. Neither source yields the missing QPV acceptance curve.
 
+## An acquisition bound under a specified honest law
+
+The [finite-sample proof](docs/power.md) is separate from the simulations. In a specified independent model, a fixed average-reply factor attains at least **97.7651% by 147 seconds**. Every adaptive procedure in the stated constant-disagreement class is at most **97.6793% through 164 seconds**. Both retain the same 480-unit allowance, 2⁻⁶⁴ error target and 250 kHz acquisition clock. With whole-second decisions, the separation is at least 18 seconds.
+
+| Mathematical result | Permitted scores and criterion |
+|---|---|
+| [Upper bound on required time](results/power.json) | The [fixed averaged plan](math/power.plan) succeeds by 147 s at the 97.725% target. |
+| [Lower bounds on required time](results/limits.json) | At least 165 whole seconds when all disagreements in a slot have one common score. At least 138 seconds even with arbitrary scores on the five measured bits. |
+| [Local witnesses](results/local_response.json) | The lower bounds require two-sided calibration on deterministic local responses, decisions based only on earlier information, one attempt and the specified prefix debit. |
+
+This is a post-evaluation theorem under a quantum-realizable output law derived from the printed calibration, with two last-unit adjustments. A shared host-cost projection maps 147 and 164 seconds to 199.8 and 222.6 seconds through checking. No such bound is claimed for arbitrary position protocols or different hardware costs.
+
 ## How much time the model predicts
 
 The entries below are **reference simulation and timing projections**. Each arm has 64 independent model days of 32 jobs, paired across policies. Times are seconds to reach 97.725% of all jobs. A timeout has infinite acceptance time. The checked columns include communication and independent checking. The ready case starts with summarized history and prepared devices. The cold case includes overlapping startup and ten usable minutes of calibration. Shared divides initial overhead across 32 jobs.
@@ -121,6 +133,7 @@ The checker cannot verify physical isolation, independent fresh inputs, clock or
 | `./reproduce --full --workers 4` | Also regenerate development and held-out streams and compare all decisions and curves |
 | `./reproduce --full --source DIR --workers 4` | Additionally decode the publisher workbook and five original beacon binaries from [verified paths](docs/provenance.md). Add `--fetch` to try the public hosts. |
 | `python3 -I scripts/verify_diagonal.py` and `python3 -I scripts/vertices.py` | Check the additional exact bounds by separate routes |
+| `./power-check` | Rebuild both honest-model bounds and the local decompositions using only the standard library |
 | `python3 scripts/report.py` | Generate the offline report from stored curve points |
 | `./scripts/paper.sh` | Regenerate the tables and vector figure, bundle the source and compile the extracted bundle with pdfLaTeX |
 
