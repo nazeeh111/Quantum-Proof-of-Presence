@@ -14,8 +14,9 @@ Take one attempt, the same $N=60\,000\,000$, $B=480$ and
 $\alpha=2^{-64}$. A procedure chooses a nonnegative table $G_i$
 of $(X,Y,a,z_1,z_2)$ and $c_i\geq0$ before each slot. Allow arbitrary
 randomization, initial calibration and dependence on all past data.
-Acceptance must imply a crossing of the score
-threshold in \eqref{eq:stop}, namely $S_t-B C_t\geq\log(1/\alpha)$. The score may be zero,
+Acceptance by slot $j$ requires a crossing
+$S_t-B C_t\geq\log(1/\alpha)$ at some $t\leq j$.
+The score may be zero,
 with $\log 0=-\infty$. Require at every history
 \begin{equation}
        1-c_i\leq\E_p G_i\leq1\qquad(p\in\mathcal D),
