@@ -68,3 +68,9 @@ The same reviewer reproduced the [paired costs](decoder-results.md) in both laun
 ## Externally witnessed jobs
 
 The job reviewer found that an earlier version returned the requested rejection claim even for a validly signed timeout. The [witness checker](../check_witness.py) now returns separate registration and decision fields. The conditional claim is null unless the verified history crosses. Positive-only modes reject a signed timeout without a success result. The revised snapshot `8527b8fd…` was checked again. The [test fixture](../tests/test_witness_log.py) includes a separately signed single-attempt timeout, altered challenges, the three-ordinal controller exercise and an independent signature interoperability check in Node. Key custody, freshness and witness honesty remain external requirements.
+
+## Honest campaign monitoring
+
+In the first review the specialist tested many pairs launched before one common Bernoulli outcome. Their prelaunch probabilities could all be 0.95 even when a favorable first resolved row makes every later outcome certain. Treating the growing record as prelaunch information would have overstated the guarantee. The [revised monitor](honest.md) requires the resolved-pair history in enrollment order. It applies the test to observable conservative time indicators and bounds the conditional means of latent true indicators by inclusion.
+
+Snapshot `c68c5b28…` passed the follow-up review including all seven tests and both shared-event outcomes. The reviewer independently checked the 15 simultaneous comparisons, the required perfect-prefix lengths, the illustrative endpoint ranges and the four within-bin timing extrema. The procedure gives no prelaunch interpretation for overlapping pairs and no per-job assertion about future hardware.

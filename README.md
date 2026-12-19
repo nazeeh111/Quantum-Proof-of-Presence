@@ -78,6 +78,10 @@ The optional [POSIX controller](station.py) reserves each ordinal before collect
 
 For a laboratory with a protected register, the optional [witness checker](docs/witness.md) authenticates the registration, reservations, closures and a challenge-bound checkpoint before it replays each completed attempt. The control uses a disposable key and manufactured time tags. A real deployment needs independent custody, registration and challenge management.
 
+## Assess repeated honest jobs
+
+The [campaign monitor](docs/honest.md) checks whether paired recordings support earlier delivery at the same 97.725% target under drift and repeated inspection. It includes failed jobs and treats uncertain clock intervals conservatively. Run `./honest-check --demo` for a manufactured control. Even 103 perfect observations would fall short of the 131 needed for a single prespecified one-sided 5% perfect-prefix test. This performance calculation is separate from position security.
+
 ## Reproduce the research
 
 | Command | Scope |

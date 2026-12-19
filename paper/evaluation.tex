@@ -235,6 +235,7 @@ No numerical optimality of the witnesses is assumed.
 \input{passage}
 \input{sparse}
 \input{delivery}
+\input{honest}
 \input{systems}
 \clearpage
 \section{Scope of the evidence}
@@ -271,10 +272,22 @@ position-test recording with all raw slots, surveyed uncertainty
 bounds and an independent live completion clock. Consequently a
 physical reduction in time at equal honest success remains unverified.
 
+\paragraph{External registration.}
+An optional witness interface authenticates each registration,
+reservation and closure under an externally pinned Ed25519 key \cite{eddsa}.
+A challenge issued after the last closure binds a signed statement
+of the current head to the relying party's request. The checker
+independently reconstructs every completed prefix. A signed timeout
+or abandonment carries no positive claim. Freshness applies to the
+response \cite{freshness}. It cannot date the acquisition. Key custody, challenge management,
+instrument truth and a complete nonrollback register are external
+assumptions. Only a synthetic control has been exercised.
+
 \paragraph{Reproduction.}
 Run \texttt{./replay} for a dependency-free prefix replay and standalone
 check. Run \texttt{./look-replay} for all four calendars on the two-party
-transfer. Use \texttt{./power-check} for the finite-model bounds and
+transfer. The \texttt{honest-check} program monitors paired honest
+jobs. Use \texttt{./power-check} for the finite-model bounds and
 \texttt{./audit} to analyze aggregates and stored traces.
 Use \texttt{./audit --full} to regenerate the development, evaluation and
 replication streams, independently check all simulated certificates

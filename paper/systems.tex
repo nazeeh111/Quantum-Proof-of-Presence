@@ -29,6 +29,15 @@ four policies share one stream. The apparatus, return channels, clock
 and physical geometry differ from the position test, so these times
 cannot estimate the probabilities of Theorem~\ref{thm:passage}.
 
+If only one-second counts survived, even this fixed-score comparison
+would be ambiguous. Sorting each bin by decreasing log increment
+maximizes all prefix sums at once. Increasing order minimizes them.
+The sharp earliest and latest times under unrestricted within-bin
+permutations are $[4.420,25]$, $[4.800,28]$, $[25,25]$ and
+$[4.830,48.300]$ seconds in table order. The finer bins collapse
+each pair to the observed time. These are limits on information in
+the counts. No reordered data enter the replay.
+
 \paragraph{Prepared and cold decoding.}
 A separate registered comparison uses two new synthetic 60-million-slot
 files with 38-byte time tags. A C11 producer checks all fields and

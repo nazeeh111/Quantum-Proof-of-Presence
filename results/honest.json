@@ -1,0 +1,27 @@
+{
+  "scope": "Design calculations and known historical counts. No new trial or prospective coverage claim for those counts.",
+  "historical_sensitivity": {
+    "basic": {
+      "trials": 232,
+      "accepted": 224,
+      "lower_ppb": 905355639,
+      "upper_ppb": 992592910
+    },
+    "bounded": {
+      "trials": 103,
+      "accepted": 102,
+      "lower_ppb": 907835254,
+      "upper_ppb": 1000000000
+    }
+  },
+  "published_workbook_sha256": "2cb29773af2ad3b39530e79cbd84d4be80879c3a5a6d98c7aec2eafdba294e26",
+  "perfect_prefix_at_one_sided_5_percent": {
+    "success_977250000_ppb": 131,
+    "no_breach_at_50000_ppb": 59914
+  },
+  "paired_monitor": {
+    "tests": 15,
+    "threshold": 300,
+    "earliest_perfect_lower": 332
+  }
+}

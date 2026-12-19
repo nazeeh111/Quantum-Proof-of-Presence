@@ -32,6 +32,8 @@ The scientific pipeline uses NumPy 2.3.5. Use Python 3.12 and set `PYTHON` to a 
 
 `./delivery-check --json` verifies the first-passage calculations and propagates the [example service bounds](delivery.md). This is a conditional calculation with no inference from recorded wall clocks. Both `./power-check` and `./audit` reproduce the example. See the [separate unpaced time-tag comparison](decoder-results.md) for timing receipts and a command to regenerate both synthetic inputs and rerun both producers.
 
+Run `./honest-check --check` to recalculate the [historical sensitivity ranges and required sample sizes](honest.md). Run `./honest-check --demo` for the separate manufactured paired-job experiment. With the optional signature package installed, `python3 -I scripts/witness_demo.py` exercises the [signed witness interface](witness.md) with a temporary in-memory key. Neither command obtains new laboratory measurements.
+
 ## Resume an offline validation run
 
 Set `PYTHON` to an interpreter with the pinned NumPy if you already have one. Choose a name beginning with an ASCII letter or digit. Use at most 64 letters, digits, underscores and hyphens. Run the first command again after an interruption.

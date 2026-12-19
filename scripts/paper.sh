@@ -10,7 +10,7 @@ python3 - "$scratch" <<'PY'
 import pathlib,sys,zipfile
 target=pathlib.Path("output/bell-position-source.zip")
 with zipfile.ZipFile(target,"w") as z:
-    for base in ("main","theory","diagonal","extrema","budget","power","deadline","variation","passage","sparse","delivery","systems","experiment","evaluation","results","paced","replication","reference","drift","curves","references"):
+    for base in ("main","theory","diagonal","extrema","budget","power","deadline","variation","passage","sparse","delivery","honest","systems","experiment","evaluation","results","paced","replication","reference","drift","curves","references"):
         name=base+".tex"
         entry=zipfile.ZipInfo(name,date_time=(2026,12,16,0,0,0))
         entry.external_attr=0o100644<<16
