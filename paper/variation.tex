@@ -1,0 +1,129 @@
+\clearpage
+\subsection{When the active law also depends on the past}\label{sec:variation}
+
+Use the same outage model and fixed score. Let $F_0$ be the CDF of
+a single active log increment under $P$, after rounding to ticks.
+On each active slot allow the actual conditional CDF $F_i$ given
+the entire past and current mode to vary subject to
+\[
+             F_i(x)\leq F_0(x)+\xi\quad\text{for every }x.
+\]
+The alphabet and fresh-setting requirement are unchanged. Conditional
+total variation distance at most $\xi$ on the original symbols is
+sufficient. A bound on the unconditional histogram is insufficient.
+
+\begin{theorem}\label{thm:variation}
+For each tolerance in the table, the indicated deadlines give
+uniform lower bounds on success under the conditional CDF restriction
+and the outage budget of Theorem~\ref{thm:outage}. Use only entries
+with deadline at most 240 seconds. Tolerances are in parts per million.
+\end{theorem}
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{1 s looks}&\multicolumn{2}{c}{20 ms looks}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+$10^6\xi$ & $\theta$ & Deadline (s) & Success & Deadline (s) & Success\\
+\midrule
+0.25&1.9&$151+b$&$\geq0.978491$&$150+b$&$\geq0.977861$\\
+0.50&1.8&$156+b$&$\geq0.979126$&$155+b$&$\geq0.978781$\\
+0.75&1.8&$161+b$&$\geq0.979123$&$160+b$&$\geq0.978854$\\
+1.00&1.7&$166+b$&$\geq0.978137$&$165+b$&$\geq0.978131$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+Move mass $\xi$ from the largest to the smallest log increment
+(indices 10 and 22 of the 24 cells). Above and including the minimum
+the resulting CDF is $\min(1,F_0+\xi)$. Below the minimum both laws
+have zero mass. Use successive independent uniforms from the active
+sequence for both inverse CDFs. The actual increment is at least the
+comparison increment, pointwise. Fill remaining output labels from
+their conditional law and make later choices from the actual history.
+Thus the comparison sequence is independent and identically distributed
+even with feedback. It need not be a physical device law. Apply the
+preceding pathwise bound to this lower sequence.
+
+Use rates $\theta$ for the extra active increments and $M\theta$
+for the outages. For $j$ active seconds bound $D_0$ over
+$250\,000\min(75,240-j)$ outage draws. Take $M=16$ in the first pair of columns and
+$(\theta,M)=(10,3)$ for 20 ms. The two independent maximum losses
+are dominated by $d_1+d_0$ plus two independent exponentials of
+these rates, with each shift calculated as in Theorem~\ref{thm:outage}.
+By convolution the survival probability of their exponential sum
+at $j\Delta$ is $u_j=(M v^j-v^{Mj})/(M-1)$.
+Thus failure is at most
+\[
+ u_{96}+\sum_{j=1}^{96}(u_{j-1}-u_j)
+                 F(g+d_1+d_0+j\Delta),
+\]
+where $F$ now refers to the sum on the fixed active comparison prefix.
+Use Lemma~\ref{lem:finite} with the same three pairs, checking the
+intervals anew in \texttt{scripts/variation.py}. This proves the table.
+\end{proof}
+The unchanged law is allowed, so the earlier uniform converses still
+apply. These small tolerances are assumptions. They are not inferred
+from the published data.
+
+\clearpage
+\subsection{Additional errors on individual return ports}\label{sec:flips}
+
+One can also give a pathwise guarantee for a limited number of
+extra incorrect replies. Apply the preceding model to the latent
+device outputs. Allow up to $k$ changes of a single return bit in
+the entire attempt before trusted recording. Count two changed ports
+as two changes. The physical faults can depend on the history and
+the current outputs. Keep the settings, local outcome, ordered
+slots and trusted timing unchanged. Subsequent mode choices may
+depend on the faulty responses. The preceding conditional premises
+apply given this enlarged past. No recorded result is edited.
+
+Let $\ell$ be the fixed rounded log score in ticks, and let $d_H$
+count unequal bits. Enumerating the two-bit edges gives
+\[
+ D=\max_{\substack{x,y,a,z,z'\\d_H(z,z')=1}}
+      |\ell(x,y,a,z)-\ell(x,y,a,z')|
+   =110\,224\,650\,989\,815.
+\]
+In particular, the rule does not need to identify a fault. Each
+additional bit change can reduce the sum by at most $D$ ticks.
+Continue the policy with the observed history and couple the
+underlying draws as in Theorem~\ref{thm:variation}. At every prefix
+the actual sum is at least the coupled lower sum minus $kD$. Use
+$g+kD\,10^{-15}$ in place of $g$ in the \emph{power calculation}
+only. The verifier keeps its original gate. This argument uses the
+fixed score, since changing a return could otherwise affect the
+choice of later factors.
+
+\paragraph{A stress calculation at the horizon.}
+At 20 ms looks and up to 75 seconds of outages, use $165$ active
+seconds for a 240-second deadline. The bounds below include the
+additional errors over both active and outage slots.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$10^6\xi$ & Extra wrong bits $k$ & Success at least & Target certified\\
+\midrule
+0    & 97 & 0.977500 & Yes\\
+0    & 98 & 0.976899 & Inconclusive\\
+0.50 & 48 & 0.978109 & Yes\\
+1.00 & 1  & 0.977548 & Yes\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, at $\xi=0$ this calculation certifies 97 extra errors.
+The next row does not prove that 98 errors prevent attainment. Since
+zero additional errors are allowed, the earlier uniform converse
+for $\mathcal C$ through 240 seconds still holds.
+
+\paragraph{Validity of the calculation.}
+The executable \texttt{scripts/power\_at.py} evaluates these bounds.
+For other user-specified deadlines it uses the Berry--Esseen bound
+of Section~\ref{sec:power} for fewer than 140 guaranteed active
+seconds. Outside the finite-frequency lemma's tail range one can
+always raise a far-left cutoff or use the trivial CDF bound one.
+Every reported probability concerns the specified honest model.
+The procedure never treats a data edit, missing timestamp or
+unrecorded restart as one of the permitted physical errors.

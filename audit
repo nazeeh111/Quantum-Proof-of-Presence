@@ -4,6 +4,30 @@ set -eu
 cd "$(dirname "$0")"
 PYTHON=${PYTHON:-python3}
 export PYTHON
+resume=""
+case "${1:-}" in
+  -h|--help)
+    printf '%s\n' 'Usage: ./audit [--full | --resume RUN_NAME] [--workers N] [--source DIR] [--fetch]' \
+      'The default checks saved results. --full regenerates all outcomes. --resume is for interrupted offline audits.' \
+      'Run ./audit --status RUN_NAME to revalidate a saved run. No live attempts may be restarted.'
+    exit 0
+    ;;
+  --status)
+    [ "$#" -eq 2 ] || { echo "Usage: ./audit --status RUN_NAME" >&2; exit 2; }
+    if ! "$PYTHON" -c 'import numpy; assert numpy.__version__ == "2.3.5"' 2>/dev/null && [ -x build/science/bin/python ]; then
+      PYTHON="$PWD/build/science/bin/python"
+    fi
+    exec "$PYTHON" -I scripts/resume.py "$2" --status
+    ;;
+  --resume)
+    [ "$#" -ge 2 ] || { echo "Usage: ./audit --resume RUN_NAME [--workers N] [--source DIR]" >&2; exit 2; }
+    resume=$2
+    case "$resume" in ""|[-_]*|*[!a-zA-Z0-9_-]*) echo "Invalid audit name" >&2; exit 2;; esac
+    [ "${#resume}" -le 64 ] || { echo "Use at most 64 characters for the audit name" >&2; exit 2; }
+    shift 2
+    [ "${1:-}" != "--full" ] || { echo "Use --resume NAME or --full separately" >&2; exit 2; }
+    ;;
+esac
 "$PYTHON" scripts/example.py --compare
 ./reproduce "$@"
 if ! "$PYTHON" -c 'import numpy; assert numpy.__version__ == "2.3.5"' 2>/dev/null; then
@@ -23,7 +47,10 @@ out=$(mktemp -d build/additional.XXXXXXXX)
 cmp "$out/crosscheck.json" results/crosscheck.json
 "$PYTHON" scripts/validation.py > "$out/validation.json"
 cmp "$out/validation.json" results/validation.json
-if [ "${1:-}" = "--full" ]; then
+if [ -n "$resume" ]; then
+  "$PYTHON" -I scripts/check_paced.py results/clock.json --replay
+  "$PYTHON" -I scripts/resume.py "$resume" --workers "${VALIDATION_WORKERS:-2}" "$@"
+elif [ "${1:-}" = "--full" ]; then
   "$PYTHON" scripts/validation.py --generate "$out/extra.csv" --workers "${VALIDATION_WORKERS:-2}" > "$out/replication.log"
   cmp results/validation.csv "$out/extra.csv"
   "$PYTHON" scripts/check_paced.py results/clock.json --replay

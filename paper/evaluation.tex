@@ -230,6 +230,9 @@ intermediate values. The signed comparisons were found by seeking
 small relative entropy from $P$, then checked for feasibility.
 No numerical optimality of the witnesses is assumed.
 
+\input{deadline}
+\input{variation}
+\clearpage
 \section{Scope of the evidence}
 
 \paragraph{Translation to a shared cost model.}
@@ -244,8 +247,9 @@ at second $j$ is
          (1+0.345046)j
 \]
 in seconds, with coefficients shown to six decimals. The fixed
-average suffices by $f(147)\simeq199.8$ seconds, while the constant
-class falls short through $f(164)\simeq222.6$ seconds. A common
+score in Theorem~\ref{thm:refined} suffices by
+$f(145)\simeq197.1$ seconds, while the constant class falls short
+through $f(165)\simeq224.0$ seconds. A common
 fixed startup cost shifts both endpoints equally. A policy with
 different processing, communication or readiness costs requires a
 different comparison. These projections are separate from the
@@ -255,7 +259,7 @@ simulated times in Table~2.
 
 The improved resource penalty holds at a stopping time. The
 acquisition separation applies only to the stated classes and
-the explicit honest law of Section~\ref{sec:power}. The published endpoint audit, the two-party transfer,
+the explicit honest laws of Sections~\ref{sec:power} and~\ref{sec:feedback}. The published endpoint audit, the two-party transfer,
 and the paired simulation answer different empirical questions.
 Only the mathematical argument bounds false acceptance under the
 specified assumptions. The evaluation supplies no authenticated

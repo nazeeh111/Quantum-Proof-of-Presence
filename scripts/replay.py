@@ -1,13 +1,25 @@
 """Replay one archived two-party diagnostic and the synthetic reference control."""
 
+import argparse
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
+args = argparse.ArgumentParser(description=__doc__)
+args.add_argument(
+    "--node",
+    action="store_true",
+    help="require the independent Node implementation as well",
+)
+opts = args.parse_args()
+node = shutil.which("node") if opts.node else None
+if opts.node and not node:
+    args.error("--node requires Node 18 or newer")
 HERE = Path(__file__).resolve().parents[1]
 os.chdir(HERE)
 Path("build").mkdir(exist_ok=True)
@@ -80,9 +92,23 @@ for label, plan, stream, folder, pin in jobs:
     result = subprocess.run(
         [sys.executable, "-I", "check.py", plan, trace, bad],
         capture_output=True,
+        check=False,
         text=True,
     )
     if result.returncode == 0 or "REJECTED certificate mismatch" not in result.stderr:
         raise SystemExit("unexpected negative control result: " + result.stderr)
+    if node:
+        print("Cross-checking with the JavaScript implementation", flush=True)
+        cmd = [node, "inspector/verify.cjs", plan, str(trace)]
+        tail = ["--pin", pin, "--require-crossing"]
+        subprocess.run([*cmd, str(cert), *tail], check=True)
+        reject = subprocess.run(
+            [*cmd, str(bad), *tail], capture_output=True, check=False, text=True
+        )
+        if (
+            reject.returncode == 0
+            or "mismatch in max_total_standard_robustness" not in reject.stderr
+        ):
+            raise SystemExit("unexpected JavaScript control result: " + reject.stderr)
     print("Rejected a changed allowance", flush=True)
 print("Artifacts", dest)

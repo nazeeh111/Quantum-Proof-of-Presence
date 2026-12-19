@@ -1,0 +1,2052 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-1eqK1uONS//wyaT+r4vp2V/fr8PiTJXuj3iQeLyFh2E='; script-src 'sha256-ne+ijKvGVjIoSCzxlO2WntIbDRrQSifQDmWIsnxVRkg='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Certificate inspector · Quantum Proof of Presence</title>
+<style>:root {
+  color-scheme: light dark;
+  --paper: #f7f9f9;
+  --panel: #fff;
+  --faint: #f2f5f5;
+  --ink: #122b34;
+  --sub: #425961;
+  --rule: #cbd6d9;
+  --grid: #dfe7e9;
+  --hi: #006b61;
+  --inset: #daf2ec;
+  --notice: #8f4819;
+  --halt: #9a3431;
+  --button: #006b61;
+  --on: #fff;
+  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #131b1e;
+    --panel: #192326;
+    --faint: #1e2b2f;
+    --ink: #ecf3f5;
+    --sub: #b0c3ca;
+    --rule: #41565c;
+    --grid: #314349;
+    --hi: #80e3cd;
+    --inset: #203f3e;
+    --notice: #feb67e;
+    --halt: #ffada5;
+    --button: #91dfcb;
+    --on: #112e30;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    400 15px/1.5 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.wrap {
+  width: min(1120px, 100% - 80px);
+  margin-inline: auto;
+}
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+p {
+  color: var(--sub);
+  max-width: 76ch;
+}
+h1 {
+  font:
+    400 clamp(32px, 4.1vw, 52px)/1.12 Georgia,
+    serif;
+  letter-spacing: -0.018em;
+  margin: 12px 0;
+}
+h2,
+h3 {
+  font-size: 18px;
+  font-weight: 550;
+  line-height: 1.35;
+}
+small,
+.meta,
+.explain,
+footer {
+  font-size: 13px;
+  color: var(--sub);
+}
+.mono,
+code,
+dd,
+table td {
+  font-family: var(--mono);
+  font-size: 14px;
+}
+svg {
+  display: block;
+}
+.symbols {
+  position: absolute;
+}
+.between,
+.top,
+.actions,
+.brand,
+.lead,
+.checked,
+.legend,
+.scrub,
+.key,
+button,
+.toggle {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.between,
+.lead,
+.top {
+  justify-content: space-between;
+  gap: 12px;
+}
+.actions,
+.brand {
+  gap: 12px;
+}
+.top {
+  padding: 20px 0;
+}
+header {
+  border-bottom: 1px solid var(--rule);
+  background: var(--panel);
+}
+.brand {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  flex-wrap: nowrap;
+}
+.brand svg {
+  color: var(--hi);
+  flex: none;
+}
+.brand small {
+  display: block;
+  font-weight: 400;
+  margin-top: 4px;
+}
+input,
+button,
+select {
+  font: inherit;
+  accent-color: var(--hi);
+  color: inherit;
+}
+button,
+select,
+input[type="text"] {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  padding: 8px 12px;
+  min-height: 40px;
+  font-size: 14px;
+}
+button,
+summary,
+select,
+input[type="range"],
+.toggle {
+  cursor: pointer;
+}
+button {
+  gap: 8px;
+  justify-content: center;
+  font-weight: 500;
+}
+button:hover:not(:disabled),
+select:hover {
+  border-color: var(--hi);
+  color: var(--hi);
+}
+button:disabled {
+  opacity: 0.42;
+  cursor: default;
+}
+button svg,
+.checked svg {
+  height: 18px;
+  width: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.primary,
+.primary:hover:not(:disabled) {
+  background: var(--button);
+  color: var(--on);
+  border-color: var(--button);
+}
+.primary:hover:not(:disabled) {
+  filter: brightness(0.88);
+}
+:focus-visible {
+  outline: 3px solid var(--hi);
+  outline-offset: 4px;
+}
+nav {
+  margin: 16px 0 28px;
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--rule);
+}
+nav button,
+nav button:hover:not(:disabled) {
+  border: 0;
+  min-height: 48px;
+  border-bottom: 2px solid transparent;
+  padding: 8px 0;
+  background: transparent;
+  border-radius: 0;
+  color: var(--sub);
+}
+nav button[aria-pressed="true"],
+nav button:hover:not(:disabled) {
+  color: var(--hi);
+  border-bottom-color: var(--hi);
+}
+.lead {
+  align-items: flex-end;
+  margin: 0 0 28px;
+  gap: 20px;
+}
+.lead > div:first-child {
+  flex: 1 1 480px;
+}
+.checked {
+  gap: 8px;
+  color: var(--hi);
+  font-weight: 550;
+  font-size: 14px;
+}
+.checked span {
+  color: var(--sub);
+  font-weight: 400;
+}
+.fact {
+  text-align: right;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--sub);
+}
+.fact strong {
+  font: 400 32px var(--mono);
+  color: var(--ink);
+}
+.instrument {
+  border: 1px solid var(--rule);
+  display: grid;
+  grid-template-columns: minmax(0, 2.35fr) minmax(296px, 1fr);
+  background: var(--panel);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.graph,
+aside {
+  padding: 24px;
+  min-width: 0;
+}
+aside {
+  background: var(--faint);
+  border-left: 1px solid var(--rule);
+}
+aside h2,
+.mono {
+  font-size: 14px;
+}
+.mono {
+  color: var(--sub);
+}
+.score {
+  font-size: 20px;
+  line-height: 1.2;
+  color: var(--hi);
+  margin: 20px 0 4px;
+}
+.score output {
+  font: 400 44px var(--mono);
+  letter-spacing: -0.04em;
+}
+#decision {
+  font-size: 14px;
+  min-height: 24px;
+}
+dl {
+  margin: 16px 0;
+}
+dl div {
+  display: flex;
+  gap: 8px 16px;
+  padding: 8px 0;
+  border-top: 1px solid var(--rule);
+  justify-content: space-between;
+  align-items: baseline;
+}
+dt {
+  color: var(--sub);
+  font-size: 14px;
+}
+dd {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.toggle,
+.legend {
+  font-size: 13px;
+  color: var(--sub);
+  gap: 8px;
+}
+.toggle input {
+  width: 16px;
+  height: 16px;
+}
+.legend {
+  margin: 12px 0;
+  gap: 8px 20px;
+}
+.key {
+  gap: 8px;
+}
+.key:before {
+  content: "";
+  width: 22px;
+  border-top: 3px solid var(--hi);
+}
+.limit:before {
+  border-top: 2px dashed var(--notice);
+}
+.before:before {
+  border-top: 2px dotted var(--sub);
+}
+#plot,
+#cone {
+  width: 100%;
+  overflow: visible;
+}
+#plot {
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+svg text {
+  font: 12px var(--mono);
+  fill: var(--sub);
+}
+svg text.em {
+  fill: var(--hi);
+  font-weight: 600;
+}
+.scrub {
+  gap: 12px;
+  flex-wrap: nowrap;
+  margin-top: 12px;
+}
+.scrub input {
+  flex: 1;
+  min-width: 48px;
+  width: 100%;
+  margin: 0;
+  height: 32px;
+}
+#back,
+#forward,
+#dismiss {
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  flex-shrink: 0;
+}
+#last {
+  flex-shrink: 0;
+}
+details {
+  border-bottom: 1px solid var(--rule);
+  padding: 16px 0;
+}
+summary {
+  font-weight: 500;
+}
+summary::marker {
+  color: var(--hi);
+}
+details p,
+details .actions,
+details .between {
+  margin-top: 16px;
+}
+.scroller {
+  overflow: auto;
+  margin-top: 12px;
+}
+table {
+  font-size: 13px;
+  width: 100%;
+  border-collapse: collapse;
+  color: var(--ink);
+  text-align: right;
+}
+td,
+th {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+  white-space: nowrap;
+}
+th {
+  font-weight: 500;
+  color: var(--sub);
+}
+table th:first-child {
+  padding-left: 0;
+  text-align: left;
+}
+td:last-child {
+  padding-right: 0;
+}
+#exact {
+  font-family: var(--mono);
+  overflow-wrap: anywhere;
+}
+.geometry,
+.trust {
+  display: grid;
+  grid-template-columns: minmax(0, 1.65fr) minmax(300px, 1fr);
+  padding: 32px 0;
+  gap: 40px;
+  border-bottom: 1px solid var(--rule);
+}
+#geoCaption,
+.geoText p + p {
+  margin-top: 8px;
+}
+#cone {
+  margin-top: 16px;
+}
+.geoText p {
+  overflow-wrap: anywhere;
+}
+.trust {
+  grid-template-columns: 1fr 1fr;
+}
+.trust p {
+  margin-top: 12px;
+}
+#bindings dt {
+  min-width: 120px;
+}
+#bindings dd {
+  font-size: 13px;
+}
+ul {
+  padding-left: 20px;
+  color: var(--sub);
+}
+li {
+  overflow-wrap: anywhere;
+}
+#failure {
+  color: var(--notice);
+  display: block;
+  font-weight: 500;
+  margin-top: 12px;
+}
+dialog {
+  background: var(--panel);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  color: var(--ink);
+  padding: 24px;
+  width: min(calc(100% - 24px), 520px);
+}
+dialog::backdrop {
+  background: #10212a88;
+}
+dialog p {
+  font-size: 14px;
+  margin-top: 12px;
+}
+dialog label {
+  display: grid;
+  gap: 4px;
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--sub);
+}
+input[type="file"],
+input[type="text"] {
+  min-width: 0;
+  max-width: 100%;
+  width: 100%;
+  font-size: 14px;
+}
+input[type="file"]::file-selector-button {
+  border: 1px solid var(--rule);
+  background: var(--faint);
+  color: var(--ink);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin-right: 8px;
+  cursor: pointer;
+}
+#progress,
+#status {
+  color: var(--halt);
+  overflow-wrap: anywhere;
+}
+#status {
+  margin-block: 32px;
+}
+[hidden] {
+  display: none !important;
+}
+footer {
+  padding: 32px 0 48px;
+}
+@media (max-width: 900px) {
+  .wrap {
+    width: calc(100% - 48px);
+  }
+  .instrument {
+    grid-template-columns: minmax(0, 1fr) minmax(272px, 1fr);
+  }
+  .graph,
+  aside {
+    padding: 16px;
+  }
+  .geometry {
+    gap: 24px;
+    grid-template-columns: 1fr 1fr;
+  }
+  .fact strong {
+    font-size: 24px;
+  }
+  .lead > div:first-child {
+    flex-basis: 390px;
+  }
+  .top .meta {
+    display: none;
+  }
+}
+@media (max-width: 740px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+  .top {
+    padding: 16px 0;
+  }
+  .brand {
+    gap: 8px;
+    font-size: 14px;
+  }
+  .brand svg {
+    width: 28px;
+    height: 28px;
+  }
+  .instrument,
+  .geometry,
+  .trust {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  aside {
+    border: 0;
+    border-top: 1px solid var(--rule);
+  }
+  nav {
+    gap: 4px 16px;
+    margin: 8px 0 20px;
+  }
+  nav button {
+    font-size: 13px;
+    min-height: 40px;
+  }
+  .lead {
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+  .fact {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+  }
+  .fact strong {
+    font-size: 18px;
+  }
+  .score {
+    margin: 12px 0 4px;
+  }
+  .score output {
+    font-size: 36px;
+  }
+  .geometry,
+  .trust {
+    gap: 20px;
+    padding: 24px 0;
+  }
+  #bindings div {
+    display: block;
+  }
+  #bindings dd {
+    text-align: left;
+    margin-top: 4px;
+  }
+  .scrub {
+    gap: 8px;
+  }
+  .primary {
+    padding-inline: 8px;
+  }
+  .graph .between {
+    gap: 8px;
+  }
+  dialog {
+    padding: 16px;
+  }
+  .trust {
+    padding-top: 20px;
+  }
+  .graph h2 {
+    font-size: 16px;
+  }
+  .toggle {
+    gap: 4px;
+  }
+  td,
+  th {
+    padding-inline: 8px;
+  }
+}
+@media (max-width: 440px) {
+  .top {
+    gap: 4px;
+  }
+  .brand {
+    max-width: 62%;
+  }
+  .brand small {
+    font-size: 12px;
+  }
+  .brand svg {
+    display: none;
+  }
+  #openFiles {
+    font-size: 13px;
+  }
+  .lead p {
+    font-size: 14px;
+  }
+  nav {
+    column-gap: 12px;
+  }
+  nav button {
+    font-size: 12px;
+  }
+  .key {
+    font-size: 12px;
+  }
+  .legend {
+    column-gap: 12px;
+  }
+  .scrub button {
+    font-size: 13px;
+  }
+  .graph,
+  aside {
+    padding: 12px;
+  }
+}
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+  button,
+  input,
+  .toggle,
+  nav,
+  dialog,
+  .scrub,
+  #try,
+  footer {
+    display: none;
+  }
+  .instrument,
+  .geometry,
+  .trust {
+    break-inside: avoid;
+  }
+  #plot,
+  #cone {
+    max-height: 250px;
+  }
+}
+</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" width="0" height="0">
+  <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M3 16V5h7l2 3h9v3M2 19l3-8h17l-3 8Z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+</svg>
+<header><div class="wrap top">
+  <div class="brand">
+    <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M3 5v34M41 5v34" opacity=".48"/>
+      <path d="M3 10 32 39M3 34 32 5M41 10 12 39M41 34 12 5"/>
+      <path d="m22 15 7 7-7 7-7-7Z" fill="currentColor"/>
+    </svg>
+    <div>Quantum Proof of Presence<small>Certificate inspector</small></div>
+  </div>
+  <div class="actions"><span class="meta">Bell-XOR/2 · Offline</span>
+    <button class="primary" id="openFiles"><svg aria-hidden="true"><use href="#open"/></svg>Open files</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <noscript>This page needs JavaScript to recompute the stopping decision. The project also includes a standalone Python checker.</noscript>
+  <nav aria-label="Example transcripts">
+    <button id="transfer" aria-pressed="false">Colorado replay</button>
+    <button id="model" aria-pressed="false">Simulated run</button>
+    <button id="timeout" aria-pressed="false">Loss timeout</button>
+    <button id="custom" aria-pressed="false" hidden>Your files</button>
+  </nav>
+  <p id="status" role="status" aria-live="polite">Checking the example locally…</p>
+  <section id="record" hidden aria-labelledby="headline">
+    <div class="lead">
+      <div>
+        <div class="checked"><svg aria-hidden="true"><use href="#ok"/></svg>Arithmetic verified<span aria-hidden="true">/</span><span id="evidence"></span></div>
+        <h1 id="headline"></h1>
+        <p id="boundary"></p>
+      </div>
+      <div class="fact"><span>Consumed slots</span><strong id="slots"></strong><span id="remaining"></span></div>
+    </div>
+    <div class="instrument">
+      <section class="graph" aria-labelledby="plotLabel">
+        <div class="between"><h2 id="plotLabel">Evidence by block</h2>
+          <label class="toggle"><input id="gross" type="checkbox">Show before debit</label>
+        </div>
+        <div class="legend"><span class="key net">After debit</span><span class="key limit" id="target"></span><span class="key before" id="rawKey" hidden>Before debit</span></div>
+        <svg id="plot" role="img" aria-label="Checked log evidence in bits by block"></svg>
+        <div class="scrub">
+          <button id="back" title="Previous block" aria-label="Previous block"><svg aria-hidden="true"><use href="#prev"/></svg></button>
+          <input type="range" min="1" max="1" value="1" id="look" aria-label="Inspect block">
+          <button id="forward" title="Next block" aria-label="Next block"><svg aria-hidden="true"><use href="#next"/></svg></button>
+          <button id="last">Last block</button>
+        </div>
+      </section>
+      <aside>
+        <div class="between"><h2 id="blockId"></h2><span class="mono" id="blockSlots"></span></div>
+        <p class="score"><output id="net" for="look"></output> <span>bits</span></p>
+        <p id="decision" role="status"></p>
+        <dl>
+          <div><dt>Before debit</dt><dd id="sum"></dd></div>
+          <div><dt>Resource debit</dt><dd id="debit"></dd></div>
+          <div><dt>Gate</dt><dd id="gate"></dd></div>
+          <div><dt>Factor used</dt><dd id="choice"></dd></div>
+          <div><dt>Disagreements</dt><dd id="mismatch"></dd></div>
+        </dl>
+        <p class="explain" id="rounding"></p>
+      </aside>
+    </div>
+    <details id="counts"><summary>Inspect this block’s 32 counts</summary>
+      <p>Rows show the setting pair X, Y. Columns give the local outcome A and replies Z₁, Z₂ in that order. All gated slots count.</p>
+      <div class="scroller" tabindex="0" aria-label="Block histogram, scroll horizontally"><table><thead><tr><th>X Y</th><th>000</th><th>001</th><th>010</th><th>011</th><th>100</th><th>101</th><th>110</th><th>111</th></tr></thead><tbody id="bodyCounts"></tbody></table></div>
+      <div class="between"><span class="meta" id="exact"></span><button id="downloadCSV"><svg aria-hidden="true"><use href="#download"/></svg>Block ledger CSV</button></div>
+    </details>
+    <section class="geometry">
+      <div class="geom">
+        <h2>Where a joint operation could occur</h2>
+        <p class="meta" id="geoCaption"></p>
+        <svg id="cone" role="img" aria-label="Axial slice of the intersection of four light cones"></svg>
+      </div>
+      <div class="geoText">
+        <h3>Conservative enclosure</h3>
+        <dl>
+          <div><dt>Axial interval</dt><dd id="axial"></dd></div>
+          <div><dt>Radius bound</dt><dd id="radius"></dd></div>
+          <div><dt>Station distance</dt><dd id="distance"></dd></div>
+          <div><dt>Epoch slack</dt><dd id="slack"></dd></div>
+        </dl>
+        <p id="window"></p>
+        <p class="meta" id="geoLimit"></p>
+        <p class="meta" id="spacing"></p>
+      </div>
+    </section>
+    <section class="trust">
+      <div>
+        <h2>What the check establishes</h2>
+        <p id="what"></p>
+      </div>
+      <div>
+        <h2>What still requires trust</h2>
+        <p>Fresh settings, lab isolation, survey and clock bounds, the physical entanglement allowance, custody of the record and an external register of all attempts. A fabricated log can pass these arithmetic checks.</p>
+      </div>
+    </section>
+    <details><summary>Plan, assumptions and exact digests</summary>
+      <dl id="bindings"></dl>
+      <ul id="assumptions"></ul>
+      <p class="meta">The bundled examples supply their own pins. For a deployment, obtain the registered plan pin and original data through independent trusted channels.</p>
+      <div class="actions" id="exports">
+        <button id="downloadPlan">Plan</button><button id="downloadTrace">Trace</button><button id="downloadCert">Certificate</button>
+      </div>
+    </details>
+    <details id="try"><summary>Try a failed check</summary>
+      <p>Apply one change to a copy of the loaded example and rerun the same checker. The verified record above stays intact.</p>
+      <div class="actions">
+        <select id="mutate" aria-label="Change to try">
+          <option value="budget">Replace 480 with zero</option><option value="row">Move one count</option>
+          <option value="look">Remove the last block</option><option value="plan">Change the time window</option>
+        </select><button id="breakIt">Test change</button>
+      </div>
+      <output id="failure" role="status"></output>
+    </details>
+  </section>
+</main>
+<footer class="wrap">All checks run on this device. Files stay in this page’s memory until it is reloaded or closed. No telemetry or external libraries.</footer>
+<dialog id="files" aria-labelledby="fileTitle">
+  <div class="between"><h2 id="fileTitle">Check local files</h2><button id="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <p>Select the original Bell-XOR/2 files. Keep their line endings intact.</p>
+  <form id="load">
+    <label>Plan<input id="planFile" required type="file"></label>
+    <label>Trace<input id="traceFile" required type="file"></label>
+    <label>Certificate<input id="certFile" required type="file"></label>
+    <label>Original raw data for packed or time-tagged runs<input id="rawFile" type="file"></label>
+    <label>Registered SHA-256 of plan<input id="pin" type="text" required autocomplete="off" autocapitalize="none" pattern="[0-9a-f]{64}" placeholder="64 lowercase hexadecimal characters" maxlength="64" spellcheck="false"></label>
+    <p class="meta">Up to 16 MiB of trace, 16,384 blocks and 32 MiB per raw block. A valid timeout never certifies a crossing.</p>
+    <div class="between"><button type="reset" id="clear">Clear files</button><button type="submit" id="loadBtn" class="primary">Check files</button></div>
+    <p id="progress" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+<script>/* Bell-XOR/2 independent integer checker. No Python runtime, network or dependencies.
+   The same source runs in a local browser and under Node. */
+"use strict";
+const BellCheck = (() => {
+  const UNIT = 10n ** 15n,
+    BILLION = 10n ** 9n,
+    C = 299792458n;
+  const LIMITS = { record: 65536, trace: 16 * 1024 * 1024, rows: 16384, block: 32 * 1024 * 1024 };
+  const TRUST = [
+    "Kavuri-v2-II-VB-VE-finite-dimensional-relativistic-circuit",
+    "stationary-frame-survey-clock-envelopes-local-gates-and-trial-order",
+    "isolated-verifiers-including-Aprime-and-authenticated-records",
+    "fresh-mutually-independent-uniform-X-U-V-independent-of-state-and-history",
+    "source-and-memory-in-standard-robustness-cut-QAprime-JA-vs-JB-at-M_in",
+    "pathwise-conditional-sum-per-attempt-including-all-scored-trials",
+    "precommitted-policy-calibration-and-nonrollback-attempt-allocation",
+    "complete-ordered-slots-no-postselection-late-absent-invalid-reply-to-zero",
+    "direct-target-inputs-routed-consistently-before-cut-and-removal",
+  ];
+  const check = (ok, message) => {
+    if (!ok) throw new Error(message);
+  };
+  const sum = (v) => v.reduce((a, b) => a + b, 0n);
+  const range = (n) => Array.from({ length: n }, (_, j) => j);
+  const min = (...v) => v.reduce((a, b) => (a < b ? a : b));
+  const max = (...v) => v.reduce((a, b) => (a > b ? a : b));
+  const floor = (a, b) => a / b - (a % b < 0n ? 1n : 0n);
+  const ceil = (a, b) => -floor(-a, b);
+  const hashForm = (s) => typeof s === "string" && /^[0-9a-f]{64}$/.test(s);
+  const pat = (s, n) => typeof s === "string" && s.length <= n && /^[A-Za-z0-9_.:-]+$/.test(s);
+  const between = (v, a, b) => typeof v === "bigint" && a <= v && v <= b;
+  const vector = (v, n, a, b) =>
+    Array.isArray(v) && v.length === n && v.every((x) => between(x, a, b));
+  const fields = (v, names) =>
+    v !== null &&
+    typeof v === "object" &&
+    !Array.isArray(v) &&
+    Object.keys(v).sort().join(" ") === names.split(" ").sort().join(" ");
+  const enc = new TextEncoder();
+  const utf8 = new TextDecoder("utf-8", { fatal: true, ignoreBOM: true });
+  async function sha(bytes) {
+    check(
+      typeof crypto !== "undefined" && crypto.subtle,
+      "SHA-256 is unavailable in this browser context",
+    );
+    const digest = new Uint8Array(await crypto.subtle.digest("SHA-256", bytes));
+    return Array.from(digest, (b) => b.toString(16).padStart(2, "0")).join("");
+  }
+  function canonical(x) {
+    if (x === null) return "null";
+    if (typeof x === "bigint") return x.toString();
+    if (typeof x === "string") return JSON.stringify(x);
+    if (Array.isArray(x)) return "[" + x.map(canonical).join(",") + "]";
+    check(typeof x === "object", "Invalid field type");
+    return (
+      "{" +
+      Object.keys(x)
+        .sort()
+        .map((k) => JSON.stringify(k) + ":" + canonical(x[k]))
+        .join(",") +
+      "}"
+    );
+  }
+  const line = (x) => canonical(x) + "\n";
+
+  // All valid fields are unescaped ASCII identifiers, integers or null.
+  // Read integers before any conversion to a double, including 30-digit epochs.
+  function parse(raw, label = "record") {
+    check(
+      typeof raw === "string" && raw.length <= LIMITS.record && raw.endsWith("\n"),
+      label + " needs one LF-terminated line up to 64 KiB",
+    );
+    const tokens = raw.match(/"[A-Za-z0-9_./:-]*"|-?\d+|null|[\[\]{},:]/g);
+    check(tokens && tokens.join("") === raw.slice(0, -1), label + " has an invalid encoding");
+    let j = 0;
+    const read = (depth) => {
+      check(depth <= 8, label + " exceeds the nesting limit");
+      const a = tokens[j++];
+      if (a === "null") return null;
+      if (a === "[") {
+        const v = [];
+        if (tokens[j] !== "]") {
+          do {
+            v.push(read(depth + 1));
+          } while (tokens[j] === "," && j++);
+        }
+        check(tokens[j++] === "]", label + " has an invalid array");
+        return v;
+      }
+      if (a === "{") {
+        const v = Object.create(null);
+        if (tokens[j] !== "}") {
+          do {
+            const key = tokens[j++];
+            check(key?.startsWith('"') && tokens[j++] === ":", label + " has an invalid field");
+            const k = key.slice(1, -1);
+            check(!Object.hasOwn(v, k), label + " has a duplicate field");
+            v[k] = read(depth + 1);
+          } while (tokens[j] === "," && j++);
+        }
+        check(tokens[j++] === "}", label + " has an invalid object");
+        return v;
+      }
+      if (a?.startsWith('"')) return a.slice(1, -1);
+      check(a && /^-?\d{1,48}$/.test(a), label + " requires an integer");
+      return BigInt(a);
+    };
+    const value = read(0);
+    check(j === tokens.length && line(value) === raw, label + " is not canonical");
+    return value;
+  }
+
+  // Atanh series using a binary fixed-point interval at every product and quotient.
+  // After summing through k, enclose the tail by 2 u^(k+2)/((k+2)(1-u^2)).
+  function logPair(a, b) {
+    check(a > 0n && b > 0n && max(a, b) <= 3n * min(a, b), "Log argument outside certified range");
+    if (a === b) return [0n, 0n];
+    const p = max(a, b) - min(a, b),
+      d = a + b,
+      scale = 1n << 192n,
+      pp = p * p,
+      dd = d * d;
+    let lo = (scale * p) / d,
+      hi = ceil(scale * p, d),
+      left = 0n,
+      right = 0n;
+    for (let k = 1n; k <= 201n; k += 2n) {
+      left += (2n * lo) / k;
+      right += ceil(2n * hi, k);
+      lo = (lo * pp) / dd;
+      hi = ceil(hi * pp, dd);
+      if (k % 16n !== 15n) continue;
+      const last = right + ceil(2n * hi * dd, (k + 2n) * (dd - pp));
+      const l = (left * UNIT) / scale,
+        h = ceil(last * UNIT, scale);
+      if (h === l + 1n && left * UNIT > l * scale && last * UNIT < h * scale)
+        return a > b ? [l, h] : [-h, -l];
+    }
+    throw new Error("Could not enclose a logarithm to one tick");
+  }
+  const LN2 = logPair(2n, 1n)[1];
+  function compile(diag, mode) {
+    check(vector(diag, 16, 5000000000n, 15000000000n), "Invalid factor table");
+    const value = (x, y, a, z) => diag[4 * (x + 2 * y) + a + 2 * z];
+    const means = range(16).map((s) =>
+      sum(
+        range(4).map((i) => {
+          const x = i & 1,
+            y = i >> 1;
+          return value(x, y, (s >> x) & 1, (s >> (2 + y)) & 1);
+        }),
+      ),
+    );
+    // Unit is 1/(4*10^10) before dividing by the maximum deterministic mean.
+    const high = max(...means);
+    const m = min(
+      ...[0, 1].map((y) =>
+        sum([0, 1].map((x) => min(...[0, 1].map((a) => value(x, y, a, 0) + value(x, y, a, 1))))),
+      ),
+    );
+    const fixed = mode === "constant" || mode === "constant_ns";
+    const raw = range(32).map((t) => {
+      const x = t & 1,
+        y = (t >> 1) & 1,
+        a = (t >> 2) & 1,
+        b = (t >> 3) & 1,
+        c = t >> 4;
+      return fixed && b !== c ? m : 2n * (value(x, y, a, b) + value(x, y, a, c));
+    });
+    // All bounds below are in units of eight times the same score unit.
+    let low8 = 8n * min(...means);
+    if (mode === "floor" || mode === "constant") {
+      low8 = 2n * sum(range(4).map((i) => min(...range(8).map((k) => raw[4 * k + i]))));
+    }
+    if (mode === "constant_ns") {
+      // Enumerate the relaxed binary-vs-three-symbol nonsignaling vertices.
+      // Local: Alice fixes a0,a1, the other party fixes z0,z1.
+      // Parity: adjacent labels are the two distinct choices at each y.
+      const z = [0, 24, 8];
+      const scores = [];
+      for (let a = 0; a < 4; a++)
+        for (const left of z)
+          for (const right of z) {
+            scores.push(
+              2n *
+                sum(range(4).map((i) => raw[i + 4 * ((a >> (i & 1)) & 1) + (i < 2 ? left : right)])),
+            );
+          }
+      const pairs = [
+        [0, 8],
+        [0, 24],
+        [8, 24],
+      ];
+      for (const l of pairs)
+        for (const r of pairs)
+          for (let mask = 0; mask < 16; mask++) {
+            const bits = range(4).map((i) => (mask >> i) & 1);
+            if (bits.reduce((a, b) => a ^ b) !== 1) continue;
+            scores.push(
+              sum(
+                range(4).map((i) => {
+                  const opts = i < 2 ? l : r;
+                  return raw[i + opts[bits[i]]] + raw[i + 4 + opts[1 - bits[i]]];
+                }),
+              ),
+            );
+          }
+      low8 = min(...scores);
+    }
+    return {
+      ticks: raw.map((w) => logPair(w, high)[0]),
+      slope: ceil((8n * high - low8) * UNIT, 8n * high),
+    };
+  }
+
+  function enclose(g, count) {
+    check(
+      fields(
+        g,
+        "d_mm aprime_min_mm gates_ps epoch t0_ps offset_ps drift_ppb period_ps target_mm window_ps",
+      ),
+      "Unknown geometry fields",
+    );
+    const T = 10n ** 12n,
+      E = 10n ** 30n;
+    check(
+      pat(g.epoch, 80) &&
+        between(g.t0_ps, 1n - E, E - 1n) &&
+        vector(g.d_mm, 2, 1n, BILLION) &&
+        vector(g.gates_ps, 6, 0n, T) &&
+        vector(g.target_mm, 3, -(10n ** 10n), 10n ** 10n) &&
+        vector(g.window_ps, 2, -E, E) &&
+        vector([g.aprime_min_mm, g.offset_ps, g.period_ps], 3, 0n, T) &&
+        between(g.drift_ppb, 0n, 1000000n),
+      "Invalid survey or clock bounds",
+    );
+    const [s, t, r, u, m, z] = g.gates_ps,
+      [l, h] = g.d_mm;
+    const ra = C * (r - s),
+      rb = C * (u - t),
+      axis = C * min(r - t, u - s);
+    check(
+      l <= h && ra > 0n && rb > 0n && axis >= h * BILLION && ra + rb >= 2n * h * BILLION,
+      "Empty region",
+    );
+    check(
+      m <= z && g.aprime_min_mm * BILLION > C * max(0n, z - t, u - m),
+      "Local apparatus is not isolated in time",
+    );
+    check(
+      g.period_ps * (BILLION - g.drift_ppb) > BILLION * (max(r, u, z) - min(s, t, m)),
+      "Overlapping trials",
+    );
+    const lo = floor(max(-ra, 2n * l * BILLION - rb, l * BILLION - axis), 2n * BILLION);
+    const hi = ceil(min(ra, 2n * h * BILLION + rb, h * BILLION + axis), 2n * BILLION);
+    const sq = min(ra * ra, rb * rb, axis * axis - (l * BILLION) ** 2n);
+    let x = 0n,
+      y = ceil(min(ra, rb), 2n * BILLION);
+    while (x < y) {
+      const w = (x + y) >> 1n;
+      if ((w * 2n * BILLION) ** 2n >= sq) y = w;
+      else x = w + 1n;
+    }
+    const elapsed = (count - 1n) * g.period_ps;
+    const slack = g.offset_ps + ceil(elapsed * g.drift_ppb, BILLION);
+    const begin = g.t0_ps - slack + max(s, t, floor(C * (s + t) + l * BILLION, 2n * C));
+    const end = g.t0_ps + slack + elapsed + min(r, u, ceil(C * (r + u) - l * BILLION, 2n * C));
+    check(
+      g.target_mm[0] <= lo &&
+        lo <= hi &&
+        hi <= g.target_mm[1] &&
+        x <= g.target_mm[2] &&
+        g.window_ps[0] <= begin &&
+        begin <= end &&
+        end <= g.window_ps[1],
+      "Outside the claimed region or window",
+    );
+    return {
+      axial_mm: [lo, hi],
+      radius_mm: x,
+      window_ps: [begin, end],
+      slot_count: count,
+      slot_stride_ps: g.period_ps,
+      epoch_slack_ps: slack,
+    };
+  }
+
+  function plan(p) {
+    check(
+      fields(
+        p,
+        "version arm job source evidence source_sha256 schedule extension candidates prior attempt slots geometry assumptions claim block expected_slots",
+      ),
+      "Plan fields differ",
+    );
+    check(
+      p.version === "bell-xor/2" &&
+        canonical(p.assumptions) === canonical(TRUST) &&
+        p.claim === "reject-all-scored-diamonds-removable-Eq21-conditional-on-assumptions",
+      "Unknown claim or altered assumptions",
+    );
+    check(
+      pat(p.job, 128) && pat(p.source, 128) && hashForm(p.source_sha256),
+      "Invalid source or job",
+    );
+    check(
+      ["basic", "bounded"].includes(p.arm) &&
+        [
+          "simulation",
+          "two-party-surrogate",
+          "binned-replay",
+          "packed-replay",
+          "laboratory",
+          "timed-lab",
+        ].includes(p.evidence),
+      "Unsupported evidence",
+    );
+    const n = p.arm === "basic" ? 30000000n : 60000000n;
+    check(
+      between(p.expected_slots, 1n, n) && between(p.block, 1n, 15000000n),
+      "Invalid scheduled length",
+    );
+    check(
+      [1n, 2n, 4n, 8n, 16n, 32n, 64n].includes(p.slots) && between(p.attempt, 1n, p.slots),
+      "Invalid attempt allocation",
+    );
+    check(
+      ["constant", "constant_ns", "floor", "range"].includes(p.extension) &&
+        ["endpoint", "anytime", "adaptive"].includes(p.schedule) &&
+        vector(p.prior, 32, 0n, 100000000000n) &&
+        Array.isArray(p.candidates) &&
+        p.candidates.length > 0 &&
+        p.candidates.length <= (p.schedule === "adaptive" ? 12 : 1),
+      "Invalid plan settings",
+    );
+    enclose(p.geometry, n);
+    const width =
+      p.evidence === "timed-lab" ? 38 : ["packed-replay", "laboratory"].includes(p.evidence) ? 1 : 0;
+    return {
+      n,
+      width,
+      B: p.arm === "basic" ? 0n : 480n,
+      threshold: BigInt(63 + p.slots.toString(2).length) * LN2,
+      menu: p.candidates.map((d) => compile(d, p.extension)),
+    };
+  }
+
+  function rawCounts(data, width, first, gates) {
+    const freq = Array(32).fill(0);
+    if (width === 1) {
+      for (const b of data) {
+        check(b < 64, "Invalid packed slot");
+        const y = ((b >>> 1) ^ (b >>> 2)) & 1;
+        ++freq[(b & 1) + 2 * y + 4 * (b >>> 3)];
+      }
+    } else {
+      const view = new DataView(data.buffer, data.byteOffset, data.byteLength);
+      const [s, t, r, u, lo, hi] = gates.map(Number);
+      for (let i = 0, k = Number(first); i < data.length; i += 38, k++) {
+        check(
+          view.getUint32(i, true) === k && view.getUint32(i + 4, true) === 0,
+          "Slot gap in time tags",
+        );
+        const x = data[i + 8],
+          a = data[i + 11],
+          b = data[i + 12],
+          c = data[i + 13];
+        const y = data[i + 9] ^ data[i + 10];
+        check((x | data[i + 9] | data[i + 10] | a | b | c) <= 1, "Invalid time-tag bits");
+        const e = view.getInt32(i + 14, true),
+          f = view.getInt32(i + 18, true);
+        const start = view.getInt32(i + 22, true),
+          end = view.getInt32(i + 26, true);
+        const ra = view.getInt32(i + 30, true),
+          rb = view.getInt32(i + 34, true);
+        check(
+          s <= e &&
+            e <= r &&
+            t <= f &&
+            f <= u &&
+            lo <= start &&
+            start <= end &&
+            end <= hi &&
+            ra >= -1 &&
+            rb >= -1,
+          "Time tag outside the trusted gate",
+        );
+        const ab = ra >= 0 && ra <= r ? b : 0,
+          bc = rb >= 0 && rb <= u ? c : 0;
+        ++freq[x + 2 * y + 4 * a + 8 * ab + 16 * bc];
+      }
+    }
+    return freq.map(BigInt);
+  }
+  function dot(a, b) {
+    return a.reduce((s, v, i) => s + v * b[i], 0n);
+  }
+
+  // readRaw(byteOffset,length) returns a Uint8Array of exactly the requested prefix.
+  // Scores and eligibility are independent of all presentation code.
+  async function verify({ planText, traceText, certificateText, pin, readRaw, onFrame, signal }) {
+    const guard = () => {
+      if (signal?.aborted) throw new Error("Check canceled");
+    };
+    guard();
+    check(hashForm(pin), "Use the independently obtained 64-character plan pin");
+    const p = parse(planText, "Plan");
+    check(pin === (await sha(enc.encode(planText))), "Plan digest does not match the supplied pin");
+    const { n, width, B, threshold, menu } = plan(p);
+    check(
+      width ? typeof readRaw === "function" : !readRaw,
+      width ? "A raw recording is required for this plan" : "This plan cannot bind raw input",
+    );
+    const given = parse(certificateText, "Certificate");
+    check(
+      given !== null && typeof given === "object" && !Array.isArray(given),
+      "Expected a certificate object",
+    );
+    check(
+      typeof traceText === "string" && traceText.endsWith("\n") && traceText.length <= LIMITS.trace,
+      "Trace must end with LF and fit in 16 MiB",
+    );
+    const history = p.prior.slice(),
+      frames = [];
+    let offset = 0,
+      used = 0n,
+      score = 0n,
+      cost = 0n,
+      full = true,
+      crossed = false;
+    while (offset < traceText.length) {
+      guard();
+      check(frames.length < LIMITS.rows, "More than 16,384 frames. Use the Python checker.");
+      const end = traceText.indexOf("\n", offset);
+      const id = frames.length + 1;
+      const label = "Block " + id;
+      check(!crossed && full && used < p.expected_slots, label + " follows the stopping decision");
+      // Select the table using strictly past data. Preserve the first tie.
+      let choice = 0,
+        utility;
+      const weight = sum(history) * B;
+      for (let h = 0; h < menu.length; h++) {
+        const val = dot(history, menu[h].ticks) * n - weight * max(cost, menu[h].slope);
+        if (h === 0 || val > utility) {
+          choice = h;
+          utility = val;
+        }
+      }
+      const row = parse(traceText.slice(offset, end + 1), label);
+      offset = end + 1;
+      check(fields(row, "first choice counts packed_sha256"), label + " contains unexpected fields");
+      check(row.first === used, label + " has a gap or duplicate slots");
+      check(
+        row.choice === BigInt(choice),
+        label + " uses a different factor than the past data predict",
+      );
+      check(vector(row.counts, 32, 0n, p.block), label + " contains invalid counts");
+      const count = sum(row.counts),
+        expected = min(p.block, p.expected_slots - used);
+      check(count > 0n && count <= expected, label + " has the wrong number of slots");
+      if (width) {
+        const length = width * Number(count);
+        check(length <= LIMITS.block, "Raw block exceeds 32 MiB. Use the Python checker.");
+        const data = await readRaw(width * Number(used), length);
+        check(
+          data instanceof Uint8Array && data.byteLength === length,
+          label + " has a short raw recording",
+        );
+        check(
+          hashForm(row.packed_sha256) && row.packed_sha256 === (await sha(data)),
+          label + " raw digest differs",
+        );
+        const freq = rawCounts(data, width, used, p.geometry.gates_ps);
+        check(
+          freq.every((v, k) => v === row.counts[k]),
+          label + " raw histogram differs",
+        );
+      } else check(row.packed_sha256 === null, label + " has a raw digest in a binned trace");
+      const inc = dot(row.counts, menu[choice].ticks);
+      cost = max(cost, menu[choice].slope);
+      used += count;
+      score += inc;
+      full = count === expected;
+      const eligible = full && (p.schedule !== "endpoint" || used === p.expected_slots);
+      crossed = eligible && score - B * cost >= threshold;
+      frames.push({
+        id,
+        count,
+        used,
+        choice,
+        score,
+        inc,
+        debit: B * cost,
+        net: score - B * cost,
+        full,
+        eligible,
+        counts: row.counts,
+        raw: row.packed_sha256,
+        slope: cost,
+      });
+      for (let k = 0; k < 32; k++) history[k] += row.counts[k];
+      if (onFrame) await onFrame(id, used);
+    }
+    check(frames.length > 0, "No evidence frames");
+    const chain = await sha(enc.encode("bell-xor/2\x00" + planText + traceText));
+    guard();
+    const certificate = {
+      plan: p,
+      plan_sha256: pin,
+      chain_sha256: chain,
+      frames: BigInt(frames.length),
+      status: crossed ? "CROSSING" : "TIMEOUT",
+      reason: crossed ? "threshold" : used === p.expected_slots ? "scheduled-end" : "premature-eof",
+      consumed: used,
+      nominal_n: n,
+      max_total_standard_robustness: B,
+      max_slope_ticks: cost,
+      log_lower_ticks: score,
+      debit_upper_ticks: B * cost,
+      unit: UNIT,
+      risk_denominator: p.slots * (1n << 64n),
+      threshold_upper_ticks: threshold,
+      enclosure: enclose(p.geometry, used),
+    };
+    for (const [key, v] of Object.entries(certificate)) {
+      check(
+        Object.hasOwn(given, key) && canonical(given[key]) === canonical(v),
+        "Certificate mismatch in " + key,
+      );
+    }
+    check(line(certificate) === certificateText, "Unexpected certificate fields");
+    return { certificate, frames, menu };
+  }
+
+  return Object.freeze({
+    verify,
+    parse,
+    canonical,
+    line,
+    compile,
+    enclose,
+    logPair,
+    sha,
+    decode: (b) => utf8.decode(b),
+    limits: Object.freeze(LIMITS),
+  });
+})();
+if (typeof module === "object" && module.exports) module.exports = BellCheck;
+
+const EXAMPLES={"transfer":{"planText":"{\"arm\":\"bounded\",\"assumptions\":[\"Kavuri-v2-II-VB-VE-finite-dimensional-relativistic-circuit\",\"stationary-frame-survey-clock-envelopes-local-gates-and-trial-order\",\"isolated-verifiers-including-Aprime-and-authenticated-records\",\"fresh-mutually-independent-uniform-X-U-V-independent-of-state-and-history\",\"source-and-memory-in-standard-robustness-cut-QAprime-JA-vs-JB-at-M_in\",\"pathwise-conditional-sum-per-attempt-including-all-scored-trials\",\"precommitted-policy-calibration-and-nonrollback-attempt-allocation\",\"complete-ordered-slots-no-postselection-late-absent-invalid-reply-to-zero\",\"direct-target-inputs-routed-consistently-before-cut-and-removal\"],\"attempt\":1,\"block\":250000,\"candidates\":[[10000483286,9646917958,9661070943,10205486800,10000360086,9912804615,9441791244,10252216958,10000357511,9455941653,9911703642,10265268969,9998799118,10086354589,10087452987,9277027273],[10000590682,9568455282,9585753374,10251150534,10000440105,9893427862,9317744853,10308265170,10000436957,9335039798,9892082229,10324217629,9998532255,10105544498,10106886984,9116366667],[10000698079,9489992606,9510435806,10296814267,10000520124,9874051110,9193698463,10364313383,10000516404,9214137943,9872460816,10383166289,9998265392,10124734407,10126320981,8955706061]],\"claim\":\"reject-all-scored-diamonds-removable-Eq21-conditional-on-assumptions\",\"evidence\":\"two-party-surrogate\",\"expected_slots\":60000000,\"extension\":\"range\",\"geometry\":{\"aprime_min_mm\":191300,\"d_mm\":[194200,196000],\"drift_ppb\":1,\"epoch\":\"example-divider\",\"gates_ps\":[1289500,1427300,2341800,2209500,1737600,1875400],\"offset_ps\":1000,\"period_ps\":4000000,\"t0_ps\":0,\"target_mm\":[76000,159000,100000],\"window_ps\":[0,240000000000000]},\"job\":\"bounded-28294\",\"prior\":[3725370,3711975,3712201,3685038,5624,19019,4906,32069,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,6001,4775,19169,31711,12998,14224,13716,1174],\"schedule\":\"adaptive\",\"slots\":1,\"source\":\"CURBy-prior-pulses\",\"source_sha256\":\"9076e8efd6f7d722e98b5b9601b31fda62a6789ecf4e6c07aeac9fa1dfbcd53b\",\"version\":\"bell-xor/2\"}\n","traceText":"{\"choice\":2,\"counts\":[62342,61600,61741,61653,91,297,86,553,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,98,65,337,498,174,213,235,17],\"first\":0,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[61908,61889,61589,61899,85,310,88,540,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,104,65,327,518,198,238,220,22],\"first\":250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62208,61917,61968,61226,104,264,83,554,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,86,82,336,505,208,234,216,9],\"first\":500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62320,61702,61851,61390,106,316,89,548,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,91,78,293,528,213,220,235,20],\"first\":750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[61709,62206,61619,61665,103,330,78,554,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,119,70,346,532,212,228,216,13],\"first\":1000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62430,61956,61838,61018,102,330,87,558,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,98,64,310,518,206,237,227,21],\"first\":1250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[61952,61753,62032,61446,94,332,91,539,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,111,82,326,536,234,230,218,24],\"first\":1500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62352,61641,61901,61311,88,326,83,536,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,114,88,338,536,220,227,219,20],\"first\":1750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62042,61988,61778,61356,93,339,84,498,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,108,95,334,557,225,247,238,18],\"first\":2000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[61936,61809,62299,61245,117,315,84,512,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,99,68,339,520,218,226,197,16],\"first\":2250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62112,61644,61537,61993,100,331,82,522,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,98,72,286,561,195,232,222,13],\"first\":2500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62526,61924,61589,61215,110,327,61,548,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,122,92,295,485,212,245,227,22],\"first\":2750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62018,61929,62273,61019,79,324,88,540,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,74,313,533,206,248,244,12],\"first\":3000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62019,61701,61798,61710,101,318,65,557,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,113,80,320,508,211,240,234,25],\"first\":3250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[61830,61825,62206,61348,92,348,77,530,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,112,78,324,534,191,235,250,20],\"first\":3500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62501,61717,61794,61363,116,309,65,469,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,89,76,286,513,213,236,239,14],\"first\":3750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62167,62080,61896,61067,106,351,91,541,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,104,83,305,474,219,238,259,19],\"first\":4000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62243,61874,61658,61503,79,332,89,488,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,107,95,335,514,234,232,196,21],\"first\":4250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[61883,61972,62013,61348,87,357,75,537,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,110,100,310,541,217,238,197,15],\"first\":4500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[61967,61889,61773,61604,83,322,79,514,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,85,84,372,505,212,252,239,20],\"first\":4750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[61870,61994,62028,61296,90,328,101,557,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,102,82,338,506,211,238,240,19],\"first\":5000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62302,61892,62157,60957,85,314,75,536,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,88,78,292,522,231,241,216,14],\"first\":5250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62027,61877,61931,61365,87,284,89,530,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,119,74,337,554,212,254,241,19],\"first\":5500000,\"packed_sha256\":null}\n","certificateText":"{\"chain_sha256\":\"03f9ab6c9f6b204a46ab7c7c71f70f4d94f373353e9c1abcc14d79128084939e\",\"consumed\":5750000,\"debit_upper_ticks\":15565007220000000,\"enclosure\":{\"axial_mm\":[76951,157736],\"epoch_slack_ps\":24000,\"radius_mm\":96761,\"slot_count\":5750000,\"slot_stride_ps\":4000000,\"window_ps\":[1658290,22999997975760]},\"frames\":23,\"log_lower_ticks\":61260612127268605,\"max_slope_ticks\":32427098375000,\"max_total_standard_robustness\":480,\"nominal_n\":60000000,\"plan\":{\"arm\":\"bounded\",\"assumptions\":[\"Kavuri-v2-II-VB-VE-finite-dimensional-relativistic-circuit\",\"stationary-frame-survey-clock-envelopes-local-gates-and-trial-order\",\"isolated-verifiers-including-Aprime-and-authenticated-records\",\"fresh-mutually-independent-uniform-X-U-V-independent-of-state-and-history\",\"source-and-memory-in-standard-robustness-cut-QAprime-JA-vs-JB-at-M_in\",\"pathwise-conditional-sum-per-attempt-including-all-scored-trials\",\"precommitted-policy-calibration-and-nonrollback-attempt-allocation\",\"complete-ordered-slots-no-postselection-late-absent-invalid-reply-to-zero\",\"direct-target-inputs-routed-consistently-before-cut-and-removal\"],\"attempt\":1,\"block\":250000,\"candidates\":[[10000483286,9646917958,9661070943,10205486800,10000360086,9912804615,9441791244,10252216958,10000357511,9455941653,9911703642,10265268969,9998799118,10086354589,10087452987,9277027273],[10000590682,9568455282,9585753374,10251150534,10000440105,9893427862,9317744853,10308265170,10000436957,9335039798,9892082229,10324217629,9998532255,10105544498,10106886984,9116366667],[10000698079,9489992606,9510435806,10296814267,10000520124,9874051110,9193698463,10364313383,10000516404,9214137943,9872460816,10383166289,9998265392,10124734407,10126320981,8955706061]],\"claim\":\"reject-all-scored-diamonds-removable-Eq21-conditional-on-assumptions\",\"evidence\":\"two-party-surrogate\",\"expected_slots\":60000000,\"extension\":\"range\",\"geometry\":{\"aprime_min_mm\":191300,\"d_mm\":[194200,196000],\"drift_ppb\":1,\"epoch\":\"example-divider\",\"gates_ps\":[1289500,1427300,2341800,2209500,1737600,1875400],\"offset_ps\":1000,\"period_ps\":4000000,\"t0_ps\":0,\"target_mm\":[76000,159000,100000],\"window_ps\":[0,240000000000000]},\"job\":\"bounded-28294\",\"prior\":[3725370,3711975,3712201,3685038,5624,19019,4906,32069,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,6001,4775,19169,31711,12998,14224,13716,1174],\"schedule\":\"adaptive\",\"slots\":1,\"source\":\"CURBy-prior-pulses\",\"source_sha256\":\"9076e8efd6f7d722e98b5b9601b31fda62a6789ecf4e6c07aeac9fa1dfbcd53b\",\"version\":\"bell-xor/2\"},\"plan_sha256\":\"28948c337edd32080308da1d7dd6efcf2fdf7c422fa55234c8e88aede08bbf01\",\"reason\":\"threshold\",\"risk_denominator\":18446744073709551616,\"status\":\"CROSSING\",\"threshold_upper_ticks\":44361419555836544,\"unit\":1000000000000000}\n","pin":"28948c337edd32080308da1d7dd6efcf2fdf7c422fa55234c8e88aede08bbf01"},"model":{"planText":"{\"arm\":\"bounded\",\"assumptions\":[\"Kavuri-v2-II-VB-VE-finite-dimensional-relativistic-circuit\",\"stationary-frame-survey-clock-envelopes-local-gates-and-trial-order\",\"isolated-verifiers-including-Aprime-and-authenticated-records\",\"fresh-mutually-independent-uniform-X-U-V-independent-of-state-and-history\",\"source-and-memory-in-standard-robustness-cut-QAprime-JA-vs-JB-at-M_in\",\"pathwise-conditional-sum-per-attempt-including-all-scored-trials\",\"precommitted-policy-calibration-and-nonrollback-attempt-allocation\",\"complete-ordered-slots-no-postselection-late-absent-invalid-reply-to-zero\",\"direct-target-inputs-routed-consistently-before-cut-and-removal\"],\"attempt\":1,\"block\":250000,\"candidates\":[[10000080055,9311841667,9295393455,10502185899,10000058996,9851036601,8809714764,10555723201,10000047882,8793255438,9819755138,10507993526,9999813068,10148835462,10180105811,8434097374],[10000093398,9197148612,9177959031,10585883549,10000068828,9826209368,8611333891,10648343735,10000055862,8592131345,9789714328,10592659114,9999781912,10173641372,10210123446,8173113603],[10000106740,9082455556,9060524607,10669581198,10000078661,9801382135,8412953018,10740964268,10000063842,8391007251,9759673518,10677324702,9999750757,10198447282,10240141082,7912129832]],\"claim\":\"reject-all-scored-diamonds-removable-Eq21-conditional-on-assumptions\",\"evidence\":\"simulation\",\"expected_slots\":60000000,\"extension\":\"range\",\"geometry\":{\"aprime_min_mm\":191300,\"d_mm\":[194200,196000],\"drift_ppb\":1,\"epoch\":\"example-divider\",\"gates_ps\":[1289500,1427300,2341800,2209500,1737600,1875400],\"offset_ps\":1000,\"period_ps\":4000000,\"t0_ps\":0,\"target_mm\":[76000,159000,100000],\"window_ps\":[0,240000000000000]},\"job\":\"demo\",\"prior\":[1249361,1248887,1249057,1248182,158,632,100,976,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,158,111,461,816,321,368,379,24],\"schedule\":\"adaptive\",\"slots\":1,\"source\":\"Kavuri-v2-V-to-VII\",\"source_sha256\":\"f96ce955dcaa215e5f536aa83e459e7069566bd8efae3555075bdf24883f57fd\",\"version\":\"bell-xor/2\"}\n","traceText":"{\"choice\":2,\"counts\":[62601,62577,62066,62525,7,46,3,38,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,8,22,32,17,25,20,0],\"first\":0,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62276,62758,62026,62713,5,31,5,59,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,5,18,48,13,19,14,1],\"first\":250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62423,62819,62607,61907,4,30,8,51,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,10,35,42,15,19,17,3],\"first\":500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62475,62340,62677,62256,11,36,6,60,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,7,10,22,39,15,23,20,2],\"first\":750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62464,62250,62791,62285,6,25,2,47,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,10,7,19,35,12,22,22,2],\"first\":1000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62613,62280,62658,62216,7,39,3,42,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,7,13,49,17,25,17,1],\"first\":1250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62417,62550,62234,62597,8,26,4,52,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,4,16,41,14,18,15,0],\"first\":1500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62660,62274,62606,62230,9,24,4,61,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,7,8,21,38,16,15,25,1],\"first\":1750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62850,62245,62237,62451,8,33,1,59,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,4,21,29,17,16,17,1],\"first\":2000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62218,62531,62287,62717,8,28,4,72,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,6,9,15,46,17,17,23,1],\"first\":2250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62649,62513,61946,62672,6,34,6,52,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,3,29,41,12,12,16,0],\"first\":2500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62353,62415,62501,62526,6,27,9,43,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,6,5,25,47,11,9,16,0],\"first\":2750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62411,62101,62880,62411,7,22,6,42,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,1,20,45,18,8,24,0],\"first\":3000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62335,62607,62314,62509,3,27,6,61,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,6,8,23,42,11,22,24,1],\"first\":3250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62339,62089,62542,62787,5,39,7,51,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,6,10,24,47,16,21,15,1],\"first\":3500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62379,61943,62560,62888,6,32,7,43,0,0,0,0,1,0,0,0,0,0,0,1,0,0,0,0,14,5,20,42,21,17,21,0],\"first\":3750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62122,62709,62267,62665,9,28,6,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,5,26,42,16,17,16,4],\"first\":4000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62258,62415,62602,62482,10,43,2,58,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,7,4,22,35,23,15,21,2],\"first\":4250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62687,62520,62304,62280,9,30,5,37,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,2,36,36,18,15,11,1],\"first\":4500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[61752,63000,62620,62412,9,29,4,45,0,0,0,0,0,0,2,0,0,0,0,0,0,0,0,0,8,4,21,44,23,15,9,3],\"first\":4750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62300,62340,62376,62758,9,34,6,60,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,5,24,38,16,15,13,2],\"first\":5000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62570,62072,62496,62608,6,35,6,46,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,9,10,32,56,20,16,17,0],\"first\":5250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62343,62300,62615,62509,11,42,4,56,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,3,23,38,12,20,13,2],\"first\":5500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62281,62290,62661,62524,9,26,9,50,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,10,29,50,19,21,17,1],\"first\":5750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62322,62519,62694,62254,12,29,9,52,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,3,24,29,13,17,10,4],\"first\":6000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62565,62349,62507,62349,6,23,3,51,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,6,24,50,21,23,16,0],\"first\":6250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62865,62507,62494,61920,6,35,3,51,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,6,20,34,17,12,20,1],\"first\":6500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62331,62249,62117,63062,7,34,1,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,7,31,48,24,15,10,2],\"first\":6750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62204,62512,62538,62519,7,38,5,50,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,3,21,44,10,16,26,2],\"first\":7000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62140,62265,62581,62822,5,24,2,48,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,6,19,42,12,15,15,0],\"first\":7250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62297,62506,62667,62293,10,28,4,54,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,6,2,20,48,17,20,26,1],\"first\":7500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62345,62514,62298,62618,10,24,13,45,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,6,25,36,20,17,17,2],\"first\":7750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62816,62150,62302,62521,7,26,8,53,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,2,19,38,17,10,19,1],\"first\":8000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62445,62586,62489,62276,9,27,6,46,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,3,24,24,13,21,19,1],\"first\":8250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62281,62365,62476,62658,6,27,4,46,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,4,26,48,9,20,21,1],\"first\":8500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62561,62661,62361,62188,6,24,5,57,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,10,4,25,41,17,17,21,1],\"first\":8750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62501,62836,62405,62037,5,28,6,47,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,5,17,42,15,23,23,2],\"first\":9000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62610,62521,62569,62080,5,22,8,53,0,1,0,1,0,0,0,0,0,0,0,0,0,0,1,0,8,8,25,35,15,24,14,0],\"first\":9250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62588,62464,62408,62325,9,23,1,48,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,6,20,29,20,25,19,1],\"first\":9500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62319,62865,62295,62307,8,36,2,47,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,7,23,42,14,15,13,0],\"first\":9750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62478,62247,62859,62177,6,40,6,50,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,4,23,43,17,17,23,1],\"first\":10000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62482,62498,62483,62298,9,33,4,49,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,11,5,30,37,18,21,21,0],\"first\":10250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62502,62242,62386,62640,11,36,6,50,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,7,30,36,17,17,14,0],\"first\":10500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62632,62802,62298,62024,6,35,6,60,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,8,28,42,11,16,24,0],\"first\":10750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62663,62345,62399,62357,10,19,5,38,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,5,6,27,53,20,30,19,3],\"first\":11000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62426,62717,62438,62213,5,22,4,48,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,5,25,35,15,23,13,2],\"first\":11250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62593,62464,62738,61977,5,37,5,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,11,24,35,14,17,15,0],\"first\":11500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62351,62761,62176,62488,7,34,5,44,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,5,5,29,33,22,18,20,1],\"first\":11750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62546,62102,62415,62710,8,25,5,49,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14,5,24,41,15,22,17,2],\"first\":12000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62435,62371,62444,62517,9,35,5,51,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,4,22,50,10,21,18,3],\"first\":12250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62483,62408,62163,62704,13,39,8,43,0,0,0,0,1,1,0,0,0,0,0,0,0,0,0,1,7,4,34,36,14,17,22,2],\"first\":12500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62090,62735,62479,62471,10,40,3,48,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,6,30,32,15,17,14,1],\"first\":12750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62611,61840,62633,62690,6,27,2,62,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,6,7,18,47,17,18,15,0],\"first\":13000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62301,62906,62531,62035,12,26,6,52,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,7,7,27,35,16,20,17,1],\"first\":13250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62839,62084,62535,62332,7,17,7,38,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,5,26,39,16,19,25,4],\"first\":13500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62246,62427,62526,62591,11,27,3,47,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,6,5,32,31,10,18,13,6],\"first\":13750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62098,62432,62671,62600,8,29,2,34,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,8,1,22,42,12,13,24,3],\"first\":14000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62419,62284,62568,62503,9,41,2,46,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,5,25,37,15,23,18,0],\"first\":14250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62460,62538,62358,62405,12,34,5,50,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,9,29,32,12,24,26,2],\"first\":14500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62472,62398,62643,62223,14,38,5,62,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,7,4,25,50,13,22,21,2],\"first\":14750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62668,62177,62601,62344,9,30,5,41,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,3,26,40,13,18,16,1],\"first\":15000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62427,62445,62573,62320,8,31,4,40,0,0,0,0,1,0,0,0,0,1,0,0,0,0,0,0,10,7,23,46,19,20,23,2],\"first\":15250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62396,62451,62281,62622,10,40,8,46,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,10,7,17,55,24,20,11,1],\"first\":15500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62455,62620,62910,61811,9,29,4,38,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,4,19,36,18,17,20,2],\"first\":15750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62882,62556,62221,62115,4,24,6,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0,7,3,23,50,13,25,14,2],\"first\":16000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62386,62991,62031,62352,13,31,7,52,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,5,24,42,17,26,16,1],\"first\":16250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62301,62445,62882,62148,5,38,7,49,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,4,32,44,8,21,8,0],\"first\":16500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62822,62161,62404,62391,4,29,9,46,0,0,0,0,0,1,0,0,0,0,0,0,0,0,1,0,10,5,19,46,17,14,19,2],\"first\":16750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62540,62672,62299,62237,12,31,8,49,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,13,9,33,37,25,17,17,0],\"first\":17000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62352,62449,62419,62535,13,38,3,46,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,2,27,51,16,19,16,4],\"first\":17250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62306,62311,62784,62379,5,34,5,39,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,5,6,28,45,16,19,16,1],\"first\":17500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62417,62451,62560,62351,12,32,6,37,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,4,3,28,45,13,21,18,1],\"first\":17750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62579,62234,62548,62404,9,35,8,53,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,5,25,43,21,14,16,1],\"first\":18000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62249,62510,62291,62727,8,27,5,38,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,11,30,47,13,15,20,1],\"first\":18250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62462,62606,62631,62096,14,23,4,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,5,18,27,15,16,24,0],\"first\":18500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62713,62559,62396,62110,4,29,4,49,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,8,9,18,30,15,29,26,0],\"first\":18750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62301,62425,62596,62448,7,22,3,63,0,0,1,0,0,0,1,0,1,0,0,0,0,0,0,0,7,6,27,40,17,16,19,0],\"first\":19000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62408,62350,62422,62594,6,28,2,54,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,5,22,40,22,18,15,1],\"first\":19250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62357,62728,62688,62012,12,31,7,43,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,4,24,44,13,18,14,0],\"first\":19500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62803,62258,62680,62026,7,25,8,62,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,8,30,49,11,11,16,0],\"first\":19750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62638,62493,62422,62223,9,28,8,49,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10,3,28,33,18,16,20,1],\"first\":20000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62465,62223,62649,62444,7,32,9,49,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,11,3,22,45,14,12,15,0],\"first\":20250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62784,62360,61972,62690,5,31,5,30,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,4,27,31,13,23,16,2],\"first\":20500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62553,62528,62260,62394,11,41,6,61,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,7,22,40,18,15,31,4],\"first\":20750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62578,62349,62565,62276,5,39,7,55,0,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,6,6,20,37,14,15,25,2],\"first\":21000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62445,62773,62125,62429,14,47,2,40,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,7,18,42,15,20,16,1],\"first\":21250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62523,62634,62685,61949,9,35,9,37,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0,1,4,8,19,41,12,22,10,0],\"first\":21500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62914,62681,62288,61894,7,31,8,42,1,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,7,3,16,48,19,18,22,0],\"first\":21750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62749,62317,62274,62423,7,31,4,59,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,9,6,30,30,18,18,23,1],\"first\":22000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62523,62511,62605,62135,8,34,8,53,0,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,8,5,25,42,18,9,14,1],\"first\":22250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62397,62420,62421,62550,11,24,2,55,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,7,7,24,31,20,13,13,4],\"first\":22500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62371,62671,62526,62209,5,29,6,44,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,5,32,34,27,14,18,2],\"first\":22750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62018,62400,62385,62967,6,24,2,41,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,4,33,44,22,25,21,0],\"first\":23000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62557,62518,62442,62258,10,31,3,50,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,4,27,38,18,16,21,2],\"first\":23250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62682,62236,62460,62390,5,34,2,64,1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,6,10,21,35,16,16,19,2],\"first\":23500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62712,62293,62657,62108,12,33,0,55,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,7,21,35,14,19,25,0],\"first\":23750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62288,62645,62783,62079,5,25,4,45,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,3,4,24,39,19,16,20,0],\"first\":24000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62546,62358,62106,62779,9,33,6,42,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,4,17,40,12,20,18,1],\"first\":24250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62110,62380,62725,62550,6,27,3,57,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,6,30,42,23,15,17,0],\"first\":24500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62593,62421,62302,62471,5,30,4,41,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,7,3,18,48,12,21,22,1],\"first\":24750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62282,62624,62417,62435,10,29,10,52,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,1,23,38,18,25,27,1],\"first\":25000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62861,61990,62530,62404,12,33,4,48,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,2,22,38,8,22,17,1],\"first\":25250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62675,62388,62735,61995,9,28,4,44,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,3,24,40,11,17,25,0],\"first\":25500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62357,62671,62376,62380,10,30,7,50,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8,5,18,43,14,15,14,2],\"first\":25750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62594,62482,62386,62321,8,24,7,39,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,10,21,44,17,24,18,0],\"first\":26000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62919,62053,62236,62585,6,25,3,45,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,2,22,45,21,13,11,2],\"first\":26250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62491,62365,62467,62434,5,34,5,46,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,14,12,17,37,21,27,22,1],\"first\":26500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62373,62156,62433,62816,6,30,4,43,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,6,26,58,12,15,16,0],\"first\":26750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62860,62269,62505,62140,5,33,7,41,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7,3,26,35,11,29,26,2],\"first\":27000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62302,62353,62577,62553,6,38,3,50,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,7,29,22,13,24,20,0],\"first\":27250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62614,62347,62374,62431,7,33,9,48,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,9,31,39,16,13,21,2],\"first\":27500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62504,62343,62755,62184,4,33,8,48,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4,5,14,38,23,17,20,0],\"first\":27750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62501,62513,62496,62258,10,29,4,47,0,1,0,1,0,1,0,0,0,0,0,0,0,0,0,0,10,4,23,43,23,19,16,1],\"first\":28000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62565,62324,62065,62792,8,32,6,49,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,7,15,50,19,29,24,2],\"first\":28250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62188,62493,62674,62412,3,33,3,50,0,0,0,0,0,0,0,1,1,0,0,0,0,0,0,0,6,6,25,45,20,17,23,0],\"first\":28500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62555,62470,62438,62313,11,33,6,46,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9,2,17,51,15,16,18,0],\"first\":28750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62273,62781,62123,62591,6,38,3,47,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5,9,20,38,15,24,23,4],\"first\":29000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62163,62835,62582,62197,4,25,5,60,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,3,24,37,11,19,22,0],\"first\":29250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62491,62565,62197,62523,11,25,7,41,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12,4,23,43,17,22,19,0],\"first\":29500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62685,62637,62208,62258,10,36,6,47,1,0,0,0,0,0,0,0,0,0,0,1,0,0,0,0,10,7,29,22,19,6,18,0],\"first\":29750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62648,62268,62643,62187,11,32,5,51,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6,5,26,44,18,29,25,2],\"first\":30000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62611,62488,62164,62512,13,33,4,51,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3,4,27,47,8,18,17,0],\"first\":30250000,\"packed_sha256\":null}\n","certificateText":"{\"chain_sha256\":\"85ff2fa650cb942dd8bebc834ae1576f89ed525a0aaf20ec8abc49f1e115d587\",\"consumed\":30500000,\"debit_upper_ticks\":30320493323242080,\"enclosure\":{\"axial_mm\":[76951,157736],\"epoch_slack_ps\":123000,\"radius_mm\":96761,\"slot_count\":30500000,\"slot_stride_ps\":4000000,\"window_ps\":[1559290,121999998074760]},\"frames\":122,\"log_lower_ticks\":74977025657058578,\"max_slope_ticks\":63167694423421,\"max_total_standard_robustness\":480,\"nominal_n\":60000000,\"plan\":{\"arm\":\"bounded\",\"assumptions\":[\"Kavuri-v2-II-VB-VE-finite-dimensional-relativistic-circuit\",\"stationary-frame-survey-clock-envelopes-local-gates-and-trial-order\",\"isolated-verifiers-including-Aprime-and-authenticated-records\",\"fresh-mutually-independent-uniform-X-U-V-independent-of-state-and-history\",\"source-and-memory-in-standard-robustness-cut-QAprime-JA-vs-JB-at-M_in\",\"pathwise-conditional-sum-per-attempt-including-all-scored-trials\",\"precommitted-policy-calibration-and-nonrollback-attempt-allocation\",\"complete-ordered-slots-no-postselection-late-absent-invalid-reply-to-zero\",\"direct-target-inputs-routed-consistently-before-cut-and-removal\"],\"attempt\":1,\"block\":250000,\"candidates\":[[10000080055,9311841667,9295393455,10502185899,10000058996,9851036601,8809714764,10555723201,10000047882,8793255438,9819755138,10507993526,9999813068,10148835462,10180105811,8434097374],[10000093398,9197148612,9177959031,10585883549,10000068828,9826209368,8611333891,10648343735,10000055862,8592131345,9789714328,10592659114,9999781912,10173641372,10210123446,8173113603],[10000106740,9082455556,9060524607,10669581198,10000078661,9801382135,8412953018,10740964268,10000063842,8391007251,9759673518,10677324702,9999750757,10198447282,10240141082,7912129832]],\"claim\":\"reject-all-scored-diamonds-removable-Eq21-conditional-on-assumptions\",\"evidence\":\"simulation\",\"expected_slots\":60000000,\"extension\":\"range\",\"geometry\":{\"aprime_min_mm\":191300,\"d_mm\":[194200,196000],\"drift_ppb\":1,\"epoch\":\"example-divider\",\"gates_ps\":[1289500,1427300,2341800,2209500,1737600,1875400],\"offset_ps\":1000,\"period_ps\":4000000,\"t0_ps\":0,\"target_mm\":[76000,159000,100000],\"window_ps\":[0,240000000000000]},\"job\":\"demo\",\"prior\":[1249361,1248887,1249057,1248182,158,632,100,976,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,158,111,461,816,321,368,379,24],\"schedule\":\"adaptive\",\"slots\":1,\"source\":\"Kavuri-v2-V-to-VII\",\"source_sha256\":\"f96ce955dcaa215e5f536aa83e459e7069566bd8efae3555075bdf24883f57fd\",\"version\":\"bell-xor/2\"},\"plan_sha256\":\"546fbca9e7fa3ba88aa972883158710ff1ad900ea6eaba1e129b0312e7cc8e66\",\"reason\":\"threshold\",\"risk_denominator\":18446744073709551616,\"status\":\"CROSSING\",\"threshold_upper_ticks\":44361419555836544,\"unit\":1000000000000000}\n","pin":"546fbca9e7fa3ba88aa972883158710ff1ad900ea6eaba1e129b0312e7cc8e66"},"timeout":{"planText":"{\"arm\":\"bounded\",\"assumptions\":[\"Kavuri-v2-II-VB-VE-finite-dimensional-relativistic-circuit\",\"stationary-frame-survey-clock-envelopes-local-gates-and-trial-order\",\"isolated-verifiers-including-Aprime-and-authenticated-records\",\"fresh-mutually-independent-uniform-X-U-V-independent-of-state-and-history\",\"source-and-memory-in-standard-robustness-cut-QAprime-JA-vs-JB-at-M_in\",\"pathwise-conditional-sum-per-attempt-including-all-scored-trials\",\"precommitted-policy-calibration-and-nonrollback-attempt-allocation\",\"complete-ordered-slots-no-postselection-late-absent-invalid-reply-to-zero\",\"direct-target-inputs-routed-consistently-before-cut-and-removal\"],\"attempt\":1,\"block\":250000,\"candidates\":[[10000080055,9311841667,9295393455,10502185899,10000058996,9851036601,8809714764,10555723201,10000047882,8793255438,9819755138,10507993526,9999813068,10148835462,10180105811,8434097374],[10000093398,9197148612,9177959031,10585883549,10000068828,9826209368,8611333891,10648343735,10000055862,8592131345,9789714328,10592659114,9999781912,10173641372,10210123446,8173113603],[10000106740,9082455556,9060524607,10669581198,10000078661,9801382135,8412953018,10740964268,10000063842,8391007251,9759673518,10677324702,9999750757,10198447282,10240141082,7912129832]],\"claim\":\"reject-all-scored-diamonds-removable-Eq21-conditional-on-assumptions\",\"evidence\":\"simulation\",\"expected_slots\":60000000,\"extension\":\"range\",\"geometry\":{\"aprime_min_mm\":191300,\"d_mm\":[194200,196000],\"drift_ppb\":1,\"epoch\":\"example-divider\",\"gates_ps\":[1289500,1427300,2341800,2209500,1737600,1875400],\"offset_ps\":1000,\"period_ps\":4000000,\"t0_ps\":0,\"target_mm\":[76000,159000,100000],\"window_ps\":[0,240000000000000]},\"job\":\"demo\",\"prior\":[1249361,1248887,1249057,1248182,158,632,100,976,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,158,111,461,816,321,368,379,24],\"schedule\":\"adaptive\",\"slots\":1,\"source\":\"Kavuri-v2-V-to-VII\",\"source_sha256\":\"f96ce955dcaa215e5f536aa83e459e7069566bd8efae3555075bdf24883f57fd\",\"version\":\"bell-xor/2\"}\n","traceText":"{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":0,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":1000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":1250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":1500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":1750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":2000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":2250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":2500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":2750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":3000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":3250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":3500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":3750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":4000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":4250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":4500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":4750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":5000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":5250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":5500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":5750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":6000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":6250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":6500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":6750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":7000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":7250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":7500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":7750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":8000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":8250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":8500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":8750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":9000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":9250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":9500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":9750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":10000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":10250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":10500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":10750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":11000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":11250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":11500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":11750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":12000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":12250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":12500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":12750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":13000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":13250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":13500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":13750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":14000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":14250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":14500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":14750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":15000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":15250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":15500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":15750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":16000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":16250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":16500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":16750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":17000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":17250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":17500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":17750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":18000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":18250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":18500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":18750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":19000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":19250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":19500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":19750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":20000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":20250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":20500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":20750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":21000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":21250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":21500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":21750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":22000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":22250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":22500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":22750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":23000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":23250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":23500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":23750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":24000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":24250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":24500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":24750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":25000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":25250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":25500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":25750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":26000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":26250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":26500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":26750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":27000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":27250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":27500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":27750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":28000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":28250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":28500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":28750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":29000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":29250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":29500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":29750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":30000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":30250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":30500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":30750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":31000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":31250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":31500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":31750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":32000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":32250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":32500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":32750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":33000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":33250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":33500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":33750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":34000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":34250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":34500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":34750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":35000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":35250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":35500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":35750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":36000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":36250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":36500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":36750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":37000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":37250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":37500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":37750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":38000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":38250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":38500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":38750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":39000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":39250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":39500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":39750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":40000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":40250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":40500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":40750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":41000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":41250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":41500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":41750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":42000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":42250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":42500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":42750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":43000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":43250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":43500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":43750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":44000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":44250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":44500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":44750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":45000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":45250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":45500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":45750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":46000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":46250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":46500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":46750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":47000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":47250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":47500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":47750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":48000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":48250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":48500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":48750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":49000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":49250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":49500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":49750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":50000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":50250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":50500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":50750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":51000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":51250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":51500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":51750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":52000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":52250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":52500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":52750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":53000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":53250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":53500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":53750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":54000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":54250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":54500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":54750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":55000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":55250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":55500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":55750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":56000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":56250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":56500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":56750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":57000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":57250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":57500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":57750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":58000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":58250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":58500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":58750000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":59000000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":59250000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":59500000,\"packed_sha256\":null}\n{\"choice\":2,\"counts\":[62500,62500,62500,62500,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0],\"first\":59750000,\"packed_sha256\":null}\n","certificateText":"{\"chain_sha256\":\"606a47c66c00348aa1926794416ee6856acc966009398a08ba9c5360696716d7\",\"consumed\":60000000,\"debit_upper_ticks\":30320493323242080,\"enclosure\":{\"axial_mm\":[76951,157736],\"epoch_slack_ps\":241000,\"radius_mm\":96761,\"slot_count\":60000000,\"slot_stride_ps\":4000000,\"window_ps\":[1441290,239999998192760]},\"frames\":240,\"log_lower_ticks\":-7783500000000,\"max_slope_ticks\":63167694423421,\"max_total_standard_robustness\":480,\"nominal_n\":60000000,\"plan\":{\"arm\":\"bounded\",\"assumptions\":[\"Kavuri-v2-II-VB-VE-finite-dimensional-relativistic-circuit\",\"stationary-frame-survey-clock-envelopes-local-gates-and-trial-order\",\"isolated-verifiers-including-Aprime-and-authenticated-records\",\"fresh-mutually-independent-uniform-X-U-V-independent-of-state-and-history\",\"source-and-memory-in-standard-robustness-cut-QAprime-JA-vs-JB-at-M_in\",\"pathwise-conditional-sum-per-attempt-including-all-scored-trials\",\"precommitted-policy-calibration-and-nonrollback-attempt-allocation\",\"complete-ordered-slots-no-postselection-late-absent-invalid-reply-to-zero\",\"direct-target-inputs-routed-consistently-before-cut-and-removal\"],\"attempt\":1,\"block\":250000,\"candidates\":[[10000080055,9311841667,9295393455,10502185899,10000058996,9851036601,8809714764,10555723201,10000047882,8793255438,9819755138,10507993526,9999813068,10148835462,10180105811,8434097374],[10000093398,9197148612,9177959031,10585883549,10000068828,9826209368,8611333891,10648343735,10000055862,8592131345,9789714328,10592659114,9999781912,10173641372,10210123446,8173113603],[10000106740,9082455556,9060524607,10669581198,10000078661,9801382135,8412953018,10740964268,10000063842,8391007251,9759673518,10677324702,9999750757,10198447282,10240141082,7912129832]],\"claim\":\"reject-all-scored-diamonds-removable-Eq21-conditional-on-assumptions\",\"evidence\":\"simulation\",\"expected_slots\":60000000,\"extension\":\"range\",\"geometry\":{\"aprime_min_mm\":191300,\"d_mm\":[194200,196000],\"drift_ppb\":1,\"epoch\":\"example-divider\",\"gates_ps\":[1289500,1427300,2341800,2209500,1737600,1875400],\"offset_ps\":1000,\"period_ps\":4000000,\"t0_ps\":0,\"target_mm\":[76000,159000,100000],\"window_ps\":[0,240000000000000]},\"job\":\"demo\",\"prior\":[1249361,1248887,1249057,1248182,158,632,100,976,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,158,111,461,816,321,368,379,24],\"schedule\":\"adaptive\",\"slots\":1,\"source\":\"Kavuri-v2-V-to-VII\",\"source_sha256\":\"f96ce955dcaa215e5f536aa83e459e7069566bd8efae3555075bdf24883f57fd\",\"version\":\"bell-xor/2\"},\"plan_sha256\":\"546fbca9e7fa3ba88aa972883158710ff1ad900ea6eaba1e129b0312e7cc8e66\",\"reason\":\"scheduled-end\",\"risk_denominator\":18446744073709551616,\"status\":\"TIMEOUT\",\"threshold_upper_ticks\":44361419555836544,\"unit\":1000000000000000}\n","pin":"546fbca9e7fa3ba88aa972883158710ff1ad900ea6eaba1e129b0312e7cc8e66"}};
+/* Numeric drawing coordinates are for display only. Neither plot is used as a gate. */
+"use strict";
+const Charts = (() => {
+  const number = (x) => Number(x.toFixed(3));
+  const bits = (x) => Number(x) / 1e15 / Math.LN2;
+  const path = (d, c, weight = 1, opts = "") =>
+    '<path d="' +
+    d +
+    '" stroke="var(--' +
+    c +
+    ')" stroke-width="' +
+    weight +
+    '" fill="none" ' +
+    opts +
+    "/>";
+  const text = (x, y, s, anchor = "middle", cls = "") =>
+    '<text x="' +
+    number(x) +
+    '" y="' +
+    number(y) +
+    '" text-anchor="' +
+    anchor +
+    '" class="' +
+    cls +
+    '">' +
+    s +
+    "</text>";
+  const dot = (x, y, r, color) =>
+    '<circle cx="' +
+    number(x) +
+    '" cy="' +
+    number(y) +
+    '" r="' +
+    r +
+    '" fill="var(--' +
+    color +
+    ')"/>';
+  function tick(span, n = 5) {
+    const s = span / n,
+      a = 10 ** Math.floor(Math.log10(s));
+    return [1, 2, 2.5, 5, 10].find((v) => a * v >= s) * a;
+  }
+
+  function evidence(w, frames, threshold, index, before) {
+    const W = Math.max(248, Math.round(w)),
+      H = W < 520 ? 244 : 272;
+    const target = bits(threshold);
+    let low = 0,
+      high = target;
+    for (const f of frames) {
+      low = Math.min(low, bits(f.net));
+      high = Math.max(high, bits(before ? f.score : f.net));
+    }
+    const step = tick(high - low, 5);
+    low = Math.floor(low / step) * step;
+    high = Math.ceil(high / step) * step;
+    const n = frames.length,
+      L = Math.max(42, Math.ceil(String(Math.round(Math.abs(low))).length * 8 + 20));
+    const R = W - 16,
+      T = 24,
+      B = H - 36;
+    const x = (i) => (n === 1 ? (L + R) / 2 : L + ((R - L) * i) / (n - 1));
+    const y = (s) => B - ((B - T) * (s - low)) / (high - low);
+    let svg = text(L - 8, 12, "bits", "end");
+    for (let j = low; j < high + step / 2; j += step) {
+      svg += path("M" + L + " " + y(j) + "H" + R, j === 0 ? "rule" : "grid");
+      svg += text(L - 8, y(j) + 4, String(number(j)), "end");
+    }
+    const span = Math.min(n - 1, Math.max(2, Math.floor((R - L) / 90)));
+    const ticks = n === 1 ? [0] : range(span + 1).map((j) => Math.round(((n - 1) * j) / span));
+    ticks.forEach((i) => {
+      svg += text(
+        x(i),
+        B + 24,
+        (i === 0 && n > 1 && R - L > 240 ? "Block " : "") + (i + 1),
+        i === 0 && n > 1 ? "start" : i === n - 1 && n > 1 ? "end" : "middle",
+      );
+    });
+    const styles = 'stroke-dasharray="6 5"';
+    svg += path("M" + L + " " + y(target) + "H" + R, "notice", 1.5, styles);
+    const steps = (field) => {
+      let d = "M" + number(x(0)) + " " + number(y(bits(frames[0][field])));
+      for (let i = 1; i < n; i++) d += "H" + number(x(i)) + "V" + number(y(bits(frames[i][field])));
+      return d;
+    };
+    const shape = steps("net");
+    if (before) svg += path(steps("score"), "sub", 1.7, 'stroke-dasharray="2 4"');
+    const selected = frames[index],
+      px = x(index),
+      py = y(bits(selected.net));
+    svg +=
+      '<path d="' +
+      shape +
+      "V" +
+      B +
+      "H" +
+      number(x(0)) +
+      'Z" fill="var(--hi)" fill-opacity="0.055"/>';
+    svg += path(shape, "hi", 2.3, 'stroke-linejoin="round"');
+    if (W > 500 && n <= 35)
+      frames.forEach((f, i) => {
+        svg += dot(x(i), y(bits(f.net)), 2, "hi");
+      });
+    svg += path("M" + px + " " + (T - 4) + "V" + B, "sub", 1, 'stroke-dasharray="3 4"');
+    if (before) svg += dot(px, y(bits(selected.score)), 3.5, "sub");
+    svg += dot(px, py, 7, "panel") + dot(px, py, 5, "hi");
+    return { W, H, svg, L, R, n };
+  }
+
+  function range(n) {
+    return Array.from({ length: n }, (_, i) => i);
+  }
+
+  // Clip a finite rectangle by the eight affine inequalities of the axial slice.
+  // Each constraint is evaluated on the same slot in the verifier-rest frame.
+  function clip(vertices, slack) {
+    const out = [];
+    for (let i = 0; i < vertices.length; i++) {
+      const a = vertices[i],
+        b = vertices[(i + 1) % vertices.length],
+        u = slack(...a),
+        v = slack(...b);
+      if (u >= 0) out.push(a);
+      if (u < 0 !== v < 0) {
+        const t = u / (u - v);
+        out.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]);
+      }
+    }
+    return out;
+  }
+
+  function cones(w, g) {
+    const W = Math.max(248, Math.round(w)),
+      H = W < 440 ? 236 : 264;
+    const speed = 0.299792458;
+    const [a, b, r, u] = g.gates_ps.map((x) => Number(x) / 1000);
+    const D = Number(g.d_mm[0] + g.d_mm[1]) / 2000;
+    const bound = Math.max(((r - a) * speed) / 2, ((u - b) * speed) / 2);
+    const t0 = Math.min(a, b),
+      t1 = Math.max(r, u);
+    const gates = [
+      [0, a, r],
+      [D, b, u],
+    ];
+    const constraints = [];
+    for (const [v, start, end] of gates)
+      for (const k of [-1, 1]) {
+        constraints.push(
+          (x, t) => t - start - (k * (x - v)) / speed,
+          (x, t) => end - t - (k * (x - v)) / speed,
+        );
+      }
+    const poly = constraints.reduce(clip, [
+      [-bound, t0],
+      [D + bound, t0],
+      [D + bound, t1],
+      [-bound, t1],
+    ]);
+    const low = Math.min(0, ...poly.map((p) => p[0])),
+      high = Math.max(D, ...poly.map((p) => p[0]));
+    const L = W < 440 ? 54 : 66,
+      R = W - 20,
+      T = 28,
+      B = H - 36;
+    const x = (v) => number(L + ((R - L) * (v - low)) / (high - low)),
+      y = (t) => number(B - ((B - T) * (t - t0)) / (t1 - t0));
+    const round = (t) => Number(t.toFixed(4));
+    let svg = text(L - 8, 12, "ns", "end");
+    const dt = tick(t1 - t0, 4);
+    for (let j = Math.ceil(t0 / dt) * dt; j <= t1; j += dt) {
+      svg += path("M" + L + " " + y(j) + "H" + R, "grid");
+      svg += text(L - 8, y(j) + 4, String(number(j)), "end");
+    }
+    for (const [v, start, end] of gates) {
+      const sign = v === 0 ? 1 : -1;
+      svg += path("M" + x(v) + " " + T + "V" + B, "rule", 1.2);
+      for (const k of [1, -1]) {
+        const extent = k === 1 ? high - v : v - low;
+        for (const [t0, s] of [
+          [start, 1],
+          [end, -1],
+        ]) {
+          const delta = Math.min(extent, (s > 0 ? t1 - t0 : t0 - Math.min(a, b)) * speed);
+          if (delta <= 0) continue;
+          svg += path(
+            "M" + x(v) + " " + y(t0) + "L" + x(v + k * delta) + " " + y(t0 + (s * delta) / speed),
+            s > 0 ? "hi" : "sub",
+            1.4,
+            s > 0 ? "" : 'stroke-dasharray="5 4"',
+          );
+        }
+      }
+      svg += dot(x(v), y(start), 4, "hi") + dot(x(v), y(end), 4, "ink");
+      svg += text(x(v), T - 12, sign === 1 ? "A" : "B", "middle", "em");
+      svg += text(x(v), B + 24, round(v) + " m", sign === 1 ? "start" : "end");
+    }
+    if (poly.length > 2) {
+      const d = poly.map(([v, t], i) => (i === 0 ? "M" : "L") + x(v) + " " + y(t)).join("") + "Z";
+      svg +=
+        '<path d="' +
+        d +
+        '" stroke="var(--hi)" fill="var(--hi)" fill-opacity=".24" stroke-width="2"/>';
+    }
+    return { W, H, svg, D, poly, separated: x(D) - x(0) >= 112 };
+  }
+  return { bits, evidence, cones };
+})();
+if (typeof module === "object" && module.exports) module.exports = Charts;
+
+"use strict";
+(() => {
+  const el = (id) => document.getElementById(id);
+  const put = (id, text) => {
+    el(id).textContent = text;
+  };
+  const fmt = (n) => n.toLocaleString("en-US");
+  const amount = (ticks) => Charts.bits(ticks).toFixed(3);
+  const length = (mm) => (Number(mm) / 1000).toLocaleString("en-US", { maximumFractionDigits: 3 });
+  const sampleNames = ["transfer", "model", "timeout", "custom"];
+  const evidence = {
+    simulation: "Simulation",
+    "two-party-surrogate": "Two-party diagnostic",
+    "binned-replay": "Binned replay",
+    "packed-replay": "Packed replay",
+    laboratory: "Laboratory format",
+    "timed-lab": "Time-tag format",
+  };
+  const note = {
+    transfer:
+      "Colorado beacon round 28294. One measured remote answer was copied to both reply fields. This checks the computation only.",
+    model:
+      "This synthetic run uses simulated Bell outcomes and one-second blocks. The stopping time is a worked example, not an estimate of honest success.",
+    timeout:
+      "Every scheduled slot was kept. Both detectors returned zero throughout this constructed loss control. The valid timeout gives no position evidence.",
+  };
+  let current,
+    saved,
+    coords,
+    index = 0,
+    version = 0,
+    controller,
+    importVersion = 0;
+  const setSVG = (svg, plot) => {
+    svg.setAttribute("viewBox", "0 0 " + plot.W + " " + plot.H);
+    svg.innerHTML = plot.svg;
+  };
+  function save(name, body, type) {
+    const url = URL.createObjectURL(new Blob([body], { type }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = name;
+    document.body.append(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  function draw() {
+    if (!current || el("record").hidden) return;
+    const { certificate: c, frames } = current.result;
+    const frame = frames[index];
+    const gate = Number(c.threshold_upper_ticks / 693147180559946n);
+    const before = el("gross").checked;
+    el("rawKey").hidden = !before;
+    const svg = el("plot");
+    coords = Charts.evidence(svg.clientWidth, frames, c.threshold_upper_ticks, index, before);
+    setSVG(svg, coords);
+    svg.setAttribute(
+      "aria-label",
+      "After-debit evidence in bits across " +
+        frames.length +
+        " blocks. Selected block " +
+        (index + 1) +
+        " has " +
+        amount(frame.net) +
+        " bits. Gate " +
+        gate +
+        " bits.",
+    );
+    el("look").max = frames.length;
+    el("look").value = index + 1;
+    el("look").setAttribute(
+      "aria-valuetext",
+      "Block " + (index + 1) + " of " + frames.length + ", " + amount(frame.net) + " bits",
+    );
+    el("back").disabled = index === 0;
+    el("forward").disabled = el("last").disabled = index === frames.length - 1;
+    put("blockId", "Block " + (index + 1) + " of " + frames.length);
+    put("blockSlots", fmt(frame.count) + " slots");
+    put("net", amount(frame.net));
+    let desc;
+    if (!frame.eligible)
+      desc = frame.full ? "No look at this block" : "Incomplete block · no decision";
+    else if (frame.net >= c.threshold_upper_ticks) desc = "First eligible crossing";
+    else if (index === frames.length - 1) desc = "No crossing · timeout";
+    else desc = "Below the gate";
+    put("decision", desc);
+    put("sum", amount(frame.score) + " bits");
+    put("debit", "−" + amount(frame.debit) + " bits");
+    put("gate", gate + " bits");
+    put("target", gate + "-bit gate");
+    put("choice", frame.choice + 1 + " of " + current.result.menu.length);
+    put("mismatch", fmt(frame.counts.slice(8, 24).reduce((u, v) => u + v, 0n)));
+    const exp = "Display rounded to 0.001 bits. Decisions use integer ticks.";
+    put(
+      "rounding",
+      c.max_total_standard_robustness
+        ? "The full 480-unit allowance applies at every look. " + exp
+        : "The basic arm permits zero prior standard robustness. " + exp,
+    );
+    put("exact", "Net " + fmt(frame.net) + " / gate " + fmt(c.threshold_upper_ticks) + " ticks");
+    const table = el("bodyCounts");
+    table.replaceChildren();
+    for (const [x, y] of [
+      [0, 0],
+      [0, 1],
+      [1, 0],
+      [1, 1],
+    ]) {
+      const row = document.createElement("tr");
+      const title = document.createElement("th");
+      title.scope = "row";
+      title.textContent = x + " " + y;
+      row.append(title);
+      for (let k = 0; k < 8; k++) {
+        const td = document.createElement("td");
+        const a = k >> 2,
+          b = (k >> 1) & 1,
+          d = k & 1;
+        td.textContent = fmt(frame.counts[x + 2 * y + 4 * a + 8 * b + 16 * d]);
+        row.append(td);
+      }
+      table.append(row);
+    }
+  }
+  function geometry() {
+    if (!current || el("record").hidden) return;
+    const c = current.result.certificate,
+      g = c.plan.geometry,
+      e = c.enclosure;
+    const box = el("cone"),
+      image = Charts.cones(box.clientWidth, g);
+    const split = Number(g.d_mm[0] + g.d_mm[1]) / 2000;
+    put(
+      "geoCaption",
+      "One slot at " +
+        split.toLocaleString("en-US", { maximumFractionDigits: 4 }) +
+        " m station spacing. Solid lines show sends and dashed lines show return deadlines.",
+    );
+    // Hide numerically degenerate slices. Enclosures above were verified in integer arithmetic.
+    const normal =
+      Number.isFinite(image.D) &&
+      image.poly.length >= 3 &&
+      !/Infinity|NaN/.test(image.svg) &&
+      image.separated &&
+      image.D > 0 &&
+      image.D <= 9999 &&
+      Math.max(...g.gates_ps.map(Number)) < 1000000000;
+    box.toggleAttribute("hidden", !normal);
+    if (normal) setSVG(box, image);
+    else {
+      box.replaceChildren();
+      put(
+        "geoCaption",
+        "This scale is outside the illustrated slice. The integer enclosure is shown.",
+      );
+    }
+    put("axial", e.axial_mm.map(length).join(" – ") + " m");
+    put("radius", length(e.radius_mm) + " m");
+    put("slack", fmt(e.epoch_slack_ps) + " ps");
+    put("distance", g.d_mm.map(length).join(" – ") + " m");
+    put(
+      "window",
+      "Checked window relative to slot zero, from " +
+        fmt(e.window_ps[0] - g.t0_ps) +
+        " to " +
+        fmt(e.window_ps[1] - g.t0_ps) +
+        " ps.",
+    );
+    const close = g.gates_ps.reduce((a, b) => (a > b ? a : b));
+    const wholeSlot = g.period_ps * (1000000000n - g.drift_ppb) > close * 1000000000n;
+    put(
+      "spacing",
+      wholeSlot
+        ? "The drift-adjusted period exceeds the latest gate. Check physical slot attribution independently."
+        : "Caution. Separation from sync through the latest gate is unconfirmed. The registered job checker would reject this profile.",
+    );
+    put(
+      "geoLimit",
+      (normal ? "The shaded lens is a single axial slice at the midpoint distance. " : "") +
+        "The bounds include the stated uncertainties for the entire consumed prefix. Their physical accuracy requires independent measurement.",
+    );
+  }
+  function bindings(c) {
+    const p = c.plan;
+    const data = [
+      ["Job", p.job],
+      ["Source", p.source],
+      ["Schedule", p.schedule + " · " + p.extension],
+      ["Attempt", p.attempt + " of " + p.slots],
+      ["False acceptance", "1 / " + fmt(c.risk_denominator) + " per attempt"],
+      ["Total robustness", String(c.max_total_standard_robustness)],
+      ["Epoch", p.geometry.epoch + " · " + p.geometry.t0_ps + " ps"],
+      [
+        "Claimed cylinder",
+        p.geometry.target_mm.slice(0, 2).map(length).join(" – ") +
+          " m, radius " +
+          length(p.geometry.target_mm[2]) +
+          " m",
+      ],
+      ["Claimed window", p.geometry.window_ps.map(fmt).join(" – ") + " ps"],
+      ["Calibration", p.source_sha256],
+      ["Plan SHA-256", c.plan_sha256],
+      ["Trace chain", c.chain_sha256],
+    ];
+    const d = el("bindings"),
+      list = el("assumptions");
+    d.replaceChildren();
+    list.replaceChildren();
+    for (const [key, value] of data) {
+      const pair = document.createElement("div"),
+        t = document.createElement("dt"),
+        v = document.createElement("dd");
+      t.textContent = key;
+      v.textContent = value;
+      pair.append(t, v);
+      d.append(pair);
+    }
+    for (const a of p.assumptions) {
+      const li = document.createElement("li");
+      li.textContent = a;
+      list.append(li);
+    }
+  }
+  function render(view) {
+    current = view;
+    const { key, result } = view,
+      { certificate: c, frames } = result;
+    index = frames.length - 1;
+    el("status").hidden = true;
+    el("record").hidden = false;
+    for (const id of sampleNames) el(id).setAttribute("aria-pressed", String(id === key));
+    el("custom").hidden = !saved;
+    el("try").hidden = key === "custom";
+    el("try").open = false;
+    put("failure", "");
+    put("evidence", evidence[c.plan.evidence]);
+    const hit = c.status === "CROSSING";
+    put(
+      "headline",
+      hit
+        ? "First crossing at block " + fmt(c.frames)
+        : "Timeout after " + fmt(c.frames) + (c.frames === 1n ? " block" : " blocks"),
+    );
+    const raw = ["laboratory", "timed-lab", "packed-replay"].includes(c.plan.evidence);
+    put(
+      "boundary",
+      note[key] ??
+        (raw
+          ? "The original raw prefix matched every recorded block. "
+          : "Only the binned transcript was checked. ") +
+          (c.reason === "premature-eof" ? "The stream ended early. " : "") +
+          "A plan pin cannot establish physical location or provenance.",
+    );
+    put("slots", fmt(c.consumed));
+    put("remaining", "of " + fmt(c.plan.expected_slots) + " scheduled");
+    put(
+      "what",
+      "The pinned plan, " +
+        fmt(c.frames) +
+        " ordered blocks, " +
+        (raw ? "raw data hashes, " : "") +
+        "factor choices, resource debit and enclosure agree with the certificate. " +
+        (hit
+          ? "This was the first eligible crossing under that plan."
+          : "No eligible crossing occurred in this prefix."),
+    );
+    el("gross").checked = false;
+    bindings(c);
+    geometry();
+    draw();
+  }
+  async function showExample(key) {
+    version++;
+    const token = version;
+    if (key === "custom" && saved) {
+      render(saved);
+      return;
+    }
+    el("record").hidden = true;
+    el("status").hidden = false;
+    put("status", "Checking the selected example…");
+    try {
+      const source = EXAMPLES[key],
+        result = await BellCheck.verify(source);
+      if (token === version) render({ key, result, source });
+    } catch (e) {
+      if (token === version) put("status", "Check failed. " + e.message);
+    }
+  }
+  for (const id of sampleNames) el(id).addEventListener("click", () => showExample(id));
+  function seek(i) {
+    index = Math.max(0, Math.min(i, current.result.frames.length - 1));
+    draw();
+  }
+  el("back").onclick = () => seek(index - 1);
+  el("forward").onclick = () => seek(index + 1);
+  el("last").onclick = () => seek(current.result.frames.length - 1);
+  el("look").oninput = (e) => seek(Number(e.target.value) - 1);
+  el("gross").onchange = draw;
+  el("plot").onpointerdown = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) * coords.W) / rect.width;
+    seek(Math.round(((x - coords.L) / (coords.R - coords.L)) * (coords.n - 1)));
+  };
+  window.addEventListener("resize", () => {
+    draw();
+    geometry();
+  });
+  for (const [id, field, name] of [
+    ["downloadPlan", "planText", "plan.json"],
+    ["downloadTrace", "traceText", "trace.jsonl"],
+    ["downloadCert", "certificateText", "certificate.json"],
+  ]) {
+    el(id).onclick = () => save(name, current.source[field], "application/octet-stream");
+  }
+  el("downloadCSV").onclick = () => {
+    const h =
+      "block,slots,consumed,candidate_one_based,increment_ticks,gross_ticks,debit_ticks,net_ticks,threshold_ticks,eligible\n";
+    const { frames, certificate: c } = current.result;
+    save(
+      "block-ledger.csv",
+      h +
+        frames
+          .map(
+            (f) =>
+              [
+                f.id,
+                f.count,
+                f.used,
+                f.choice + 1,
+                f.inc,
+                f.score,
+                f.debit,
+                f.net,
+                c.threshold_upper_ticks,
+                f.eligible,
+              ].join(",") + "\n",
+          )
+          .join(""),
+      "text/csv",
+    );
+  };
+  el("mutate").onchange = () => put("failure", "");
+  el("breakIt").onclick = async () => {
+    if (!current || current.key === "custom") return;
+    const copy = { ...current.source },
+      token = version;
+    const rows = copy.traceText.trimEnd().split("\n");
+    const change = el("mutate").value;
+    if (change === "budget") {
+      const c = BellCheck.parse(copy.certificateText);
+      c.max_total_standard_robustness = 0n;
+      copy.certificateText = BellCheck.line(c);
+    } else if (change === "row") {
+      const b = BellCheck.parse(rows[0] + "\n");
+      b.counts[0]--;
+      b.counts[1]++;
+      rows[0] = BellCheck.canonical(b);
+      copy.traceText = rows.join("\n") + "\n";
+    } else if (change === "plan") {
+      const p = BellCheck.parse(copy.planText);
+      p.geometry.window_ps[1]++;
+      copy.planText = BellCheck.line(p);
+    } else copy.traceText = rows.slice(0, -1).join("\n") + "\n";
+    try {
+      await BellCheck.verify(copy);
+      if (version === token) put("failure", "Unexpected acceptance. Do not rely on this check.");
+    } catch (e) {
+      if (version === token) put("failure", "Rejected. " + e.message);
+    }
+  };
+  const dialog = el("files");
+  const clearAction = () => {
+    importVersion++;
+    if (controller) controller.abort();
+    el("loadBtn").disabled = false;
+    put("progress", "");
+  };
+  el("openFiles").onclick = () => {
+    clearAction();
+    dialog.showModal();
+  };
+  el("dismiss").onclick = () => dialog.close();
+  dialog.addEventListener("close", clearAction);
+  el("load").oninput = clearAction;
+  el("load").onreset = () => {
+    clearAction();
+    if (current?.key === "custom") showExample("transfer");
+    saved = null;
+    el("custom").hidden = true;
+  };
+  const chosen = (id) => el(id).files[0];
+  async function asText(file, max) {
+    if (!file || !file.size || file.size > max)
+      throw new Error("File is empty or exceeds the documented limit");
+    return BellCheck.decode(await file.arrayBuffer());
+  }
+  el("load").onsubmit = async (e) => {
+    e.preventDefault();
+    clearAction();
+    controller = new AbortController();
+    const token = importVersion,
+      signal = controller.signal;
+    el("loadBtn").disabled = true;
+    put("progress", "Reading locally…");
+    try {
+      const raw = chosen("rawFile"),
+        pin = el("pin").value;
+      const [planText, traceText, certificateText] = await Promise.all([
+        asText(chosen("planFile"), BellCheck.limits.record),
+        asText(chosen("traceFile"), BellCheck.limits.trace),
+        asText(chosen("certFile"), BellCheck.limits.record),
+      ]);
+      if (token !== importVersion) return;
+      const input = { planText, traceText, certificateText, pin };
+      const result = await BellCheck.verify({
+        ...input,
+        signal,
+        readRaw: raw
+          ? async (start, n) => new Uint8Array(await raw.slice(start, start + n).arrayBuffer())
+          : null,
+        onFrame: async (i, n) => {
+          if (token === importVersion && (raw || i % 128 === 0))
+            put("progress", "Checked " + fmt(n) + " slots…");
+          if (i % 128 === 0) await new Promise((resolve) => setTimeout(resolve, 0));
+        },
+      });
+      if (token !== importVersion) return;
+      version++;
+      saved = { key: "custom", result, source: input };
+      render(saved);
+      dialog.close();
+      el("custom").focus();
+    } catch (err) {
+      if (token === importVersion)
+        put("progress", "Rejected. " + err.message + ". The previous record is unchanged.");
+    } finally {
+      if (token === importVersion) el("loadBtn").disabled = false;
+    }
+  };
+  showExample("transfer");
+})();
+</script>
+</body></html>

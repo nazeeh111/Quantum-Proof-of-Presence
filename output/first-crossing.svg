@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 398" role="img" aria-labelledby="title desc">
+<title id="title">Why the simulated verifier stops at block 122</title>
+<desc id="desc">After charging the entire entanglement allowance, the score increases from 63.306 bits at block 121 to 64.426 bits at block 122. The gate is 64 bits. This example uses simulated counts.</desc>
+<rect x="1" y="1" width="1078" height="396" rx="16" fill="#f8fbfb" stroke="#ccd9db" stroke-width="2"/>
+<g font-family="Helvetica Neue, Helvetica, Arial, sans-serif">
+<text x="32" y="42" fill="#14343d" font-size="28" font-weight="650" text-anchor="start">The first eligible crossing</text>
+<text x="32" y="71" fill="#445e68" font-size="18" font-weight="400" text-anchor="start">Simulated Bell test · evidence in bits</text>
+<path d="M400 65h30" fill="none" stroke="#445e68" stroke-width="2.4" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<text x="438" y="71" fill="#445e68" font-size="16" font-weight="500" text-anchor="start">Before debit</text>
+<path d="M545 65h30" fill="none" stroke="#00675b" stroke-width="3.5" stroke-linejoin="round"/>
+<text x="583" y="71" fill="#00675b" font-size="16" font-weight="600" text-anchor="start">After debit</text>
+<path d="M75 312.06H665" fill="none" stroke="#ccd9db" stroke-width="1" stroke-linejoin="round"/>
+<text x="61" y="317.06" fill="#445e68" font-size="16" font-weight="400" text-anchor="end">−40</text>
+<path d="M75 256.3H665" fill="none" stroke="#adbec3" stroke-width="1" stroke-linejoin="round"/>
+<text x="61" y="261.3" fill="#445e68" font-size="16" font-weight="400" text-anchor="end">0</text>
+<path d="M75 200.55H665" fill="none" stroke="#ccd9db" stroke-width="1" stroke-linejoin="round"/>
+<text x="61" y="205.55" fill="#445e68" font-size="16" font-weight="400" text-anchor="end">40</text>
+<path d="M75 144.79H665" fill="none" stroke="#ccd9db" stroke-width="1" stroke-linejoin="round"/>
+<text x="61" y="149.79" fill="#445e68" font-size="16" font-weight="400" text-anchor="end">80</text>
+<path d="M75 167.09H665" fill="none" stroke="#9a471f" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 5"/>
+<text x="61" y="172.09" fill="#9a471f" font-size="17" font-weight="700" text-anchor="end">64</text>
+<text x="80" y="159.09" fill="#9a471f" font-size="16" font-weight="600" text-anchor="start">Gate</text>
+<path d="M75 331v5" fill="none" stroke="#445e68" stroke-width="1" stroke-linejoin="round"/>
+<text x="75" y="356" fill="#445e68" font-size="16" font-weight="400" text-anchor="middle">1</text>
+<path d="M216.4 331v5" fill="none" stroke="#445e68" stroke-width="1" stroke-linejoin="round"/>
+<text x="216.4" y="356" fill="#445e68" font-size="16" font-weight="400" text-anchor="middle">30</text>
+<path d="M362.69 331v5" fill="none" stroke="#445e68" stroke-width="1" stroke-linejoin="round"/>
+<text x="362.69" y="356" fill="#445e68" font-size="16" font-weight="400" text-anchor="middle">60</text>
+<path d="M508.97 331v5" fill="none" stroke="#445e68" stroke-width="1" stroke-linejoin="round"/>
+<text x="508.97" y="356" fill="#445e68" font-size="16" font-weight="400" text-anchor="middle">90</text>
+<path d="M665 331v5" fill="none" stroke="#445e68" stroke-width="1" stroke-linejoin="round"/>
+<text x="665" y="356" fill="#445e68" font-size="16" font-weight="700" text-anchor="middle">122</text>
+<text x="370" y="381" fill="#445e68" font-size="16" font-weight="500" text-anchor="middle">Block number</text>
+<path d="M75 255.54H79.88V253.52H84.75V255.83H89.63V256.47H94.5V254.41H99.38V252.46H104.26V249.04H109.13V247.03H114.01V244.86H118.88V241.85H123.76V241.35H128.64V242.18H133.51V238.19H138.39V235.58H143.26V235.56H148.14V234.35H153.02V236.25H157.89V233.57H162.77V233.86H167.64V233.57H172.52V233.33H177.4V233.32H182.27V233.27H187.15V233.11H192.02V236.76H196.9V231.99H201.78V230.69H206.65V229.26H211.53V226.82H216.4V223.7H221.28V218.58H226.16V221.53H231.03V220.97H235.91V220.57H240.79V218.04H245.66V215.51H250.54V212.65H255.41V212.11H260.29V209.45H265.17V208.54H270.04V206.47H274.92V204.7H279.79V205.3H284.67V204.43H289.55V201.34H294.42V199.74H299.3V201.06H304.17V198.79H309.05V198.51H313.93V197.21H318.8V199.11H323.68V199.86H328.55V195.89H333.43V196.01H338.31V195.32H343.18V197.93H348.06V195.95H352.93V192.76H357.81V192.55H362.69V191.12H367.56V190.28H372.44V189H377.31V189.31H382.19V187.76H387.07V184.53H391.94V183.22H396.82V183.56H401.69V183.56H406.57V185.57H411.45V185.39H416.32V183.77H421.2V182.57H426.07V181.96H430.95V183.5H435.83V181.3H440.7V177.4H445.58V174.3H450.45V171.7H455.33V171.34H460.21V172.02H465.08V171.94H469.96V172.46H474.83V171.69H479.71V171.85H484.59V170.86H489.46V170.62H494.34V172.52H499.21V169.4H504.09V167.47H508.97V168.61H513.84V169.48H518.72V168.09H523.6V162.5H528.47V160.17H533.35V158.95H538.22V156.13H543.1V151.77H547.98V151.08H552.85V148.09H557.73V144.23H562.6V141H567.48V139.73H572.36V135.78H577.23V136.68H582.11V135.48H586.98V133.82H591.86V133.27H596.74V131.33H601.61V128.49H606.49V125.9H611.36V128.05H616.24V124.39H621.12V122.21H625.99V119.74H630.87V115.3H635.74V113.3H640.62V111.94H645.5V108.97H650.37V107.92H655.25V110.7H660.12V107.08H665V105.52" fill="none" stroke="#445e68" stroke-width="2.3" stroke-linejoin="round" stroke-dasharray="4 3"/>
+<path d="M75 316.51H79.88V314.49H84.75V316.8H89.63V317.44H94.5V315.39H99.38V313.43H104.26V310.01H109.13V308H114.01V305.83H118.88V302.83H123.76V302.33H128.64V303.16H133.51V299.17H138.39V296.55H143.26V296.53H148.14V295.33H153.02V297.23H157.89V294.55H162.77V294.83H167.64V294.55H172.52V294.31H177.4V294.29H182.27V294.25H187.15V294.08H192.02V297.73H196.9V292.97H201.78V291.67H206.65V290.24H211.53V287.8H216.4V284.67H221.28V279.56H226.16V282.51H231.03V281.95H235.91V281.54H240.79V279.02H245.66V276.49H250.54V273.62H255.41V273.09H260.29V270.43H265.17V269.52H270.04V267.44H274.92V265.67H279.79V266.28H284.67V265.4H289.55V262.31H294.42V260.71H299.3V262.03H304.17V259.77H309.05V259.49H313.93V258.18H318.8V260.08H323.68V260.83H328.55V256.86H333.43V256.99H338.31V256.3H343.18V258.91H348.06V256.92H352.93V253.73H357.81V253.52H362.69V252.1H367.56V251.26H372.44V249.98H377.31V250.28H382.19V248.73H387.07V245.51H391.94V244.19H396.82V244.54H401.69V244.54H406.57V246.54H411.45V246.36H416.32V244.74H421.2V243.55H426.07V242.94H430.95V244.48H435.83V242.27H440.7V238.38H445.58V235.28H450.45V232.67H455.33V232.32H460.21V233H465.08V232.92H469.96V233.43H474.83V232.66H479.71V232.83H484.59V231.83H489.46V231.59H494.34V233.5H499.21V230.38H504.09V228.45H508.97V229.58H513.84V230.45H518.72V229.06H523.6V223.47H528.47V221.15H533.35V219.93H538.22V217.11H543.1V212.75H547.98V212.06H552.85V209.06H557.73V205.21H562.6V201.97H567.48V200.71H572.36V196.75H577.23V197.66H582.11V196.45H586.98V194.8H591.86V194.24H596.74V192.3H601.61V189.47H606.49V186.87H611.36V189.03H616.24V185.37H621.12V183.18H625.99V180.72H630.87V176.28H635.74V174.28H640.62V172.92H645.5V169.94H650.37V168.9H655.25V171.67H660.12V168.06H665V166.5" fill="none" stroke="#00675b" stroke-width="3.1" stroke-linejoin="round"/>
+<path d="M665 166.5V330" fill="none" stroke="#00675b" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<circle cx="665" cy="166.5" r="7" fill="#00675b" stroke="#f8fbfb" stroke-width="2"/>
+<path d="M706 28V370" fill="none" stroke="#ccd9db" stroke-width="1" stroke-linejoin="round"/>
+<text x="740" y="43" fill="#14343d" font-size="24" font-weight="650" text-anchor="start">Block 122</text>
+<text x="740" y="73" fill="#445e68" font-size="18" font-weight="400" text-anchor="start">30,500,000 slots</text>
+<text x="740" y="125" fill="#445e68" font-size="19" font-weight="400" text-anchor="start">Gross score</text>
+<text x="1046" y="125" fill="#14343d" font-size="21" font-weight="500" text-anchor="end">108.169</text>
+<text x="740" y="161" fill="#445e68" font-size="19" font-weight="400" text-anchor="start">Full debit</text>
+<text x="1046" y="161" fill="#14343d" font-size="21" font-weight="500" text-anchor="end">−43.743</text>
+<path d="M740 180H1046" fill="none" stroke="#ccd9db" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="740" y="218" fill="#00675b" font-size="20" font-weight="650" text-anchor="start">Net score</text>
+<text x="1046" y="218" fill="#00675b" font-size="27" font-weight="700" text-anchor="end">64.426</text>
+<text x="740" y="270" fill="#445e68" font-size="18" font-weight="400" text-anchor="start">Previous block</text>
+<text x="1046" y="270" fill="#445e68" font-size="19" font-weight="500" text-anchor="end">63.306</text>
+<text x="740" y="311" fill="#14343d" font-size="17" font-weight="400" text-anchor="start">The full 480-unit allowance applies</text>
+<text x="740" y="334" fill="#14343d" font-size="17" font-weight="400" text-anchor="start">at every look. The threshold is</text>
+<text x="740" y="357" fill="#14343d" font-size="17" font-weight="400" text-anchor="start">tested before display rounding.</text>
+</g></svg>

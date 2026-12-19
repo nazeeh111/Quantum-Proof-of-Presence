@@ -153,6 +153,19 @@ def report(tmp):
     print("Report data and controls checked across", points, "displayed steps")
 
 
+def inspector():
+    subprocess.run(
+        [sys.executable, "-I", "scripts/inspector.py", "--check"], check=True
+    )
+    node = shutil.which("node")
+    if node:
+        subprocess.run([node, "scripts/prefix_figure.cjs", "--check"], check=True)
+        subprocess.run([node, "scripts/check_controls.cjs"], check=True)
+        print("README figure and offline controls checked")
+    else:
+        print("No Node runtime. Skipped JavaScript controls and SVG regeneration.")
+
+
 def references():
     for file in [Path("README.md"), *Path("docs").glob("*.md")]:
         for dst in re.findall(r"\]\(([^)\s]+)\)", file.read_text()):
@@ -172,5 +185,9 @@ if __name__ == "__main__":
         dir=ROOT / "build", ignore_cleanup_errors=True
     ) as d:
         report(Path(d))
+    inspector()
+    subprocess.run(
+        [sys.executable, "-I", "scripts/host_tables.py", "--check"], check=True
+    )
     paper()
     references()

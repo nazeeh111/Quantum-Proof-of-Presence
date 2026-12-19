@@ -3,9 +3,12 @@
 set -eu
 cd "$(dirname "$0")"
 PYTHON=${PYTHON:-python3}
+if [ "$#" -gt 0 ]; then
+  exec "$PYTHON" -I scripts/power_at.py "$@"
+fi
 mkdir -p build
 out=$(mktemp -d build/power.XXXXXXXX)
-for name in power power_limits local_response; do
+for name in power power_limits local_response deadline variation; do
   target=$name
   if [ "$name" = power_limits ]; then target=limits; fi
   "$PYTHON" -I "scripts/$name.py" > "$out/$target.json"
@@ -13,4 +16,7 @@ for name in power power_limits local_response; do
 done
 "$PYTHON" -m unittest discover -s tests -p test_power.py
 "$PYTHON" -m unittest discover -s tests -p test_limits.py
+"$PYTHON" -m unittest discover -s tests -p test_deadline.py
+"$PYTHON" -m unittest discover -s tests -p test_variation.py
+"$PYTHON" -m unittest discover -s tests -p test_power_at.py
 printf 'Verified model-specific acquisition bounds and local witnesses in %s\n' "$out"

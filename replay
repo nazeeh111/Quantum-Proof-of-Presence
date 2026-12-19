@@ -3,4 +3,4 @@ set -eu
 cd "$(dirname "$0")"
 PYTHON=${PYTHON:-python3}
 export PYTHON
-"$PYTHON" scripts/replay.py
+"$PYTHON" scripts/replay.py "$@"

@@ -1,0 +1,323 @@
+{
+  "scope": "One-sided conditional CDF tolerances for the fixed log score on active slots. Assumptions only, no empirical drift estimate.",
+  "from_symbol": 10,
+  "to_symbol": 22,
+  "rows": [
+    {
+      "conditional_cdf_tolerance_ppb": 250,
+      "one_second": {
+        "n": 37750000,
+        "mean_nats_floor_1e6": 89654748,
+        "sd_nats_floor_1e6": 9452600,
+        "negative_skewness_magnitude_upper_1e6": 7036,
+        "fourth_ratio_upper_1e9": 144447,
+        "remainder_coefficient_upper_1e12": 6021902,
+        "cover_start_end_i_j": [
+          [
+            8,
+            102,
+            0,
+            16
+          ],
+          [
+            102,
+            350,
+            0,
+            21
+          ],
+          [
+            350,
+            18000,
+            12,
+            18
+          ]
+        ],
+        "theta": "19/10",
+        "rate_multiplier": 16,
+        "active_seconds": 151,
+        "max_outage_seconds": 75,
+        "block": 250000,
+        "loss_shift_upper": "10281853927/250000000000",
+        "extra_shift_upper": "0",
+        "loss_drift_upper": "33341/500000000000",
+        "extra_drift_upper": "0",
+        "success_lower_1e9": 978491565
+      },
+      "twenty_ms": {
+        "n": 37500000,
+        "mean_nats_floor_1e6": 89061008,
+        "sd_nats_floor_1e6": 9421248,
+        "negative_skewness_magnitude_upper_1e6": 7059,
+        "fourth_ratio_upper_1e9": 145410,
+        "remainder_coefficient_upper_1e12": 6062048,
+        "cover_start_end_i_j": [
+          [
+            8,
+            102,
+            0,
+            16
+          ],
+          [
+            102,
+            350,
+            0,
+            21
+          ],
+          [
+            350,
+            18000,
+            12,
+            18
+          ]
+        ],
+        "theta": "10",
+        "rate_multiplier": 3,
+        "active_seconds": 150,
+        "max_outage_seconds": 75,
+        "block": 5000,
+        "loss_shift_upper": "259901/6400000",
+        "extra_shift_upper": "3454360987/50000000000",
+        "loss_drift_upper": "4061/62500000000",
+        "extra_drift_upper": "863763/6250000000",
+        "success_lower_1e9": 977861291
+      }
+    },
+    {
+      "conditional_cdf_tolerance_ppb": 500,
+      "one_second": {
+        "n": 39000000,
+        "mean_nats_floor_1e6": 90158748,
+        "sd_nats_floor_1e6": 9624907,
+        "negative_skewness_magnitude_upper_1e6": 6967,
+        "fourth_ratio_upper_1e9": 140390,
+        "remainder_coefficient_upper_1e12": 5852772,
+        "cover_start_end_i_j": [
+          [
+            8,
+            102,
+            0,
+            16
+          ],
+          [
+            102,
+            350,
+            0,
+            21
+          ],
+          [
+            350,
+            18000,
+            12,
+            18
+          ]
+        ],
+        "theta": "9/5",
+        "rate_multiplier": 16,
+        "active_seconds": 156,
+        "max_outage_seconds": 75,
+        "block": 250000,
+        "loss_shift_upper": "39055664063/1000000000000",
+        "extra_shift_upper": "0",
+        "loss_drift_upper": "5999/100000000000",
+        "extra_drift_upper": "0",
+        "success_lower_1e9": 979126420
+      },
+      "twenty_ms": {
+        "n": 38750000,
+        "mean_nats_floor_1e6": 89580808,
+        "sd_nats_floor_1e6": 9594009,
+        "negative_skewness_magnitude_upper_1e6": 6989,
+        "fourth_ratio_upper_1e9": 141296,
+        "remainder_coefficient_upper_1e12": 5890532,
+        "cover_start_end_i_j": [
+          [
+            8,
+            102,
+            0,
+            16
+          ],
+          [
+            102,
+            350,
+            0,
+            21
+          ],
+          [
+            350,
+            18000,
+            12,
+            18
+          ]
+        ],
+        "theta": "10",
+        "rate_multiplier": 3,
+        "active_seconds": 155,
+        "max_outage_seconds": 75,
+        "block": 5000,
+        "loss_shift_upper": "259901/6400000",
+        "extra_shift_upper": "69879817367/1000000000000",
+        "loss_drift_upper": "4061/62500000000",
+        "extra_drift_upper": "139787593/1000000000000",
+        "success_lower_1e9": 978781378
+      }
+    },
+    {
+      "conditional_cdf_tolerance_ppb": 750,
+      "one_second": {
+        "n": 40250000,
+        "mean_nats_floor_1e6": 90504755,
+        "sd_nats_floor_1e6": 9795259,
+        "negative_skewness_magnitude_upper_1e6": 6900,
+        "fourth_ratio_upper_1e9": 136574,
+        "remainder_coefficient_upper_1e12": 5693680,
+        "cover_start_end_i_j": [
+          [
+            8,
+            102,
+            0,
+            16
+          ],
+          [
+            102,
+            351,
+            0,
+            21
+          ],
+          [
+            351,
+            18000,
+            12,
+            18
+          ]
+        ],
+        "theta": "9/5",
+        "rate_multiplier": 16,
+        "active_seconds": 161,
+        "max_outage_seconds": 75,
+        "block": 250000,
+        "loss_shift_upper": "39055664063/1000000000000",
+        "extra_shift_upper": "0",
+        "loss_drift_upper": "5999/100000000000",
+        "extra_drift_upper": "0",
+        "success_lower_1e9": 979123783
+      },
+      "twenty_ms": {
+        "n": 40000000,
+        "mean_nats_floor_1e6": 89942613,
+        "sd_nats_floor_1e6": 9764791,
+        "negative_skewness_magnitude_upper_1e6": 6922,
+        "fourth_ratio_upper_1e9": 137428,
+        "remainder_coefficient_upper_1e12": 5729265,
+        "cover_start_end_i_j": [
+          [
+            8,
+            102,
+            0,
+            16
+          ],
+          [
+            102,
+            350,
+            0,
+            21
+          ],
+          [
+            350,
+            18000,
+            12,
+            18
+          ]
+        ],
+        "theta": "10",
+        "rate_multiplier": 3,
+        "active_seconds": 160,
+        "max_outage_seconds": 75,
+        "block": 5000,
+        "loss_shift_upper": "259901/6400000",
+        "extra_shift_upper": "14134482999/200000000000",
+        "loss_drift_upper": "4061/62500000000",
+        "extra_drift_upper": "28274621/200000000000",
+        "success_lower_1e9": 978854692
+      }
+    },
+    {
+      "conditional_cdf_tolerance_ppb": 1000,
+      "one_second": {
+        "n": 41500000,
+        "mean_nats_floor_1e6": 90692768,
+        "sd_nats_floor_1e6": 9963755,
+        "negative_skewness_magnitude_upper_1e6": 6838,
+        "fourth_ratio_upper_1e9": 132978,
+        "remainder_coefficient_upper_1e12": 5543726,
+        "cover_start_end_i_j": [
+          [
+            8,
+            102,
+            0,
+            16
+          ],
+          [
+            102,
+            351,
+            0,
+            21
+          ],
+          [
+            351,
+            18000,
+            12,
+            18
+          ]
+        ],
+        "theta": "17/10",
+        "rate_multiplier": 16,
+        "active_seconds": 166,
+        "max_outage_seconds": 74,
+        "block": 250000,
+        "loss_shift_upper": "36490399817/1000000000000",
+        "extra_shift_upper": "0",
+        "loss_drift_upper": "53651/1000000000000",
+        "extra_drift_upper": "0",
+        "success_lower_1e9": 978137598
+      },
+      "twenty_ms": {
+        "n": 41250000,
+        "mean_nats_floor_1e6": 90146426,
+        "sd_nats_floor_1e6": 9933698,
+        "negative_skewness_magnitude_upper_1e6": 6858,
+        "fourth_ratio_upper_1e9": 133784,
+        "remainder_coefficient_upper_1e12": 5577324,
+        "cover_start_end_i_j": [
+          [
+            8,
+            102,
+            0,
+            16
+          ],
+          [
+            102,
+            351,
+            0,
+            21
+          ],
+          [
+            351,
+            18000,
+            12,
+            18
+          ]
+        ],
+        "theta": "10",
+        "rate_multiplier": 3,
+        "active_seconds": 165,
+        "max_outage_seconds": 75,
+        "block": 5000,
+        "loss_shift_upper": "259901/6400000",
+        "extra_shift_upper": "71465012623/1000000000000",
+        "loss_drift_upper": "4061/62500000000",
+        "extra_drift_upper": "142958617/1000000000000",
+        "success_lower_1e9": 978131419
+      }
+    }
+  ]
+}

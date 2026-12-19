@@ -1,0 +1,333 @@
+\section{Sharper deadlines and outages with feedback}\label{sec:feedback}
+
+A normal approximation without a remainder cannot settle the
+comparison at a single second. We use the finite alphabet to control
+the characteristic function over a finite frequency range. This also
+lets us quantify the cost of some history-dependent detector outages.
+All calculations in this section use the same $P$, arm, total allowance,
+attempt count and gate formula as Section~\ref{sec:power}. They are analytical
+calculations after the empirical evaluation.
+
+\begin{theorem}\label{thm:refined}
+Under $P$, a fixed averaged score with whole-second looks attains
+success probability at least $0.977436$ by 145 seconds of acquisition.
+The upper bounds for $\mathcal C$ through 165 seconds and $\mathcal G$
+through 139 seconds are $0.976524$ and $0.977192$, respectively.
+\end{theorem}
+
+For whole-second deadlines the optimum in $\mathcal G$ lies between
+140 and 145 seconds. In $\mathcal C$ the target requires at least
+166 whole seconds, giving a gap of at least 21 seconds. Even with
+slot-level looks the gap exceeds 20 seconds. The comparison is
+restricted to these calibrated classes.
+
+\paragraph{Numerical witnesses.}
+Use the following $10^{10} F$ in the averaged rule, with the row and
+column conventions of Section~\ref{sec:power}.
+\[
+\begin{pmatrix}
+10000085060&9234995151&9218296831&10574718809\\
+10000065070&9833925472&8660341412&10615713702\\
+10000052410&8643630432&9799983668&10565073577\\
+9999797459&10165937057&10199866201&8244493912
+\end{pmatrix}
+\]
+The largest deterministic mean is one. The slope is $0.0530377972$.
+The gate including the debit is $69\,819\,562\,211\,836\,544$ ticks.
+We sought large mean log gain less a multiple of the standard
+deviation and the resource charge. Before rounding, we imposed
+unit mean on the eight deterministic assignments winning three
+CHSH settings. Five means drop by $1/(4\cdot 10^{10})$ upon rounding.
+The proof checks all extrema on the displayed integers.
+
+For $\mathcal C$ use the same local assignments as before, now with
+$r=480/(165\cdot250\,000)$. For $\mathcal G$ use the previous
+construction with $r=480/(139\cdot250\,000)$ and
+\[
+\begin{aligned}
+10^{10}(u_0,u_1,v_0,v_1)&=(3791393,7894735,3791914,6616054),\\
+10^{10}(h_{00},h_{10},h_{01})&=(2400144,2738970,2835312).
+\end{aligned}
+\]
+The common mass for $(a_0,a_1)=(1,1)$ in the coupling is now
+$26259441481/217190500000000$. Direct reconstruction gives twelve
+positive merged assignments and a strictly positive comparison law.
+The outcome of this search needs no assumption of optimality.
+The rounding directions and likelihood reduction remain unchanged.
+
+\clearpage
+\subsection{A finite-frequency bound for the discrete sums}
+
+Let $X$ be a one-slot log score or log likelihood ratio after directed
+rounding in nats, with atoms $x_i$ and probabilities $p_i$. For the sum
+of $n$ independent copies write $m=n\E X$, $s^2=n\operatorname{Var} X$,
+$Z=(X-\E X)/s$, $\gamma=n\E Z^3$ and $\rho=n\E Z^4$. Define
+\[
+ H(z)=\Phi(z)+\gamma(1-z^2)\phi(z)/6,\quad
+ A=\rho/24+1/(8(n-50)),\quad w=1/500,
+\]
+where $\Phi,\phi$ are the standard normal CDF and density. Explicit
+first-order Edgeworth bounds are studied in \cite{edgeworth}. Discrete
+laws require care with frequency recurrences \cite{discrete}.
+We exploit separated support phases as in \cite[Sec.~1.4]{buhler}
+and give the finite-band calculation explicitly.
+
+\begin{lemma}\label{lem:finite}
+Suppose $n\geq30\,000\,000$, $8\leq s\leq12$,
+$-0.008\leq\gamma<0$, $A\leq8\cdot10^{-6}$, and
+$8(\max X-\min X)\leq3$. Cover $[8,18000]$ by intervals $[l,h]$,
+each with two atoms satisfying, for $b=|x_i-x_j|$,
+\[
+ d=\min(lb,6-hb)>0,\qquad n p_i p_j d^2\geq100.
+\]
+For $F$ the CDF of the sum and $\varepsilon=9\cdot10^{-6}$,
+whenever both arguments lie in $[-3,0]$,
+\[
+ H((a-2w-m)/s)-\varepsilon\ \le F(a)\le\
+ H((a+2w-m)/s)+\varepsilon.
+\]
+\end{lemma}
+
+\begin{proof}
+Add to the sum the independent sum of twelve uniforms on
+$[-w/12,w/12]$. Apply the same convolution, scaled by $1/s$, to
+the signed measure with CDF $H$. Its characteristic function before
+smoothing is $\psi(t)=e^{-t^2/2}(1-i\gamma t^3/6)$ in standardized
+coordinates. With $f(t)=\E e^{itZ}$ the uniform difference of the
+two smoothed CDFs is at most
+\[
+ \frac1\pi\int_0^\infty |f(t)^n-\psi(t)|
+       \min\{1,12s/(wt)\}^{12}\,\frac{\dt t}{t}.
+\]
+Indeed the Fourier transform of each uniform is a sinc. The signed
+difference has mass zero. Dividing its transform by $-it$ gives an
+integrable transform of its primitive, since the first moments are
+finite and the tail is integrable. Fourier inversion and symmetry
+give the bound. The convolution makes the primitive continuous.
+
+For $t\leq10$, centering gives $|f(t)-1|\leq t^2/(2n)$.
+Taylor expansion through the cubic term and the bound
+$|\log(1+u)-u|\leq |u|^2/(2(1-|u|))$ give
+\[
+ \big|n\log f(t)+t^2/2+i\gamma t^3/6\big|\leq At^4.
+\]
+\clearpage
+Expanding only the imaginary cubic exponential to first order gives
+\[
+ |f(t)^n-\psi(t)|\leq At^4 e^{-0.49t^2}
+                 +(\gamma^2/72)t^6 e^{-t^2/2}.
+\]
+The contribution before division by $\pi$ is at most
+$A/(2\cdot0.49^2)+\gamma^2/9$ by integrating the majorant to infinity.
+
+For $t\geq10$ put $\omega=t/s$. The identity
+\[
+ |f(t)|^2=1-2\sum_{i<j}p_i p_j
+       (1-\cos(\omega(x_i-x_j)))
+\]
+and $1-\cos u\geq u^2/5$ on $[-\pi,\pi]$ give $|f(t)|^n\leq
+e^{-t^2/5}$ up to $\omega=8$. Here
+$\sum_{i<j}p_i p_j(x_i-x_j)^2=s^2/n$. From 8 to 18000, the
+selected pair has angular distance at least $d$ from every multiple
+of $2\pi$ since $2\pi>6$. Its term alone gives $|f(t)|^n\leq e^{-20}$.
+Consequently the contribution from $f^n$ above 10 is at most
+\[
+  11e^{-20}+\int_{18000}^\infty
+       (12/(w\omega))^{12}\,\frac{\dt\omega}{\omega}
+    =11e^{-20}+\frac{1}{12\cdot3^{12}} .
+\]
+The integral of $|\psi(t)|/t$ above 10 is at most
+$e^{-50}(1/100+10.1|\gamma|/6)$ by integration by parts. Adding
+all contributions and dividing by $\pi$ gives less than
+$\varepsilon$. The added noise lies in $[-w,w]$. Bound the original
+CDF between the smoothed CDFs at $a-w$ and $a+w$, then use
+$H'(z)=\phi(z)[1+\gamma(z^3-3z)/6]>0$ on the stated interval
+to remove the second convolution. This proves the lemma.
+\end{proof}
+
+\paragraph{Frequency witnesses.}
+Number the 24 atoms starting at zero by setting row, then by $a$,
+then by the merged reply $0,1,2$. In the constant class, instead keep
+the two agreements in each group of three and append the single merged
+mismatch. The two interior endpoints below split $[8,18000]$ into
+three intervals. Each column on the right gives its pair $(i,j)$.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Sum & First cut & Second cut & I & II & III\\
+\midrule
+New average, 145--147 s &102&350&$(0,16)$&$(0,21)$&$(12,18)$\\
+Original average, 146 s &105&360&$(0,4)$&$(0,21)$&$(12,18)$\\
+$\mathcal C$, 165 s &104&230&$(0,7)$&$(0,13)$&$(8,12)$\\
+$\mathcal G$, 139 s &84&291&$(0,16)$&$(0,21)$&$(12,18)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The interval checks use the probabilities under $P$ in all four rows.
+They would need repeating after a change of law, table or sample size.
+
+\clearpage
+\subsection{Evaluation of the two tails}
+
+For the fixed score use the upper bound of Lemma~\ref{lem:finite}
+at the full gate. For each converse use the first line of
+\eqref{eq:np} with $K=2^{57} e^{-\delta}$ and $\delta=1/5,3/10$
+for $\mathcal C,\mathcal G$, respectively. If $F$ is the CDF of the
+sum of \emph{upper} log likelihood ticks, in nats, then
+\[
+ P(A^c)\ \geq\int_0^\infty e^{-u}F(\log K+u)\,\dt u
+                -e^{-\delta}/128 .
+\]
+This exponential integral \cite[Lemma~2, Eq.~(8)]{elkayam} follows
+by conditioning on the sum. Replace $\log K$ by
+its lower enclosure $k$. For $0\leq u\leq16$ the lower bound
+$J(u)=H((k+u-2w-m)/s)-\varepsilon$ is increasing and convex. Indeed
+its standardized arguments lie in $[-3,-0.1]$ and
+\[
+ H''(z)=\phi(z)\big[-z-\gamma(z^4-6z^2+3)/6\big]>0
+\]
+there. The conditional mean of a unit exponential restricted to
+$[0,h]$ is $1-h/(e^h-1)\geq h/2-h^2/12$ for $h=1/8$, as checked
+by a positive Taylor sum. By conditional Jensen, a lower bound on
+the integral is
+\[
+ \sum_{j=0}^{127}(1-e^{-h})e^{-jh}\,
+          J(jh+h/2-h^2/12).
+\]
+The remaining tail was discarded. The implementation rounds each
+nonnegative weight down. For exponentials of arguments in $[0,5]$ it
+sums through degree 40 and bounds the tail by the next term divided
+by $1-x/42$ at argument $x$. Negative arguments use reciprocals.
+All interval comparisons are rational. The new score and two
+comparisons give the following bounds, rounded outward.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Sum & $m$ & $s$ & $|\gamma|\leq$ & $10^6 A\leq$ & Success\\
+\midrule
+Average, 145 s &88.383215&9.246398&0.007134&6.25&$\geq0.977436$\\
+$\mathcal C$, 165 s &60.979633&10.917989&0.006042&4.66&$\leq0.976524$\\
+$\mathcal G$, 139 s &61.061251&10.899287&0.007271&6.53&$\leq0.977192$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two location and scale columns are truncated to six decimals.
+This proves Theorem~\ref{thm:refined}. The same argument with the
+original shrunken score gives at least $0.980173$ success by 146
+seconds. This distinguishes the effect of improving the probability
+calculation from that of changing the factor.
+
+The code in \texttt{scripts/edgeworth.py} and \texttt{scripts/deadline.py}
+checks the moments, compact intervals, assigned pairs, rounding and
+all comparisons. The added noise is solely an integration device.
+No verifier draws such noise or perturbs its data.
+
+\clearpage
+\subsection{Predictable outages without deleting slots}\label{sec:outage}
+
+Take an integer $0\leq b\leq75$. Before the fresh settings of each
+slot, a controller chooses an active trial or an outage, using the
+entire past and independent randomness. Conditional on the choice
+and past, an active slot has law $P$. An outage has the same fresh
+settings and $a=z_1=z_2=0$. At most $250\,000b$ outages occur in
+the attempt, almost surely. Allow the choices to respond to the
+evolving score and cluster arbitrarily. This models a specific common
+failure mode. Single-end losses, changes to the active law and
+decisions using the current settings or outcome fall outside it.
+
+\begin{theorem}\label{thm:outage}
+Uniformly over these schedules the same fixed averaged score attains
+the following lower bounds on success, counting all slots.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Look interval & Acquisition deadline & Success at least\\
+\midrule
+1 s & $(147+b)$ s & $0.978801$\\
+20 ms & $(146+b)$ s & $0.978097$\\
+\bottomrule
+\end{tabular}
+\end{center}
+No member of $\mathcal C$ can guarantee the target uniformly through
+$(165+b)$ seconds. For $\mathcal G$ the analogous deadline is
+$(139+b)$ seconds.
+\end{theorem}
+
+\begin{proof}
+The choice rule permits two independent sequences of fresh draws,
+one for each mode. Advance just the chosen sequence, as in the
+reward-stack construction \cite[Sec.~4.6]{bandits}. Extend any
+stopped experiment to the deadline with any valid continuation.
+Write $n=250\,000j$ for $j=147$ or $146$, and $q$ for the block
+size in slots. At the first scheduled look with at least $n$ active
+slots, the number of active slots lies between $n$ and $n+q-1$.
+This look occurs by the proposed deadline, which is a block
+boundary. The verifier need not observe the mode or this index.
+It checks every block. There is no selection of detected events.
+
+Let $S$ be the sum on the first $n$ active slots. Let $D_1$ be
+the maximum negative partial sum, including the empty prefix, on
+the next $q-1$ active slots. Define $D_0$ analogously on the first
+$18\,750\,000$ outage slots. These three variables are independent.
+The logged score at the indicated look is at least $S-D_1-D_0$,
+pathwise, even when the actual numbers drawn from the two sequences
+are correlated with past scores. Let $g$ be the full gate in nats
+including $480c$. Failure by the deadline implies $S<g+D_1+D_0$.
+No probability bound conditional on a selected sample size is used.
+
+\clearpage
+For $M$ independent increments $X$ from one sequence set
+$\kappa=\max(0,\E e^{-\theta X}-1)$, $d=M\kappa/\theta$.
+The process $\exp(-\theta\sum_{i\leq k}X_i-k\kappa)$ is a
+nonnegative supermartingale. Thus for the maximum negative partial
+sum $D$, Ville's inequality gives
+\[
+ \Prb(D>d+x)\leq e^{-\theta x}\qquad(x\geq0).
+\]
+For outages take $\theta=96$ and the four equiprobable log ticks
+of the all-zero responses. We obtain $d\leq0.126106$ and
+$\Prb(D_0>1/4)\leq 2^{-16}$. On the active continuation take
+$\theta=1.9$ for one-second looks, giving $d=0$, and $\theta=10$
+for 20 ms looks, giving $d\leq0.068295$. The calculation uses the
+actual log ticks. The four outage ticks sum to $-376199$, so the
+mean per outage is $-9.404975\cdot10^{-11}$ nats. A positive
+conditional log drift at every slot cannot be assumed.
+
+Let $F$ be the CDF of $S$, $v=7/8$ and
+$\Delta=\log(1/v)/\theta$. By independence of $S$ and $D_1$ and
+stochastic domination of $D_1$ by $d$ plus an exponential of rate
+$\theta$, a failure bound is
+\[
+ 2^{-16}+v^{96}
+  +\sum_{k=1}^{96}(1-v)v^{k-1}
+    F(g+1/4+d+k\Delta).
+\]
+Indeed round the dominating exponential up to the next grid point
+and charge the whole tail. Use the upper CDF of
+Lemma~\ref{lem:finite} at the enlarged arguments. At 147 and 146
+active seconds respectively the standard deviations exceed 9.27
+nats, $|\gamma|\leq0.007109$ and $A\leq6.21\cdot10^{-6}$.
+This yields the displayed bounds.
+
+For either converse use the allowed schedule with exactly the first
+$250\,000b$ slots in outage. Use the same outage law under both
+measures, followed by the active laws from Theorem~\ref{thm:refined}.
+The all-zero response is local, so those initial factors have
+conditional mean at most one under the comparison. Compensate only
+on the subsequent $n_*$ active slots with $r=480/n_*$, where $n_*$
+is the active converse deadline in slots. At every prefix,
+$r\sum_{\text{active }i\leq t}c_i\leq480 C_t$, including prefixes
+in the outage. The initial segment has likelihood ratio one.
+The same testing bound therefore holds with the shifted deadlines,
+even if the procedure knows the schedule.
+\end{proof}
+
+This is a worst-case guarantee over schedules. For $b=75$ the
+constant class fails the uniform target through the entire
+240-second horizon, while the two sufficient deadlines are 222
+and 221 seconds. These upper bounds do not establish that changing
+the interval saves one second. Neither the simultaneous outage law
+nor its cap follows from the experimental error flags. The null and
+its resource charge are unchanged.

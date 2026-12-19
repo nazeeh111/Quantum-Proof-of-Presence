@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src '@@CSS_PIN@@'; script-src '@@JS_PIN@@'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Certificate inspector · Quantum Proof of Presence</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<svg class="symbols" aria-hidden="true" width="0" height="0">
+  <symbol id="ok" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="prev" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+  <symbol id="next" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="open" viewBox="0 0 24 24"><path d="M3 16V5h7l2 3h9v3M2 19l3-8h17l-3 8Z"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+  <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+</svg>
+<header><div class="wrap top">
+  <div class="brand">
+    <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6">
+      <path d="M3 5v34M41 5v34" opacity=".48"/>
+      <path d="M3 10 32 39M3 34 32 5M41 10 12 39M41 34 12 5"/>
+      <path d="m22 15 7 7-7 7-7-7Z" fill="currentColor"/>
+    </svg>
+    <div>Quantum Proof of Presence<small>Certificate inspector</small></div>
+  </div>
+  <div class="actions"><span class="meta">Bell-XOR/2 · Offline</span>
+    <button class="primary" id="openFiles"><svg aria-hidden="true"><use href="#open"/></svg>Open files</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <noscript>This page needs JavaScript to recompute the stopping decision. The project also includes a standalone Python checker.</noscript>
+  <nav aria-label="Example transcripts">
+    <button id="transfer" aria-pressed="false">Colorado replay</button>
+    <button id="model" aria-pressed="false">Simulated run</button>
+    <button id="timeout" aria-pressed="false">Loss timeout</button>
+    <button id="custom" aria-pressed="false" hidden>Your files</button>
+  </nav>
+  <p id="status" role="status" aria-live="polite">Checking the example locally…</p>
+  <section id="record" hidden aria-labelledby="headline">
+    <div class="lead">
+      <div>
+        <div class="checked"><svg aria-hidden="true"><use href="#ok"/></svg>Arithmetic verified<span aria-hidden="true">/</span><span id="evidence"></span></div>
+        <h1 id="headline"></h1>
+        <p id="boundary"></p>
+      </div>
+      <div class="fact"><span>Consumed slots</span><strong id="slots"></strong><span id="remaining"></span></div>
+    </div>
+    <div class="instrument">
+      <section class="graph" aria-labelledby="plotLabel">
+        <div class="between"><h2 id="plotLabel">Evidence by block</h2>
+          <label class="toggle"><input id="gross" type="checkbox">Show before debit</label>
+        </div>
+        <div class="legend"><span class="key net">After debit</span><span class="key limit" id="target"></span><span class="key before" id="rawKey" hidden>Before debit</span></div>
+        <svg id="plot" role="img" aria-label="Checked log evidence in bits by block"></svg>
+        <div class="scrub">
+          <button id="back" title="Previous block" aria-label="Previous block"><svg aria-hidden="true"><use href="#prev"/></svg></button>
+          <input type="range" min="1" max="1" value="1" id="look" aria-label="Inspect block">
+          <button id="forward" title="Next block" aria-label="Next block"><svg aria-hidden="true"><use href="#next"/></svg></button>
+          <button id="last">Last block</button>
+        </div>
+      </section>
+      <aside>
+        <div class="between"><h2 id="blockId"></h2><span class="mono" id="blockSlots"></span></div>
+        <p class="score"><output id="net" for="look"></output> <span>bits</span></p>
+        <p id="decision" role="status"></p>
+        <dl>
+          <div><dt>Before debit</dt><dd id="sum"></dd></div>
+          <div><dt>Resource debit</dt><dd id="debit"></dd></div>
+          <div><dt>Gate</dt><dd id="gate"></dd></div>
+          <div><dt>Factor used</dt><dd id="choice"></dd></div>
+          <div><dt>Disagreements</dt><dd id="mismatch"></dd></div>
+        </dl>
+        <p class="explain" id="rounding"></p>
+      </aside>
+    </div>
+    <details id="counts"><summary>Inspect this block’s 32 counts</summary>
+      <p>Rows show the setting pair X, Y. Columns give the local outcome A and replies Z₁, Z₂ in that order. All gated slots count.</p>
+      <div class="scroller" tabindex="0" aria-label="Block histogram, scroll horizontally"><table><thead><tr><th>X Y</th><th>000</th><th>001</th><th>010</th><th>011</th><th>100</th><th>101</th><th>110</th><th>111</th></tr></thead><tbody id="bodyCounts"></tbody></table></div>
+      <div class="between"><span class="meta" id="exact"></span><button id="downloadCSV"><svg aria-hidden="true"><use href="#download"/></svg>Block ledger CSV</button></div>
+    </details>
+    <section class="geometry">
+      <div class="geom">
+        <h2>Where a joint operation could occur</h2>
+        <p class="meta" id="geoCaption"></p>
+        <svg id="cone" role="img" aria-label="Axial slice of the intersection of four light cones"></svg>
+      </div>
+      <div class="geoText">
+        <h3>Conservative enclosure</h3>
+        <dl>
+          <div><dt>Axial interval</dt><dd id="axial"></dd></div>
+          <div><dt>Radius bound</dt><dd id="radius"></dd></div>
+          <div><dt>Station distance</dt><dd id="distance"></dd></div>
+          <div><dt>Epoch slack</dt><dd id="slack"></dd></div>
+        </dl>
+        <p id="window"></p>
+        <p class="meta" id="geoLimit"></p>
+        <p class="meta" id="spacing"></p>
+      </div>
+    </section>
+    <section class="trust">
+      <div>
+        <h2>What the check establishes</h2>
+        <p id="what"></p>
+      </div>
+      <div>
+        <h2>What still requires trust</h2>
+        <p>Fresh settings, lab isolation, survey and clock bounds, the physical entanglement allowance, custody of the record and an external register of all attempts. A fabricated log can pass these arithmetic checks.</p>
+      </div>
+    </section>
+    <details><summary>Plan, assumptions and exact digests</summary>
+      <dl id="bindings"></dl>
+      <ul id="assumptions"></ul>
+      <p class="meta">The bundled examples supply their own pins. For a deployment, obtain the registered plan pin and original data through independent trusted channels.</p>
+      <div class="actions" id="exports">
+        <button id="downloadPlan">Plan</button><button id="downloadTrace">Trace</button><button id="downloadCert">Certificate</button>
+      </div>
+    </details>
+    <details id="try"><summary>Try a failed check</summary>
+      <p>Apply one change to a copy of the loaded example and rerun the same checker. The verified record above stays intact.</p>
+      <div class="actions">
+        <select id="mutate" aria-label="Change to try">
+          <option value="budget">Replace 480 with zero</option><option value="row">Move one count</option>
+          <option value="look">Remove the last block</option><option value="plan">Change the time window</option>
+        </select><button id="breakIt">Test change</button>
+      </div>
+      <output id="failure" role="status"></output>
+    </details>
+  </section>
+</main>
+<footer class="wrap">All checks run on this device. Files stay in this page’s memory until it is reloaded or closed. No telemetry or external libraries.</footer>
+<dialog id="files" aria-labelledby="fileTitle">
+  <div class="between"><h2 id="fileTitle">Check local files</h2><button id="dismiss" aria-label="Close"><svg aria-hidden="true"><use href="#close"/></svg></button></div>
+  <p>Select the original Bell-XOR/2 files. Keep their line endings intact.</p>
+  <form id="load">
+    <label>Plan<input id="planFile" required type="file"></label>
+    <label>Trace<input id="traceFile" required type="file"></label>
+    <label>Certificate<input id="certFile" required type="file"></label>
+    <label>Original raw data for packed or time-tagged runs<input id="rawFile" type="file"></label>
+    <label>Registered SHA-256 of plan<input id="pin" type="text" required autocomplete="off" autocapitalize="none" pattern="[0-9a-f]{64}" placeholder="64 lowercase hexadecimal characters" maxlength="64" spellcheck="false"></label>
+    <p class="meta">Up to 16 MiB of trace, 16,384 blocks and 32 MiB per raw block. A valid timeout never certifies a crossing.</p>
+    <div class="between"><button type="reset" id="clear">Clear files</button><button type="submit" id="loadBtn" class="primary">Check files</button></div>
+    <p id="progress" role="status" aria-live="polite"></p>
+  </form>
+</dialog>
+<script>@@ENGINE@@</script>
+</body></html>

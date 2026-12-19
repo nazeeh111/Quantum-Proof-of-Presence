@@ -66,13 +66,13 @@ def local_laws():
     return out, neg
 
 
-def general_law():
+def general_law(n=N2, coordinates=None):
     """Build a full positive comparison law and a tripartite extension for its majorant."""
-    rate = Q(480, N2)
+    rate = Q(480, n)
     d = pw.D
-    u0, u1, v0, v1, h0, h1, h2 = [
-        Q(t, INPUTS["denominator"]) for t in INPUTS["general_agreement_coordinates"]
-    ]
+    if coordinates is None:
+        coordinates = INPUTS["general_agreement_coordinates"]
+    u0, u1, v0, v1, h0, h1, h2 = [Q(t, INPUTS["denominator"]) for t in coordinates]
     h3 = h0 + h1 + h2 - u0 - v0 - (rate + d / 2) / (1 - d)
     law = []
     for i, (x, y) in enumerate(pw.SETTINGS):

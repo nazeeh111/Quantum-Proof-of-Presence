@@ -4,6 +4,8 @@ import argparse
 import hashlib
 import importlib.util
 import json
+import shutil
+import subprocess
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -31,6 +33,13 @@ def main():
             )
     else:
         print("No signed beacon inputs supplied. Skipped their signature checks.")
+    node = shutil.which("node")
+    if node and (opts.source / "curby").is_dir():
+        subprocess.run(
+            [node, "scripts/check_beacon.cjs", str(opts.source / "curby")], check=True
+        )
+    else:
+        print("Optional JavaScript pulse decode needs Node and original CURBy files.")
     pdf = opts.source / "nature-supp.pdf"
     if opts.fetch and not pdf.exists():
         with urlopen(publisher_audit.SUPPLEMENT, timeout=120) as res:

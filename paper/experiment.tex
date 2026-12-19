@@ -283,3 +283,11 @@ bounds. The checker cannot establish custody, calibration honesty,
 freshness, location, absence of hidden attempts or the entanglement
 restriction. Require authenticated acquisition, external registration
 and a nonrollback ledger. Fabricated logs can pass.
+
+A separate job profile registers all attempt epochs and records each
+reservation before input. A return can be gated at sync. We therefore
+separate the full intervals from sync through the latest gate, including
+drift and cross-attempt offsets. Actual lower gating requires a trusted
+logger. The job checker needs an external registration digest and the
+current closing digest. It checks earlier timeouts against the original
+records and counts abandonments as spent.
