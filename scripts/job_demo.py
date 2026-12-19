@@ -1,0 +1,122 @@
+"""Run a synthetic abandoned attempt, a timeout and a checked stopping decision.
+
+Manufactured input exercises record formats only. Never deploy this template.
+"""
+
+import json
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from qpv.core import require, wire
+from qpv.design import GATES, plan
+from qpv.lab import TAG
+
+STARTS = [i * 300 * 10**12 for i in range(4)]
+
+
+def example():
+    g = {**GATES, "window_ps": [0, 1200 * 10**12], "epoch": "synthetic-week"}
+    return plan(
+        slots=4,
+        block=2000,
+        expected_slots=4000,
+        geometry=g,
+        evidence="timed-lab",
+        schedule="anytime",
+        source="synthetic-control-only",
+        job="simulated-job-0001",
+    )
+
+
+def tape(success):
+    def tag(j):
+        # Deliberate wiring test vectors, neither fresh settings nor a Bell source.
+        bits = (
+            (1, 1, 1, 1, 1, 1) if success else (j % 2, j // 2 % 2, j // 4 % 2, 0, 0, 0)
+        )
+        return TAG.pack(j, *bits, 1291000, 1429100, 1738800, 1874500, 2341800, 2209500)
+
+    return b"".join(tag(i) for i in range(4000))
+
+
+def invoke(script, *args, source=None, code=0):
+    run = subprocess.run(
+        [sys.executable, "-I", str(ROOT / script), *map(str, args)],
+        input=source,
+        capture_output=True,
+        check=False,
+    )
+    if run.returncode != code:
+        raise ValueError(run.stderr.decode() or "unexpected exit")
+    return json.loads(run.stdout)
+
+
+def main():
+    (ROOT / "build").mkdir(exist_ok=True)
+    base = Path(tempfile.mkdtemp(prefix="synthetic-job-", dir=ROOT / "build"))
+    first, reg, events, raw = [
+        base / k for k in ("first.plan", "registration.json", "events", "originals")
+    ]
+    first.write_bytes(wire(example()))
+    raw.mkdir()
+    pin = invoke(
+        "station.py",
+        "register",
+        first,
+        reg,
+        "--starts-ps",
+        *STARTS,
+        "--duration-ms",
+        300000,
+    )["registration_sha256"]
+    head = pin
+    print("Synthetic control only. No physical evidence.", flush=True)
+    for i, status in enumerate(("ABORT", "TIMEOUT", "CROSSING"), 1):
+        args = [reg, events, "--pin", pin, "--attempt", i]
+        stamp = invoke("station.py", "reserve", *args, "--head", head)[
+            "reserved_sha256"
+        ]
+        if i == 1:
+            result = invoke(
+                "station.py", "abandon", *args, "--reservation", stamp, code=2
+            )
+        else:
+            data = tape(i == 3)
+            (raw / f"attempt-{i:02}.raw").write_bytes(data)
+            result = invoke(
+                "station.py", "collect", *args, "--reservation", stamp, source=data
+            )
+        require(result["status"] == status, "job control failed")
+        head = result["head_sha256"]
+        print("Attempt", i, status, flush=True)
+    receipt = invoke(
+        "check_job.py",
+        reg,
+        events,
+        "--pin",
+        pin,
+        "--head",
+        head,
+        "--raw",
+        raw,
+        "--require-crossing",
+    )
+    require(
+        receipt["spent"] == 3
+        and receipt["attempt_risk_denominator"] == 1 << 66
+        and receipt["attempts"][-1]["consumed"] == 2000,
+        "allocation differs",
+    )
+    (base / "checked.json").write_bytes(wire(receipt))
+    print("Checked three spent attempts against separate synthetic originals.")
+    print("Example pin", pin)
+    print("Example head", head)
+    print("Artifacts", base)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,18 @@
+# Comparing time-tag decoders
+
+This supplementary comparison asks whether validating and counting a block in one C11 pass reduces producer cost, and how much of any improvement survives the original independent checker. The earlier [cadence experiment](cadence-design.md) showed variable lateness under load. Its timings informed the choice to study 20 ms blocks. That experiment and its checker remain unchanged.
+
+## Inputs fixed before measurement
+
+Use a new synthetic tape from the exact active law with PCG64 seed 70134001 and an all-zero timeout control with seed 70134002. Draw 60 million ordered slots in 240 seconds of nominal acquisition for each. Use the same 38-byte encoding, timing pattern generator and independent tag stream as [the cadence generator](../scripts/cadence.py). Keep the original order and all zeroes. A two-second all-zero smoke control with seed 70134003 is separate.
+
+Use one registered attempt per hypothetical deployment and the same fixed analytical score with full 480-unit debit, false acceptance at most 2⁻⁶⁴, gates and nominal 240 s envelope. The deployment alternatives receive identical raw bytes. They cannot be pooled as retries. Retain failures and timeouts. Run the additional study under the ongoing background load after the first cadence series has completed. Competing processes and filesystem caches are uncontrolled.
+
+## Outcomes
+
+1. **Prepared producer.** Before the cold runs, read the first 12 synthetic seconds from each tape. Measure both decoders on the same in-memory bytes in successive groups of 250,000 and 5,000 slots. Include full field validation, gating, histogram construction and the block hash. Include the Python call overhead. Alternate which decoder is first by second, reversing for the other block size. The two paths must agree on every histogram and raw digest. Record process CPU time and elapsed time per second of input. Report the one-time C compilation and loading delay separately.
+2. **Fresh deployment on stored data.** Feed the entire file up to the first authorized stop, using 5,000-slot looks. Compare the default NumPy producer plus NumPy checker with the native producer plus that same unmodified checker. Launch NumPy, native, native, NumPy on the active tape. Reverse this order on the timeout control. Use a fresh registration directory and fresh processes for every launch. Time from registration command launch through reservation, collection, independent checking of the spool, closure publication and process exit. Include compilation on every native launch. Capture parent elapsed time, child process CPU and elapsed time of each stage. Separately time a fresh offline job check against the original recording. Matching decisions, consumed slots, full trace chains and certificate digests are required in each condition.
+
+Collect two signed paired differences per condition as NumPy minus native. Give the median and range. A positive measurement means lower cost for that step in this run. Preserve any reversal between producer time and full elapsed time. Repeats describe the same bytes on one host. No inference on honest power or significance is made. Replaying a stored file provides no acquisition delay, network latency, physical setup or new position evidence. A timeout duration measures resource consumption only.
+
+The compiler, runtime and checkout must be trusted. The C function reads a bounded byte span and six integer gates. It returns only a complete histogram or an error. The Python producer still scores and hashes the input. The independent Python checker uses its own decoder. The optional C path never processes a plan supplied as executable code.
