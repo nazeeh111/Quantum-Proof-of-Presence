@@ -1,0 +1,67 @@
+\clearpage
+\subsection{Two looks suffice at a slightly later deadline}\label{sec:pairs}
+
+The number and placement of allowed checks are distinct design
+choices. A fixed calendar can exploit an early crossing even with a
+longer interval between checks. Consider a single run of the same
+process as in Theorem~\ref{thm:passage}, with no restart or change
+of gate. A look here means a preannounced opportunity to accept.
+The verifier still processes every slot.
+
+\begin{proposition}\label{prop:pairs}
+Among calendars fixed before acquisition, the minimum number of looks
+to attain success $0.97725$ by $144.80$ s is two. The following pairs
+suffice at their respective deadlines. Each is also a pair of
+successive looks in an ordinary uniform schedule.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+First (s) & Second (s) & Gap (ms) & Uniform looks so far & Success at least\\
+\midrule
+144.000 & 144.800 & 800 & 181 & $0.977360$\\
+142.485 & 144.900 & 2415 & 60 & $0.977330$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{proposition}
+
+\begin{proof}
+The endpoint bound in Theorem~\ref{thm:passage} excludes one
+preannounced look, including a mixture of such times independent of
+the trials. For a pair, let $S$ be the first score and $Y$ the
+independent increment before the second. Success means
+$S+M\geq g$ with $M=Y_+$. Put $D=(-Y)_+$, $r=\E Y>0$,
+$v=\operatorname{Var}Y$ and $d=\E D$. By the triangle sum and
+Cauchy--Schwarz,
+\[
+ \frac{\E T(Y)-r}{2}\le d\le
+ \frac{\sqrt{v+r^2}-r}{2}.
+\]
+Since $M D=0$,
+$\operatorname{Var}M=v-2d(r+d)-\operatorname{Var}D$.
+This sharper variance bound matters for the longer gap.
+
+Take $m,s,\gamma$ from the prefix through the first look. Apply the
+quadratic majorant of Section~\ref{sec:passage} with
+$\eta=2+(g+2w-m-r-d)/s$. Both prefixes have
+$(g+2w-m)/s\leq-1.85$ and $-0.1\leq\eta<0$. The directed
+bounds in \texttt{scripts/two\_looks.py} are as follows.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Gap (slots)& $d$ lower & $\operatorname{Var}M$ upper & $\eta$ upper & Miss upper\\
+\midrule
+200000 & 0.096669239 & 0.358733661 & $-0.011448799$ & 0.022639164\\
+603750 & 0.062875171 & 1.230933032 & $-0.025077230$ & 0.022669088\\
+\bottomrule
+\end{tabular}
+\end{center}
+The miss bound uses $H(-2)+\phi(2)\eta+
+0.07(\eta^2+\operatorname{Var}M/s^2)+\varepsilon$.
+\end{proof}
+
+The two uniform plans include earlier looks and retain the full
+240 s horizon. A hit at either displayed time guarantees a crossing
+by then. The 2.415 s calendar has fewer checks by its deadline than
+whole-second monitoring, but it can delay a given path. Neither
+pair is asserted to minimize mean time or computing cost.

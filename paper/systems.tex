@@ -1,0 +1,60 @@
+\clearpage
+\section{Replay at the registered looks}\label{sec:replaylooks}
+
+\paragraph{An ordered two-party diagnostic.}
+We registered four calendars before reconstructing finer bins from
+the Colorado files. The previous one-second summaries and outcomes
+had already been examined. This is a post-evaluation diagnostic.
+Concatenate the first 15 million slots of each of rounds
+28294--28297 in order. As before we copy one reply to both ports.
+Use the fixed analytical score, a $480$-unit allowance and a virtual
+$250$ kHz clock. Two decoders agree on all 12,075 histograms at
+the union of the look boundaries and recover the previous 240
+one-second histograms. Separate checkers reproduce each prefix.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Interval (ms) & First hit (slots) & Checks & Virtual time (s)\\
+\midrule
+20 & 6,100,000 & 1220 & 24.400\\
+800 & 6,200,000 & 31 & 24.800\\
+1000 & 6,250,000 & 25 & 25.000\\
+2415 & 6,641,250 & 11 & 26.565\\
+\bottomrule
+\end{tabular}
+\end{center}
+All four crossings occur in the first retained pulse. The full endpoint
+also clears the gate. The sparse grid is last on this input. These
+four policies share one stream. The apparatus, return channels, clock
+and physical geometry differ from the position test, so these times
+cannot estimate the probabilities of Theorem~\ref{thm:passage}.
+
+\paragraph{Prepared and cold decoding.}
+A separate registered comparison uses two new synthetic 60-million-slot
+files with 38-byte time tags. A C11 producer checks all fields and
+counts a block in one pass. Both producers hash the same raw bytes.
+For each of the first twelve input seconds we paired the prepared
+producers, alternating order. With 5,000-slot blocks the median
+within-second ratio of NumPy to native CPU time was 3.75 for active
+input and 3.64 for all-zero input. The initial compilation and loading
+took 0.924 s. We then measured fresh deployments on stored bytes
+without acquisition delays. With the NumPy checker held fixed, we
+timed registration through exit, including reservation, compilation
+on native launches, collection, concurrent checking and closure.
+We paired adjacent runs in both orders. Positive differences favor
+the native producer.
+\begin{center}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ & &\multicolumn{2}{c}{Wall savings (s)} &\multicolumn{2}{c}{CPU savings (s)}\\
+Input & Decision & Pair 1 & Pair 2 & Pair 1 & Pair 2\\
+\midrule
+Active & Hit at 32,655,000 & 4.876 & 84.926 & 3.617 & 6.511\\
+All zero & Timeout & 92.318 & 12.296 & 9.174 & 7.061\\
+\bottomrule
+\end{tabular}
+\end{center}
+All receipt pairs agreed, including replay of both decoders. Later
+audits against the original inputs were timed separately. Shared load and caches varied. The large wall-time spread
+precludes attributing the measured difference entirely to decoding.
+The timeout measures operating cost and has infinite acceptance time.

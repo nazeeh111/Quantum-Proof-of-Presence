@@ -232,6 +232,10 @@ No numerical optimality of the witnesses is assumed.
 
 \input{deadline}
 \input{variation}
+\input{passage}
+\input{sparse}
+\input{delivery}
+\input{systems}
 \clearpage
 \section{Scope of the evidence}
 
@@ -259,7 +263,7 @@ simulated times in Table~2.
 
 The improved resource penalty holds at a stopping time. The
 acquisition separation applies only to the stated classes and
-the explicit honest laws of Sections~\ref{sec:power} and~\ref{sec:feedback}. The published endpoint audit, the two-party transfer,
+the stated honest laws. The published endpoint audit, the two-party transfer,
 and the paired simulation answer different empirical questions.
 Only the mathematical argument bounds false acceptance under the
 specified assumptions. The evaluation supplies no authenticated
@@ -269,7 +273,8 @@ physical reduction in time at equal honest success remains unverified.
 
 \paragraph{Reproduction.}
 Run \texttt{./replay} for a dependency-free prefix replay and standalone
-check. Use \texttt{./power-check} for the finite-model bounds and
+check. Run \texttt{./look-replay} for all four calendars on the two-party
+transfer. Use \texttt{./power-check} for the finite-model bounds and
 \texttt{./audit} to analyze aggregates and stored traces.
 Use \texttt{./audit --full} to regenerate the development, evaluation and
 replication streams, independently check all simulated certificates

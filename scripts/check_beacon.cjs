@@ -16,7 +16,7 @@ function pinned(name, pin) {
   assert.equal(sha(bytes), pin, name + " digest");
   return JSON.parse(e.decode(bytes));
 }
-function pulse(file, pin, commitment) {
+function pulse(file, pin, commitment, observe = null) {
   const stat = fs.statSync(file);
   assert(stat.isFile() && stat.size === pin.bytes && stat.size < 20000000);
   const bytes = fs.readFileSync(file);
@@ -41,6 +41,7 @@ function pulse(file, pin, commitment) {
       const a = rows[at + 2] > 0 ? 4 : 0,
         reply = rows[at + 3] > 0 ? 24 : 0;
       counts[x + 2 * y + a + reply]++;
+      if (observe) observe(x + 2 * y + a + (reply ? 8 : 0));
     }
     blocks.push(counts);
   }
@@ -66,15 +67,36 @@ async function run(folder) {
   assert.equal(c.plan.evidence, "two-party-surrogate");
   assert.equal(c.plan.source_sha256, sha(JSON.stringify([pins[0].sha256]) + "\n"));
   const got = [];
+  // Independently find the union of the four calendars by slot counter.
+  // The first pulse remains the original fitting record and is excluded.
+  const derived = zlib.gunzipSync(fs.readFileSync(path.join(root, "data", "look-counts.json.gz")), {
+    maxOutputLength: 2000000,
+  });
+  assert.equal(sha(derived), "afd0c52dbcd7a4ba6e16feb4ed43255d9643f34d4a8d63a2bf7341c372aad1e2");
+  const splits = JSON.parse(derived.toString("ascii"));
+  let at = 0,
+    k = 0,
+    hist = Array(16).fill(0);
+  function observe(code) {
+    hist[code]++;
+    at++;
+    if (at % 5000 && at % 200000 && at % 250000 && at % 603750) return;
+    assert.deepEqual(hist, splits[k++], "calendar split ending at " + at);
+    hist = Array(16).fill(0);
+  }
   for (let i = 0; i < 5; i++) {
     const id = 28293 + i;
     assert.equal(signed[i].round, id);
     assert.equal(pins[i].round, id);
-    const row = pulse(path.join(folder, id + ".bin"), pins[i], signed[i]);
+    const row = pulse(path.join(folder, id + ".bin"), pins[i], signed[i], i ? observe : null);
     got.push(row);
     assert.deepEqual(row, want[i], "Different pulse " + id);
   }
   assert.deepEqual(got, want);
+  assert.equal(at, 60_000_000);
+  assert.equal(k, splits.length);
+  assert.equal(k, 12075);
+  console.log("Matched 12,075 chronological histograms on the union of four look grids.");
   const history = got.slice(1).flatMap((r) => r.seconds);
   for (const f of frames) assert.deepEqual(f.counts, history[f.id - 1].map(BigInt));
   assert(c.status === "CROSSING" && c.consumed === 5750000n);

@@ -1,0 +1,111 @@
+\clearpage
+\section{A sufficient condition for earlier delivery}\label{sec:service}
+
+Let $T$ run from request to checked delivery, with $T=\infty$ for
+nonacceptance. Use the lower quantile $Q=\inf\{t:\Prb(T\le t)\ge
+q\}$ at $q=0.97725$. The templates share the fixed score, risk,
+allowance, geometry and 240 s optical window. Vary the look interval
+only. Couple each honest deployment to the ideal $P$ of
+Theorem~\ref{thm:passage}. Outside an event of probability at most
+$e$ per deployment, the choices and outcomes agree through the stop,
+the physical premises hold and the following timing bounds apply
+jointly. This exception may depend on outcomes. Its probability is
+an honest performance assumption only. In particular it gives no
+relaxation of the clock or custody requirements for soundness.
+
+Measure durations in integer picoseconds, rounding bounds outward.
+The nominal acquisition origin relative to the request lies in
+$[s_-,s_+]$. Take the maximum of detector preparation and the
+sequential preparation of the fixed table followed by reservation,
+allowing overlap. For a block ending after $n$ slots, write $u_n=
+(n-1)p$ for the nominal last sync offset at period $p$ and let
+$l_n$ be the registered offset plus the accumulated drift rounded up.
+With final gate upper bound $G$ and transport bounds $w_-,w_+$, take
+\[
+ a_n=s_++u_n+l_n+G+w_+,\qquad b_n=s_-+u_n-l_n+w_- .
+\]
+Assume all data of the block are available by $a_n$, and that a
+valid delivery using it requires at least $b_n$. The minimum delay
+$w_-$ starts at sync. The maximum $w_+$ starts at the last allowed
+gate and must include all network backlog.
+
+On a calendar of $B_0$ slots per block, let $P_0,C_0$ bound producer
+and checker readiness, including loading after reservation. With
+buffering, upper service times $p_0,h$ per block and upper closure
+cost $f$, define in order
+\[
+ P_i=\max\{P_{i-1},a_{iB_0}\}+p_0,\quad
+ C_i=\max\{C_{i-1},P_i\}+h,\quad U_K=C_K+f .
+\]
+Each stage starts by the later of readiness and input availability,
+with any extra waits included in the service cap. Induction then
+bounds completion of any hit among the first $K$ blocks by $U_K$.
+For the reference calendar let $L=b_{145\cdot250000}$. Expanding
+the second recurrence, the largest integer checker cap allowing
+$U_K<L$ in this calculation is
+\[
+ \min\left\{\left\lfloor\frac{A-C_0}{K}\right\rfloor,
+     \min_{1\le i\le K}\left\lfloor\frac{A-P_i}{K+1-i}\right\rfloor
+     \right\},\qquad A=L-f-1 .
+\]
+A negative value precludes a strict lead by this test. This is an
+inverse of a deterministic time bound. It does not estimate a
+processor's attainable speed.
+
+\clearpage
+\subsection{A quantile comparison with dependent timing failures}
+
+\begin{proposition}
+Let $\ell$ be the ideal lower success bound at the candidate's
+$K$th look, with $\ell$ taken from the unabridged directed calculation.
+Use $U^{(1)}_{145}$ for the corresponding reference upper bound.
+Suppose
+\[
+ \min(\ell,0.977436760)-e\geq q,\quad
+ 0.977038513+e<q,\quad U_K<L .
+\]
+Then $Q_{\rm candidate}\le U_K<L\le Q_{\rm ref}\le U^{(1)}_{145}$.
+\end{proposition}
+
+\begin{proof}
+Intersect each ideal success event with its own good timing event,
+losing at most $e$ probability. The first inequality then proves both
+upper quantile bounds. A reference delivery strictly before $L$
+requires a crossing by second 144 or an exception. The second
+inequality and the whole-second bound prove the lower quantile bound.
+The argument uses no independence or conditioning on timely runs.
+\end{proof}
+
+\paragraph{Illustrative service envelope.}
+Take $e=0.00005$. All times in the following example are assumptions.
+Cold detector readiness takes $5.00$--$5.05$ s and warm readiness
+$100$--$105$ ms. Table preparation and reservation take $20$--$40$
+and $30$--$40$ ms. After reservation the two loaders take at most
+250 and 500 ms in parallel. Transport is bounded as above with
+$27$ and $30$ ms. The producer costs at most 1 ms plus 120 ns per
+slot, the checker 2 ms plus 190 ns per slot, and closure 30 ms.
+The registered period is $4\,\mu{\rm s}$ with 1 ns offset allowance
+and one part per billion drift. The maximum gate is 2341.8 ns.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Start & Interval (ms) & $K$ & $U_K$ (s) & $L-U_K$ (ms)\\
+\midrule
+Cold & 20 & 7220 &149.514549& 512.447\\
+Cold & 800 & 181 &149.974999& 51.997\\
+Cold & 2415 & 60 &150.200161&$-173.166$\\
+Warm & 20 & 7220 &144.569549&557.447\\
+Warm & 800 & 181 &145.029999&96.997\\
+Warm & 2415 & 60 &145.255161&$-128.166$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last two columns round up and down respectively. All three
+calendars satisfy the probability conditions. The 2415 ms calendar
+has no certified lead in this example. With 20 ms looks the maximum
+checker caps are $20\,068\,614\,613$ ps cold and $20\,016\,204\,411$ ps warm. A late
+loader can set this limit even when later blocks are inexpensive.
+The \texttt{delivery-check} program verifies the complete arithmetic.
+A small number of repeated host timings cannot establish such a
+whole-job service envelope or tail probability.

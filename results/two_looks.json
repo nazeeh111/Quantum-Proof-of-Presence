@@ -1,0 +1,28 @@
+{
+  "scope": "Two preannounced looks of the same fixed average. Specified independent law. One attempt, full 480 units. Acquisition only.",
+  "gate": 69819562211836544,
+  "pairs": [
+    {
+      "first": 36000000,
+      "second": 36200000,
+      "gap": 200000,
+      "triangle_lower_1e12": 680970012086,
+      "negative_part_lower_1e9": 96669239,
+      "suffix_variance_upper_1e9": 358733661,
+      "mean_argument_offset_upper_1e9": -11448799,
+      "success_lower_1e9": 977360836,
+      "uniform_looks": 181
+    },
+    {
+      "first": 35621250,
+      "second": 36225000,
+      "gap": 603750,
+      "triangle_lower_1e12": 1597788034268,
+      "negative_part_lower_1e9": 62875171,
+      "suffix_variance_upper_1e9": 1230933032,
+      "mean_argument_offset_upper_1e9": -25077230,
+      "success_lower_1e9": 977330912,
+      "uniform_looks": 60
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "scope": "One post-evaluation two-party transfer with a duplicated reply. Virtual 250 kHz timing only.",
+  "registration": "222236f2d92ee6c08a2870387f282f86a52a606b",
+  "rounds": [
+    28294,
+    28295,
+    28296,
+    28297
+  ],
+  "union_bins": 12075,
+  "counts_sha256": "afd0c52dbcd7a4ba6e16feb4ed43255d9643f34d4a8d63a2bf7341c372aad1e2",
+  "endpoint_gross_ticks": 735372229434457836,
+  "endpoint_hit": true,
+  "calendars": [
+    {
+      "interval_ms": 20,
+      "plan_sha256": "cdfc5f9fe675814420d2e0b6a254754d419a810c5e9998caa594d2cce8e4858d",
+      "status": "CROSSING",
+      "slots": 6100000,
+      "frames": 1220,
+      "elapsed_ms": 24400,
+      "accepted_ms": 24400,
+      "gross_ticks": 70325093539228173,
+      "debit_ticks": 25458142656000000,
+      "threshold_ticks": 44361419555836544,
+      "trace_sha256": "0567019c6742a89e813f327a9058e2a0ddb5bbf6d1ec7308023364454e8615e3",
+      "certificate_sha256": "8605b9adb66b1cb83fec6c71f8d1d1e9dcb417ff5cfa001f425992415b93e076"
+    },
+    {
+      "interval_ms": 800,
+      "plan_sha256": "f0f65e2bc70ff890bb53cbb91ae3670caec77680b71c2e6ba8a59234111ab304",
+      "status": "CROSSING",
+      "slots": 6200000,
+      "frames": 31,
+      "elapsed_ms": 24800,
+      "accepted_ms": 24800,
+      "gross_ticks": 70253687863720255,
+      "debit_ticks": 25458142656000000,
+      "threshold_ticks": 44361419555836544,
+      "trace_sha256": "a15e73c9146d12dca82ad46dd4aa7f559bebe015f928e20e46fce9facac6259a",
+      "certificate_sha256": "27f09f96b51a7c445e4fd1eb37b624c1d03a6549ded64477e9a6d5fc346be46c"
+    },
+    {
+      "interval_ms": 1000,
+      "plan_sha256": "8450a69fae7272f8bbca987ef5cc07ae46c77e9db845c30ef684053846e0e70f",
+      "status": "CROSSING",
+      "slots": 6250000,
+      "frames": 25,
+      "elapsed_ms": 25000,
+      "accepted_ms": 25000,
+      "gross_ticks": 70915883427644163,
+      "debit_ticks": 25458142656000000,
+      "threshold_ticks": 44361419555836544,
+      "trace_sha256": "5adc7d88d5d1f9eabc6c5e838d391b50a2dbaa384b924aecefebf6c110a408ec",
+      "certificate_sha256": "1abc63c414f1e0f98d615a12733a64dcf498430cd418f3e00cd519687306a7c1"
+    },
+    {
+      "interval_ms": 2415,
+      "plan_sha256": "0cc393fe944d743f1db3c73eaaf8f999690e6c5123a7259c009cc779353919b3",
+      "status": "CROSSING",
+      "slots": 6641250,
+      "frames": 11,
+      "elapsed_ms": 26565,
+      "accepted_ms": 26565,
+      "gross_ticks": 82866694680032553,
+      "debit_ticks": 25458142656000000,
+      "threshold_ticks": 44361419555836544,
+      "trace_sha256": "67932abd9daaa0e1a51a65349e7ac3e348060b3f6ec865fe9093728043b3ed37",
+      "certificate_sha256": "4eef9c15b1c5177113f165bf22e62e9ea7b9a7ac4286100685236391b5f19526"
+    }
+  ]
+}

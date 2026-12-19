@@ -6,6 +6,7 @@ import importlib.util
 import json
 import shutil
 import subprocess
+import sys
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -40,6 +41,12 @@ def main():
         )
     else:
         print("Optional JavaScript pulse decode needs Node and original CURBy files.")
+    replay = [sys.executable, "-I", str(ROOT / "scripts/look_replay.py")]
+    if (opts.source / "curby").is_dir():
+        replay.extend(["--source", str(opts.source)])
+    if node:
+        replay.append("--node")
+    subprocess.run(replay, check=True)
     pdf = opts.source / "nature-supp.pdf"
     if opts.fetch and not pdf.exists():
         with urlopen(publisher_audit.SUPPLEMENT, timeout=120) as res:

@@ -37,15 +37,23 @@ python3 -I check.py data/curby.plan "$run/transfer/trace.jsonl" \
 | Evidence | Finding | Limit |
 |---|---|---|
 | [Published workbook](docs/results.md#what-reproduced) | 224/232 basic and 102/103 bounded passes, all 335 labels matched | Endpoint scores do not reveal first crossing times |
-| [Analytical power](docs/deadlines.md) | A fixed averaged score reaches the 97.725% target by 145 s. Every calibrated common-disagreement score falls short through 165 s. | One specified independent honest law, acquisition only |
+| [Analytical power](docs/deadlines.md) | A fixed averaged score reaches the 97.725% target by 144.40 s with 20 ms checks. Every calibrated common-disagreement score falls short through 165 s. | One specified independent honest law, acquisition only |
 | [Feedback outages](docs/deadlines.md#a-controller-that-reacts-to-earlier-trials) | With up to 75 s of predictable all-zero slots the average guarantees the target by 222 s with whole-second looks | Common outages chosen before fresh settings, active law unchanged |
 | [Independent simulation](docs/results.md#a-fresh-check-of-the-success-target) | The retuned average reached the bounded ready-time target 39.4 s earlier than the retuned constant rule, interval 32.6–46.1 s | Simulated jobs and projected host costs. The basic-arm comparison was inconclusive. |
 | [Adaptation ablation](results/validation.json) | Repeated adaptation versus locking the initial average gave a 0.0 s bounded difference, interval −8.1–8.1 s | No reliable extra gain from changing factors repeatedly |
 | [Exhaustive replay](docs/certificate-audit.md) | 180,224 regenerated policy outcomes checked, including 29,417 timeouts | A software consistency test, independent of the soundness proof |
 
-Both arms target at most 2⁻⁶⁴ false acceptance per registered job. The bounded arm permits **480 units of total conditional standard robustness**. The analytical comparison holds this allowance fixed. It gives a gap of at least 21 seconds for whole-second deadlines and greater than 20 seconds for arbitrary look times. The result applies to the [specified calibrated classes](docs/deadlines.md), which allow arbitrary predictable adaptation.
+Both arms target at most 2⁻⁶⁴ false acceptance per registered job. The bounded arm permits **480 units of total conditional standard robustness**. The analytical comparison holds this allowance fixed. It gives a gap of at least 21 seconds for whole-second deadlines and greater than 20.60 seconds for arbitrary look times. The result applies to the [specified calibrated classes](docs/deadlines.md), which allow arbitrary predictable adaptation.
 
 The [complete numerical report](docs/results.md) includes cold and shared startup, communication, acquisition, independent checking, elapsed acceptance curves, dependence-aware uncertainty, ablations and the audit of the [published experiment](https://www.nature.com/articles/s41586-026-11247-3). In the [time-tag replay under load](docs/host-measurements.md), 20 ms looks saved 1.36 s of nominal acquisition on the active tape. On the feedback tape the nominal saving was 0.14 s, and one checked launch finished 12.37 s later. More frequent looks did not consistently improve delivery.
+
+### What does an extra check buy?
+
+For the same fixed score and ideal independent law, whole-second checks require **145 seconds** to reach 97.725% honest acceptance. Two preannounced opportunities at 144 and 144.8 s suffice. A single endpoint through 144.9 s falls short. The [proof and executable schedules](docs/deadlines.md#changing-only-the-decision-times) preserve the initial 480-unit allowance.
+
+[![Four decision schedules on an ordered two-party transfer. The 20 ms schedule crosses at 24.400 virtual seconds. The 2,415 ms schedule crosses last at 26.565.](output/look-transfer.svg)](docs/look-replay.md)
+
+Run `./look-replay --node` to recheck these [four decisions on real two-party data](docs/look-replay.md). The virtual times in this figure describe one stream. The probability bounds use a different, specified model. Run `./delivery-check` to explore how [startup, clock uncertainty and checking time](docs/delivery.md) affect the comparison. The supplied service times are hypothetical. The [decoder comparison](docs/decoder-results.md) separately measures software cost on stored time tags.
 
 ### Check a deadline
 
@@ -68,10 +76,14 @@ The example target is a cylinder from 76 to 159 m along the station axis, radius
 
 The optional [POSIX controller](station.py) reserves each ordinal before collection and records timeouts, abandoned starts and checked crossings. The [job checker](check_job.py) needs only the standalone Python checker, the registered plans, the history, the original records and two authenticated external digests. It rejects a changed earlier timeout or an extra attempt after a crossing. Try the full [synthetic example](docs/jobs.md) with `python3 -I scripts/job_demo.py`. It exercises the interfaces with manufactured test patterns.
 
+For a laboratory with a protected register, the optional [witness checker](docs/witness.md) authenticates the registration, reservations, closures and a challenge-bound checkpoint before it replays each completed attempt. The control uses a disposable key and manufactured time tags. A real deployment needs independent custody, registration and challenge management.
+
 ## Reproduce the research
 
 | Command | Scope |
 |---|---|
+| `./look-replay` | Replay and independently check the four registered schedules on one ordered transfer |
+| `./delivery-check` | Check the service times and timing exceptions required for an earlier 97.725% quantile |
 | `./power-check` | Recreate the analytical design, local decompositions, finite probability bounds and feedback guarantees with the standard library |
 | `./audit` | Recheck the frozen study, evidence summaries, statistical analyses, example decisions and release artifacts |
 | `./audit --resume study1 --workers 4` | Regenerate all four stages of the costly offline study. Repeat after interruption. |

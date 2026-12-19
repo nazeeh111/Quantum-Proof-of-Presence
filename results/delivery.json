@@ -1,0 +1,152 @@
+{
+  "scope": "Conditional service calculation. All times are assumptions. No timing risk is added to the false-acceptance allowance.",
+  "profile_sha256": "18c12d0341e2bb64cac38850e8c6d8f99587b4aad7486ca8be7f870ef0b5b40b",
+  "templates_sha256": {
+    "20": "9abc87b93fbfe514df2fc63c39ea50218a1635c131c97b597a2e0216d2a06ba0",
+    "800": "4e36e8fe7e0f272ed87797b8d3d57f207ea12638384344bb4491680d6b5890a2",
+    "1000": "d04b09f502f42735abdb71ac408a480c17c56f820a01354b15d25c71036d740a",
+    "2415": "69c860c99aa554826e43146dec60baa673c1ce3b66a48d571a7ff83977ef453d"
+  },
+  "target_ppb": 977250000,
+  "exception_ppb": 50000,
+  "reference_early_upper_ppb": 977088513,
+  "reference_success_by_cap_lower_ppb": 977386760,
+  "reference_cap_ps": {
+    "cold": 150190498487800,
+    "warm": 145245498487800
+  },
+  "rows": [
+    {
+      "mode": "cold",
+      "look_ms": 20,
+      "timely_success_lower_ppb": 977321297,
+      "largest_common_exception_ppb": 121297,
+      "probability_conditions_met": true,
+      "strict_lead_established": true,
+      "origin_ps": [
+        5000000000000,
+        5050000000000
+      ],
+      "look_count": 7220,
+      "block_slots": 5000,
+      "last_data_upper_ps": 149479998487200,
+      "producer_per_block_ps": 1600000000,
+      "checker_per_block_ps": 2950000000,
+      "finish_upper_ps": 149514548487200,
+      "whole_second_floor_ps": 150026995854000,
+      "signed_margin_ps": 512447366800,
+      "largest_checker_cap_for_strict_lead_ps": 20068614613,
+      "binding_block": 1
+    },
+    {
+      "mode": "cold",
+      "look_ms": 800,
+      "timely_success_lower_ppb": 977310836,
+      "largest_common_exception_ppb": 110836,
+      "probability_conditions_met": true,
+      "strict_lead_established": true,
+      "origin_ps": [
+        5000000000000,
+        5050000000000
+      ],
+      "look_count": 181,
+      "block_slots": 200000,
+      "last_data_upper_ps": 149879998487600,
+      "producer_per_block_ps": 25000000000,
+      "checker_per_block_ps": 40000000000,
+      "finish_upper_ps": 149974998487600,
+      "whole_second_floor_ps": 150026995854000,
+      "signed_margin_ps": 51997366400,
+      "largest_checker_cap_for_strict_lead_ps": 91997366399,
+      "binding_block": 181
+    },
+    {
+      "mode": "cold",
+      "look_ms": 2415,
+      "timely_success_lower_ppb": 977280912,
+      "largest_common_exception_ppb": 80912,
+      "probability_conditions_met": true,
+      "strict_lead_established": false,
+      "origin_ps": [
+        5000000000000,
+        5050000000000
+      ],
+      "look_count": 60,
+      "block_slots": 603750,
+      "last_data_upper_ps": 149979998487700,
+      "producer_per_block_ps": 73450000000,
+      "checker_per_block_ps": 116712500000,
+      "finish_upper_ps": 150200160987700,
+      "whole_second_floor_ps": 150026995854000,
+      "signed_margin_ps": -173165133700,
+      "largest_checker_cap_for_strict_lead_ps": null,
+      "binding_block": 60
+    },
+    {
+      "mode": "warm",
+      "look_ms": 20,
+      "timely_success_lower_ppb": 977321297,
+      "largest_common_exception_ppb": 121297,
+      "probability_conditions_met": true,
+      "strict_lead_established": true,
+      "origin_ps": [
+        100000000000,
+        105000000000
+      ],
+      "look_count": 7220,
+      "block_slots": 5000,
+      "last_data_upper_ps": 144534998487200,
+      "producer_per_block_ps": 1600000000,
+      "checker_per_block_ps": 2950000000,
+      "finish_upper_ps": 144569548487200,
+      "whole_second_floor_ps": 145126995854000,
+      "signed_margin_ps": 557447366800,
+      "largest_checker_cap_for_strict_lead_ps": 20016204411,
+      "binding_block": 0
+    },
+    {
+      "mode": "warm",
+      "look_ms": 800,
+      "timely_success_lower_ppb": 977310836,
+      "largest_common_exception_ppb": 110836,
+      "probability_conditions_met": true,
+      "strict_lead_established": true,
+      "origin_ps": [
+        100000000000,
+        105000000000
+      ],
+      "look_count": 181,
+      "block_slots": 200000,
+      "last_data_upper_ps": 144934998487600,
+      "producer_per_block_ps": 25000000000,
+      "checker_per_block_ps": 40000000000,
+      "finish_upper_ps": 145029998487600,
+      "whole_second_floor_ps": 145126995854000,
+      "signed_margin_ps": 96997366400,
+      "largest_checker_cap_for_strict_lead_ps": 136997366399,
+      "binding_block": 181
+    },
+    {
+      "mode": "warm",
+      "look_ms": 2415,
+      "timely_success_lower_ppb": 977280912,
+      "largest_common_exception_ppb": 80912,
+      "probability_conditions_met": true,
+      "strict_lead_established": false,
+      "origin_ps": [
+        100000000000,
+        105000000000
+      ],
+      "look_count": 60,
+      "block_slots": 603750,
+      "last_data_upper_ps": 145034998487700,
+      "producer_per_block_ps": 73450000000,
+      "checker_per_block_ps": 116712500000,
+      "finish_upper_ps": 145255160987700,
+      "whole_second_floor_ps": 145126995854000,
+      "signed_margin_ps": -128165133700,
+      "largest_checker_cap_for_strict_lead_ps": null,
+      "binding_block": 60
+    }
+  ]
+}

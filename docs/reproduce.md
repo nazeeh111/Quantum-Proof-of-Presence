@@ -26,6 +26,12 @@ The scientific pipeline uses NumPy 2.3.5. Use Python 3.12 and set `PYTHON` to a 
 
 [Chronological reservation](https://github.com/nazeeh111/Quantum-Proof-of-Presence/commit/2263be02366a2c7b0d1978ddee78092ef5630efa) · [Secondary reservation](https://github.com/nazeeh111/Quantum-Proof-of-Presence/commit/1f59bcc2decbe81c4b58230bebcd31302d5e8727) · [Policy and analysis freeze](https://github.com/nazeeh111/Quantum-Proof-of-Presence/commit/f296a967d420f23ac168f642a4abb4efbfd713eb)
 
+## Additional decision schedules and delivery
+
+`./look-replay --node` checks [four alternatives](look-replay.md) from ordered aggregate counts with Python and JavaScript. Supply `--source DIR` for a NumPy rederivation from four public files. The five-file cross-check with Node also reconstructs every new boundary. The [design](look-transfer-design.md) was committed after earlier one-second analyses and before extracting these finer bins.
+
+`./delivery-check --json` verifies the first-passage calculations and propagates the [example service bounds](delivery.md). This is a conditional calculation with no inference from recorded wall clocks. Both `./power-check` and `./audit` reproduce the example. See the [separate unpaced time-tag comparison](decoder-results.md) for timing receipts and a command to regenerate both synthetic inputs and rerun both producers.
+
 ## Resume an offline validation run
 
 Set `PYTHON` to an interpreter with the pinned NumPy if you already have one. Choose a name beginning with an ASCII letter or digit. Use at most 64 letters, digits, underscores and hyphens. Run the first command again after an interruption.

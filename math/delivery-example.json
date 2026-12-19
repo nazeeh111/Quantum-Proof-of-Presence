@@ -1,0 +1,17 @@
+{
+  "version": "bell-delivery/1",
+  "unit": "ps",
+  "bad_ppb": 50000,
+  "detector_ready": {
+    "cold": [5000000000000, 5050000000000],
+    "warm": [100000000000, 105000000000]
+  },
+  "prepare_fixed_score": [20000000000, 40000000000],
+  "reserve": [30000000000, 40000000000],
+  "producer_load": 250000000000,
+  "checker_load": 500000000000,
+  "transport": [27000000000, 30000000000],
+  "producer": {"fixed": 1000000000, "per_slot": 120000},
+  "checker": {"fixed": 2000000000, "per_slot": 190000},
+  "close": 30000000000
+}

@@ -189,5 +189,17 @@ if __name__ == "__main__":
     subprocess.run(
         [sys.executable, "-I", "scripts/host_tables.py", "--check"], check=True
     )
+    subprocess.run(
+        [sys.executable, "-I", "scripts/look_figure.py", "--check"], check=True
+    )
+    subprocess.run(
+        [sys.executable, "-I", "scripts/bin_bounds.py", "--check"], check=True
+    )
+    if os.name == "posix":
+        subprocess.run(
+            [sys.executable, "-I", "scripts/decoder_tables.py", "--check"], check=True
+        )
+    else:
+        print("POSIX is required for the supplementary decoder study.")
     paper()
     references()

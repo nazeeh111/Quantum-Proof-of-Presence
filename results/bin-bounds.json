@@ -1,0 +1,36 @@
+{
+  "scope": "Information retained by the histograms only. Unconstrained mathematical orderings of a fixed additive score. No new observations.",
+  "coarse_slots_per_row": 250000,
+  "ordered_rows": 240,
+  "refined_digest": "afd0c52dbcd7a4ba6e16feb4ed43255d9643f34d4a8d63a2bf7341c372aad1e2",
+  "cases": [
+    {
+      "interval_ms": 20,
+      "earliest": 1105000,
+      "observed": 6100000,
+      "latest": 6250000,
+      "resolved_by_union": 6100000
+    },
+    {
+      "interval_ms": 800,
+      "earliest": 1200000,
+      "observed": 6200000,
+      "latest": 7000000,
+      "resolved_by_union": 6200000
+    },
+    {
+      "interval_ms": 1000,
+      "earliest": 6250000,
+      "observed": 6250000,
+      "latest": 6250000,
+      "resolved_by_union": 6250000
+    },
+    {
+      "interval_ms": 2415,
+      "earliest": 1207500,
+      "observed": 6641250,
+      "latest": 12075000,
+      "resolved_by_union": 6641250
+    }
+  ]
+}

@@ -1,0 +1,215 @@
+\clearpage
+\section{The effect of the decision interval}\label{sec:passage}
+
+A path can cross early and end below the gate. Earlier work considers
+Bell subblocks \cite{latency}, early stopping in position tests
+\cite[Secs.~V.6, VI]{kavuri} and missed crossings of Brownian motion
+\cite{discretization}. Here we bound the effect on a discrete score. Use the average of
+Section~\ref{sec:feedback}, including the directed log ticks, fresh
+independent law $P$, gate $g=69.819562211836544$ nats, full
+$B=480$ and one registered attempt. All times in this section
+refer to acquisition at $250\,000$ slots per second. We compare
+hypothetical schedules on one common continuation of the stream.
+
+\begin{theorem}\label{thm:passage}
+The following bounds hold for reaching $g$ at an authorized look.
+\begin{center}
+\begin{tabular}{@{}llr@{}}
+\toprule
+Schedule & Acquisition deadline & Success probability\\
+\midrule
+Every 20 ms & 144.40 s & $\geq 0.977371$\\
+Every second & 144 s & $\leq 0.977039$\\
+Every second & 145 s & $\geq 0.977436$\\
+One fixed endpoint & Any time through 144.90 s & $\leq 0.977185$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus whole-second looks require exactly 145 s to reach $0.97725$.
+The finer grid saves at least 0.60 s relative to that schedule.
+\end{theorem}
+
+At least $0.000186$ of the probability consists of fine hits ending
+below the gate at $144.40$ s. The gap to $\mathcal C$ exceeds
+$20.60$ s even allowing arbitrary looks there. The result leaves
+open the earliest fine deadline and shifted or irregular grids.
+Continuing a path past an earlier hit in this argument requires no
+additional physical acquisition.
+
+\paragraph{A cyclic identity.}
+For independent identically distributed block scores let $Y_i$ be
+their cumulative sum, $Y_0=0$, $M_j=\max_{0\leq i\leq j}Y_i$,
+$D_j=M_j-Y_j$, $W_j=(-Y_j)_+$ and
+$d_j=(-\max_{1\leq i\leq j}Y_i)_+$. We use the expected maximum
+identity of Spitzer \cite{spitzer} and its second-moment consequence.
+\begin{equation}\label{eq:cyclic}
+ \E d_j=\E W_j/j,\qquad \E d_j^2\leq\E W_j^2/j,\qquad
+ \E D_m=\sum_{j=1}^m\E W_j/j .
+\end{equation}
+To see this, repeat the $j$ negated increments periodically with
+partial sums $s_i$. If $s_j\leq0$, all rotations give zero for $d_j$.
+Otherwise $b_i=\min_{k\geq i}s_k$ is finite and $b_{i+1}-b_i$
+is $d_j$ for the rotation starting after $i$. Later periods cannot
+lower that minimum. Summing over the rotations gives $b_j-b_0=s_j$.
+Average, using exchangeability and $d_j^2\leq W_jd_j$ with rotation
+invariant $W_j$. Finally $D_m$ has the law of the maximum of the
+negated walk by reversal. Its expected record increments are $\E d_j$,
+again by reversal.
+
+\clearpage
+\subsection{Bounding short sums without a normal approximation}
+
+Let $X$ be the one-slot rounded log increment. A fine block has
+$5\,000$ slots and a coarse block $250\,000$. The small blocks need
+separate treatment because Lemma~\ref{lem:finite} concerns long sums.
+For a sum $Y$ of $n$ increments use the periodic triangle
+$T(y)=\operatorname{dist}(y,8\pi\mathbb Z)$. Integrating the Fourier
+coefficients of $|y|$ on $[-4\pi,4\pi]$ gives
+\[
+ \E T(Y)=\frac{16}{\pi}\sum_{\substack{r\ge1\\r\text{ odd}}}
+ \frac{1-\operatorname{Re}\{(\E e^{ir X/4})^n\}}{r^2}.
+\]
+The series converges absolutely. Use the first 300 terms, with
+omitted sum between zero and $1/599$ before multiplication by
+$16/\pi$. The upper bound integrates $2/x^2$ over the preceding
+interval of length two for each omitted odd index, dividing by two.
+Since $4\pi>12.5$, the triangle is exact through $|y|=4\pi$ and
+\[
+ 0\leq |y|-T(y)\leq2(|y|-4\pi)_+
+          \leq2e^{-12.5}(e^y+e^{-y}).
+\]
+Use $\E(-Y)_+=(\E|Y|-\E Y)/2$. The lower bound uses only the
+finite triangle sum. For the upper bound we take the smaller of the
+triangle estimate with its two tails and $\E e^{-Y}/e$ for the first
+eight coarse blocks. Later coarse sums use the latter bound alone.
+For all coarse sums
+\[
+ \E W_j^2\leq \min_{\theta\in\Theta}
+        \frac{4}{e^2\theta^2} R_\theta^j,\qquad
+ R_\theta=\exp\{250\,000(\E e^{-\theta X}-1)\},
+\]
+where $\Theta=\{1,1.2,1.4,1.6,1.8,2,2.25\}$.
+Indeed $\E e^{-\theta Y_j}\leq R_\theta^j$ and
+$\sup_{v\geq0}v^2 e^{-\theta v}=4/(e^2\theta^2)$.
+
+\paragraph{Directed arithmetic.}
+The independent calculation in \texttt{scripts/first\_passage.py}
+uses fixed point with unit $10^{-30}$ for the complex products.
+For each atom divide the angle by 64 so its magnitude is at most
+$1/2$. Use the degree-32 exponential Taylor polynomial. The
+remainder costs less than one unit and the Horner recurrence adds
+less than four, since each complex floor costs less than two and
+the contraction is at most $1/2$. Each binary product adds less than
+three units beyond the sum of its input errors, including their
+product. Thus 64 leaves cost at most $8\cdot64-3$ units. Probability
+averaging with a final floor gives less than $600-3$. Powers with $n$
+leaves cost at most $600n-3$ by induction, since $(600n)^2<10^{30}$
+for $n\leq6\,000\,000$. We allow $10^{-18}$ in each real part and
+round the resulting sums outward. The exponential bounds of
+Section~\ref{sec:feedback} give $R_1<0.736$ and $R_{1.8}<1$.
+
+\clearpage
+\subsection{A sufficient set of fine looks}
+
+Use only the 101 looks from $142.40$ through $144.40$ seconds,
+inclusive. Let $S$ be the prefix sum at the first of these looks,
+with mean $m$ and standard deviation $s$. For the independent
+100-block suffix, put $M=M_{100}$, $D=D_{100}$ and $Y=Y_{100}$.
+The event $S+M\ge g$ suffices. By \eqref{eq:cyclic} and the triangle
+sums, $\E D\ge0.361744171$. By reversal, $D$ has the law of a
+maximum of negative partial sums. Since $R_{1.8}<1$, the
+exponentiated negative walk at parameter $1.8$ is a nonnegative
+supermartingale. Its crossing bound gives $\Prb(D>x)\le e^{-1.8x}$
+for $x\ge0$, whence $\E D\le5/9$.
+
+The maximum $M$ increases coordinatewise with the increments, while
+$D$ decreases, as is seen by writing it as a maximum of negative
+suffix sums. Independent variables are associated \cite{association},
+so $\operatorname{Cov}(M,D)\leq0$. Equivalently one can condition on
+one coordinate at a time and use the covariance sign for two oppositely
+monotone functions of one variable. Thus
+$\operatorname{Var}M\leq\operatorname{Var}(M-D)=\operatorname{Var}Y$.
+With the smoothing width $w$ of Lemma~\ref{lem:finite} set
+\[
+ Z=(g+2w-m-M)/s,\qquad \eta=\E(Z+2).
+\]
+Then $Z\leq-1.85$, $\operatorname{Var} Z\leq100/7120$ and
+$-0.1\leq\eta\leq-0.025037489$.
+
+For every inversion here, cuts $101,348$ and the three average pairs
+$(0,16),(0,21),(12,18)$ give $np_i p_j d^2$ at least $109.75,111.20,
+147.27$, respectively, at $n=30\,000\,000$ and hence for all longer
+prefixes. Write $H$ for the prefix correction in the lemma. On $[-3,-1.85]$
+its second derivative is at most $0.14$. Indeed
+\[
+ H''(z)=\phi(z)\{-z-\gamma(z^4-6z^2+3)/6\}.
+\]
+Use $|z^4-6z^2+3|\leq30$ for $|z|\leq3$ and
+$t\phi(t)\leq1.85\phi(1.85)$ for $t\geq1.85$.
+Consequently the conditional miss probability is at most
+\[
+ H(-2)+H'(-2)(Z+2)+0.07(Z+2)^2+\varepsilon.
+\]
+This extends to $Z<-2.99$ by monotonicity of the true CDF.
+The lemma at upper shifted argument $-2.99$ bounds the CDF there
+by $0.002$, while the minimum of the displayed quadratic exceeds
+$0.01$. The two smoothing arguments are within the lemma's domain
+on the remaining interval.
+
+Taking expectations gives the upper bound
+\[
+ H(-2)+H'(-2)\eta+0.07(\eta^2+100/7120)+\varepsilon
+ \ \leq\ 0.022628703.
+\]
+It increases with $\eta$ on the stated interval. We use
+$H(-2)=\Phi(-2)+|\gamma|\phi(2)/2$ and $H'(-2)\geq\phi(2)$,
+with the latter inequality multiplied by a negative number.
+
+\clearpage
+\subsection{An upper bound including earlier whole-second hits}
+
+Index this walk in seconds. A hit through second 144 either survives
+at the last look or ends below the gate. The final success probability
+is at most $0.974156345$ by the lower CDF at $g-10^{-15}$. If the
+first hit is at or before second 119 and the final score is below $g$,
+the remaining sum must be negative. Condition on the first hit. There
+are at least 25 independent seconds left, so this event has probability
+at most $R_1^{25}\le0.000453727$.
+
+At a deterministic index $144-j$, $1\le j\le24$, use a prefix sum $S$
+with mean $m_j$ and standard deviation $s_j$. Define $d_j$ from its
+independent $j$-second suffix. This index is the last hit exactly
+when $g\leq S<g+d_j$. Equality at the upper end permits a later hit.
+Let $a_j=(g+2w-m_j)/s_j$, $L_j=1.01\phi(a_j)/s_j$, and
+$\delta_j=2\varepsilon+(4w+10^{-15})L_j$. For $v>0$,
+\[
+ \Prb(g\leq S<g+v)\leq
+ \delta_j+L_jv+\frac{0.26}{2s_j^2}v^2 .
+\]
+Indeed subtract the lower CDF at $g-10^{-15}$ from the upper at
+$g+v$. Both shifted arguments for the gap at $g$ lie in $[-2,0]$,
+where $|z^3-3z|\leq2$, giving the derivative bound $L_j$ through
+$a_j$ in score units. Then use Taylor at $a_j$.
+Lemma~\ref{lem:finite} extends to both arguments in $[-3,3]$ by the
+same proof since $H'>0$ there. On that interval $H''\leq0.26$ by
+$\max t\phi(t)=\phi(1)$ for $t\geq0$ and the polynomial bound above.
+If $a_j+v/s_j>3$, the quadratic term alone exceeds one.
+
+Use $\Prb(d_j>0)\leq R_1^j$ and \eqref{eq:cyclic}. The combined
+probability of these last hits is at most
+\[
+ \sum_{j=1}^{24}\left(\delta_jR_1^j+
+       \frac{L_j\E W_j}{j}+\frac{0.13\E W_j^2}{j s_j^2}\right)
+ \leq0.002428443.
+\]
+Adding the three bounds gives at most $0.977038515$.
+The 145 s result follows from Theorem~\ref{thm:refined}.
+
+For a single endpoint through 137 s use the $0.974302$ bound of
+Theorem~\ref{thm:gap}. From 137 to 144.90 s the lower shifted standardized gate decreases
+with sample size and remains below $-1$. The magnitude of the negative
+skew correction coefficient decreases, so the lower CDF bound is
+smallest at 144.90 s. The frequency cover and moment limits hold
+throughout by checking the minimum size and both scale endpoints.
+The lower CDF there gives success at most $0.977184746$.
+This completes the proof of Theorem~\ref{thm:passage}.

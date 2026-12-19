@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="450" viewBox="0 0 1080 450" role="img" aria-labelledby="title desc">
+<title id="title">One recording, four stopping times</title>
+<desc id="desc">Four schedules on one two-party transfer. The first net score of at least 64 bits occurs at 24.400, 24.800, 25.000 and 26.565 virtual seconds. The remote bit is duplicated. These are not physical delivery times.</desc>
+<rect width="1080" height="450" fill="#f7faf9"/>
+<g font-family="Helvetica, Arial, sans-serif">
+<text x="32" y="44" font-size="29" font-weight="700" fill="#14343d" text-anchor="start">One recording, four stopping times</text>
+<text x="32" y="76" font-size="18" font-weight="400" fill="#445e68" text-anchor="start">The same score and full allowance on a two-party transfer with one reply copied to both ports.</text>
+<text x="32" y="121" font-size="16" font-weight="700" fill="#445e68" text-anchor="start">Check interval</text>
+<text x="198" y="121" font-size="16" font-weight="700" fill="#445e68" text-anchor="start">Virtual time in seconds</text>
+<text x="765" y="121" font-size="16" font-weight="700" fill="#445e68" text-anchor="end">First pass</text>
+<text x="1048" y="121" font-size="16" font-weight="700" fill="#445e68" text-anchor="end">Net bits before and at pass</text>
+<path d="M32 136L1048 136" fill="none" stroke="#c9d7d6" stroke-width="1"/>
+<path d="M198.0 137L198.0 355" fill="none" stroke="#c9d7d6" stroke-width="1"/>
+<text x="198.0" y="381" font-size="15" font-weight="400" fill="#445e68" text-anchor="middle">23.5</text>
+<path d="M261.0 137L261.0 355" fill="none" stroke="#c9d7d6" stroke-width="1"/>
+<text x="261.0" y="381" font-size="15" font-weight="400" fill="#445e68" text-anchor="middle">24</text>
+<path d="M324.0 137L324.0 355" fill="none" stroke="#c9d7d6" stroke-width="1"/>
+<text x="324.0" y="381" font-size="15" font-weight="400" fill="#445e68" text-anchor="middle">24.5</text>
+<path d="M387.0 137L387.0 355" fill="none" stroke="#c9d7d6" stroke-width="1"/>
+<text x="387.0" y="381" font-size="15" font-weight="400" fill="#445e68" text-anchor="middle">25</text>
+<path d="M450.0 137L450.0 355" fill="none" stroke="#c9d7d6" stroke-width="1"/>
+<text x="450.0" y="381" font-size="15" font-weight="400" fill="#445e68" text-anchor="middle">25.5</text>
+<path d="M513.0 137L513.0 355" fill="none" stroke="#c9d7d6" stroke-width="1"/>
+<text x="513.0" y="381" font-size="15" font-weight="400" fill="#445e68" text-anchor="middle">26</text>
+<path d="M576.0 137L576.0 355" fill="none" stroke="#c9d7d6" stroke-width="1"/>
+<text x="576.0" y="381" font-size="15" font-weight="400" fill="#445e68" text-anchor="middle">26.5</text>
+<path d="M639.0 137L639.0 355" fill="none" stroke="#c9d7d6" stroke-width="1"/>
+<text x="639.0" y="381" font-size="15" font-weight="400" fill="#445e68" text-anchor="middle">27</text>
+<text x="32" y="171" font-size="19" font-weight="700" fill="#14343d" text-anchor="start">20 ms</text>
+<path d="M198 165L639 165" fill="none" stroke="#d9e4e2" stroke-width="2"/>
+<path d="M198 165L311.4 165" fill="none" stroke="#00675b" stroke-width="2"/>
+<path d="M198.0 158L198.0 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M200.52 158L200.52 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M203.04 158L203.04 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M205.56 158L205.56 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M208.08 158L208.08 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M210.6 158L210.6 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M213.12 158L213.12 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M215.64 158L215.64 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M218.16 158L218.16 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M220.68 158L220.68 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M223.2 158L223.2 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M225.72 158L225.72 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M228.24 158L228.24 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M230.76 158L230.76 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M233.28 158L233.28 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M235.8 158L235.8 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M238.32 158L238.32 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M240.84 158L240.84 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M243.36 158L243.36 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M245.88 158L245.88 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M248.4 158L248.4 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M250.92 158L250.92 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M253.44 158L253.44 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M255.96 158L255.96 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M258.48 158L258.48 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M261.0 158L261.0 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M263.52 158L263.52 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M266.04 158L266.04 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M268.56 158L268.56 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M271.08 158L271.08 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M273.6 158L273.6 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M276.12 158L276.12 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M278.64 158L278.64 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M281.16 158L281.16 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M283.68 158L283.68 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M286.2 158L286.2 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M288.72 158L288.72 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M291.24 158L291.24 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M293.76 158L293.76 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M296.28 158L296.28 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M298.8 158L298.8 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M301.32 158L301.32 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M303.84 158L303.84 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M306.36 158L306.36 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<path d="M308.88 158L308.88 172" fill="none" stroke="#445e68" stroke-width="1"/>
+<circle cx="311.4" cy="165" r="8" fill="#00675b" stroke="#f7faf9" stroke-width="2"/>
+<text x="765" y="171" font-size="20" font-weight="700" fill="#00675b" text-anchor="end">24.400 s</text>
+<text x="923" y="171" font-size="19" font-weight="400" fill="#445e68" text-anchor="end">63.91</text>
+<path d="M942 165L967 165" fill="none" stroke="#445e68" stroke-width="1.7"/>
+<path d="M960 160L967 165" fill="none" stroke="#445e68" stroke-width="1.7"/>
+<path d="M960 170L967 165" fill="none" stroke="#445e68" stroke-width="1.7"/>
+<text x="1048" y="171" font-size="19" font-weight="700" fill="#14343d" text-anchor="end">64.73</text>
+<text x="32" y="225" font-size="19" font-weight="700" fill="#14343d" text-anchor="start">800 ms</text>
+<path d="M198 219L639 219" fill="none" stroke="#d9e4e2" stroke-width="2"/>
+<path d="M198 219L361.8 219" fill="none" stroke="#00675b" stroke-width="2"/>
+<path d="M261.0 212L261.0 226" fill="none" stroke="#445e68" stroke-width="2"/>
+<circle cx="361.8" cy="219" r="8" fill="#00675b" stroke="#f7faf9" stroke-width="2"/>
+<text x="765" y="225" font-size="20" font-weight="700" fill="#00675b" text-anchor="end">24.800 s</text>
+<text x="923" y="225" font-size="19" font-weight="400" fill="#445e68" text-anchor="end">57.97</text>
+<path d="M942 219L967 219" fill="none" stroke="#445e68" stroke-width="1.7"/>
+<path d="M960 214L967 219" fill="none" stroke="#445e68" stroke-width="1.7"/>
+<path d="M960 224L967 219" fill="none" stroke="#445e68" stroke-width="1.7"/>
+<text x="1048" y="225" font-size="19" font-weight="700" fill="#14343d" text-anchor="end">64.63</text>
+<text x="32" y="279" font-size="19" font-weight="700" fill="#14343d" text-anchor="start">1 s</text>
+<path d="M198 273L639 273" fill="none" stroke="#d9e4e2" stroke-width="2"/>
+<path d="M198 273L387.0 273" fill="none" stroke="#00675b" stroke-width="2"/>
+<path d="M261.0 266L261.0 280" fill="none" stroke="#445e68" stroke-width="2"/>
+<circle cx="387.0" cy="273" r="8" fill="#00675b" stroke="#f7faf9" stroke-width="2"/>
+<text x="765" y="279" font-size="20" font-weight="700" fill="#00675b" text-anchor="end">25.000 s</text>
+<text x="923" y="279" font-size="19" font-weight="400" fill="#445e68" text-anchor="end">57.97</text>
+<path d="M942 273L967 273" fill="none" stroke="#445e68" stroke-width="1.7"/>
+<path d="M960 268L967 273" fill="none" stroke="#445e68" stroke-width="1.7"/>
+<path d="M960 278L967 273" fill="none" stroke="#445e68" stroke-width="1.7"/>
+<text x="1048" y="279" font-size="19" font-weight="700" fill="#14343d" text-anchor="end">65.58</text>
+<text x="32" y="333" font-size="19" font-weight="700" fill="#14343d" text-anchor="start">2,415 ms</text>
+<path d="M198 327L639 327" fill="none" stroke="#d9e4e2" stroke-width="2"/>
+<path d="M198 327L584.19 327" fill="none" stroke="#00675b" stroke-width="2"/>
+<path d="M279.9 320L279.9 334" fill="none" stroke="#445e68" stroke-width="2"/>
+<circle cx="584.19" cy="327" r="8" fill="#00675b" stroke="#f7faf9" stroke-width="2"/>
+<text x="765" y="333" font-size="20" font-weight="700" fill="#00675b" text-anchor="end">26.565 s</text>
+<text x="923" y="333" font-size="19" font-weight="400" fill="#445e68" text-anchor="end">58.99</text>
+<path d="M942 327L967 327" fill="none" stroke="#445e68" stroke-width="1.7"/>
+<path d="M960 322L967 327" fill="none" stroke="#445e68" stroke-width="1.7"/>
+<path d="M960 332L967 327" fill="none" stroke="#445e68" stroke-width="1.7"/>
+<text x="1048" y="333" font-size="19" font-weight="700" fill="#14343d" text-anchor="end">82.82</text>
+<path d="M32 399L1048 399" fill="none" stroke="#c9d7d6" stroke-width="1"/>
+<text x="32" y="430" font-size="17" font-weight="400" fill="#445e68" text-anchor="start">Ticks show earlier checks. Dots mark the first pass at 64 bits or more. The 250 kHz clock is virtual.</text>
+</g>
+</svg>

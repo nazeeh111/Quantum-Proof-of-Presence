@@ -55,7 +55,7 @@ def invoke(script, *args, source=None, code=0):
     return json.loads(run.stdout)
 
 
-def main():
+def demonstrate(observer=None):
     (ROOT / "build").mkdir(exist_ok=True)
     base = Path(tempfile.mkdtemp(prefix="synthetic-job-", dir=ROOT / "build"))
     first, reg, events, raw = [
@@ -74,12 +74,16 @@ def main():
         300000,
     )["registration_sha256"]
     head = pin
+    if observer is not None:
+        observer("register", 0, pin)
     print("Synthetic control only. No physical evidence.", flush=True)
     for i, status in enumerate(("ABORT", "TIMEOUT", "CROSSING"), 1):
         args = [reg, events, "--pin", pin, "--attempt", i]
         stamp = invoke("station.py", "reserve", *args, "--head", head)[
             "reserved_sha256"
         ]
+        if observer is not None:
+            observer("reserve", i, stamp)
         if i == 1:
             result = invoke(
                 "station.py", "abandon", *args, "--reservation", stamp, code=2
@@ -92,6 +96,8 @@ def main():
             )
         require(result["status"] == status, "job control failed")
         head = result["head_sha256"]
+        if observer is not None:
+            observer("close", i, head)
         print("Attempt", i, status, flush=True)
     receipt = invoke(
         "check_job.py",
@@ -116,6 +122,11 @@ def main():
     print("Example pin", pin)
     print("Example head", head)
     print("Artifacts", base)
+    return base
+
+
+def main():
+    demonstrate()
 
 
 if __name__ == "__main__":

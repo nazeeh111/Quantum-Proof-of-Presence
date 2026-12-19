@@ -6,16 +6,37 @@ Fix one registered attempt, total conditional standard robustness 480, risk 2⁻
 
 | Question under the specified law | Deadline | Outward success bound |
 |---|---:|---:|
-| Can the new fixed average attain the target? | 145 s | ≥ 97.7436760% |
+| Can the new fixed average attain the target with whole-second looks? | 145 s | ≥ 97.7436760% |
 | What if the original 65% shrinkage factor is retained? | 146 s | ≥ 98.0173459% |
 | Can any calibrated score with a common value for all disagreements attain it? | 165 s | ≤ 97.6523237% |
 | Can any calibrated score in the larger five-bit class attain it? | 139 s | ≤ 97.7191759% |
 
-With whole-second looks, the target in the larger class is attainable between 140 and 145 seconds. The constant-disagreement class cannot attain it before 166 whole seconds. The resulting separation is **at least 21 seconds**. With arbitrary slot-level looks the lower bound is strictly greater than 165 seconds and the gap is strictly greater than 20 seconds. The bounds leave the optimal deadline unresolved.
+With whole-second looks, the target in the larger class is attainable between 140 and 145 seconds. The constant-disagreement class cannot attain it before 166 whole seconds. The resulting separation is **at least 21 seconds**. With arbitrary slot-level looks the lower bound is strictly greater than 165 seconds and the gap is strictly greater than 20.60 seconds using the fine grid below. The bounds leave the optimal deadline unresolved.
 
 These are statements about the classes defined in the [paper](../output/pdf/bell-position.pdf). A table is chosen before each trial, may change arbitrarily using prior observations, and must have expected value between 1 − c and 1 for every deterministic local assignment under uniform settings. The procedure may accept only after crossing the threshold with the full 480 times the largest slope used so far deducted. The larger class permits a distinct score for each measured five-bit symbol. The restricted class assigns a single score to all disagreements within the current trial. The comparison covers arbitrary predictable calibration, private randomness and stopping within those requirements. It makes no assertion about protocols outside these classes.
 
 The original [Berry–Esseen argument](power.md) used a smaller set of numerical tools and provided the 147 versus 164 second comparison. Both proofs remain reproducible. The second row of the table shows the improvement in the sufficient deadline from a sharper calculation alone. No such comparison proves that the original factor fails at 145 seconds.
+
+## Changing only the decision times
+
+Keep the same fixed averaged table, threshold and full allowance at every look. A crossing persists as a decision even if the score later falls back. On the specified independent honest law, counting these earlier hits makes a provable difference.
+
+| Registered plan or schedule | Looks by deadline | Acquisition deadline | Bound on success |
+|---|---:|---:|---:|
+| [20 ms](../math/deadline-20ms.plan) | 7,220 | 144.40 s | ≥ 97.7371297% |
+| [800 ms](../math/looks-800ms.plan) | 181 | 144.80 s | ≥ 97.7360836% |
+| [1 second](../math/deadline-1s.plan) | 144 | 144.00 s | ≤ 97.7038513% |
+| Same one-second plan | 145 | 145.00 s | ≥ 97.7436760% |
+| [2,415 ms](../math/looks-2415ms.plan) | 60 | 144.90 s | ≥ 97.7330912% |
+| Any one preannounced endpoint | 1 | At or before 144.90 s | ≤ 97.7184746% |
+
+The 20 ms schedule certifies at least a 0.60 s acquisition saving against whole-second monitoring of this score. Its proof counts only the last 101 looks in the tabled interval. At 144.40 seconds the probability of a fine-grid crossing followed by an endpoint below the gate is at least 0.000186551. This is a bound on a probability difference, separate from a time difference.
+
+**Two checks suffice and one cannot suffice by 144.80 s.** Two looks at 144.00 and 144.80 seconds attain the second row. A pair at 142.485 and 144.900 seconds suffices for the fifth. These are acceptance opportunities on cumulative prefixes of a single run. They require all intervening slots. The supplied plans are uniform calendars containing the two opportunities and continuing to 240 seconds if necessary. The two-look minimum concerns this fixed score and calendars announced before acquisition, including independent randomization. It does not identify an optimal interval, the earliest feasible pair, or an optimal mean time.
+
+The [first-passage calculation](../scripts/first_passage.py) bounds the largest suffix score for the fine schedule and the probability of earlier crossings missed by the endpoint for the one-second schedule. It verifies a common frequency cover starting at 30 million slots. For the single endpoint, the older 137-second upper bound of 0.974302 covers shorter runs. A monotone lower CDF bound then covers the rest through 144.90 seconds. The [two-look calculation](../scripts/two_looks.py) retains the variance reduction when a negative last increment cannot undo an earlier crossing.
+
+Run `./power-check` to regenerate the [first-passage](../results/first_passage.json) and [two-look](../results/two_looks.json) numerical witnesses. Tests include exact ties, cyclic permutations, the frequency cover, a fine hit missed by every whole-second check and independent verification of both new uniform plans. Run `./delivery-check` for a [separate conditional translation to checked time](delivery.md). A [post-evaluation two-party replay](look-replay.md) exercises the calendars on the same ordered source.
 
 ## A controller that reacts to earlier trials
 
