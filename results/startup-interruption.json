@@ -1,0 +1,15 @@
+{
+  "meaning": "Incomplete synthetic launch. No observed decision or publication time. Never a replacement attempt.",
+  "marker": {
+    "index": 2,
+    "mode": "early",
+    "tape": "timeout"
+  },
+  "full_source_sha256": "deac41156b8f656f7a196195198d50d44d752d4970260d3bf9d1ae835a8569f1",
+  "plan_sha256": "1302604de5e64bb0dfba5a1db2a190a4cdb51b5cad8dc66424eddfbab96d830c",
+  "frames": 10543,
+  "slots": 52715000,
+  "raw_bytes": 2003170000,
+  "raw_sha256": "2af88573c644591f48cb85515c8b56b64b5332031a9a69d5dde4781faeab8db7",
+  "trace_sha256": "f88084d09f3892d21c34269ac9c7059f54fd0c72deac1aa7c4cc5f30e50f9f10"
+}

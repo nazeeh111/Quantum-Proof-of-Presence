@@ -167,7 +167,11 @@ def inspector():
 
 
 def references():
-    for file in [Path("README.md"), *Path("docs").glob("*.md")]:
+    for file in [
+        Path("README.md"),
+        Path("formal/README.md"),
+        *Path("docs").glob("*.md"),
+    ]:
         for dst in re.findall(r"\]\(([^)\s]+)\)", file.read_text()):
             if "://" not in dst and not dst.startswith("#"):
                 target = (file.parent / dst.split("#")[0]).resolve()
@@ -187,8 +191,35 @@ if __name__ == "__main__":
         report(Path(d))
     inspector()
     subprocess.run(
+        [
+            sys.executable,
+            "-I",
+            "scripts/region.py",
+            "--demo",
+            "--check",
+            "results/region.json",
+        ],
+        stdout=subprocess.DEVNULL,
+        check=True,
+    )
+    print("Two-party crossing and joint cone projection checked")
+    subprocess.run(
+        [sys.executable, "-I", "scripts/launch_order.py", "--check"], check=True
+    )
+    subprocess.run(
+        [sys.executable, "-I", "scripts/region_figure.py", "--check"], check=True
+    )
+    subprocess.run([sys.executable, "-I", "formal/check.py", "--inventory"], check=True)
+    subprocess.run(
         [sys.executable, "-I", "scripts/host_tables.py", "--check"], check=True
     )
+    subprocess.run(
+        [sys.executable, "-I", "scripts/host_limit.py", "--check"], check=True
+    )
+    subprocess.run(
+        [sys.executable, "-I", "scripts/startup_report.py", "--check"], check=True
+    )
+    subprocess.run([sys.executable, "-I", "scripts/interruption.py"], check=True)
     subprocess.run(
         [sys.executable, "-I", "scripts/look_figure.py", "--check"], check=True
     )

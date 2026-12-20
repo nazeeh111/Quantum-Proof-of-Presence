@@ -5,6 +5,10 @@
 | `./replay` | Two offline prefix decisions with positive and negative checks |
 | `python3 -I scripts/job_demo.py` | Synthetic registered job with an abandonment, a timeout and an independently checked crossing on POSIX |
 | `./replay --node` | Require both independent checkers on the same two fresh replays and altered allowances |
+| `./feedback-check` | Matched conditional analytical deadlines for predictable interruptions and the hypothetical service envelope |
+| `./outage-check` | [Worst-case deadlines](outages.md) with no trigger, the missed peak bound and a checker service limit for all 76 outage caps |
+| `python3 -I scripts/host_limit.py --check` | Test the example's timing assumptions against every retained read mark across the 24 launches |
+| `./region-check --demo` | Check a real two-party example and compute a tight transverse bound for the illustrative geometry |
 | `./audit --resume RUN --workers 4` | Rebuild the study with checked, reusable offline batches |
 | `./audit --status RUN` | Read and revalidate an existing checkpoint without starting work |
 | `./audit` | Scientific reproduction, both replays, exact bounds, artifact checks, 156 independently checked model decisions and the full receipt summary |
@@ -58,6 +62,22 @@ To exercise an intentional pause with the pinned environment, run `python3 -I sc
 
 A trusted local cache saves computation. Its hashes do not prove that someone executed the declared code. For a new independent execution use `./audit --full` or a fresh run name. These files are never a laboratory checkpoint. An interrupted physical attempt stays spent. Use the [registration and failure rules](laboratory.md) before accepting any new trial data.
 
+## Combined verification
+
+With the extended environment installed, run the following command from the repository root.
+
+~~~sh
+./audit --all-checks --resume study1 --workers 4
+~~~
+
+Use a new run name for a fresh regeneration. Repeat the same invocation to check and reuse completed numerical batches. Omitting `--resume study1` selects the longer noncheckpointed `--full` path. Optional `--source DIR` also checks locally supplied [publisher and Colorado files](provenance.md). Without these, only their retained summaries, signatures of the synthetic control and public derived inputs are available. No signed external source proof can be reconstructed from a digest alone.
+
+Use a POSIX host with Python 3.12, NumPy 2.3.5, Node 18 or newer, a C11 compiler named `cc`, the [Lean toolchain and locked mathlib](../formal/README.md), Git, and pdfLaTeX. The extended checks also use Python cryptography for the witness control and pypdf for the optional publisher supplement. The tested extra packages were cryptography 51.0.1, pypdf 6.21.4 and openpyxl 3.1.5. With the original workbook, the [exact decimal audit](endpoints.md#precision-of-the-published-classifications) uses the standard library. Openpyxl provides another independent reading. Set `PYTHON` to the interpreter in the prepared environment. The default numerical audit needs only NumPy beyond the standard library.
+
+The extended command rechecks the [pinned study](reservation.md), validates the proof reports and invokes the kernel replay, verifies the distributed TeX bundle, runs positive and negative controls in both checkers, replays the witnessed job, regenerates the paced inputs and checks the time-tag decoders. It recomputes **decisions**, never the numerical values of past hardware or operating system clocks. The tagged inputs need at least 5 GB of free temporary space in addition to the proof dependencies and simulation. Full computation can take hours. No registration messages leave the local control and no physical attempt is created.
+
+`./scripts/paper.sh --verify` checks the exact ZIP entries against the project, compiles their bytes with shell escape disabled and compares the PDF without overwriting the distributed copy. This strict check depends on the TeX toolchain. The release uses pdfTeX 1.40.29 from TeX Live 2026. A different TeX distribution may render or encode a different PDF. The script leaves the comparison copy under `build/` if the bytes differ. Run `./scripts/paper.sh` without options to regenerate the bundle and PDF. Run `python3 -I formal/check.py --inventory` to compare inputs without a Lean installation. That check alone does not validate a proof.
+
 ### Optional cross-language evidence
 
 With Node 18+ the unit suite also exercises the [independent inspector](inspector.md). Given the five original files the source-level audit separately reconstructs all 300 histograms from 75 million two-party slots in JavaScript. Skipping this optional path is reported. The HTML and README figure can be checked with `python3 -I scripts/inspector.py --check` and `node scripts/prefix_figure.cjs --check`.
@@ -70,3 +90,25 @@ python3 -I scripts/cadence.py --check build/short-cadence/timing.json.gz --repla
 ```
 
 For actual timing replace `smoke` with `shared` while a four-worker replay is active, then `after` following its completion. Use separate directories. The program retains completed launches, rejects an unfinished launch for inspection and never replaces a measured timeout. The extra JavaScript comparison uses the original tag tape, independently of the checked spool. Its runtime is recorded separately from the two-process delivery time.
+
+### Original launch chronology
+
+The two [original timing archives](host-measurements.md) contain relative times and identifiers. We compared them with all original launch markers and the completion times of the 1,216 offline batches on this host. Run `python3 -I scripts/launch_order.py --check` to verify the [released summary](../results/launch-order.json) and archive identities. The relative file times are operator-reported. Only a custodian of the original directories, with their filesystem times preserved, can repeat the source comparison with `--source OFFLINE SHARED AFTER --check`. The bounds are rounded down to seconds relative to the completion file. The underlying count uses the unrounded interval from creating the launch marker until writing the result, including the retrospective audit. Copying inputs or timing new launches cannot reproduce those timestamps.
+
+## Timing the first block and certificate publication
+
+The [registered loading comparison](readiness-design.md) uses the same three synthetic recordings as the historical cadence experiment and times new launches. The program keeps all request, access, read-return, frame-completion and pipe-flush marks. Each record includes the descriptor offset immediately after the read. It brackets publication around the local rename. The child process exit is measured separately.
+
+~~~sh
+python3 -I scripts/readiness.py --check results/readiness.json.gz
+python3 -I scripts/startup_report.py --check
+python3 -I scripts/readiness.py --check results/readiness.json.gz --replay
+~~~
+
+The first command recomputes comparisons and checks the launch order, read boundaries, complete stream identities and per-block clock conditions. The second independently reconstructs the timing table and graph. The third repeats both loading modes on new copies of the same three inputs, under the prepared environment for the combined verification. These untimed controls cannot replace the missing launch. It omits artificial delays and checks the entire consumed prefix against the original simulation bytes. It leaves the original measurements unchanged.
+
+Use `python3 -I scripts/readiness.py --smoke` to run two short, paced timeout controls. For a new timed series see the [measurement protocol and recovery rules](readiness-design.md). Full launches on a busy host can take hours. Monitor free space for the source and spool. Unfinished measurements stay visible in their original directory and are never eligible for a replacement within the same series.
+
+The retained [interruption record](../results/startup-interruption.json) identifies the 10,543 full frames left by the early launch of the second all-zero pair. The registered measurement ran in a clean checkout at [be793c0](https://github.com/nazeeh111/Quantum-Proof-of-Presence/commit/be793c0458402ae175325842479c46bb7964b1c1). The host had rebooted when work resumed. We checked the ten completed launches against their markers, checked that no writer held the lock, sealed the unresolved start and continued with the last scheduled launch. No replacement was run. Eleven completed launches plus one incomplete row are retained.
+
+Run `python3 -I scripts/interruption.py --replay` with NumPy 2.3.5 to regenerate just the 52,715,000-slot prefix and compare its raw and ordered frame digests. The script never completes an interrupted attempt or publishes a certificate. Use `--original DIRECTORY` instead to inspect retained original files in the measurement layout. The absence of a publication time cannot be resolved by generating new bytes.

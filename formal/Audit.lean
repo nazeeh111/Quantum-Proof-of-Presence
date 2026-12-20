@@ -1,0 +1,191 @@
+module
+
+public import BellStop
+public import LogTicks
+public import TickLedger
+public import Design
+public import FixedTicks
+public import FixedRegion
+public import Deployed
+
+/-! Downstream use at the required types, with a nonzero hit and a charge example. -/
+
+@[expose] public section
+
+noncomputable section
+
+namespace Audit
+open BellStop Finset Real
+
+theorem joint {B t q : ℝ} (experiment : Tree B t initial q) :
+    q * exp t ≤ 1 := one_attempt experiment
+
+theorem family (B : ℝ) (j : ℕ)
+    (a : Fin (2^j) → Starts B (((64 + j : ℕ) : ℝ) * (693147180559946 / 10^15))) :
+    ∑ i, (a i).risk ≤ 1 / (2 : ℝ)^64 := registered B j a
+
+example (a : Fin 1 → Starts 0 (threshold 0)) :
+    ∑ i, (a i).risk ≤ 1 / (2 : ℝ)^64 := registered 0 0 a
+
+example (a : Fin 64 → Starts 480 (threshold 6)) :
+    ∑ i, (a i).risk ≤ 1 / (2 : ℝ)^64 := registered 480 6 a
+
+theorem arithmetic {q : ℝ} (hq : 0 < q) (n : ℕ) :
+    Real.exp ((⌊(partialLog q n - remainder q n) * 10^15⌋ : ℤ) / (10^15 : ℝ)) ≤ q ∧
+    Real.log q ≤ (⌈(partialLog q n + remainder q n) * 10^15⌉ : ℤ) / (10^15 : ℝ) :=
+  ⟨rounded_factor hq n, (tick_bounds hq n).2⟩
+
+def neutral (r c : ℝ) (hr : 0 ≤ r) (hc : 0 ≤ c) : Slot 1 where
+  prob := fun _ => 1
+  pos := fun _ => 1
+  neg := fun _ => 1
+  factor := fun _ => 1
+  increment := fun _ => 0
+  slope := c
+  resource := r
+  prob_nonneg := by simp
+  total := by simp
+  pos_nonneg := by simp
+  pos_total := by simp
+  neg_nonneg := by simp
+  neg_total := by simp
+  slope_nonneg := hc
+  resource_nonneg := hr
+  signed := by intro i; ring
+  upper := by simp
+  lower := by simpa using hc
+  rounded := by simp
+
+/-- This is a counterexample only to an alternative *accounting inequality*.
+    The test factors here are all one. Neither branch earns any evidence. -/
+theorem largest_needed :
+    let a := neutral 480 1 (by norm_num) (by norm_num)
+    let b := neutral 0 0 le_rfl le_rfl
+    let s := (initial.advance a 0).advance b 0
+    s.spent = 480 ∧ b.slope * 480 < s.charge ∧ s.charge ≤ s.peak * 480 := by
+  norm_num [initial, State.advance, neutral, max_def]
+
+/-- A positive-probability hit at the actual one-start gate. The law and
+    factor table illustrate the abstract hypotheses only. -/
+def rare := exp (-(threshold 0)) / 2
+
+theorem small : 0 < rare ∧ rare < 1 := by
+  have h : -threshold 0 ≤ 0 := by norm_num [threshold, tickLogTwo]
+  have hh := (Real.exp_le_exp.mpr h).trans_eq Real.exp_zero
+  unfold rare
+  constructor
+  · positivity
+  · linarith
+
+def coin : Fin 2 → ℝ := fun i => if i = 0 then rare else 1 - rare
+
+def surprise : Slot 2 where
+  prob := coin
+  pos := coin
+  neg := coin
+  factor := fun i => if i = 0 then exp (threshold 0) else 1 / 2
+  increment := fun i => if i = 0 then threshold 0 else log (1 / 2)
+  slope := 1
+  resource := 0
+  prob_nonneg := by intro i; unfold coin; split <;> linarith [small.1, small.2]
+  total := by simp [Fin.sum_univ_two, coin]
+  pos_nonneg := by intro i; unfold coin; split <;> linarith [small.1, small.2]
+  pos_total := by simp [Fin.sum_univ_two, coin]
+  neg_nonneg := by intro i; unfold coin; split <;> linarith [small.1, small.2]
+  neg_total := by simp [Fin.sum_univ_two, coin]
+  slope_nonneg := zero_le_one
+  resource_nonneg := le_rfl
+  signed := by simp
+  upper := by
+    have h : rare * exp (threshold 0) = 1/2 := by
+      unfold rare
+      rw [div_mul_eq_mul_div, ← Real.exp_add, neg_add_cancel, Real.exp_zero]
+    simp only [Fin.sum_univ_two, coin, ↓reduceIte, one_ne_zero, h]
+    linarith [small.1]
+  lower := by
+    have h := small
+    simp [Fin.sum_univ_two, coin]
+    nlinarith [mul_pos h.1 (exp_pos (threshold 0)), h.2]
+  rounded := by
+    intro i
+    split
+    · exact le_rfl
+    · exact le_of_eq (Real.exp_log (by norm_num))
+
+theorem attainable : 0 < rare ∧ Tree 0 (threshold 0) initial rare := by
+  refine ⟨small.1, ?_⟩
+  let q : Fin 2 → ℝ := fun i => if i = 0 then 1 else 0
+  have h : ∀ i, Tree 0 (threshold 0) (initial.advance surprise i) (q i) := by
+    intro i
+    dsimp [q]
+    split
+    · rename_i hi
+      apply Tree.hit
+      · simp [State.advance, initial, surprise]
+      · simp [State.advance, initial, surprise, hi]
+    · exact Tree.miss _
+  simpa [Fin.sum_univ_two, surprise, coin, q] using Tree.step surprise q h
+
+/-- End-to-end type for the 64-attempt ceiling, from raw calibration and
+the exact score ticks through all registered histories. -/
+theorem bounded_job (n : Fin 64 → ℕ) (m q : ∀ t, Fin (n t) → ℝ)
+    (h : ∀ t i, 0 ≤ m t i) (one : ∀ t, ∑ i, m t i ≤ 1)
+    (checked : ∀ t i, Ledger 480 6 0 0 0 (q t i)) :
+    ∑ t, ∑ i, m t i * q t i ≤ 1 / (2 : ℝ)^64 :=
+  integer_job 480 6 n m q h one checked
+
+theorem boundary :
+    let g := gateTicks 0 + (480 : ℤ) * 53037797200000
+    g = 69819562211836544 ∧ ¬ g ≤ 69819562211836543 := by
+  norm_num [gateTicks]
+
+theorem calibratedCorners (P Q : BellBox.Box) :
+    P.value (BellBox.average Design.table) ≤ 10000000000 ∧
+      9469622028 ≤ Q.value (BellBox.average Design.table) :=
+  Design.fixed_bounds P Q
+
+/-- Membership here always refers to the full four-cone intersection.
+The coordinates are bounds on points of that set, not a converse. -/
+theorem cylinder (p : ExampleRegion.Point) (τ o s : ℝ)
+    (gate : ExampleRegion.gates.allows p.u p.w τ) (clock : ExampleRegion.grid.covers s o) :
+    76951 ≤ p.x ∧ p.x ≤ 157736 ∧ p.h ≤ 94721^2 ∧
+    1681290 ≤ o + τ ∧ o + τ ≤ 239999998192760 :=
+  ⟨(ExampleRegion.axis p).1, (ExampleRegion.axis p).2, ExampleRegion.sharp_integer.1 p τ gate,
+    ExampleRegion.outer p gate clock⟩
+
+/-- The one-plan experiment instantiated at the integer increments. -/
+theorem deployed (q : ℝ) (tree : Design.Run 0 0 0 q) : q ≤ 1 / (2 : ℝ)^64 := by
+  have h := Design.released 0 (fun _ => 1) (fun _ _ => 1) (fun _ _ => q)
+    (by intros; norm_num) (by intro; simp) (fun _ _ => tree)
+  simpa using h
+
+#print axioms Design.released
+#print axioms Design.Example.first_look
+#print axioms Audit.deployed
+#print axioms Cone.Gates.project
+#print axioms Cone.Ray.axial
+#print axioms Cone.sharp
+#print axioms Cone.window
+#print axioms ExampleRegion.exact_height
+#print axioms ExampleRegion.sharp_integer
+#print axioms ExampleRegion.isolation
+#print axioms ExampleRegion.spacing
+#print axioms Audit.cylinder
+#print axioms Design.logTwo
+#print axioms Design.lookup
+#print axioms Design.take_deployed
+#print axioms BellBox.raw_bounds
+#print axioms Design.attained
+#print axioms Design.take
+#print axioms Audit.calibratedCorners
+#print axioms BellStop.integer_job
+#print axioms Audit.bounded_job
+#print axioms Audit.boundary
+#print axioms Audit.joint
+#print axioms Audit.family
+#print axioms Audit.arithmetic
+#print axioms BellStop.conservative_slope
+#print axioms Audit.largest_needed
+#print axioms Audit.attainable
+
+end Audit

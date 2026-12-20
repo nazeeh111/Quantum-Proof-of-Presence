@@ -1,0 +1,57 @@
+\clearpage
+\subsection{Delivery with responsive interruptions}
+
+Now couple the physical service to the ideal feedback experiment of
+Theorem~\ref{thm:common}, keeping the same upper and lower timing
+assumptions and exception probability. Use the entire 20 ms and
+one-second calendars. For the reference, take $L$ at $145+b$
+seconds of acquisition. The three probability conditions become
+\begin{align*}
+ 0.977322279-e&\ge q &&\text{(20 ms by $144.40+b$)},\\
+ 0.977422164-e&\ge q &&\text{(whole seconds by $145+b$)},\\
+ 0.977134108+e&< q &&\text{(whole seconds through $144+b$)}.
+\end{align*}
+All three hold if $e\le0.000072279$. Here the numerical bounds
+retain nine decimal places, with outward rounding. A delivery
+exception may occur preferentially on late successes. It must be
+charged even if the run is already a timeout in an implementation log.
+Discarding those observations could change the conclusion.
+
+\paragraph{Propagation in constant time.}
+In both schedules the clock drift accumulated within a complete
+block is an integer number of picoseconds. Hence the upper arrivals
+are equally spaced at interval $\Delta$ even with ceiling rounding.
+Use the conventional tandem recurrence \cite{krivulin}.
+Let $A=a_{B_0}$. An exact expression for the upper recurrence is
+\begin{align*}
+ U_K=f+\max\big\{&C_0+Kh,\quad
+ P_0+p_0+h+(K-1)\max(p_0,h),\\
+ &A+p_0+h+(K-1)\max(\Delta,p_0,h)\big\}.
+\end{align*}
+Indeed $C_K$ is the maximum of $C_0+Kh$ and
+$P_i+(K-i+1)h$ for $1\le i\le K$. In turn $P_i$ is the maximum
+of $P_0+ip_0$ and $A+(j-1)\Delta+(i-j+1)p_0$ over $1\le j\le i$.
+In each expression the remaining $K-1$ steps can all be assigned
+to a slowest applicable stage. Arrival bounds must already include
+any transmission backlog. This calculation does not bound a hidden
+network queue.
+
+\paragraph{Example at $b=75$.}
+Using the same hypothetical services and $e=0.00005$, the
+20 ms comparison now requests up to 10,970 blocks and the reference
+up to 220. Values are seconds, rounded outwards.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Start & 20 ms upper & Reference lower & Reference upper\\
+\midrule
+Cold & 224.514549 & 225.026995 & 225.190499\\
+Warm & 219.569549 & 220.126995 & 220.245499\\
+\bottomrule
+\end{tabular}
+\end{center}
+Checking all 76 caps gives minimum certified leads of 512.447
+and 557.447 ms respectively, rounded down. This is a conditional
+engineering result. It concerns the same fixed statistical score
+with different inspection intervals. The measured host delays
+below do not justify this joint service envelope.

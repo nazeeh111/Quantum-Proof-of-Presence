@@ -1,0 +1,170 @@
+\clearpage
+\subsection{Timing both calendars on the same bytes}\label{sec:clocked}
+
+We registered a separate software experiment before its first full
+launch. We used three synthetic tapes of 60 million 38-byte records.
+One draws active slots throughout. One uses the reference trigger of
+Theorem~\ref{thm:common} with $b=75$. Start active and, after
+180 seconds, also interrupt whenever the remaining allowance
+equals or exceeds the time left. It uses 75 interrupted seconds on
+this realization, spending the last at second 172, before the final
+guard. The third tape sets all responses to zero for
+240 seconds, outside the theorem. Each tape uses pseudorandom draws
+and includes timestamps with no metrological significance.
+
+Time a fresh interpreter, registration, local allocation, streaming,
+overlapping independent Python checking and process exit. The
+analytical factor is fixed. No fit is performed. Release each block
+to the decoder at its last nominal slot plus 27 ms of modeled
+transit. The stream requires 9.5 MB/s with overlapping transmissions.
+The buffered file reader can fetch part of a later block earlier.
+The gate controls what the decoder sees. Tape generation and a
+separate JavaScript recheck against the original input fall outside
+the timer. No physical startup, network or optical acquisition is
+measured.
+
+Run two adjacent pairs per tape, one in each order. A first series
+runs during a four-worker numerical reproduction. After that job
+ends repeat with the pair order reversed. The host remains shared.
+The 24 launches use only three distinct inputs. Local file times show six to fifteen
+background batches completed during each first-series launch
+including its retrospective audit. The series labels are operator
+observations. No independently sampled
+job population or randomized load contrast is available.
+
+\input{launches}
+
+The middle columns give median process durations in seconds. The last
+columns give the two individual paired differences, subtracting
+the 20 ms duration from the one-second duration. Positive differences
+favor finer checks. The all-zero rows time the process through timeout,
+with infinite acceptance time. For each tape and calendar every
+certificate agrees across repeats.
+
+On active input, nominal acquisition falls from 128.00 to 126.64 s.
+With feedback it falls from 200.00 to 199.86 s. In the latter case,
+one paired launch finishes 12.371 s later and another 88.948 s
+earlier with finer checks. The final delay beyond scheduled release
+alone exceeds 100 s in one reference launch. Thus a shorter observed
+prefix does not consistently translate into earlier checked delivery.
+The interval assumptions of the service examples are not an empirical
+fit. The measurements cannot establish a speedup at matched honest
+success.
+
+\clearpage
+\subsection{Do the measured reads fit the service model?}\label{sec:fitservice}
+
+We checked this after inspecting the launches. The producer reads
+a block before publishing its frame. Let $r_i$ be the local clock
+mark just after reading block $i$, relative to the acquisition
+origin. The recurrence in Section~\ref{sec:service} requires
+$r_i\le P_i$ when applied to that implementation on that clock.
+To favor compatibility we allow the full producer and checker
+readiness times of $0.330$ and $0.580$ s again after the origin.
+For each block take the relative upper arrival $a_i'$ with the
+entire $0.050$ s origin interval added to the last sync, clock
+allowance, gate and upper transport time. This also bounds the
+scheduled synthetic release.
+
+The $a_i'$ are equally spaced on each grid. For a constant producer
+service cap $p_0$ including extra waits, set $H=\max(P_0,a_1')$.
+Unrolling the recurrence gives
+\[
+ P_i=\max\{H+ip_0,\ a_i'+p_0\}.
+\]
+The least nonnegative integer cap in picoseconds consistent with
+the read inequalities is therefore
+\[
+ p_{\rm read}=\max_i\max\left\{0,\min\left(
+ \left\lceil\frac{r_i-H}{i}\right\rceil,\ r_i-a_i'\right)\right\}.
+\]
+This is a necessary check. It does not isolate decoder time.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Tape & Checks & Read marks & Outside example & Smallest $p_{\rm read}$ (ms)\\
+\midrule
+Active & 20 ms & 25\,328 & 8\,081 & 28.038943\\
+Feedback & 20 ms & 39\,972 & 29\,554 & 31.058107\\
+All zero & 20 ms & 48\,000 & 31\,076 & 329.062979\\
+Active & 1 s & 512 & 113 & 0.000000\\
+Feedback & 1 s & 800 & 412 & 137.094703\\
+All zero & 1 s & 960 & 410 & 360.653618\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Each minimum is across four launches and rounded down. The
+example misses 69\,646 marks across 23 of 24 launches. All 24
+marks taken after certificate publication and all 24 later process
+exits exceed the relaxed completion bound. Neither timestamps
+the exact instant of publication.
+
+For either fine deadline in Theorem~\ref{thm:grid}, even with
+free checking and closure, $U_K<L$ requires
+$Kp_0<(145+b)\,\mathrm{s}+0.027\,\mathrm{s}$.
+The first upper arrival cannot precede the earliest origin and
+$K\ge7\,220+50b$. Thus $p_0<20.087$ ms. All eight fine crossings
+require at least $28.038943$ ms to cover their read marks.
+No constant cap meets both requirements at this readiness allowance.
+All eight first binding marks occur within 19 blocks. For the
+smallest cap, block 19 returns at $862.739917$ ms, so the bound
+uses $(862.739917-330)/19$ ms. An initial delay and a sustained
+processing cost need separate measurements. These repeated inputs
+cannot estimate a deployment exception probability.
+
+\clearpage
+\subsection{Starting both decoders before the first block}\label{sec:loading}
+
+The early binding reads motivated a further registered comparison.
+We changed only when the producer and independent checker load
+the array library. A deferred launch lets each process import
+NumPy on the first block requiring it. An early launch imports
+the same version in each process before that process asks for its
+first block. The processes need not wait for each other. The
+experiment reuses the three known synthetic tapes. Only the
+launch measurements are new.
+
+Begin timing before a fresh interpreter starts. Fix acquisition
+origin at the later of allocation and five seconds after the
+request. This allows software startup to overlap a hypothetical
+detector preparation interval. Continue to use the same 20 ms
+score schedule, 27 ms transit, original plan, full debit and
+independent checks. This time use unbuffered input on both arms.
+Check that the file descriptor advances exactly 190\,000 bytes per
+block after its release and ends at the consumed prefix. This
+controls application reads without constraining filesystem caches.
+
+Each pair uses identical bytes. Alternate which mode starts first,
+reversing the order for the middle tape. Require agreement with the
+earlier trace and certificate. Mark each frame after flushing the
+checker pipe. This measures handoff, without implying acknowledgment.
+After the checker exits successfully, bracket publication by
+the two clock readings surrounding the certificate rename.
+Process exit additionally includes serializing the timing report.
+The independent JavaScript audit follows outside the timer.
+
+\input{startup_table}
+
+The last three columns are seconds saved by loading early,
+computed as deferred minus early. Initial flush measures delay past
+the scheduled release of the first block. Publication and exit are
+relative to the request. Subtract opposite ends of the publication
+brackets and round outward. The all-zero pairs measure timeout
+cost only. Their acceptance times are infinite.
+
+Eleven launches completed, covering $101\,300$ checked blocks.
+The second timeout pair lost its early launch to an interruption. Its retained
+$10\,543$ frames match a prefix of $52\,715\,000$ synthetic slots.
+It produced no certificate or measured publication interval.
+We retained the unresolved start, continued to the final deferred
+launch and left that pair unavailable.
+
+Early loading reduced initial flush delay in all five complete
+pairs. Yet it advanced certificate publication in just two of the
+four crossing pairs, one on each tape. Active pair 2 even changes
+sign if exit replaces publication. These timings support a
+startup effect in the observed runs. They cannot establish a
+population improvement or a change in honest success.

@@ -1,0 +1,182 @@
+\clearpage
+\section{Matched deadlines under a common feedback law}\label{sec:matched}
+
+The minimax outage comparison in Section~\ref{sec:feedback} used
+one difficult schedule for its converse. We can also compare the
+procedures \emph{on the same responsive law}. This calculation is
+analytical and was developed after designing the timing experiment.
+Equation~(18) of \cite{kavuri} uses a lower bound on conditional log
+gain. Here interrupted slots have negative log drift and remain scored.
+
+\paragraph{Controller.}
+Fix an integer $0\le b\le75$. Choose each second's mode before its
+settings, using past outcomes and exogenous randomness. Active slots
+have conditional law $P$. Interruption slots have fresh settings
+and all three responses zero. Allow at most $b$ interrupted seconds.
+If the previous second was active and its gross log increment for
+the \emph{fixed average} of Section~\ref{sec:feedback}, with its
+rounded log ticks, was strictly positive, interrupt
+the next second whenever any allowance remains. Other predictable
+interruptions are permitted. Run this same reference calculation
+regardless of the test evaluated, on a continuation up to 240 s.
+The test observes the original record with all slots retained.
+
+\begin{theorem}\label{thm:common}
+For every such controller the following bounds hold with one
+attempt, $B=480$, $\alpha=2^{-64}$ and the original timing and
+geometric requirements. Times are acquisition seconds.
+\begin{center}
+\small
+\begin{tabular}{@{}llr@{}}
+\toprule
+Procedure & Deadline & Success\\
+\midrule
+Average, every 20 ms & $144.40+b$ & $\ge0.977322$\\
+Average, every second & $144+b$ & $\le0.977135$\\
+Average, every second & $145+b$ & $\ge0.977422$\\
+Average, two looks at $144+b,144.8+b$ & $144.80+b$ & $\ge0.977337$\\
+Average, any one preannounced look & through $144.90+b$ & $\le0.977194$\\
+Any procedure in $\mathcal C$ & $165+b$ & $\le0.976524$\\
+Any procedure in $\mathcal G$ & $139+b$ & $\le0.977194$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In particular the 20 ms advantage over whole seconds is at least
+0.60 s at target $0.97725$. For $b=75$, the latter calendar needs
+220 s and $\mathcal C$ misses the target over the entire horizon.
+\end{theorem}
+
+\paragraph{Number of interruptions.}
+Use independent active and interruption sequences as in
+Section~\ref{sec:feedback}. Let $Y$ be a second's active increment.
+Its mean and standard deviation are approximately $0.60954$ and
+$0.76787$ nats. The Berry--Esseen bound of Section~\ref{sec:power}
+has error at most $0.065925$ here, giving $\Prb(Y>0)\ge0.72$.
+If fewer than $b$ interruptions have occurred by second $n+b$,
+there have been at least $n+1$ active seconds. Every positive one
+among the first $n$ has been followed by a distinct interruption.
+The probability of this shortage is therefore at most
+\[
+ \delta_n=\sum_{i=0}^{74}\binom{n}{i}(18/25)^i(7/25)^{n-i}.
+\]
+At $n=139,142,144,165$ the bounds are respectively
+$1.982\cdot10^{-6},3.933\cdot10^{-7},1.291\cdot10^{-7}$ and
+$2.392\cdot10^{-13}$. These are unconditional bounds.
+
+\clearpage
+\subsection{A converse counted in active draws}
+
+Change of measure under adaptive sampling is classical
+\cite{kaufmann}. A related truncation argument charges excess draws
+separately \cite[Def.~9 and Prop.~10]{simulator}. Here we use the full likelihood bound
+\eqref{eq:np} on a fixed number of potential active observations.
+For either class take $m=250\,000 n$ with $n=165$ or $139$
+respectively. Consider a hit anywhere in the experiment at or
+before the consumption of $m$ active slots, including a hit on
+an interruption after exactly $m$. End this comparison experiment
+immediately before the next active draw, or at the horizon if sooner.
+
+Supply $m$ active draws in advance, inaccessible to the procedure
+until requested. Under the comparison law replace only their projected
+symbols by the corresponding $q$ in Section~\ref{sec:feedback}.
+Use the same conditional fillings, independent interruption sequence
+and randomization kernels. Predictability is required even given
+everything available to the procedure. In particular it may know
+the current mode, but cannot inspect later active observations.
+The all-zero response is local. Thus the product under the comparison
+law is a nonnegative supermartingale after compensation by
+\[
+ \exp\left(-\frac{480}{m}
+       \sum_{i\le t:\,\mathrm{active}}c_i\right).
+\]
+The exponent's magnitude is at most $480C_t$ throughout this
+experiment. Its hit probability under the comparison is at most
+$\alpha$. On the full probability space, including unused active
+draws, the likelihood ratio is the product of the $m$ original
+ratios. Hence \eqref{eq:np} gives exactly the earlier upper
+bound for this hit event. A hit by $n+b$ with more active draws
+requires the shortage event. Add $\delta_n$ to the bounds
+$0.976523237$ and $0.977191759$ respectively, before final rounding.
+This yields the last
+two rows and does not condition on the selected number of active
+slots. The argument also works with other predictable fillers
+having conditional comparison mean at most one, given a separate
+bound on the active count.
+
+\paragraph{Controlling the interruption sequence.}
+Let $J$ be the full sum of $b$ interrupted seconds and $V$ its
+maximum partial sum, including zero. The four outage ticks give
+$-0.001763433\le\E J\le0$, $\operatorname{Var}J\le0.002589361$ and
+$\E J^2\le0.002592471$. By the cyclic identity,
+$\E V\le\sqrt{\operatorname{Var}J}\le0.050886$.
+Indeed the expected positive part of $j$ interrupted seconds is
+at most half the standard deviation of that sum by centering
+and Cauchy--Schwarz. Sum after dividing by $j$, using
+$\sum_{j\le b}j^{-1/2}\le2\sqrt b$. As in
+Section~\ref{sec:feedback}, apply the exponential bound at 96 to
+each sign of the interruption increments. The probability that
+either specified one-sided maximum exceeds $0.32$ nats is at most
+$\epsilon_0=2^{-26}$ per side.
+
+\paragraph{One preannounced look.}
+The general converse handles times through $139+b$. Thereafter,
+apart from probability $\delta_{139}$, the score at the look is the
+active endpoint plus $J$. For $|J|\le0.32$, the corrected lower
+CDF argument after its shift by $-J/s$ remains in $[-2.1,-1]$.
+Here $H$ is convex and $0<H'/s\le0.1$. Apply the tangent at the
+unshifted argument. Since $\E J\le0$, truncation costs at most
+$2\epsilon_0+0.1\sqrt{2\epsilon_0\E J^2}$ by Cauchy--Schwarz.
+Add this and $\delta_{139}$ to the single-look upper bound of
+Theorem~\ref{thm:passage}. Independent mixtures follow by averaging.
+
+\clearpage
+\subsection{A lower bound that keeps the order of the observations}
+
+Except on an event of probability at most $\delta_{142}$, all $b$
+interruptions have occurred by $142+b$. On this event the same
+active looks used for the sufficient deadlines occur $b$ seconds
+later, each with $J$ added. Use the independent active prefix $S$
+of mean $m$ and deviation $s$, suffix maximum $M$ and full sum $J$.
+These variables are independent on their original sequences. Do
+\emph{not} condition them on finishing the interruptions.
+
+Now $Z=(g+2w-m-M-J)/s\le-1.81$ when $J\ge-0.32$.
+The majorant of Section~\ref{sec:passage} holds with curvature
+$0.145$ since $(1.81+0.008\cdot30/6)\phi(1.81)<0.145$.
+Its global minimum exceeds $0.01$, so charge the exceptional event
+separately and average the polynomial on the full probability space.
+With $\lambda=\E Z+2\in[-0.1,0]$, failure is at most
+\[
+ H(-2)+\phi(2)\lambda+\frac{0.145}{2}
+ \left(\lambda^2+\frac{\operatorname{Var} M+0.002589361}{s^2}\right)
+ +\varepsilon+\epsilon_0+\delta_{142}.
+\]
+Use the same suffix moments as before and $M=0$ for the 145-second
+endpoint. This proves the three lower bounds. The alternative pair
+$142.485+b,144.900+b$ also gives at least $0.977280$.
+These shifted pairs are preannounced opportunities. A uniform
+calendar contains them only when aligned.
+
+\paragraph{Bounding earlier whole-second crossings.}
+Outside probability $\delta_{144}$ there are 144 active seconds
+by $144+b$. Every hit implies an active hit at threshold
+$g-V$. The shift is independent of the active sequence. Include active time
+zero. For $V\le0.32$ all last-hit derivative arguments at the gate
+remain in $[-2.1,0]$, with $|z^3-3z|\le3$. The density upper
+bounds at the original gate therefore still suffice in the
+24 last-hit terms, since $\phi$ decreases to the left.
+The endpoint upper bound increases by at most
+$1.01\phi((g-10^{-15}-2w-m_{144})/s_{144})\E V/s_{144}$.
+
+For an earlier first hit we sharpen the negative suffix bound.
+Uniformly in $x$, $e^x\Prb(Y\le-x)\le0.35$. For $x\le-1.1$
+use $e^x$, for $x\ge1.3$ use $R_{1.8}e^{-0.8x}$. On each
+remaining interval of length $0.1$ evaluate the exponential on
+the right and the Berry--Esseen upper CDF on the left. The largest
+product is below $0.342$. Condition on the sum of all but the
+last independent second following the first hit. With at least
+25 seconds remaining the probability of a negative sum is at
+most $0.35 R_1^{24}$. Adding the endpoint, 24 last-hit terms,
+this earlier term, $\delta_{144}$ and $\epsilon_0$ proves the
+remaining bound. The numerical inequalities are reproduced by
+\texttt{./feedback-check}.

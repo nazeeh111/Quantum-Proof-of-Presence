@@ -1,0 +1,52 @@
+\clearpage
+\subsection{Finite histories and machine-checked inequalities}\label{sec:lean}
+
+A Lean~4 development \cite{lean} checks a finite-tree version of
+Theorem~\ref{thm:stop}, the log and debit rounding, and the joint
+projection. Here is the boundary between its premises and conclusions.
+
+\paragraph{Conditional law.}
+At each scored node the children have probabilities
+$p_i=(1+r)p_i^+-r p_i^-$, where all three lists are nonnegative
+and normalized. The choice at one node need not agree with that at
+another. The number of children, the nonnegative resource $r$ and
+the positive raw weights $w_i$ may vary with the history. Require
+$\sum p_i^+w_i\le U$ and $\sum p_i^-w_i\ge L$, $U>0$, $L\le U$.
+This is a signed representation of the \emph{law}. It does not
+require sampling a negative component. At finite standard robustness
+the infimum in \eqref{eq:robust} is attained in finite dimension by
+compactness of the separable sets along a bounded minimizing sequence.
+The circuit-to-law identification remains a physical premise.
+
+For the fixed average, two possibly distinct tripartite boxes must
+bound the respective separable means from above and below. The
+formal argument combines the two off-diagonal orders of the end
+inputs. Nonsignaling equates the sum of the four diagonal expectations
+of the average to half the sum over these orders of the two end
+scores. The joint end marginal in each order is independent of $x$.
+Minimizing and maximizing the two local results for each end pair
+therefore gives the vertex bounds of Lemma~\ref{lem:local}.
+All 16 raw entries, both extrema and all 32 integer increments
+are checked for the fixed design.
+
+\paragraph{Integer induction.}
+Let $Q=10^{15}$. For $u=(w_i/U-1)/(w_i/U+1)$ the error of the
+first $n$ terms of $2\sum_{k\ge0}u^{2k+1}/(2k+1)$ is at most
+$2|u|^{2n+1}/((2n+1)(1-u^2))$. Floor the lower endpoint times
+$Q$ and take $b=\lceil Q(1-L/U)\rceil$. For integer cumulative
+score $V$, largest slope tick $C$, cumulative resource $R$ and
+latent charge $J=\sum br/Q$, the invariant is $J\le CR/Q$.
+If $q$ is the probability of a counted hit below the current node,
+induction gives $q\exp(t)\le\exp(V/Q-J)$. A reveal preserves this
+inequality by averaging and a scored step uses \eqref{eq:one}.
+Count a leaf only for $R\le B$ and $V\ge Qt+BC$. For $2^j$ starts
+use $Qt=(64+j)\cdot693147180559946$. Weight each start by its
+subprobability on earlier histories. The sum of the joint risks
+is at most $2^{-64}$, without conditioning on the realized budget.
+
+\paragraph{Scope.}
+Run \texttt{python3 -I formal/check.py} for elaboration, transitive
+axiom checks and kernel replay of the local modules. The proof
+includes the interval geometry of Section~\ref{sec:joint}.
+It does not verify the parser, physical reduction, actual clock or
+resource limits, continuous histories, or honest power calculation.

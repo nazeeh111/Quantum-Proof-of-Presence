@@ -2,7 +2,7 @@
 
 Stream a Bell position test, stop at the first authorized crossing and verify the consumed prefix independently. The result is conditional evidence that **at least one input-dependent quantum operation was necessary in a stated spacetime region**. It cannot identify a person, a particular gate or a single trial.
 
-[Paper](output/pdf/bell-position.pdf) · [Offline inspector](output/inspector.html) · [Timing report](output/report.html) · [Job controller](docs/jobs.md) · [Lab interface](docs/laboratory.md) · [Reproduction guide](docs/reproduce.md) · [LaTeX source](output/bell-position-source.zip)
+[Paper](output/pdf/bell-position.pdf) · [Offline inspector](output/inspector.html) · [Timing report](output/report.html) · [Proof audit](formal/README.md) · [Job controller](docs/jobs.md) · [Lab interface](docs/laboratory.md) · [Reproduction guide](docs/reproduce.md) · [LaTeX source](output/bell-position-source.zip)
 
 ## Replay a decision
 
@@ -38,14 +38,26 @@ python3 -I check.py data/curby.plan "$run/transfer/trace.jsonl" \
 |---|---|---|
 | [Published workbook](docs/results.md#what-reproduced) | 224/232 basic and 102/103 bounded passes, all 335 labels matched | Endpoint scores do not reveal first crossing times |
 | [Analytical power](docs/deadlines.md) | A fixed averaged score reaches the 97.725% target by 144.40 s with 20 ms checks. Every calibrated common-disagreement score falls short through 165 s. | One specified independent honest law, acquisition only |
-| [Feedback outages](docs/deadlines.md#a-controller-that-reacts-to-earlier-trials) | With up to 75 s of predictable all-zero slots the average guarantees the target by 222 s with whole-second looks | Common outages chosen before fresh settings, active law unchanged |
+| [Arbitrary interruptions](docs/outages.md) | At a 75 s cap the uniform deadline is at most 219.84 s for 20 ms checks and between 220 and 221 s for whole-second checks | Outages chosen before the next trial, active law unchanged. The worst cases may differ. |
 | [Independent simulation](docs/results.md#a-fresh-check-of-the-success-target) | The retuned average reached the bounded ready-time target 39.4 s earlier than the retuned constant rule, interval 32.6–46.1 s | Simulated jobs and projected host costs. The basic-arm comparison was inconclusive. |
 | [Adaptation ablation](results/validation.json) | Repeated adaptation versus locking the initial average gave a 0.0 s bounded difference, interval −8.1–8.1 s | No reliable extra gain from changing factors repeatedly |
 | [Exhaustive replay](docs/certificate-audit.md) | 180,224 regenerated policy outcomes checked, including 29,417 timeouts | A software consistency test, independent of the soundness proof |
 
 Both arms target at most 2⁻⁶⁴ false acceptance per registered job. The bounded arm permits **480 units of total conditional standard robustness**. The analytical comparison holds this allowance fixed. It gives a gap of at least 21 seconds for whole-second deadlines and greater than 20.60 seconds for arbitrary look times. The result applies to the [specified calibrated classes](docs/deadlines.md), which allow arbitrary predictable adaptation.
 
-The [complete numerical report](docs/results.md) includes cold and shared startup, communication, acquisition, independent checking, elapsed acceptance curves, dependence-aware uncertainty, ablations and the audit of the [published experiment](https://www.nature.com/articles/s41586-026-11247-3). In the [time-tag replay under load](docs/host-measurements.md), 20 ms looks saved 1.36 s of nominal acquisition on the active tape. On the feedback tape the nominal saving was 0.14 s, and one checked launch finished 12.37 s later. More frequent looks did not consistently improve delivery.
+Under a [common score-triggered outage rule](docs/feedback.md) with a cap of 75 seconds, the **same fixed score** reaches the target by 219.40 s with 20 ms checks and needs 220 s with one-second checks. Every calibrated common-disagreement rule falls short through 240 s. This comparison holds for each controller in the specified family.
+
+If outages can split any block, [the worst-case comparison](docs/outages.md) still gives at least 160 ms of acquisition savings. In the hypothetical service example, only 72.447 ms of that guarantee remains after cold startup and checking. Run `./outage-check` to see how fast a checker must be to preserve the lead.
+
+**The measured host missed that timing budget.** In each of eight fine-grid launches that crossed, covering the recorded reads required a constant producer allowance of at least 28.038 ms per block. The example needs less than 20.087 ms even with free checking. The [read-time audit](docs/outages.md#testing-the-example-against-recorded-reads) explains why this rules out the simple timing guarantee for those runs.
+
+The [complete numerical report](docs/results.md) includes cold and shared startup, communication, acquisition, independent checking, elapsed acceptance curves, dependence-aware uncertainty, ablations and the audit of the [published experiment](https://www.nature.com/articles/s41586-026-11247-3). In the [paired time-tag replays](docs/host-measurements.md), 20 ms checks saved 1.36 s of nominal acquisition on the active tape and 0.14 s on the feedback tape. On the latter, a checked launch finished 12.371 s later and another 88.948 s earlier. The 24 launches replay just three synthetic inputs. More frequent checks did not consistently improve delivery.
+
+### Can earlier loading save time?
+
+In a [separate preregistered software comparison](docs/startup.md), loading NumPy ahead of the first block reduced its handoff delay in all five complete pairs. Certificate publication improved in two of the four pairs that crossed. One active pair would give the opposite answer if measured at process exit. Eleven of twelve launches completed. A host interruption left one timeout comparison unavailable.
+
+[![Seconds saved at first flush and certificate publication in five complete pairs. Earlier first flushes did not consistently deliver the certificate sooner.](output/readiness.svg)](docs/startup.md)
 
 ### What does an extra check buy?
 
@@ -72,6 +84,8 @@ The bounded test deducts 480 times the **largest slope used so far** in natural 
 
 The example target is a cylinder from 76 to 159 m along the station axis, radius 100 m, in a 240 s window. These are illustrative limits. Physical isolation, fresh settings, survey and clock truth, actual entanglement, authenticated custody and the completeness of the attempt register require external evidence. A fabricated transcript can pass arithmetic checks. Use the [laboratory contract](docs/laboratory.md) before connecting an instrument.
 
+The [optional Lean proofs](formal/README.md) cover finite conditional laws, the integer stopping gate, the 32 fixed-design log increments and the spatial inequalities. They take the physical reduction and signed law as assumptions. The `./region-check --demo` command rechecks the [example intersection](docs/region.md) using exact rational witnesses. The tight transverse bound under those survey intervals is 94.721 m, a 2.040 m reduction in the mathematical enclosure. The original registered cylinder remains unchanged.
+
 ### Audit retries as one job
 
 The optional [POSIX controller](station.py) reserves each ordinal before collection and records timeouts, abandoned starts and checked crossings. The [job checker](check_job.py) needs only the standalone Python checker, the registered plans, the history, the original records and two authenticated external digests. It rejects a changed earlier timeout or an extra attempt after a crossing. Try the full [synthetic example](docs/jobs.md) with `python3 -I scripts/job_demo.py`. It exercises the interfaces with manufactured test patterns.
@@ -87,12 +101,17 @@ The [campaign monitor](docs/honest.md) checks whether paired recordings support 
 | Command | Scope |
 |---|---|
 | `./look-replay` | Replay and independently check the four registered schedules on one ordered transfer |
+| `./region-check --demo` | Verify the example crossing and the jointly attainable radial bound |
+| `./feedback-check --cap 75` | Test a score-triggered interruption law with the full allowance and overlapping service delays |
+| `./outage-check --cap 75` | Allow any predictable placement of outages and compute the per-block checker time needed for earlier delivery |
 | `./delivery-check` | Check the service times and timing exceptions required for an earlier 97.725% quantile |
 | `./power-check` | Recreate the analytical design, local decompositions, finite probability bounds and feedback guarantees with the standard library |
 | `./audit` | Recheck the frozen study, evidence summaries, statistical analyses, example decisions and release artifacts |
 | `./audit --resume study1 --workers 4` | Regenerate all four stages of the costly offline study. Repeat after interruption. |
 | `./audit --status study1` | Verify retained work without starting new batches |
 | `./audit --full --workers 4` | Fresh regeneration without checkpoints |
+| `python3 -I formal/check.py` | Re-elaborate and replay the Lean proofs against the pinned dependencies |
+| `./audit --all-checks --resume study1 --workers 4` | Include the time-tag studies, Lean, signatures, Node and the exact TeX bundle with the [extended environment](docs/reproduce.md#combined-verification) |
 | `./scripts/paper.sh` | Rebuild tables, bundle the sources and compile the extracted archive |
 
 The scientific study uses NumPy 2.3.5. A full regeneration takes hours. Offline recovery never authorizes a physical retry. See [environment and optional source checks](docs/reproduce.md), [chronological reservation](docs/reservation.md), [policy freeze](https://github.com/nazeeh111/Quantum-Proof-of-Presence/commit/f296a967d420f23ac168f642a4abb4efbfd713eb), [review findings](docs/referee.md) and [failure cases](docs/laboratory.md).

@@ -1,0 +1,1200 @@
+{
+  "probability": {
+    "scope": "Ideal feedback law for every integer cap b from 0 through 75. Add b seconds to each active deadline. No experimental inference.",
+    "gate_ticks": 69819562211836544,
+    "trigger": {
+      "n": 250000,
+      "mean_nats_floor_1e6": 609539,
+      "sd_nats_floor_1e6": 767871,
+      "berry_esseen_upper_1e6": 65925,
+      "trigger_lower_ppb": 720419936,
+      "weighted_cdf_upper_ppb": 341331740,
+      "mesh_upper_ppb": [
+        332871084,
+        319593451,
+        295931442,
+        309144566,
+        320510505,
+        329669327,
+        336319844,
+        340244939,
+        341331740,
+        339588537,
+        335153615,
+        328295903,
+        319406822,
+        308983756,
+        297606468,
+        285908549,
+        274546147,
+        264168574,
+        255388907,
+        248762880,
+        244773048,
+        243820858,
+        246226274,
+        252234237,
+        262026647,
+        275738270
+      ]
+    },
+    "trigger_used": "18/25",
+    "shortage_upper_1e15": {
+      "139": 1981788590,
+      "142": 393282132,
+      "144": 129023491,
+      "165": 240
+    },
+    "outage_tape": {
+      "mean_loss_upper_ppb_nats": 1763433,
+      "variance_upper_ppb_nats2": 2589361,
+      "second_moment_upper_ppb_nats2": 2592471,
+      "max_mean_upper_ppb_nats": 50886000,
+      "shift_upper_ppb_nats": [
+        126105274,
+        122473731
+      ],
+      "exception_per_direction": "1/67108864",
+      "cut_nats": "8/25"
+    },
+    "general_class": {
+      "active_seconds": 139,
+      "success_upper_ppb": 977193741
+    },
+    "constant_class": {
+      "active_seconds": 165,
+      "success_upper_ppb": 976523238
+    },
+    "fine": {
+      "first_active_slot": 35600000,
+      "last_active_slot": 36100000,
+      "eta_upper_ppb": -24845040,
+      "variance_upper_ppb": 14075784,
+      "success_lower_ppb": 977322279
+    },
+    "whole": {
+      "first_active_slot": 36250000,
+      "last_active_slot": 36250000,
+      "eta_upper_ppb": -7039683,
+      "variance_upper_ppb": 30287,
+      "success_lower_ppb": 977422164
+    },
+    "whole_early": {
+      "end_active_slots": 36000000,
+      "density_upper_ppb": 6546156,
+      "endpoint_increase_upper_ppb": 333108,
+      "earliest_hits_upper_ppb": 216068,
+      "success_upper_ppb": 977134108
+    },
+    "single": {
+      "through_active_slots": 36225000,
+      "truncation_cost_upper_ppb": 930,
+      "late_upper_ppb": 977187658,
+      "success_upper_ppb": 977193741
+    },
+    "pairs": [
+      {
+        "first_active_slot": 36000000,
+        "last_active_slot": 36200000,
+        "eta_upper_ppb": -11257423,
+        "variance_upper_ppb": 4255552,
+        "success_lower_ppb": 977337309
+      },
+      {
+        "first_active_slot": 35621250,
+        "last_active_slot": 36225000,
+        "eta_upper_ppb": -24884838,
+        "variance_upper_ppb": 14682522,
+        "success_lower_ppb": 977280377
+      }
+    ]
+  },
+  "delivery": {
+    "scope": "Hypothetical service envelope. Cold and warm are separate comparisons.",
+    "profile_sha256": "18c12d0341e2bb64cac38850e8c6d8f99587b4aad7486ca8be7f870ef0b5b40b",
+    "templates_sha256": {
+      "20": "9abc87b93fbfe514df2fc63c39ea50218a1635c131c97b597a2e0216d2a06ba0",
+      "1000": "d04b09f502f42735abdb71ac408a480c17c56f820a01354b15d25c71036d740a"
+    },
+    "target_ppb": 977250000,
+    "exception_ppb": 50000,
+    "maximum_exception_ppb": 72279,
+    "probability_conditions_met": true,
+    "cold": {
+      "minimum_margin_ps": 512447216800,
+      "all_caps_earlier": true,
+      "rows": [
+        {
+          "cap_seconds": 0,
+          "fine_finish_upper_ps": 149514548487200,
+          "reference_floor_ps": 150026995854000,
+          "reference_finish_upper_ps": 150190498487800,
+          "margin_ps": 512447366800
+        },
+        {
+          "cap_seconds": 1,
+          "fine_finish_upper_ps": 150514548488200,
+          "reference_floor_ps": 151026995853000,
+          "reference_finish_upper_ps": 151190498488800,
+          "margin_ps": 512447364800
+        },
+        {
+          "cap_seconds": 2,
+          "fine_finish_upper_ps": 151514548489200,
+          "reference_floor_ps": 152026995852000,
+          "reference_finish_upper_ps": 152190498489800,
+          "margin_ps": 512447362800
+        },
+        {
+          "cap_seconds": 3,
+          "fine_finish_upper_ps": 152514548490200,
+          "reference_floor_ps": 153026995851000,
+          "reference_finish_upper_ps": 153190498490800,
+          "margin_ps": 512447360800
+        },
+        {
+          "cap_seconds": 4,
+          "fine_finish_upper_ps": 153514548491200,
+          "reference_floor_ps": 154026995850000,
+          "reference_finish_upper_ps": 154190498491800,
+          "margin_ps": 512447358800
+        },
+        {
+          "cap_seconds": 5,
+          "fine_finish_upper_ps": 154514548492200,
+          "reference_floor_ps": 155026995849000,
+          "reference_finish_upper_ps": 155190498492800,
+          "margin_ps": 512447356800
+        },
+        {
+          "cap_seconds": 6,
+          "fine_finish_upper_ps": 155514548493200,
+          "reference_floor_ps": 156026995848000,
+          "reference_finish_upper_ps": 156190498493800,
+          "margin_ps": 512447354800
+        },
+        {
+          "cap_seconds": 7,
+          "fine_finish_upper_ps": 156514548494200,
+          "reference_floor_ps": 157026995847000,
+          "reference_finish_upper_ps": 157190498494800,
+          "margin_ps": 512447352800
+        },
+        {
+          "cap_seconds": 8,
+          "fine_finish_upper_ps": 157514548495200,
+          "reference_floor_ps": 158026995846000,
+          "reference_finish_upper_ps": 158190498495800,
+          "margin_ps": 512447350800
+        },
+        {
+          "cap_seconds": 9,
+          "fine_finish_upper_ps": 158514548496200,
+          "reference_floor_ps": 159026995845000,
+          "reference_finish_upper_ps": 159190498496800,
+          "margin_ps": 512447348800
+        },
+        {
+          "cap_seconds": 10,
+          "fine_finish_upper_ps": 159514548497200,
+          "reference_floor_ps": 160026995844000,
+          "reference_finish_upper_ps": 160190498497800,
+          "margin_ps": 512447346800
+        },
+        {
+          "cap_seconds": 11,
+          "fine_finish_upper_ps": 160514548498200,
+          "reference_floor_ps": 161026995843000,
+          "reference_finish_upper_ps": 161190498498800,
+          "margin_ps": 512447344800
+        },
+        {
+          "cap_seconds": 12,
+          "fine_finish_upper_ps": 161514548499200,
+          "reference_floor_ps": 162026995842000,
+          "reference_finish_upper_ps": 162190498499800,
+          "margin_ps": 512447342800
+        },
+        {
+          "cap_seconds": 13,
+          "fine_finish_upper_ps": 162514548500200,
+          "reference_floor_ps": 163026995841000,
+          "reference_finish_upper_ps": 163190498500800,
+          "margin_ps": 512447340800
+        },
+        {
+          "cap_seconds": 14,
+          "fine_finish_upper_ps": 163514548501200,
+          "reference_floor_ps": 164026995840000,
+          "reference_finish_upper_ps": 164190498501800,
+          "margin_ps": 512447338800
+        },
+        {
+          "cap_seconds": 15,
+          "fine_finish_upper_ps": 164514548502200,
+          "reference_floor_ps": 165026995839000,
+          "reference_finish_upper_ps": 165190498502800,
+          "margin_ps": 512447336800
+        },
+        {
+          "cap_seconds": 16,
+          "fine_finish_upper_ps": 165514548503200,
+          "reference_floor_ps": 166026995838000,
+          "reference_finish_upper_ps": 166190498503800,
+          "margin_ps": 512447334800
+        },
+        {
+          "cap_seconds": 17,
+          "fine_finish_upper_ps": 166514548504200,
+          "reference_floor_ps": 167026995837000,
+          "reference_finish_upper_ps": 167190498504800,
+          "margin_ps": 512447332800
+        },
+        {
+          "cap_seconds": 18,
+          "fine_finish_upper_ps": 167514548505200,
+          "reference_floor_ps": 168026995836000,
+          "reference_finish_upper_ps": 168190498505800,
+          "margin_ps": 512447330800
+        },
+        {
+          "cap_seconds": 19,
+          "fine_finish_upper_ps": 168514548506200,
+          "reference_floor_ps": 169026995835000,
+          "reference_finish_upper_ps": 169190498506800,
+          "margin_ps": 512447328800
+        },
+        {
+          "cap_seconds": 20,
+          "fine_finish_upper_ps": 169514548507200,
+          "reference_floor_ps": 170026995834000,
+          "reference_finish_upper_ps": 170190498507800,
+          "margin_ps": 512447326800
+        },
+        {
+          "cap_seconds": 21,
+          "fine_finish_upper_ps": 170514548508200,
+          "reference_floor_ps": 171026995833000,
+          "reference_finish_upper_ps": 171190498508800,
+          "margin_ps": 512447324800
+        },
+        {
+          "cap_seconds": 22,
+          "fine_finish_upper_ps": 171514548509200,
+          "reference_floor_ps": 172026995832000,
+          "reference_finish_upper_ps": 172190498509800,
+          "margin_ps": 512447322800
+        },
+        {
+          "cap_seconds": 23,
+          "fine_finish_upper_ps": 172514548510200,
+          "reference_floor_ps": 173026995831000,
+          "reference_finish_upper_ps": 173190498510800,
+          "margin_ps": 512447320800
+        },
+        {
+          "cap_seconds": 24,
+          "fine_finish_upper_ps": 173514548511200,
+          "reference_floor_ps": 174026995830000,
+          "reference_finish_upper_ps": 174190498511800,
+          "margin_ps": 512447318800
+        },
+        {
+          "cap_seconds": 25,
+          "fine_finish_upper_ps": 174514548512200,
+          "reference_floor_ps": 175026995829000,
+          "reference_finish_upper_ps": 175190498512800,
+          "margin_ps": 512447316800
+        },
+        {
+          "cap_seconds": 26,
+          "fine_finish_upper_ps": 175514548513200,
+          "reference_floor_ps": 176026995828000,
+          "reference_finish_upper_ps": 176190498513800,
+          "margin_ps": 512447314800
+        },
+        {
+          "cap_seconds": 27,
+          "fine_finish_upper_ps": 176514548514200,
+          "reference_floor_ps": 177026995827000,
+          "reference_finish_upper_ps": 177190498514800,
+          "margin_ps": 512447312800
+        },
+        {
+          "cap_seconds": 28,
+          "fine_finish_upper_ps": 177514548515200,
+          "reference_floor_ps": 178026995826000,
+          "reference_finish_upper_ps": 178190498515800,
+          "margin_ps": 512447310800
+        },
+        {
+          "cap_seconds": 29,
+          "fine_finish_upper_ps": 178514548516200,
+          "reference_floor_ps": 179026995825000,
+          "reference_finish_upper_ps": 179190498516800,
+          "margin_ps": 512447308800
+        },
+        {
+          "cap_seconds": 30,
+          "fine_finish_upper_ps": 179514548517200,
+          "reference_floor_ps": 180026995824000,
+          "reference_finish_upper_ps": 180190498517800,
+          "margin_ps": 512447306800
+        },
+        {
+          "cap_seconds": 31,
+          "fine_finish_upper_ps": 180514548518200,
+          "reference_floor_ps": 181026995823000,
+          "reference_finish_upper_ps": 181190498518800,
+          "margin_ps": 512447304800
+        },
+        {
+          "cap_seconds": 32,
+          "fine_finish_upper_ps": 181514548519200,
+          "reference_floor_ps": 182026995822000,
+          "reference_finish_upper_ps": 182190498519800,
+          "margin_ps": 512447302800
+        },
+        {
+          "cap_seconds": 33,
+          "fine_finish_upper_ps": 182514548520200,
+          "reference_floor_ps": 183026995821000,
+          "reference_finish_upper_ps": 183190498520800,
+          "margin_ps": 512447300800
+        },
+        {
+          "cap_seconds": 34,
+          "fine_finish_upper_ps": 183514548521200,
+          "reference_floor_ps": 184026995820000,
+          "reference_finish_upper_ps": 184190498521800,
+          "margin_ps": 512447298800
+        },
+        {
+          "cap_seconds": 35,
+          "fine_finish_upper_ps": 184514548522200,
+          "reference_floor_ps": 185026995819000,
+          "reference_finish_upper_ps": 185190498522800,
+          "margin_ps": 512447296800
+        },
+        {
+          "cap_seconds": 36,
+          "fine_finish_upper_ps": 185514548523200,
+          "reference_floor_ps": 186026995818000,
+          "reference_finish_upper_ps": 186190498523800,
+          "margin_ps": 512447294800
+        },
+        {
+          "cap_seconds": 37,
+          "fine_finish_upper_ps": 186514548524200,
+          "reference_floor_ps": 187026995817000,
+          "reference_finish_upper_ps": 187190498524800,
+          "margin_ps": 512447292800
+        },
+        {
+          "cap_seconds": 38,
+          "fine_finish_upper_ps": 187514548525200,
+          "reference_floor_ps": 188026995816000,
+          "reference_finish_upper_ps": 188190498525800,
+          "margin_ps": 512447290800
+        },
+        {
+          "cap_seconds": 39,
+          "fine_finish_upper_ps": 188514548526200,
+          "reference_floor_ps": 189026995815000,
+          "reference_finish_upper_ps": 189190498526800,
+          "margin_ps": 512447288800
+        },
+        {
+          "cap_seconds": 40,
+          "fine_finish_upper_ps": 189514548527200,
+          "reference_floor_ps": 190026995814000,
+          "reference_finish_upper_ps": 190190498527800,
+          "margin_ps": 512447286800
+        },
+        {
+          "cap_seconds": 41,
+          "fine_finish_upper_ps": 190514548528200,
+          "reference_floor_ps": 191026995813000,
+          "reference_finish_upper_ps": 191190498528800,
+          "margin_ps": 512447284800
+        },
+        {
+          "cap_seconds": 42,
+          "fine_finish_upper_ps": 191514548529200,
+          "reference_floor_ps": 192026995812000,
+          "reference_finish_upper_ps": 192190498529800,
+          "margin_ps": 512447282800
+        },
+        {
+          "cap_seconds": 43,
+          "fine_finish_upper_ps": 192514548530200,
+          "reference_floor_ps": 193026995811000,
+          "reference_finish_upper_ps": 193190498530800,
+          "margin_ps": 512447280800
+        },
+        {
+          "cap_seconds": 44,
+          "fine_finish_upper_ps": 193514548531200,
+          "reference_floor_ps": 194026995810000,
+          "reference_finish_upper_ps": 194190498531800,
+          "margin_ps": 512447278800
+        },
+        {
+          "cap_seconds": 45,
+          "fine_finish_upper_ps": 194514548532200,
+          "reference_floor_ps": 195026995809000,
+          "reference_finish_upper_ps": 195190498532800,
+          "margin_ps": 512447276800
+        },
+        {
+          "cap_seconds": 46,
+          "fine_finish_upper_ps": 195514548533200,
+          "reference_floor_ps": 196026995808000,
+          "reference_finish_upper_ps": 196190498533800,
+          "margin_ps": 512447274800
+        },
+        {
+          "cap_seconds": 47,
+          "fine_finish_upper_ps": 196514548534200,
+          "reference_floor_ps": 197026995807000,
+          "reference_finish_upper_ps": 197190498534800,
+          "margin_ps": 512447272800
+        },
+        {
+          "cap_seconds": 48,
+          "fine_finish_upper_ps": 197514548535200,
+          "reference_floor_ps": 198026995806000,
+          "reference_finish_upper_ps": 198190498535800,
+          "margin_ps": 512447270800
+        },
+        {
+          "cap_seconds": 49,
+          "fine_finish_upper_ps": 198514548536200,
+          "reference_floor_ps": 199026995805000,
+          "reference_finish_upper_ps": 199190498536800,
+          "margin_ps": 512447268800
+        },
+        {
+          "cap_seconds": 50,
+          "fine_finish_upper_ps": 199514548537200,
+          "reference_floor_ps": 200026995804000,
+          "reference_finish_upper_ps": 200190498537800,
+          "margin_ps": 512447266800
+        },
+        {
+          "cap_seconds": 51,
+          "fine_finish_upper_ps": 200514548538200,
+          "reference_floor_ps": 201026995803000,
+          "reference_finish_upper_ps": 201190498538800,
+          "margin_ps": 512447264800
+        },
+        {
+          "cap_seconds": 52,
+          "fine_finish_upper_ps": 201514548539200,
+          "reference_floor_ps": 202026995802000,
+          "reference_finish_upper_ps": 202190498539800,
+          "margin_ps": 512447262800
+        },
+        {
+          "cap_seconds": 53,
+          "fine_finish_upper_ps": 202514548540200,
+          "reference_floor_ps": 203026995801000,
+          "reference_finish_upper_ps": 203190498540800,
+          "margin_ps": 512447260800
+        },
+        {
+          "cap_seconds": 54,
+          "fine_finish_upper_ps": 203514548541200,
+          "reference_floor_ps": 204026995800000,
+          "reference_finish_upper_ps": 204190498541800,
+          "margin_ps": 512447258800
+        },
+        {
+          "cap_seconds": 55,
+          "fine_finish_upper_ps": 204514548542200,
+          "reference_floor_ps": 205026995799000,
+          "reference_finish_upper_ps": 205190498542800,
+          "margin_ps": 512447256800
+        },
+        {
+          "cap_seconds": 56,
+          "fine_finish_upper_ps": 205514548543200,
+          "reference_floor_ps": 206026995798000,
+          "reference_finish_upper_ps": 206190498543800,
+          "margin_ps": 512447254800
+        },
+        {
+          "cap_seconds": 57,
+          "fine_finish_upper_ps": 206514548544200,
+          "reference_floor_ps": 207026995797000,
+          "reference_finish_upper_ps": 207190498544800,
+          "margin_ps": 512447252800
+        },
+        {
+          "cap_seconds": 58,
+          "fine_finish_upper_ps": 207514548545200,
+          "reference_floor_ps": 208026995796000,
+          "reference_finish_upper_ps": 208190498545800,
+          "margin_ps": 512447250800
+        },
+        {
+          "cap_seconds": 59,
+          "fine_finish_upper_ps": 208514548546200,
+          "reference_floor_ps": 209026995795000,
+          "reference_finish_upper_ps": 209190498546800,
+          "margin_ps": 512447248800
+        },
+        {
+          "cap_seconds": 60,
+          "fine_finish_upper_ps": 209514548547200,
+          "reference_floor_ps": 210026995794000,
+          "reference_finish_upper_ps": 210190498547800,
+          "margin_ps": 512447246800
+        },
+        {
+          "cap_seconds": 61,
+          "fine_finish_upper_ps": 210514548548200,
+          "reference_floor_ps": 211026995793000,
+          "reference_finish_upper_ps": 211190498548800,
+          "margin_ps": 512447244800
+        },
+        {
+          "cap_seconds": 62,
+          "fine_finish_upper_ps": 211514548549200,
+          "reference_floor_ps": 212026995792000,
+          "reference_finish_upper_ps": 212190498549800,
+          "margin_ps": 512447242800
+        },
+        {
+          "cap_seconds": 63,
+          "fine_finish_upper_ps": 212514548550200,
+          "reference_floor_ps": 213026995791000,
+          "reference_finish_upper_ps": 213190498550800,
+          "margin_ps": 512447240800
+        },
+        {
+          "cap_seconds": 64,
+          "fine_finish_upper_ps": 213514548551200,
+          "reference_floor_ps": 214026995790000,
+          "reference_finish_upper_ps": 214190498551800,
+          "margin_ps": 512447238800
+        },
+        {
+          "cap_seconds": 65,
+          "fine_finish_upper_ps": 214514548552200,
+          "reference_floor_ps": 215026995789000,
+          "reference_finish_upper_ps": 215190498552800,
+          "margin_ps": 512447236800
+        },
+        {
+          "cap_seconds": 66,
+          "fine_finish_upper_ps": 215514548553200,
+          "reference_floor_ps": 216026995788000,
+          "reference_finish_upper_ps": 216190498553800,
+          "margin_ps": 512447234800
+        },
+        {
+          "cap_seconds": 67,
+          "fine_finish_upper_ps": 216514548554200,
+          "reference_floor_ps": 217026995787000,
+          "reference_finish_upper_ps": 217190498554800,
+          "margin_ps": 512447232800
+        },
+        {
+          "cap_seconds": 68,
+          "fine_finish_upper_ps": 217514548555200,
+          "reference_floor_ps": 218026995786000,
+          "reference_finish_upper_ps": 218190498555800,
+          "margin_ps": 512447230800
+        },
+        {
+          "cap_seconds": 69,
+          "fine_finish_upper_ps": 218514548556200,
+          "reference_floor_ps": 219026995785000,
+          "reference_finish_upper_ps": 219190498556800,
+          "margin_ps": 512447228800
+        },
+        {
+          "cap_seconds": 70,
+          "fine_finish_upper_ps": 219514548557200,
+          "reference_floor_ps": 220026995784000,
+          "reference_finish_upper_ps": 220190498557800,
+          "margin_ps": 512447226800
+        },
+        {
+          "cap_seconds": 71,
+          "fine_finish_upper_ps": 220514548558200,
+          "reference_floor_ps": 221026995783000,
+          "reference_finish_upper_ps": 221190498558800,
+          "margin_ps": 512447224800
+        },
+        {
+          "cap_seconds": 72,
+          "fine_finish_upper_ps": 221514548559200,
+          "reference_floor_ps": 222026995782000,
+          "reference_finish_upper_ps": 222190498559800,
+          "margin_ps": 512447222800
+        },
+        {
+          "cap_seconds": 73,
+          "fine_finish_upper_ps": 222514548560200,
+          "reference_floor_ps": 223026995781000,
+          "reference_finish_upper_ps": 223190498560800,
+          "margin_ps": 512447220800
+        },
+        {
+          "cap_seconds": 74,
+          "fine_finish_upper_ps": 223514548561200,
+          "reference_floor_ps": 224026995780000,
+          "reference_finish_upper_ps": 224190498561800,
+          "margin_ps": 512447218800
+        },
+        {
+          "cap_seconds": 75,
+          "fine_finish_upper_ps": 224514548562200,
+          "reference_floor_ps": 225026995779000,
+          "reference_finish_upper_ps": 225190498562800,
+          "margin_ps": 512447216800
+        }
+      ]
+    },
+    "warm": {
+      "minimum_margin_ps": 557447216800,
+      "all_caps_earlier": true,
+      "rows": [
+        {
+          "cap_seconds": 0,
+          "fine_finish_upper_ps": 144569548487200,
+          "reference_floor_ps": 145126995854000,
+          "reference_finish_upper_ps": 145245498487800,
+          "margin_ps": 557447366800
+        },
+        {
+          "cap_seconds": 1,
+          "fine_finish_upper_ps": 145569548488200,
+          "reference_floor_ps": 146126995853000,
+          "reference_finish_upper_ps": 146245498488800,
+          "margin_ps": 557447364800
+        },
+        {
+          "cap_seconds": 2,
+          "fine_finish_upper_ps": 146569548489200,
+          "reference_floor_ps": 147126995852000,
+          "reference_finish_upper_ps": 147245498489800,
+          "margin_ps": 557447362800
+        },
+        {
+          "cap_seconds": 3,
+          "fine_finish_upper_ps": 147569548490200,
+          "reference_floor_ps": 148126995851000,
+          "reference_finish_upper_ps": 148245498490800,
+          "margin_ps": 557447360800
+        },
+        {
+          "cap_seconds": 4,
+          "fine_finish_upper_ps": 148569548491200,
+          "reference_floor_ps": 149126995850000,
+          "reference_finish_upper_ps": 149245498491800,
+          "margin_ps": 557447358800
+        },
+        {
+          "cap_seconds": 5,
+          "fine_finish_upper_ps": 149569548492200,
+          "reference_floor_ps": 150126995849000,
+          "reference_finish_upper_ps": 150245498492800,
+          "margin_ps": 557447356800
+        },
+        {
+          "cap_seconds": 6,
+          "fine_finish_upper_ps": 150569548493200,
+          "reference_floor_ps": 151126995848000,
+          "reference_finish_upper_ps": 151245498493800,
+          "margin_ps": 557447354800
+        },
+        {
+          "cap_seconds": 7,
+          "fine_finish_upper_ps": 151569548494200,
+          "reference_floor_ps": 152126995847000,
+          "reference_finish_upper_ps": 152245498494800,
+          "margin_ps": 557447352800
+        },
+        {
+          "cap_seconds": 8,
+          "fine_finish_upper_ps": 152569548495200,
+          "reference_floor_ps": 153126995846000,
+          "reference_finish_upper_ps": 153245498495800,
+          "margin_ps": 557447350800
+        },
+        {
+          "cap_seconds": 9,
+          "fine_finish_upper_ps": 153569548496200,
+          "reference_floor_ps": 154126995845000,
+          "reference_finish_upper_ps": 154245498496800,
+          "margin_ps": 557447348800
+        },
+        {
+          "cap_seconds": 10,
+          "fine_finish_upper_ps": 154569548497200,
+          "reference_floor_ps": 155126995844000,
+          "reference_finish_upper_ps": 155245498497800,
+          "margin_ps": 557447346800
+        },
+        {
+          "cap_seconds": 11,
+          "fine_finish_upper_ps": 155569548498200,
+          "reference_floor_ps": 156126995843000,
+          "reference_finish_upper_ps": 156245498498800,
+          "margin_ps": 557447344800
+        },
+        {
+          "cap_seconds": 12,
+          "fine_finish_upper_ps": 156569548499200,
+          "reference_floor_ps": 157126995842000,
+          "reference_finish_upper_ps": 157245498499800,
+          "margin_ps": 557447342800
+        },
+        {
+          "cap_seconds": 13,
+          "fine_finish_upper_ps": 157569548500200,
+          "reference_floor_ps": 158126995841000,
+          "reference_finish_upper_ps": 158245498500800,
+          "margin_ps": 557447340800
+        },
+        {
+          "cap_seconds": 14,
+          "fine_finish_upper_ps": 158569548501200,
+          "reference_floor_ps": 159126995840000,
+          "reference_finish_upper_ps": 159245498501800,
+          "margin_ps": 557447338800
+        },
+        {
+          "cap_seconds": 15,
+          "fine_finish_upper_ps": 159569548502200,
+          "reference_floor_ps": 160126995839000,
+          "reference_finish_upper_ps": 160245498502800,
+          "margin_ps": 557447336800
+        },
+        {
+          "cap_seconds": 16,
+          "fine_finish_upper_ps": 160569548503200,
+          "reference_floor_ps": 161126995838000,
+          "reference_finish_upper_ps": 161245498503800,
+          "margin_ps": 557447334800
+        },
+        {
+          "cap_seconds": 17,
+          "fine_finish_upper_ps": 161569548504200,
+          "reference_floor_ps": 162126995837000,
+          "reference_finish_upper_ps": 162245498504800,
+          "margin_ps": 557447332800
+        },
+        {
+          "cap_seconds": 18,
+          "fine_finish_upper_ps": 162569548505200,
+          "reference_floor_ps": 163126995836000,
+          "reference_finish_upper_ps": 163245498505800,
+          "margin_ps": 557447330800
+        },
+        {
+          "cap_seconds": 19,
+          "fine_finish_upper_ps": 163569548506200,
+          "reference_floor_ps": 164126995835000,
+          "reference_finish_upper_ps": 164245498506800,
+          "margin_ps": 557447328800
+        },
+        {
+          "cap_seconds": 20,
+          "fine_finish_upper_ps": 164569548507200,
+          "reference_floor_ps": 165126995834000,
+          "reference_finish_upper_ps": 165245498507800,
+          "margin_ps": 557447326800
+        },
+        {
+          "cap_seconds": 21,
+          "fine_finish_upper_ps": 165569548508200,
+          "reference_floor_ps": 166126995833000,
+          "reference_finish_upper_ps": 166245498508800,
+          "margin_ps": 557447324800
+        },
+        {
+          "cap_seconds": 22,
+          "fine_finish_upper_ps": 166569548509200,
+          "reference_floor_ps": 167126995832000,
+          "reference_finish_upper_ps": 167245498509800,
+          "margin_ps": 557447322800
+        },
+        {
+          "cap_seconds": 23,
+          "fine_finish_upper_ps": 167569548510200,
+          "reference_floor_ps": 168126995831000,
+          "reference_finish_upper_ps": 168245498510800,
+          "margin_ps": 557447320800
+        },
+        {
+          "cap_seconds": 24,
+          "fine_finish_upper_ps": 168569548511200,
+          "reference_floor_ps": 169126995830000,
+          "reference_finish_upper_ps": 169245498511800,
+          "margin_ps": 557447318800
+        },
+        {
+          "cap_seconds": 25,
+          "fine_finish_upper_ps": 169569548512200,
+          "reference_floor_ps": 170126995829000,
+          "reference_finish_upper_ps": 170245498512800,
+          "margin_ps": 557447316800
+        },
+        {
+          "cap_seconds": 26,
+          "fine_finish_upper_ps": 170569548513200,
+          "reference_floor_ps": 171126995828000,
+          "reference_finish_upper_ps": 171245498513800,
+          "margin_ps": 557447314800
+        },
+        {
+          "cap_seconds": 27,
+          "fine_finish_upper_ps": 171569548514200,
+          "reference_floor_ps": 172126995827000,
+          "reference_finish_upper_ps": 172245498514800,
+          "margin_ps": 557447312800
+        },
+        {
+          "cap_seconds": 28,
+          "fine_finish_upper_ps": 172569548515200,
+          "reference_floor_ps": 173126995826000,
+          "reference_finish_upper_ps": 173245498515800,
+          "margin_ps": 557447310800
+        },
+        {
+          "cap_seconds": 29,
+          "fine_finish_upper_ps": 173569548516200,
+          "reference_floor_ps": 174126995825000,
+          "reference_finish_upper_ps": 174245498516800,
+          "margin_ps": 557447308800
+        },
+        {
+          "cap_seconds": 30,
+          "fine_finish_upper_ps": 174569548517200,
+          "reference_floor_ps": 175126995824000,
+          "reference_finish_upper_ps": 175245498517800,
+          "margin_ps": 557447306800
+        },
+        {
+          "cap_seconds": 31,
+          "fine_finish_upper_ps": 175569548518200,
+          "reference_floor_ps": 176126995823000,
+          "reference_finish_upper_ps": 176245498518800,
+          "margin_ps": 557447304800
+        },
+        {
+          "cap_seconds": 32,
+          "fine_finish_upper_ps": 176569548519200,
+          "reference_floor_ps": 177126995822000,
+          "reference_finish_upper_ps": 177245498519800,
+          "margin_ps": 557447302800
+        },
+        {
+          "cap_seconds": 33,
+          "fine_finish_upper_ps": 177569548520200,
+          "reference_floor_ps": 178126995821000,
+          "reference_finish_upper_ps": 178245498520800,
+          "margin_ps": 557447300800
+        },
+        {
+          "cap_seconds": 34,
+          "fine_finish_upper_ps": 178569548521200,
+          "reference_floor_ps": 179126995820000,
+          "reference_finish_upper_ps": 179245498521800,
+          "margin_ps": 557447298800
+        },
+        {
+          "cap_seconds": 35,
+          "fine_finish_upper_ps": 179569548522200,
+          "reference_floor_ps": 180126995819000,
+          "reference_finish_upper_ps": 180245498522800,
+          "margin_ps": 557447296800
+        },
+        {
+          "cap_seconds": 36,
+          "fine_finish_upper_ps": 180569548523200,
+          "reference_floor_ps": 181126995818000,
+          "reference_finish_upper_ps": 181245498523800,
+          "margin_ps": 557447294800
+        },
+        {
+          "cap_seconds": 37,
+          "fine_finish_upper_ps": 181569548524200,
+          "reference_floor_ps": 182126995817000,
+          "reference_finish_upper_ps": 182245498524800,
+          "margin_ps": 557447292800
+        },
+        {
+          "cap_seconds": 38,
+          "fine_finish_upper_ps": 182569548525200,
+          "reference_floor_ps": 183126995816000,
+          "reference_finish_upper_ps": 183245498525800,
+          "margin_ps": 557447290800
+        },
+        {
+          "cap_seconds": 39,
+          "fine_finish_upper_ps": 183569548526200,
+          "reference_floor_ps": 184126995815000,
+          "reference_finish_upper_ps": 184245498526800,
+          "margin_ps": 557447288800
+        },
+        {
+          "cap_seconds": 40,
+          "fine_finish_upper_ps": 184569548527200,
+          "reference_floor_ps": 185126995814000,
+          "reference_finish_upper_ps": 185245498527800,
+          "margin_ps": 557447286800
+        },
+        {
+          "cap_seconds": 41,
+          "fine_finish_upper_ps": 185569548528200,
+          "reference_floor_ps": 186126995813000,
+          "reference_finish_upper_ps": 186245498528800,
+          "margin_ps": 557447284800
+        },
+        {
+          "cap_seconds": 42,
+          "fine_finish_upper_ps": 186569548529200,
+          "reference_floor_ps": 187126995812000,
+          "reference_finish_upper_ps": 187245498529800,
+          "margin_ps": 557447282800
+        },
+        {
+          "cap_seconds": 43,
+          "fine_finish_upper_ps": 187569548530200,
+          "reference_floor_ps": 188126995811000,
+          "reference_finish_upper_ps": 188245498530800,
+          "margin_ps": 557447280800
+        },
+        {
+          "cap_seconds": 44,
+          "fine_finish_upper_ps": 188569548531200,
+          "reference_floor_ps": 189126995810000,
+          "reference_finish_upper_ps": 189245498531800,
+          "margin_ps": 557447278800
+        },
+        {
+          "cap_seconds": 45,
+          "fine_finish_upper_ps": 189569548532200,
+          "reference_floor_ps": 190126995809000,
+          "reference_finish_upper_ps": 190245498532800,
+          "margin_ps": 557447276800
+        },
+        {
+          "cap_seconds": 46,
+          "fine_finish_upper_ps": 190569548533200,
+          "reference_floor_ps": 191126995808000,
+          "reference_finish_upper_ps": 191245498533800,
+          "margin_ps": 557447274800
+        },
+        {
+          "cap_seconds": 47,
+          "fine_finish_upper_ps": 191569548534200,
+          "reference_floor_ps": 192126995807000,
+          "reference_finish_upper_ps": 192245498534800,
+          "margin_ps": 557447272800
+        },
+        {
+          "cap_seconds": 48,
+          "fine_finish_upper_ps": 192569548535200,
+          "reference_floor_ps": 193126995806000,
+          "reference_finish_upper_ps": 193245498535800,
+          "margin_ps": 557447270800
+        },
+        {
+          "cap_seconds": 49,
+          "fine_finish_upper_ps": 193569548536200,
+          "reference_floor_ps": 194126995805000,
+          "reference_finish_upper_ps": 194245498536800,
+          "margin_ps": 557447268800
+        },
+        {
+          "cap_seconds": 50,
+          "fine_finish_upper_ps": 194569548537200,
+          "reference_floor_ps": 195126995804000,
+          "reference_finish_upper_ps": 195245498537800,
+          "margin_ps": 557447266800
+        },
+        {
+          "cap_seconds": 51,
+          "fine_finish_upper_ps": 195569548538200,
+          "reference_floor_ps": 196126995803000,
+          "reference_finish_upper_ps": 196245498538800,
+          "margin_ps": 557447264800
+        },
+        {
+          "cap_seconds": 52,
+          "fine_finish_upper_ps": 196569548539200,
+          "reference_floor_ps": 197126995802000,
+          "reference_finish_upper_ps": 197245498539800,
+          "margin_ps": 557447262800
+        },
+        {
+          "cap_seconds": 53,
+          "fine_finish_upper_ps": 197569548540200,
+          "reference_floor_ps": 198126995801000,
+          "reference_finish_upper_ps": 198245498540800,
+          "margin_ps": 557447260800
+        },
+        {
+          "cap_seconds": 54,
+          "fine_finish_upper_ps": 198569548541200,
+          "reference_floor_ps": 199126995800000,
+          "reference_finish_upper_ps": 199245498541800,
+          "margin_ps": 557447258800
+        },
+        {
+          "cap_seconds": 55,
+          "fine_finish_upper_ps": 199569548542200,
+          "reference_floor_ps": 200126995799000,
+          "reference_finish_upper_ps": 200245498542800,
+          "margin_ps": 557447256800
+        },
+        {
+          "cap_seconds": 56,
+          "fine_finish_upper_ps": 200569548543200,
+          "reference_floor_ps": 201126995798000,
+          "reference_finish_upper_ps": 201245498543800,
+          "margin_ps": 557447254800
+        },
+        {
+          "cap_seconds": 57,
+          "fine_finish_upper_ps": 201569548544200,
+          "reference_floor_ps": 202126995797000,
+          "reference_finish_upper_ps": 202245498544800,
+          "margin_ps": 557447252800
+        },
+        {
+          "cap_seconds": 58,
+          "fine_finish_upper_ps": 202569548545200,
+          "reference_floor_ps": 203126995796000,
+          "reference_finish_upper_ps": 203245498545800,
+          "margin_ps": 557447250800
+        },
+        {
+          "cap_seconds": 59,
+          "fine_finish_upper_ps": 203569548546200,
+          "reference_floor_ps": 204126995795000,
+          "reference_finish_upper_ps": 204245498546800,
+          "margin_ps": 557447248800
+        },
+        {
+          "cap_seconds": 60,
+          "fine_finish_upper_ps": 204569548547200,
+          "reference_floor_ps": 205126995794000,
+          "reference_finish_upper_ps": 205245498547800,
+          "margin_ps": 557447246800
+        },
+        {
+          "cap_seconds": 61,
+          "fine_finish_upper_ps": 205569548548200,
+          "reference_floor_ps": 206126995793000,
+          "reference_finish_upper_ps": 206245498548800,
+          "margin_ps": 557447244800
+        },
+        {
+          "cap_seconds": 62,
+          "fine_finish_upper_ps": 206569548549200,
+          "reference_floor_ps": 207126995792000,
+          "reference_finish_upper_ps": 207245498549800,
+          "margin_ps": 557447242800
+        },
+        {
+          "cap_seconds": 63,
+          "fine_finish_upper_ps": 207569548550200,
+          "reference_floor_ps": 208126995791000,
+          "reference_finish_upper_ps": 208245498550800,
+          "margin_ps": 557447240800
+        },
+        {
+          "cap_seconds": 64,
+          "fine_finish_upper_ps": 208569548551200,
+          "reference_floor_ps": 209126995790000,
+          "reference_finish_upper_ps": 209245498551800,
+          "margin_ps": 557447238800
+        },
+        {
+          "cap_seconds": 65,
+          "fine_finish_upper_ps": 209569548552200,
+          "reference_floor_ps": 210126995789000,
+          "reference_finish_upper_ps": 210245498552800,
+          "margin_ps": 557447236800
+        },
+        {
+          "cap_seconds": 66,
+          "fine_finish_upper_ps": 210569548553200,
+          "reference_floor_ps": 211126995788000,
+          "reference_finish_upper_ps": 211245498553800,
+          "margin_ps": 557447234800
+        },
+        {
+          "cap_seconds": 67,
+          "fine_finish_upper_ps": 211569548554200,
+          "reference_floor_ps": 212126995787000,
+          "reference_finish_upper_ps": 212245498554800,
+          "margin_ps": 557447232800
+        },
+        {
+          "cap_seconds": 68,
+          "fine_finish_upper_ps": 212569548555200,
+          "reference_floor_ps": 213126995786000,
+          "reference_finish_upper_ps": 213245498555800,
+          "margin_ps": 557447230800
+        },
+        {
+          "cap_seconds": 69,
+          "fine_finish_upper_ps": 213569548556200,
+          "reference_floor_ps": 214126995785000,
+          "reference_finish_upper_ps": 214245498556800,
+          "margin_ps": 557447228800
+        },
+        {
+          "cap_seconds": 70,
+          "fine_finish_upper_ps": 214569548557200,
+          "reference_floor_ps": 215126995784000,
+          "reference_finish_upper_ps": 215245498557800,
+          "margin_ps": 557447226800
+        },
+        {
+          "cap_seconds": 71,
+          "fine_finish_upper_ps": 215569548558200,
+          "reference_floor_ps": 216126995783000,
+          "reference_finish_upper_ps": 216245498558800,
+          "margin_ps": 557447224800
+        },
+        {
+          "cap_seconds": 72,
+          "fine_finish_upper_ps": 216569548559200,
+          "reference_floor_ps": 217126995782000,
+          "reference_finish_upper_ps": 217245498559800,
+          "margin_ps": 557447222800
+        },
+        {
+          "cap_seconds": 73,
+          "fine_finish_upper_ps": 217569548560200,
+          "reference_floor_ps": 218126995781000,
+          "reference_finish_upper_ps": 218245498560800,
+          "margin_ps": 557447220800
+        },
+        {
+          "cap_seconds": 74,
+          "fine_finish_upper_ps": 218569548561200,
+          "reference_floor_ps": 219126995780000,
+          "reference_finish_upper_ps": 219245498561800,
+          "margin_ps": 557447218800
+        },
+        {
+          "cap_seconds": 75,
+          "fine_finish_upper_ps": 219569548562200,
+          "reference_floor_ps": 220126995779000,
+          "reference_finish_upper_ps": 220245498562800,
+          "margin_ps": 557447216800
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,79 @@
+# Machine checking the Bell and clock inequalities
+
+This is an optional Lean development for the [mathematical argument](../output/pdf/bell-position.pdf). The standalone [certificate checker](../check.py) has no dependency on Lean.
+
+## Run from the project root
+
+~~~sh
+python3 -I formal/check.py
+~~~
+
+Use [Lean 4.36.0](https://github.com/leanprover/lean4/releases/tag/v4.36.0) with Lake, Git, Python 3.10 or later and access to the dependencies pinned by [the manifest](lake-manifest.json). With elan the [toolchain file](lean-toolchain) selects the version when the checker enters this directory. The first build can require substantial time and disk space. A compatible mathlib cache is optional. Set `MATHLIB_NO_CACHE_ON_UPDATE=1` to build dependencies locally without the cache service. Lower `LEAN_NUM_THREADS` to limit parallelism.
+
+The [audit driver](check.py) compares the executable designs, builds the proof dependencies, re-elaborates every project source with warnings treated as errors, compiles a downstream [acceptance module](Audit.lean), inspects the requested transitive axiom reports and calls the pinned LeanChecker kernel replay on each local module. It then compares the resulting [inventory](../results/formal.json) byte for byte. The allowed logical dependencies are propositional extensionality, classical choice and quotient soundness. An admission, arbitrary extra axiom or native-evaluation axiom in a required report fails the run. The receipt records inputs and dependencies, without local build paths or clock information.
+
+Use `python3 -I formal/check.py --inventory` for the lightweight offline source and table check alone. The default scientific audit runs this lighter mode. A matching inventory cannot prove that somebody executed Lean. Use the command above or `./audit --all-checks` for proof verification. For development, `--record NEW_PATH` writes a new receipt after a successful proof run and refuses to replace an existing file.
+
+## Replay and recovery
+
+The driver imports the toolchain's [LeanChecker](https://github.com/leanprover/lean4/blob/v4.36.0/src/LeanChecker.lean) and calls its `replayFromImports` entry point. It checks that the object resolves to the expected local build path and requires a successful process and an explicit completion line for each module. This avoids enumerating every object in mathlib for each target. It has the same trust boundary as default LeanChecker replay. Imported dependencies are trusted.
+
+The default run and `./audit --all-checks` always perform all eleven local kernel replays. On a host prone to interruptions you can instead run the following command again after a process ends.
+
+~~~sh
+python3 -I formal/check.py --resume myproof
+~~~
+
+This option trusts only a named local progress directory under `formal/.lake` in addition to the normal inputs. Start with an unused name. Do not borrow or accept a progress directory from a third party. Each successful replay leaves a marker bound to the exact module, input inventory, toolchain build string and bytes of all project object parts. A partial marker or changed input stops recovery. Use a new name if anything changes. The driver always checks package revisions, recompiles the downstream application, re-elaborates the source modules and obtains fresh axiom reports. Use the default run to check a release independently. Recovery cannot authorize a physical retry.
+
+## What is checked
+
+| Module | Statement |
+|---|---|
+| [BellBox](BellBox.lean) | Two off-diagonal orders in a tripartite nonsignaling box imply the deterministic vertex bounds for the average on the observed diagonal. A score can also be bounded by separate comparison tables. |
+| [BellStop](BellStop.lean) | The signed conditional law, the one-step expectation, a charge invariant, the probability of a funded crossing in a finite experiment tree and a sum over registered starts. |
+| [LogTicks](LogTicks.lean) | For every positive factor, a two-sided real log interval at any finite number of series terms, directed rounding and an upward debit coefficient. |
+| [TickLedger](TickLedger.lean) | Normalize a raw positive table, use integer increments and an integer peak slope, and derive the job bound from the actual integer gate. |
+| [Design](Design.lean) | The fixed 16-entry analytical average, positive weights, exact extremal local means including attainment and the 53,037,797,200,000-tick slope. |
+| [FixedTicks](FixedTicks.lean) | All 32 lower ticks, including both orders of a split reply, and the upper tick for log two, using kernel-checked arithmetic. |
+| [Deployed](Deployed.lean) | A complete finite tree for this fixed score with a 480-unit allowance, its joint crossing bound and a nonzero example at the first 5,000-slot look. |
+| [Cone](Cone.lean) | A polynomial certificate of the sharp squared transverse radius over every station distance in a survey interval, including a feasible witness and the axial bounds. |
+| [Clock](Clock.lean) | A common time for all four cones, local measurement isolation, separation of stages and the rounded prefix-time enclosure given an explicit drift model. |
+| [FixedRegion](FixedRegion.lean) | The example gates, distances, 60-million-slot horizon, and a point proving a whole-millimetre radius of 94,720 would be insufficient. |
+| [Audit](Audit.lean) | Applications at the intended types, gates with one and 64 starts, a one-tick rejection, a positive hit and an example where the terminal slope cannot pay for earlier spending. |
+
+### The probability statement
+
+Each node has a finite conditional law with arbitrary real probabilities. It can depend on all earlier outcomes. Let the raw score on symbol i be wᵢ, and suppose
+
+~~~text
+pᵢ = (1 + r) pᵢ⁺ − r pᵢ⁻,         r ≥ 0
+sumᵢ pᵢ⁺ wᵢ ≤ U,               sumᵢ pᵢ⁻ wᵢ ≥ L,      L ≤ U, U > 0.
+~~~
+
+All three distributions must be nonnegative and normalized. For the concrete table, two possibly distinct boxes bound the positive and negative expectations. The formal argument derives L and U from their nonsignaling constraints. The physical circuit reduction leading to those comparisons is assumed. Finite-dimensional compactness of the separable set gives attainment of the infimum when standard robustness is finite. Identifying r with that resource includes all memory and source systems in the [specified cut](../paper/theory.tex).
+
+Set Q = 10¹⁵. After a slot add a lower log tick for wᵢ/U to integer score V. Retain the largest slope tick C seen, using the ceiling of Q times (1 − L/U). For the logarithm write u = (wᵢ/U − 1)/(wᵢ/U + 1). The error after n terms of twice the odd-power series is at most 2 |u|^(2n+1) / ((2n+1)(1−u²)). The proof rounds under the actual nonnegative law before substituting the signed representation.
+
+A calibration or routing reveal can branch arbitrarily at unit factor. The rule at a scored node is chosen before the draw. Other branches may abort, time out or continue. A counted hit must satisfy both
+
+~~~text
+V ≥ (64 + j) × 693147180559946 + B C
+sum of r up to the hit ≤ B.
+~~~
+
+The second inequality is a statement about the probability space. A transcript alone cannot test it. For 2ʲ registered starts, give each start its own subprobability distribution on the histories reaching it. The sum of unconditional joint hit probabilities is at most 2⁻⁶⁴. The union bound then covers a job without independent trials, retries or restarts. This does not condition on a favorable realized budget. Failed and abandoned starts remain charged. The fixed bounded design uses 69,819,562,211,836,544 ticks at one start.
+
+The positive example uses a local response of one at every station and uniform settings. The all-(1,0) setting path has probability 4⁻⁵⁰⁰⁰. On that path each increment is 59,750,235,134,147 ticks. The example counts just this event and drops all other hits. It shows nonvacuity, without estimating an honest rate.
+
+### Limits of formal coverage
+
+The [four analytical plans](../docs/deadlines.md) are cross-checked against the literal entries, clock templates, separate Python log calculation and reported increments. No proof connects arbitrary program execution or input bytes to a well-formed tree. The broader adaptive theorem takes raw calibration bounds as premises. The coupling and polytope computations, optimization, frequency estimates and honest power remain separate arguments. General continuous histories use the paper's supermartingale proof.
+
+The [projection](../docs/region.md) works in the specified stationary frame. The refined window requires a per-slot origin-error bound. The mathematical check does not authenticate the real clocks, geometry, randomness, experiment history or quantum state. Replaying local declarations uses the Lean toolchain and trusts the imported libraries. It is not validation by an independently implemented kernel. See the [Lean proof validation guide](https://lean-lang.org/doc/reference/latest/ValidatingProofs/).
+
+### Two different clock premises
+
+The clock window theorem uses a bound on each origin error that grows with nominal elapsed time. The station spacing theorem separately assumes the minimum distance between consecutive origins. With nominal spacing 4,000,000 ps and drift 1 ppb its premise is at least 3,999,999.996 ps. It is not a consequence of the individual absolute error bounds alone.
+
+If neighboring errors could take opposite extremes, subtract both magnitudes. For N = 60 million slots, offset z = 1,000 ps and drift accumulation d = 0.004 ps per slot, the weakest pairwise guarantee is P − 2z − (2N−3)d = 3,518,000.012 ps. Even that exceeds the example's 2,341,800 ps last gate. This numerical observation does not replace the stronger registered premise. The [cross-check](../tests/test_proof_inventory.py) compares the literal survey and grid definitions with the four plans, both time calculations, the axial endpoints and the exact radial witness. These are external numerical comparisons, separate from the formal inequalities.

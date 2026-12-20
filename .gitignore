@@ -22,3 +22,5 @@ build/
 *.raw
 *.bin
 *.xlsx
+
+formal/.lake/

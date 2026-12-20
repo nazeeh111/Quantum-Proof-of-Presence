@@ -20,6 +20,42 @@ def main():
     ap.add_argument("--source", type=Path, default=ROOT / "raw")
     ap.add_argument("--fetch", action="store_true")
     opts, _ = ap.parse_known_args()
+    source_dir = opts.source.resolve()
+    book_path = source_dir / "fig4.xlsx"
+    if book_path.is_file():
+        subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                "scripts/workbook_precision.py",
+                str(book_path),
+                "--check",
+            ],
+            cwd=ROOT,
+            check=True,
+        )
+        if importlib.util.find_spec("openpyxl") is not None:
+            subprocess.run(
+                [
+                    sys.executable,
+                    "-I",
+                    "scripts/audit_inputs.py",
+                    str(source_dir),
+                    "--workbook",
+                ],
+                cwd=ROOT,
+                check=True,
+            )
+        else:
+            print("Optional second Excel reader requires openpyxl.")
+    else:
+        print("No external Fig. 4 workbook. Skipped exact decimal source check.")
+    if (source_dir / "curby").is_dir():
+        subprocess.run(
+            [sys.executable, "-I", "scripts/audit_inputs.py", str(source_dir)],
+            cwd=ROOT,
+            check=True,
+        )
     if (opts.source / "beacon").is_dir() or opts.fetch:
         if importlib.util.find_spec("cryptography") is None:
             print(

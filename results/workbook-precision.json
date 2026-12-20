@@ -1,0 +1,78 @@
+{
+  "scope": "Post-evaluation precision check of the serialized endpoint columns. No claim about upstream arithmetic, stopping times or independent sampling.",
+  "sha256": "2cb29773af2ad3b39530e79cbd84d4be80879c3a5a6d98c7aec2eafdba294e26",
+  "gate_bits": 64,
+  "target_rate": "3909/4000",
+  "basic": {
+    "rows": 232,
+    "passes": 224,
+    "required_passes": 227,
+    "ordered_rational_rows_sha256": "cbce0c2ceddd701d298a3a87ac5448938940e6fdb35e64797df489fece1b6ad8",
+    "nearest_pass_margin_bits": "16359/6250",
+    "nearest_failure_deficit_bits": "2903923/1000000",
+    "maximum_binary64_read_error_bits": "3813/274877906944000000",
+    "target_rank_minus_gate_bits": "-2260333/500000",
+    "pass_count_ranges": {
+      "0": [
+        224,
+        224
+      ],
+      "1/1000000": [
+        224,
+        224
+      ],
+      "1": [
+        224,
+        224
+      ],
+      "4520665999999/1000000000000": [
+        219,
+        226
+      ],
+      "2260333/500000": [
+        219,
+        227
+      ],
+      "4520666000001/1000000000000": [
+        219,
+        227
+      ]
+    }
+  },
+  "bounded": {
+    "rows": 103,
+    "passes": 102,
+    "required_passes": 101,
+    "ordered_rational_rows_sha256": "1e63564a87928483708552d6939f7dc5cee7755d5ad388802502774eaf3efafa",
+    "nearest_pass_margin_bits": "1942170400000001/100000000000000",
+    "nearest_failure_deficit_bits": "7472647/200000",
+    "maximum_binary64_read_error_bits": "7719/549755813888000000",
+    "target_rank_minus_gate_bits": "25636071/1000000",
+    "pass_count_ranges": {
+      "0": [
+        102,
+        102
+      ],
+      "1/1000000": [
+        102,
+        102
+      ],
+      "1": [
+        102,
+        102
+      ],
+      "25636070999999/1000000000000": [
+        101,
+        102
+      ],
+      "25636071/1000000": [
+        101,
+        102
+      ],
+      "25636071000001/1000000000000": [
+        100,
+        102
+      ]
+    }
+  }
+}

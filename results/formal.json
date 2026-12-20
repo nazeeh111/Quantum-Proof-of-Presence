@@ -1,0 +1,192 @@
+{
+  "axioms": {
+    "Audit.arithmetic": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Audit.attainable": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Audit.boundary": [
+      "propext"
+    ],
+    "Audit.bounded_job": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Audit.calibratedCorners": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Audit.cylinder": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Audit.deployed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Audit.family": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Audit.joint": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Audit.largest_needed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BellBox.raw_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BellStop.conservative_slope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BellStop.integer_job": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Cone.Gates.project": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Cone.Ray.axial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Cone.sharp": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Cone.window": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Design.Example.first_look": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Design.attained": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Design.logTwo": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Design.lookup": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Design.released": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Design.take": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Design.take_deployed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExampleRegion.exact_height": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExampleRegion.isolation": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExampleRegion.sharp_integer": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "ExampleRegion.spacing": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "format": "finite-bell-proof-v1",
+  "packages": {
+    "Cli": "50810f72af7618bee62fe9800dc26e806c188703",
+    "LeanSearchClient": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+    "Qq": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+    "aesop": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "batteries": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+    "importGraph": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+    "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+    "plausible": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+    "proofwidgets": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203"
+  },
+  "replay": [
+    "BellBox",
+    "BellStop",
+    "LogTicks",
+    "TickLedger",
+    "Design",
+    "FixedTicks",
+    "Deployed",
+    "Cone",
+    "Clock",
+    "FixedRegion",
+    "Audit"
+  ],
+  "sha256": {
+    "check.py": "c5ac707e0a9cfac29dcbdbe42d36beb344ddf3ba96a8e2dd1b8199e04a3a5424",
+    "formal/Audit.lean": "e81df8d5dae829d1cc23441abdb4f6eb4ae16b53fd2aa07941618c3e75e76200",
+    "formal/BellBox.lean": "f3b8c099588ba0bbb33d6a042721f17d883d114a9d2390dbaee96fe403fc2dab",
+    "formal/BellStop.lean": "4691411219899de7648477381dea3eef3d5fb87043329a937ac41c7f61ab99fe",
+    "formal/Clock.lean": "3f0090c718628866d347dfb62c19f642f082de38e1dec09fa8b04b174b355111",
+    "formal/Cone.lean": "fb3be5989c23384580fa71a70b04cc6077bb48ad57578b3ef4cb181a483bb94c",
+    "formal/Deployed.lean": "76f84c87b24360a9297ec3149a6484fcbe0c68a0485408c182641317428d5c23",
+    "formal/Design.lean": "4ab04f5c2f8cd82b755fb2c7edf71d2a2c4d83eec1868dffbe591261d3951b9d",
+    "formal/FixedRegion.lean": "04ae2997629629cef902147f5c6e59b1c05630ce82e2706a58e3cf5856ed1825",
+    "formal/FixedTicks.lean": "5e796c7654d453c485b743eec75d7d02999c18ba59c98447dc72b50679d93296",
+    "formal/LogTicks.lean": "ec8d24a73918b40cfeb76150f526c212edcb1fe3d0c17665f641ec1e6a8ced79",
+    "formal/TickLedger.lean": "cb1a4bac5031f491438d09edcd9d439a4932e9c85fad1d47c286d62b940ccc93",
+    "formal/check.py": "8bff8125bfbf8bef5846298e4b72b12a7a290dde951aad1f392331e85f77063a",
+    "formal/lake-manifest.json": "9ca83bf7c7bcb077e24c5a2b8f937e4700a0aa19098b0f35729a592359afba77",
+    "formal/lakefile.toml": "a4b882ca6924f990a765f502befcb0bc22dabccf86485acf61963236fd822aa1",
+    "formal/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
+    "math/deadline-1s.plan": "d04b09f502f42735abdb71ac408a480c17c56f820a01354b15d25c71036d740a",
+    "math/deadline-20ms.plan": "9abc87b93fbfe514df2fc63c39ea50218a1635c131c97b597a2e0216d2a06ba0",
+    "math/deadline.json": "e86a74b9e6b77177952fd399216ef3d5907214b568acc12c372ccdd8143aba08",
+    "math/looks-2415ms.plan": "69c860c99aa554826e43146dec60baa673c1ce3b66a48d571a7ff83977ef453d",
+    "math/looks-800ms.plan": "4e36e8fe7e0f272ed87797b8d3d57f207ea12638384344bb4491680d6b5890a2",
+    "results/deadline.json": "305b2e45f8236ce42c96042b6a6c581c1a81c10b87dc6b144b5ec29884e078ac"
+  },
+  "toolchain": "leanprover/lean4:v4.36.0"
+}

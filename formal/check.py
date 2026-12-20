@@ -1,0 +1,358 @@
+#!/usr/bin/env python3
+"""Audit the pinned Lean development and replay every project module.
+
+The inventory-only mode checks source identity and numerical correspondence.
+Only the default or --record mode invokes Lean. External trust in the pinned
+toolchain, underlying libraries, Python environment and files is required.
+"""
+
+import argparse
+import hashlib
+import importlib.util
+import itertools
+import json
+import re
+import subprocess
+from fractions import Fraction
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+MODULES = (
+    "BellBox",
+    "BellStop",
+    "LogTicks",
+    "TickLedger",
+    "Design",
+    "FixedTicks",
+    "Deployed",
+    "Cone",
+    "Clock",
+    "FixedRegion",
+)
+PLANS = {
+    "deadline-1s": 250000,
+    "deadline-20ms": 5000,
+    "looks-800ms": 200000,
+    "looks-2415ms": 603750,
+}
+FOUNDATIONS = {"propext", "Classical.choice", "Quot.sound"}
+REQUIRED = {
+    "Design.logTwo",
+    "Design.lookup",
+    "Design.take_deployed",
+    "Design.released",
+    "Design.Example.first_look",
+    "BellBox.raw_bounds",
+    "Design.attained",
+    "Design.take",
+    "Audit.calibratedCorners",
+    "BellStop.integer_job",
+    "Audit.deployed",
+    "Audit.bounded_job",
+    "Audit.boundary",
+    "Audit.joint",
+    "Audit.family",
+    "Audit.arithmetic",
+    "BellStop.conservative_slope",
+    "Audit.largest_needed",
+    "Audit.attainable",
+    "Cone.Gates.project",
+    "Cone.Ray.axial",
+    "Cone.sharp",
+    "Cone.window",
+    "ExampleRegion.exact_height",
+    "ExampleRegion.sharp_integer",
+    "ExampleRegion.isolation",
+    "ExampleRegion.spacing",
+    "Audit.cylinder",
+}
+RECEIPT = ROOT.parent / "results/formal.json"
+
+
+def validate(message):
+    """Every requested theorem needs a complete, allowed transitive report."""
+    found = {}
+    for name, axioms in re.findall(
+        r"'([\w.]+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)",
+        message,
+    ):
+        if name in found:
+            raise ValueError(f"duplicate axiom report for {name}")
+        present = {item.strip() for item in axioms.split(",") if item.strip()}
+        if not present <= FOUNDATIONS:
+            raise ValueError(
+                f"unexpected dependencies for {name}: {present - FOUNDATIONS}"
+            )
+        found[name] = sorted(present)
+    if set(found) != REQUIRED:
+        raise ValueError(f"unexpected proof inventory: {set(found) ^ REQUIRED}")
+    return found
+
+
+def match_table():
+    """Cross-check the order of x,y,a,b against each registered design."""
+    matrix = json.loads((ROOT.parent / "math/deadline.json").read_bytes())["average"]
+    src = (ROOT / "Design.lean").read_text()
+    entries = []
+    for x, y, a, b in itertools.product((0, 1), repeat=4):
+        labels = ", ".join(str(bool(v)).lower() for v in (x, y, a, b))
+        entries.append(f"  | {labels} => {matrix[x + 2 * y][a + 2 * b]}")
+    if src.split("def table : Table\n", 1)[1].split("\n\n", 1)[0] != "\n".join(entries):
+        raise ValueError("mismatch between proof table and mathematical design")
+    spec = importlib.util.spec_from_file_location("reader", ROOT.parent / "check.py")
+    reader = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(reader)
+    raw = list(itertools.chain.from_iterable(matrix))
+    gates = [1289500, 1427300, 2341800, 2209500, 1737600, 1875400]
+    for name, block in PLANS.items():
+        plan, _ = reader.single(ROOT.parent / f"math/{name}.plan")
+        if (
+            plan["candidates"] != [raw]
+            or plan["extension"] != "range"
+            or plan["schedule"] != "anytime"
+            or plan["assumptions"] != reader.TRUST
+            or plan["slots"] != 1
+            or plan["expected_slots"] != 60000000
+            or plan["arm"] != "bounded"
+            or plan["block"] != block
+            or plan["geometry"]
+            != {
+                "gates_ps": gates,
+                "aprime_min_mm": 191300,
+                "d_mm": [194200, 196000],
+                "drift_ppb": 1,
+                "epoch": "example-divider",
+                "offset_ps": 1000,
+                "period_ps": 4000000,
+                "t0_ps": 0,
+                "target_mm": [76000, 159000, 100000],
+                "window_ps": [0, 240000000000000],
+            }
+        ):
+            raise ValueError(f"different score or geometry in {name}")
+    record = json.loads((ROOT.parent / "results/deadline.json").read_bytes())[
+        "new_score"
+    ]
+    ticks, charge = reader.factors(raw, "range")
+    if charge != 53037797200000 or reader.ln_bounds(Fraction(2))[1] != 693147180559946:
+        raise ValueError("debit or log two")
+    wanted = []
+    for i in range(32):
+        x, y, a, b, c = ((i >> k) & 1 for k in range(5))
+        bits = ", ".join(str(bool(k)).lower() for k in (x, y, a, b, c))
+        j = 6 * (x + 2 * y) + 3 * a + (b if b == c else 2)
+        if record["log_ticks"][j] != ticks[i]:
+            raise ValueError("different independent log tick")
+        wanted.append(f"  | {bits} => {ticks[i]}")
+    fixed = (
+        (ROOT / "FixedTicks.lean").read_text().split("→ ℤ\n", 1)[1].split("\n\n", 1)[0]
+    )
+    if fixed != "\n".join(wanted):
+        raise ValueError("different tick lookup")
+    print(
+        "Matched 16 entries, four templates, geometry, 32 ticks and the debit",
+        flush=True,
+    )
+
+
+def manifest():
+    names = [*MODULES, "Audit"]
+    files = [
+        *("formal/" + name + ".lean" for name in names),
+        "formal/lean-toolchain",
+        "formal/lakefile.toml",
+        "formal/lake-manifest.json",
+        "formal/check.py",
+        "check.py",
+        "math/deadline.json",
+        "results/deadline.json",
+        *("math/" + name + ".plan" for name in PLANS),
+    ]
+    versions = json.loads((ROOT / "lake-manifest.json").read_bytes())["packages"]
+    return {
+        "format": "finite-bell-proof-v1",
+        "toolchain": (ROOT / "lean-toolchain").read_text().strip(),
+        "packages": {item["name"]: item["rev"] for item in versions},
+        "replay": names,
+        "sha256": {
+            name: hashlib.sha256((ROOT.parent / name).read_bytes()).hexdigest()
+            for name in files
+        },
+    }
+
+
+def execute(*args):
+    subprocess.run(args, cwd=ROOT, check=True)
+
+
+def check_packages(versions):
+    for package, revision in versions.items():
+        wd = ROOT / ".lake/packages" / package
+        current = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], cwd=wd, text=True
+        )
+        if current.strip() != revision:
+            raise ValueError(f"wrong {package} revision")
+        subprocess.run(["git", "diff", "--quiet", "HEAD", "--"], cwd=wd, check=True)
+
+
+def replay(module):
+    """Call LeanChecker on exactly one local object, without scanning the whole path."""
+    if module not in (*MODULES, "Audit"):
+        raise ValueError("unknown proof module")
+    source = f"""import LeanChecker
+open Lean
+#eval do
+  let path ← IO.FS.realPath (← findOLean `{module})
+  let expected ← IO.FS.realPath ".lake/build/lib/lean/{module}.olean"
+  unless path == expected do
+    throw (IO.userError "different module")
+  replayFromImports `{module}
+  IO.println "replayed {module}"
+"""
+    print("Replaying", module, flush=True)
+    proc = subprocess.run(
+        ["lake", "env", "lean", "-DwarningAsError=true", "--stdin"],
+        cwd=ROOT,
+        input=source.encode("utf-8"),
+        stdout=subprocess.PIPE,
+        check=False,
+    )
+    if proc.returncode or proc.stdout.strip() != f"replayed {module}".encode():
+        raise ValueError(f"kernel replay failed for {module}: {proc.stdout!r}")
+    print("Replayed", module, flush=True)
+
+
+def objects(names):
+    """Digest all local olean parts, including the most private part when present."""
+    result = {}
+    for name in names:
+        main = ROOT / ".lake/build/lib/lean" / (name + ".olean")
+        for suffix in ("", ".server", ".private"):
+            file = main.with_name(main.name + suffix)
+            if suffix and not file.exists():
+                continue
+            if not file.is_file() or file.is_symlink():
+                raise ValueError(f"expected regular object for {name}")
+            result[file.name] = hashlib.sha256(file.read_bytes()).hexdigest()
+    return result
+
+
+def replay_all(identity, tool, checkpoint=None):
+    """Optional trusted local progress. Default runs always replay every module."""
+    names = identity["replay"]
+    initial = objects(names)
+    state = {"source": identity, "lean": tool.strip(), "object_sha256": initial}
+    stamp = hashlib.sha256(json.dumps(state, sort_keys=True).encode()).hexdigest()
+    folder = None
+    if checkpoint is not None:
+        if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}", checkpoint):
+            raise ValueError("expected a short checkpoint name")
+        folder = ROOT / ".lake" / ("replay-" + checkpoint)
+        folder.mkdir(exist_ok=True)
+        if folder.is_symlink():
+            raise ValueError("invalid replay directory")
+    reused = 0
+    for name in names:
+        path = folder / (name + ".ok") if folder else None
+        expected = f"{name} {stamp}\n".encode()
+        if path and path.exists():
+            if not path.is_file() or path.is_symlink() or path.read_bytes() != expected:
+                raise ValueError("different local proof inputs, use a new run name")
+            print("Using trusted local completion for", name, flush=True)
+            reused += 1
+            continue
+        replay(name)
+        if path:
+            # A partial or malformed marker is never evidence of a completed step.
+            with path.open("xb") as f:
+                f.write(expected)
+    if objects(names) != initial:
+        raise ValueError("proof objects changed during replay")
+    return reused
+
+
+def prove(identity, checkpoint=None):
+    version = identity["toolchain"].rsplit(":v", 1)[1]
+    current = subprocess.check_output(["lean", "--version"], cwd=ROOT, text=True)
+    if f"version {version}," not in current:
+        raise SystemExit(f"expected Lean {version}, got {current.strip()}")
+    print(current.strip(), flush=True)
+    execute("lake", "build", *("+" + m + ":olean" for m in MODULES))
+    check_packages(identity["packages"])
+    common = ["lake", "env", "lean", "-DwarningAsError=true"]
+    for module in MODULES:
+        print("Elaborating", module, flush=True)
+        execute(*common, module + ".lean")
+    path = ROOT / ".lake/build/lib/lean/Audit.olean"
+    result = subprocess.run(
+        [*common, "-o", str(path), "Audit.lean"],
+        check=False,
+        cwd=ROOT,
+        text=True,
+        capture_output=True,
+    )
+    print(result.stdout, result.stderr, sep="", end="", flush=True)
+    result.check_returncode()
+    reports = validate(result.stdout)
+    reused = replay_all(identity, current, checkpoint)
+    check_packages(identity["packages"])
+    if manifest() != identity:
+        raise ValueError("source changed during verification")
+    print(
+        f"Verified {len(REQUIRED)} theorem reports. Replayed {len(MODULES) + 1 - reused} local modules, reused {reused}."
+    )
+    return reports
+
+
+def inventory(identity, receipt):
+    if receipt.keys() != identity.keys() | {"axioms"} or any(
+        receipt[k] != value for k, value in identity.items()
+    ):
+        raise ValueError("different proof inputs")
+    reports = receipt["axioms"]
+    if set(reports) != REQUIRED or any(
+        row != sorted(set(row)) or not set(row) <= FOUNDATIONS
+        for row in reports.values()
+    ):
+        raise ValueError("different theorem or axiom inventory")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--inventory", action="store_true", help="offline identity check only"
+    )
+    mode.add_argument(
+        "--record", type=Path, help="write a new receipt after verifying the proofs"
+    )
+    parser.add_argument(
+        "--resume",
+        metavar="NAME",
+        help="trust and retain completed kernel replays under formal/.lake",
+    )
+    args = parser.parse_args()
+    if args.resume is not None and args.inventory:
+        parser.error("offline inventory cannot use replay progress")
+    match_table()
+    identity = manifest()
+    if args.inventory:
+        inventory(identity, json.loads(RECEIPT.read_bytes()))
+        print("Proof inputs match the recorded inventory. Lean was not run.")
+        return
+    reports = prove(identity, args.resume)
+    data = dict(identity, axioms=reports)
+    inventory(identity, data)
+    encoded = (json.dumps(data, indent=2, sort_keys=True) + "\n").encode("ascii")
+    if args.record:
+        with args.record.open("xb") as f:
+            f.write(encoded)
+    elif encoded != RECEIPT.read_bytes():
+        raise ValueError("different formal receipt")
+    else:
+        print("Verification reproduced the recorded inventory.")
+
+
+if __name__ == "__main__":
+    main()

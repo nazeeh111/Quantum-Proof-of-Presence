@@ -17,6 +17,7 @@ LOAD = {"shared": "Shared", "after": "After"}
 MODES = ("1s", "20ms")
 MED = statistics.median
 OUT = ROOT / "docs/host-measurements.md"
+TEX = ROOT / "paper/launches.tex"
 NS = 10**9
 
 
@@ -144,8 +145,6 @@ def read_all():
     rows = []
     prior = None
     for mode in c.SERIES:
-        if mode == "after" and not (ROOT / "results/cadence-after.json.gz").exists():
-            break
         group, keys = summarize(read_clock(mode))
         c.require(prior is None or prior == keys, "different inputs between sessions")
         prior = keys
@@ -163,13 +162,15 @@ def markdown(rows):
         "",
         "These measurements use **synthetic time tags on one shared host**. The [design and seeds](cadence-design.md) were [committed before the full runs](https://github.com/nazeeh111/Quantum-Proof-of-Presence/commit/79ce68b3d971fe2a764edef0c765527e44d2e193). All timing gates run against a monotone clock. The optical path, detector events and transport delay are modeled. Each pair reuses the same bytes, gates, fixed score, risk and full allowance. The verifier examines the fine grid every 5,000 slots and the coarse grid every 250,000 slots.",
         "",
-        "The [shared series](../results/cadence-shared.json.gz) ran during the four-worker numerical reproduction. "
-        + (
+        (
+            "The [shared series](../results/cadence-shared.json.gz) ran during the four-worker numerical reproduction. "
             "The [second series](../results/cadence-after.json.gz) began after that background run finished. Other system workloads were uncontrolled."
-            if len(rows) == 6
-            else "The second series is separate and is not included in this table."
         ),
         "This comparison has three distinct tapes. Repeating a tape measures software variability and cannot estimate honest success, an independent confidence interval or the 97.725% deadline.",
+        "",
+        "The [retained launch summary](../results/launch-order.json) uses local file modification times relative to the completion of the offline reproduction. The 24 start markers and completed rows agreed byte for byte with the two archives' input and result fields. From 6 to 15 offline batch files were written inside each first-series marker-to-row interval, and none inside the second-series intervals. These intervals include the retrospective audit and differ from the measured delivery intervals. The load labels are operator observations. File times cannot prove continuous contention or exclude unrecorded starts outside the retained directories.",
+        "",
+        "The gate controlled what reached the decoder. Python file buffering could fetch part of a later block into the input buffer. No later byte entered a scoring frame early. These records contain no descriptor positions. The [separate startup experiment](readiness-design.md) uses unbuffered reads and checks the descriptor at every block. The [retrospective read-time check](outages.md#testing-the-example-against-recorded-reads) examines what the older return timestamps imply.",
         "",
         "## Paired differences in seconds",
         "",
@@ -235,16 +236,40 @@ def markdown(rows):
     return "\n".join(lines) + "\n"
 
 
+def typeset(rows):
+    c.require(len(rows) == 6, "incomplete timing series")
+    lines = [
+        r"\begin{center}",
+        r"\small",
+        r"\begin{tabular}{@{}llrrrr@{}}",
+        r"\toprule",
+        r" & & \multicolumn{2}{c}{Median time (s)} & \multicolumn{2}{c}{Savings (s)}\\",
+        r"Series & Tape & 1 s & 20 ms & Pair 1 & Pair 2\\",
+        r"\midrule",
+    ]
+    for index, row in enumerate(rows):
+        if index == 3:
+            lines.append(r"\addlinespace")
+        a, b = (row["metrics"][m]["total"] for m in MODES)
+        cells = [row["load"], row["name"], *map(seconds, (a, b, *row["diff"]))]
+        lines.append(" & ".join(cells) + r"\\")
+    lines.extend([r"\bottomrule", r"\end{tabular}", r"\end{center}"])
+    return "\n".join(lines) + "\n"
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--check", action="store_true")
     a = ap.parse_args()
     rows = read_all()
     text = markdown(rows)
+    table = typeset(rows)
     if a.check:
         c.require(text.encode() == OUT.read_bytes(), "regenerate host-measurements.md")
+        c.require(table.encode() == TEX.read_bytes(), "regenerate launches.tex")
     else:
         OUT.write_bytes(text.encode())
+        TEX.write_bytes(table.encode())
     print("Verified paired timing records for", 4 * len(rows), "launches")
 
 

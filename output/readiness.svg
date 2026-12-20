@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" role="img" aria-labelledby="ttl explanation">
+<title id="ttl">Time saved by loading NumPy before the first block</title>
+<desc id="explanation">Separate diverging axes show five complete differences across six scheduled pairs on three synthetic inputs. Negative differences mean deferred loading was faster. All-zero runs measure timeout cost only.</desc>
+<rect width="1200" height="680" fill="#fff"/>
+<g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="36" y="50" font-size="33" fill="#102e3b" font-weight="700" text-anchor="start">Did earlier loading save time?</text>
+<text x="36" y="84" font-size="19" fill="#47616b" font-weight="400" text-anchor="start">Seconds saved in five complete pairs. Positive values favor early loading. Each panel uses its own scale.</text>
+<line x1="36" y1="189" x2="1164" y2="189" stroke="#ccdadd" stroke-width="1"/>
+<text x="36" y="225" font-size="17" fill="#102e3b" font-weight="600" text-anchor="start">Active</text>
+<text x="165" y="225" font-size="16" fill="#47616b" font-weight="500" text-anchor="middle">1</text>
+<text x="36" y="286" font-size="17" fill="#102e3b" font-weight="600" text-anchor="start">Active</text>
+<text x="165" y="286" font-size="16" fill="#47616b" font-weight="500" text-anchor="middle">2</text>
+<line x1="36" y1="311" x2="1164" y2="311" stroke="#ccdadd" stroke-width="1"/>
+<text x="36" y="347" font-size="17" fill="#102e3b" font-weight="600" text-anchor="start">Feedback</text>
+<text x="165" y="347" font-size="16" fill="#47616b" font-weight="500" text-anchor="middle">1</text>
+<text x="36" y="408" font-size="17" fill="#102e3b" font-weight="600" text-anchor="start">Feedback</text>
+<text x="165" y="408" font-size="16" fill="#47616b" font-weight="500" text-anchor="middle">2</text>
+<line x1="36" y1="433" x2="1164" y2="433" stroke="#ccdadd" stroke-width="1"/>
+<text x="36" y="469" font-size="17" fill="#102e3b" font-weight="600" text-anchor="start">Timeout</text>
+<text x="165" y="469" font-size="16" fill="#47616b" font-weight="500" text-anchor="middle">1</text>
+<text x="36" y="530" font-size="17" fill="#102e3b" font-weight="600" text-anchor="start">Timeout</text>
+<text x="165" y="530" font-size="16" fill="#47616b" font-weight="500" text-anchor="middle">2</text>
+<text x="36" y="139" font-size="18" fill="#102e3b" font-weight="700" text-anchor="start">Input</text>
+<text x="165" y="139" font-size="18" fill="#102e3b" font-weight="700" text-anchor="middle">Pair</text>
+<text x="223" y="139" font-size="20" fill="#102e3b" font-weight="700" text-anchor="start">First block flushed</text>
+<text x="223" y="174" font-size="15" fill="#47616b" font-weight="500" text-anchor="middle">-3</text>
+<line x1="223" y1="190" x2="223" y2="554" stroke="#deeaed" stroke-width="1"/>
+<text x="389" y="174" font-size="15" fill="#47616b" font-weight="500" text-anchor="middle">0</text>
+<line x1="389" y1="190" x2="389" y2="554" stroke="#8da7ae" stroke-width="1.5"/>
+<text x="555" y="174" font-size="15" fill="#47616b" font-weight="500" text-anchor="middle">3</text>
+<line x1="555" y1="190" x2="555" y2="554" stroke="#deeaed" stroke-width="1"/>
+<line x1="389" y1="220" x2="458.966" y2="220" stroke="#006e68" stroke-width="8"/>
+<circle cx="458.966" cy="220" r="6.5" fill="#006e68" stroke="white" stroke-width="1.6"/>
+<text x="671" y="226" font-size="17" fill="#006e68" font-weight="600" text-anchor="end">+1.264</text>
+<line x1="389" y1="281" x2="473.927" y2="281" stroke="#006e68" stroke-width="8"/>
+<circle cx="473.927" cy="281" r="6.5" fill="#006e68" stroke="white" stroke-width="1.6"/>
+<text x="671" y="287" font-size="17" fill="#006e68" font-weight="600" text-anchor="end">+1.535</text>
+<line x1="389" y1="342" x2="496.458" y2="342" stroke="#006e68" stroke-width="8"/>
+<circle cx="496.458" cy="342" r="6.5" fill="#006e68" stroke="white" stroke-width="1.6"/>
+<text x="671" y="348" font-size="17" fill="#006e68" font-weight="600" text-anchor="end">+1.942</text>
+<line x1="389" y1="403" x2="549.001" y2="403" stroke="#006e68" stroke-width="8"/>
+<circle cx="549.001" cy="403" r="6.5" fill="#006e68" stroke="white" stroke-width="1.6"/>
+<text x="671" y="409" font-size="17" fill="#006e68" font-weight="600" text-anchor="end">+2.892</text>
+<line x1="389" y1="464" x2="405.279" y2="464" stroke="#006e68" stroke-width="8"/>
+<circle cx="405.279" cy="464" r="6.5" fill="#006e68" stroke="white" stroke-width="1.6"/>
+<text x="671" y="470" font-size="17" fill="#006e68" font-weight="600" text-anchor="end">+0.294</text>
+<text x="663" y="530" font-size="16" fill="#47616b" font-weight="500" text-anchor="end">n/a</text>
+<text x="714" y="139" font-size="20" fill="#102e3b" font-weight="700" text-anchor="start">Certificate published</text>
+<text x="714" y="174" font-size="15" fill="#47616b" font-weight="500" text-anchor="middle">-25</text>
+<line x1="714" y1="190" x2="714" y2="554" stroke="#deeaed" stroke-width="1"/>
+<text x="880" y="174" font-size="15" fill="#47616b" font-weight="500" text-anchor="middle">0</text>
+<line x1="880" y1="190" x2="880" y2="554" stroke="#8da7ae" stroke-width="1.5"/>
+<text x="1046" y="174" font-size="15" fill="#47616b" font-weight="500" text-anchor="middle">25</text>
+<line x1="1046" y1="190" x2="1046" y2="554" stroke="#deeaed" stroke-width="1"/>
+<line x1="880" y1="220" x2="888.27" y2="220" stroke="#006e68" stroke-width="8"/>
+<circle cx="888.270" cy="220" r="6.5" fill="#006e68" stroke="white" stroke-width="1.6"/>
+<text x="1162" y="226" font-size="17" fill="#006e68" font-weight="600" text-anchor="end">+1.245</text>
+<line x1="880" y1="281" x2="878.012" y2="281" stroke="#a94b23" stroke-width="8"/>
+<circle cx="878.012" cy="281" r="6.5" fill="#a94b23" stroke="white" stroke-width="1.6"/>
+<text x="1162" y="287" font-size="17" fill="#a94b23" font-weight="600" text-anchor="end">-0.299</text>
+<line x1="880" y1="342" x2="1027.915" y2="342" stroke="#006e68" stroke-width="8"/>
+<circle cx="1027.915" cy="342" r="6.5" fill="#006e68" stroke="white" stroke-width="1.6"/>
+<text x="1162" y="348" font-size="17" fill="#006e68" font-weight="600" text-anchor="end">+22.276</text>
+<line x1="880" y1="403" x2="864.708" y2="403" stroke="#a94b23" stroke-width="8"/>
+<circle cx="864.708" cy="403" r="6.5" fill="#a94b23" stroke="white" stroke-width="1.6"/>
+<text x="1162" y="409" font-size="17" fill="#a94b23" font-weight="600" text-anchor="end">-2.303</text>
+<line x1="880" y1="464" x2="922.193" y2="464" stroke="#006e68" stroke-width="8"/>
+<circle cx="922.193" cy="464" r="6.5" fill="#006e68" stroke="white" stroke-width="1.6"/>
+<text x="1162" y="470" font-size="17" fill="#006e68" font-weight="600" text-anchor="end">+6.354</text>
+<text x="1154" y="530" font-size="16" fill="#47616b" font-weight="500" text-anchor="end">n/a</text>
+<line x1="36" y1="555" x2="1164" y2="555" stroke="#ccdadd" stroke-width="1"/>
+<text x="36" y="598" font-size="17" fill="#a94b23" font-weight="700" text-anchor="start">Deferred faster</text>
+<text x="220" y="598" font-size="17" fill="#006e68" font-weight="700" text-anchor="start">Early faster</text>
+<text x="397" y="598" font-size="16" fill="#47616b" font-weight="400" text-anchor="start">Publication points show bracket midpoints. The table gives the full bounds.</text>
+<text x="36" y="638" font-size="17" fill="#102e3b" font-weight="500" text-anchor="start">Shared host  /  Synthetic time tags  /  Timeout measures cost through failure. The last pair was interrupted.</text>
+</g>
+</svg>

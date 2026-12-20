@@ -14,8 +14,10 @@ for name in power power_limits local_response deadline variation first_passage t
   "$PYTHON" -I "scripts/$name.py" > "$out/$target.json"
   cmp "$out/$target.json" "results/$target.json"
 done
-"$PYTHON" -I scripts/delivery.py --json > "$out/delivery.json"
-cmp "$out/delivery.json" results/delivery.json
+for name in delivery feedback outage; do
+  "$PYTHON" -I "scripts/$name.py" --json > "$out/$name.json"
+  cmp "$out/$name.json" "results/$name.json"
+done
 "$PYTHON" -m unittest discover -s tests -p test_delivery.py
 "$PYTHON" -m unittest discover -s tests -p test_power.py
 "$PYTHON" -m unittest discover -s tests -p test_limits.py
@@ -23,5 +25,7 @@ cmp "$out/delivery.json" results/delivery.json
 "$PYTHON" -m unittest discover -s tests -p test_variation.py
 "$PYTHON" -m unittest discover -s tests -p test_first_passage.py
 "$PYTHON" -m unittest discover -s tests -p test_two_looks.py
+"$PYTHON" -m unittest discover -s tests -p test_feedback.py
+"$PYTHON" -m unittest discover -s tests -p test_outage.py
 "$PYTHON" -m unittest discover -s tests -p test_power_at.py
 printf 'Verified model-specific acquisition bounds and local witnesses in %s\n' "$out"

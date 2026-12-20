@@ -1,0 +1,57 @@
+\clearpage
+\section{Checking the stopped prefix}\label{sec:joint}
+
+\subsection{A sharp transverse bound from the same gates}
+
+Use the sphere and ellipsoid description of \cite[Table~III]{kavuri}.
+The separate radius bounds after \eqref{eq:cones} need not be jointly sharp. Put $d=D_-$, $k=\min(R_A,R_B)$ and $L=L_e$.
+Use $0<d\le D\le D_+\le L\le R_A+R_B$, with the last inequality
+following by averaging the cross-cone lengths. Measure $z$ along the
+axis from the station with smaller radius toward the other.
+Write $h$ for the squared transverse radius and $u,w$ for the two
+distances, with $u^2=z^2+h$, $w^2=(D-z)^2+h$. Existence of a
+\emph{common} event time in \eqref{eq:cones} is equivalent to
+$u\le k$, $w\le\max(R_A,R_B)$ and $u+w\le L$.
+
+\paragraph{Maximum over the survey.}
+The greatest possible $h$ is
+\[
+ H=\begin{cases}
+ (L^2-d^2)/4 & L\le 2k,\\
+ k^2 & L>2k\ \text{and}\ L(L-2k)\ge d^2,\\
+ k^2-a^2 & \text{otherwise},\qquad
+ a=\dfrac{d^2-L(L-2k)}{2d}.
+ \end{cases}
+\]
+Indeed, expansion gives
+\begin{align*}
+ &(L^2-D^2)\bigl(L^2-(D-2z)^2\bigr)-4L^2h\\
+ &\qquad=\bigl(L^2-(u+w)^2\bigr)\bigl(L^2-(u-w)^2\bigr)\ge0 .
+\end{align*}
+The first two upper bounds follow from this identity and $u\le k$,
+respectively. In the last case $0<a\le d/2$. For $z\ge a$ use
+$h\le k^2-z^2$. Otherwise $0\le d-2a\le D-2z\le u+w\le L$,
+so the product on the left before subtracting $4L^2h$ is at most
+$(L^2-d^2)(L^2-(d-2a)^2)=4L^2(k^2-a^2)$. Equality is attainable
+at $D=d$ in all three cases. Take $z=d/2,0,a$ respectively.
+The distances are $(L/2,L/2)$, $(k,\sqrt{d^2+k^2})$ or $(k,L-k)$,
+all feasible under the indicated conditions.
+
+\paragraph{Numerical application.}
+For the registered example the last case applies. At $D=194.2$ m
+one obtains $z\simeq69.10337$ m from $B$ and
+$\sqrt H\simeq94.720707$ m. Outward rounding gives $94.721$ m
+instead of $96.761$ m. This is sharp for the interval description.
+Additional physical restrictions may exclude the maximizing point.
+The original tests still use the same registered target and gates.
+
+The optional \texttt{region-check} calculation rechecks the original
+crossing, verifies both inequalities from rational witnesses and
+reports the prefix window. If every origin error at nominal elapsed
+time $s$ is bounded by $e_0+\epsilon s$, then $1-\epsilon>0$
+puts the earliest lower envelope at the first slot. Add its local
+lower bound before rounding down. Similarly round up once at the
+last slot. Even the original prefix padding requires the corresponding
+prefix error guarantee. A full-run uniform limit alone requires
+its full slack at both ends and cannot validate a stronger registration.
+Neither calculation authenticates the timing measurements.

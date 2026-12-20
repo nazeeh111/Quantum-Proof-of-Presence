@@ -1,0 +1,282 @@
+\clearpage
+\section{Uniform deadlines without a trigger}\label{sec:grid}
+
+A detector may recover quickly or fail again in the middle of a
+block. We now remove the rule forcing an outage after a positive
+second. Each interruption still returns three zeros with fresh
+settings. The controller selects the mode before seeing the next
+draw. We consider changes at whole seconds, then changes at any
+slot, with the same cap of $250\,000b$ interrupted slots,
+$b\in\{0,\ldots,75\}$. The active conditional law is unchanged.
+The verifier sees no mode flag.
+
+For a calendar $L$ let $T_L$ be the first authorized crossing
+time with $T_L=\infty$ on failure. For a class of controllers
+$\mathcal A$ define the uniform deadline
+\[
+ t_L(\mathcal A)=\inf\{t:\inf_{\nu\in\mathcal A}
+ \Prb_\nu(T_L\le t)\ge0.97725\}.
+\]
+The two worst cases may differ. The pointwise comparison of
+Theorem~\ref{thm:common} concerns a smaller family.
+
+\begin{theorem}\label{thm:grid}
+For the same fixed average, $B=480$, $\alpha=2^{-64}$, one
+attempt and the original geometry, the following lower bounds on
+success hold for every allowed controller. Times are in seconds.
+\begin{center}
+\small
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Mode may change & Checks & Sufficient time & Success at least\\
+\midrule
+Each second & 20 ms & $144.40+b$ & 0.977316198\\
+Each second & 1 s & $145+b$ & 0.977707634\\
+Each slot & 20 ms & $144.84+b$ & 0.977308347\\
+Each slot & 1 s & $146+b$ & 0.977412633\\
+\bottomrule
+\end{tabular}
+\end{center}
+For whole-second checks the uniform deadline is exactly $145+b$
+in the first model and lies in $[145+b,146+b]$ in the second.
+The uniform deadline falls by at least $0.60$ and $0.16$ seconds
+respectively with the 20 ms calendar.
+\end{theorem}
+
+For necessity, the controller that interrupts the first $b$
+seconds satisfies the earlier trigger rule. Its whole-second
+probability through $144+b$ is at most $0.977134108$. There is no
+next opportunity until $145+b$. The same witness rules out a uniform
+guarantee through $165+b$ for $\mathcal C$.
+
+\paragraph{A common lower bound.}
+Use two independent sequences of potential observations as in
+Section~\ref{sec:feedback}. Let $D$ be the greatest cumulative
+loss over all prefixes of the full interruption sequence, including
+the empty prefix. At every candidate look, subtracting the same $D$ from the
+active sum lower-bounds the observed score. The verifier uses
+all rounded increments, with no such adjustment.
+
+\clearpage
+\subsection{Aligned observations and a covariance bound}
+
+If a function $F$ of independent increments rises by between $0$
+and $c$ when a single increment rises by $c\ge0$, both $F$ and
+$S-F$ are increasing, where $S$ is the total. Association
+\cite{association} and Cauchy--Schwarz give
+\[
+ \operatorname{Var}F\le\operatorname{Cov}(F,S)\le
+ \sqrt{\operatorname{Var}F\,\operatorname{Var}S}.
+\]
+This applies to minima and maxima of partial sums, also after
+clipping at a constant. For $D$, use the negated interruption
+increments. Subtract the drift, use \eqref{eq:cyclic} on centered
+slots, then restore at most the full drift. The resulting bounds are
+\[
+ \E D\le0.001763433+0.050886,\qquad
+ \operatorname{Var}D\le0.002589361,\qquad
+ \Prb(D>0.32)\le2^{-26}.
+\]
+For the mean use $\E Z_+=\E|Z|/2$ when $\E Z=0$, then sum
+$j^{-1/2}$ up to the full slot count. The exponential tail
+uses the same rate 96 as in Section~\ref{sec:matched}.
+We may replace $D$ by $D\wedge0.32$ if we charge this exception.
+
+If changes occur only between whole seconds, every active block
+boundary on either grid is observed. All active indices through
+$n$ seconds are covered by $n+b$. On the finer grid keep the same
+101 active looks as in Section~\ref{sec:passage}, starting at
+142.40 active seconds. The following refinement gives the needed
+precision.
+
+Let $S_j$ be the sum of $j$ independent blocks, each of mean
+$\mu>0$ and variance $v$. Write $M=\max_{0\le j\le m}S_j$ and
+$W_j=(-S_j)_+$. Then
+\[
+ \operatorname{Var}M\le\operatorname{Cov}(M,S_m)
+ =mv-\sum_{j=1}^m
+ \left(\frac{\E W_j^2}{j}+\mu\E W_j\right).
+\]
+Indeed $M-S_m$ is the maximum of the negated walk in reversed
+order. Its $j$th record increment has expectation $\E W_j/j$
+by \eqref{eq:cyclic}. Multiplying by the sum of those $j$ original
+blocks before averaging over rotations gives $-\E W_j^2/j$,
+since the sum is rotation invariant. The remaining $m-j$ blocks
+are independent. Centering $S_m$ and adding proves the identity.
+
+With $m=100$, replace $\E W_j$ by its nonnegative triangle lower
+bound and $\E W_j^2$ by the square of that bound. The variance
+is at most $1.046332307$ and $\E M-m\mu\ge0.361744171$.
+For the one-second grid keep just looks 144 and 145 in active
+seconds. With $r$ and $v$ the last second's moments and
+$h\le\E W_1$ its nonnegative triangle bound,
+$\operatorname{Var}((S_1)_+)\le v-2h(r+h)$ by the two-look argument.
+Subtract the capped interruption loss in both cases.
+
+\clearpage
+\subsection{Peaks between adjacent checks}
+
+When individual slots can be interrupted, some active boundaries
+are skipped. Set $k=5\,000$. By $144.84+b$ seconds the active count
+is at least $n=36\,210\,000$. Reserve the first $n-101k$ active
+draws as an independent prefix. Starting anew there, write $S_i$
+for the partial sums on the rest of the active sequence, extending
+to $102k$ if necessary with unused independent draws. Define
+\[
+ R=\max_{j=k,2k,\ldots,101k}
+    \min_{\substack{a,c\ge0\\a+c\le k}}
+             \max\{S_{j-a},S_{j+c}\},
+\]
+with integer indices. Every such $j$ has two bracketing checks
+whose active counts differ by at most $k$. For an exact hit of the
+index one can take $a=c=0$. Thus some checked score is at least the
+prefix sum plus $R-D$. This argument is pathwise. The conservative
+quantity $R$ depends only on the active suffix, even if the choice
+of interruption times uses earlier scores.
+
+Equivalently
+\[
+ R=\max_{1\le s\le101k}\ \min_{s\le i<s+k}S_i.
+\]
+At any level $x$, a run of $k$ indices above $x$ contains one
+multiple of $k$. A shorter run containing that multiple has two
+flanking indices at or below $x$ separated by at most $k$.
+This is a discrete Parisian barrier event
+\cite{parisian,czarna}, here used to lower-bound performance on
+every permitted observation schedule. The estimates below use
+neither a diffusion approximation nor a large-threshold limit.
+
+\paragraph{How much of a peak can be lost?}
+Let $M'$ be the maximum over the 101 multiples of $k$. At a fixed
+$j$, loss greater than $x\ge0$ requires a backward sum
+$S_j-S_{j-a}>x$ and a forward loss $S_j-S_{j+c}>x$ fitting into
+$a+c\le k$. The two walks use disjoint increments. With $X$ one
+active increment, choose
+\[
+ C\ge\max\{0,\log\E e^{25X},\log\E e^{-18X}\},\qquad
+ kC\le3.683013905 .
+\]
+Stop each exponential process on first exceeding level $x$ in its
+walk or after $k$ steps. Subtract $C$ per step in each exponent.
+Independence gives expectation at most one for the product. On the
+specified event it exceeds $\exp(43x-kC)$. A union bound followed
+by integration gives
+\[
+ \Prb(M'-R>x)\le\min\{1,101e^{kC-43x}\},\qquad
+ \E(M'-R)\le\frac{1+\log101+kC}{43}\le0.216235685 .
+\]
+This avoids assuming independence at a selected peak.
+
+\clearpage
+\subsection{From missed peaks to uniform power}
+
+The mean of $M'$ is at least $101\mu+0.361744171$ by the aligned
+calculation after the first block. Since
+$R\ge\min_{0\le i\le k}S_i$, the exponential bound with exponent
+$-20$ permits clipping $R$ below at $-1$ for cost $2^{-21}$.
+Its clipped variance is at most $\operatorname{Var}S_{102k}$.
+Its clipped mean is at most $101\mu+5/9$ by reversal applied to
+the full maximum through $101k$, including zero.
+
+\paragraph{One-second checks.}
+Take a prefix of 146 active seconds. At the first actual check
+reaching this count, the extra active loss is bounded by the
+maximum loss $A$ on the following $250\,000$ potential active draws
+starting at the \emph{deterministic} prefix end. Clip $A$ above at
+4 for cost $2^{-21}$ using exponent $-6$. Its variance is bounded
+by the one-second variance. For a walk $S_i$ of individual slots
+of mean $u$ and variance $v_0$, use
+$\E A=\sum_{i=1}^{250\,000}\E(-S_i)_+/i$ before clipping.
+The first 250 terms cost at most $\sqrt{250v_0}$. Starting at
+$j=250$ take $r=j+\lfloor j/25\rfloor$ capped at $250\,000$.
+For each $j<i\le r$, conditional Jensen gives
+\[
+ \E(-S_i)_+\le(\E |S_r|-ru)/2+(r-j-1)u.
+\]
+Use the triangle upper bound at $r$, replace $1/i$ by $1/(j+1)$
+and repeat with $j=r$. The 178 intervals give $\E A\le0.415499492$.
+
+\paragraph{Averaging the CDF.}
+Write $U$ for the clipped suffix contribution including subtraction
+of the capped $D$. For the four cases in table order the prefix
+lengths in slots and bounds in nats and squared nats are
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Prefix & $\E U$ lower & $\operatorname{Var}U$ upper & $d$ & $\beta$\\
+\midrule
+$35\,600\,000$ & 1.528173571 & 1.048921668 & 1.81 & 0.120\\
+$36\,000\,000$ & 0.650544224 & 0.460502079 & 1.81 & 0.120\\
+$35\,705\,000$ & 1.324128675 & 1.205428143 & 1.72 & 0.125\\
+$36\,500\,000$ & $-0.468148925$ & 0.592216215 & 1.60 & 0.134\\
+\bottomrule
+\end{tabular}
+\end{center}
+With prefix mean $m_0$ and standard deviation $s$, the argument
+$Z=(g+2w-m_0-U)/s$ is at most $-d$. The upper Taylor polynomial
+at $-2$ may use quadratic coefficient $\beta/2$. On $[-3,-2]$
+use $H''\le(2+0.04)\phi(2)$. On $[-2,-d]$ the fourth-degree
+polynomial in $H''$ is negative and the skewness is negative.
+Hence $H''(z)\le-z\phi(z)$. The majorant has derivative at most
+$2\phi(\sqrt3)<0.18$. Integrating twice, it suffices to use
+$\beta\ge2\phi(2)+0.18(2-d)/3$ on the right.
+
+\clearpage
+As in Section~\ref{sec:passage}, the polynomial floor exceeds the
+CDF bound $0.002$ on the far left. With $\eta=\E Z+2$, each row
+has $-0.1\le\eta\le0$. Keep the derivative at $-2$ until after
+averaging. It is at least $\phi(2)$, so failure is at most
+\[
+ H(-2)+\phi(2)\eta+
+ \frac{\beta}{2}\left(\eta^2+\frac{\operatorname{Var}U}{s^2}\right)
+ +\varepsilon+2^{-26}+\mathbf1_{\rm slot}\,2^{-21}.
+\]
+The indicator selects the final two rows. The polynomial increases
+in $\eta$ on the specified interval. Using the exact intermediate
+bounds with outward rounding gives Theorem~\ref{thm:grid}.
+Neither the independent tapes nor a favorable count of
+interruptions are observed conditions of the decision.
+
+\subsection{Uniform delivery at matched risk}
+
+Apply the same service recurrence with the service envelope required
+for each controller, allowing exception probability $e$ under each
+law. If the four sufficient probabilities decrease by $e$ and the
+earlier bound $0.977134108$ increases by $e$, the comparison remains
+strict at $e=0.00005$. For the individual-slot model the smallest
+slack after that charge is only $0.000008347$. The time comparison
+also needs the lower bound on the release of the final slot.
+For whole-second checks take this lower time at $145+b$, even
+when the sufficient time is $146+b$.
+
+At $b=75$ the example gives the following times through checking,
+in seconds. The margin subtracts the fine upper time from the
+coarse lower time before rounding. All time bounds are outward.
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Changes & Start & Fine upper & Coarse lower & Coarse upper & Margin\\
+\midrule
+Second & Cold & 224.514549 & 225.026995 & 225.190499 & 0.512447\\
+Second & Warm & 219.569549 & 220.126995 & 220.245499 & 0.557447\\
+Slot & Cold & 224.954549 & 225.026995 & 226.190499 & 0.072447\\
+Slot & Warm & 220.009549 & 220.126995 & 221.245499 & 0.117447\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The checker limit of Section~\ref{sec:service} simplifies here.
+Equal arrival spacing makes $P_i$ convex in $i$, so the maximum
+of $P_i+(K+1-i)h$ occurs at an endpoint. With $A=L-f-1$, the
+largest integer service time per fine block allowing $U_K<L$ is
+\[
+ \min\left\{\left\lfloor
+ \frac{A-\max(C_0,P_1)}{K}\right\rfloor,\ A-P_K\right\}.
+\]
+The check \texttt{./outage-check} tests this bound and the next
+picosecond for every cap. In the arbitrary-slot model the most
+restrictive warm limit is $19.955398488$ ms at $b=0$. The checker
+begins with a backlog. Even service slightly faster than 20 ms
+can lose the guarantee. A failed bound does not establish a reversal.

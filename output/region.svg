@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="766" viewBox="0 0 1200 766" role="img" aria-labelledby="title desc">
+<title id="title">The four-cone projection at the closest permitted separation</title>
+<desc id="desc">Upper half of an axial section. Both spheres and the shorter ellipsoid must contain the point. The ellipsoid alone reaches 96.761 m. The joint radius rounds up to 94.721 m. The inset expands the vertical scale.</desc>
+<rect width="1200" height="766" fill="#fff"/>
+<g font-family="Helvetica Neue,Arial,sans-serif">
+<text x="34" y="46" font-size="31" fill="#14343d" font-weight="700" text-anchor="start">Where the four light cones meet</text>
+<text x="34" y="79" font-size="19" fill="#445e68" font-weight="400" text-anchor="start">Upper half of an axial section at the closest allowed separation, 194.2 m. The shaded area satisfies every gate.</text>
+<line x1="36.000" y1="114.000" x2="72.000" y2="114.000" stroke="#99481e" stroke-width="2.8"/>
+<text x="81" y="120" font-size="17" fill="#14343d" font-weight="400" text-anchor="start">Sphere A</text>
+<line x1="200.000" y1="114.000" x2="236.000" y2="114.000" stroke="#405aa0" stroke-width="2.8"/>
+<text x="245" y="120" font-size="17" fill="#14343d" font-weight="400" text-anchor="start">Sphere B</text>
+<line x1="366.000" y1="114.000" x2="402.000" y2="114.000" stroke="#14343d" stroke-width="2.8" stroke-dasharray="4 4"/>
+<text x="411" y="120" font-size="17" fill="#14343d" font-weight="400" text-anchor="start">Shorter ellipsoid</text>
+<text x="72" y="165" font-size="17" fill="#14343d" font-weight="600" text-anchor="start">Transverse distance (m)</text>
+<clipPath id="cut"><rect x="72" y="182" width="600" height="480"/></clipPath>
+<clipPath id="cut0"><ellipse cx="72.0000" cy="662.0000" rx="473.2074" ry="473.2074" /></clipPath>
+<clipPath id="cut1"><ellipse cx="654.6000" cy="662.0000" rx="351.7465" ry="351.7465" /></clipPath>
+<g clip-path="url(#cut)">
+<g clip-path="url(#cut0)"><g clip-path="url(#cut1)">
+<ellipse cx="363.3000" cy="662.0000" rx="411.2403" ry="290.2807" fill="#bce7de"/>
+</g></g>
+<line x1="72.000" y1="182.000" x2="72.000" y2="662.000" stroke="#cedddc" stroke-width="1"/>
+<line x1="192.000" y1="182.000" x2="192.000" y2="662.000" stroke="#cedddc" stroke-width="1"/>
+<line x1="312.000" y1="182.000" x2="312.000" y2="662.000" stroke="#cedddc" stroke-width="1"/>
+<line x1="432.000" y1="182.000" x2="432.000" y2="662.000" stroke="#cedddc" stroke-width="1"/>
+<line x1="552.000" y1="182.000" x2="552.000" y2="662.000" stroke="#cedddc" stroke-width="1"/>
+<line x1="672.000" y1="182.000" x2="672.000" y2="662.000" stroke="#cedddc" stroke-width="1"/>
+<line x1="72.000" y1="662.000" x2="672.000" y2="662.000" stroke="#cedddc" stroke-width="1"/>
+<line x1="72.000" y1="542.000" x2="672.000" y2="542.000" stroke="#cedddc" stroke-width="1"/>
+<line x1="72.000" y1="422.000" x2="672.000" y2="422.000" stroke="#cedddc" stroke-width="1"/>
+<line x1="72.000" y1="302.000" x2="672.000" y2="302.000" stroke="#cedddc" stroke-width="1"/>
+<line x1="72.000" y1="182.000" x2="672.000" y2="182.000" stroke="#cedddc" stroke-width="1"/>
+<ellipse cx="72.0000" cy="662.0000" rx="473.2074" ry="473.2074" fill="none" stroke="#99481e" stroke-width="2.6" />
+<ellipse cx="654.6000" cy="662.0000" rx="351.7465" ry="351.7465" fill="none" stroke="#405aa0" stroke-width="2.6" />
+<ellipse cx="363.3000" cy="662.0000" rx="411.2403" ry="290.2807" fill="none" stroke="#14343d" stroke-width="2.6" stroke-dasharray="4 4"/>
+<line x1="447.290" y1="377.838" x2="447.290" y2="662.000" stroke="#00675b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="363.300" y1="371.719" x2="363.300" y2="464.845" stroke="#14343d" stroke-width="1.5" stroke-dasharray="3 4"/>
+<circle cx="363.300" cy="371.719" r="5" fill="#fff" stroke="#14343d" stroke-width="2.2"/>
+<circle cx="447.290" cy="377.838" r="6.5" fill="#00675b" stroke="#fff" stroke-width="2"/>
+</g>
+<line x1="72.000" y1="182.000" x2="72.000" y2="662.000" stroke="#445e68" stroke-width="1.4"/>
+<line x1="72.000" y1="662.000" x2="672.000" y2="662.000" stroke="#445e68" stroke-width="1.4"/>
+<text x="72" y="684" font-size="15" fill="#445e68" font-weight="400" text-anchor="middle">0</text>
+<text x="192" y="684" font-size="15" fill="#445e68" font-weight="400" text-anchor="middle">40</text>
+<text x="312" y="684" font-size="15" fill="#445e68" font-weight="400" text-anchor="middle">80</text>
+<text x="432" y="684" font-size="15" fill="#445e68" font-weight="400" text-anchor="middle">120</text>
+<text x="552" y="684" font-size="15" fill="#445e68" font-weight="400" text-anchor="middle">160</text>
+<text x="672" y="684" font-size="15" fill="#445e68" font-weight="400" text-anchor="middle">200</text>
+<text x="60" y="667" font-size="15" fill="#445e68" font-weight="400" text-anchor="end">0</text>
+<text x="60" y="547" font-size="15" fill="#445e68" font-weight="400" text-anchor="end">40</text>
+<text x="60" y="427" font-size="15" fill="#445e68" font-weight="400" text-anchor="end">80</text>
+<text x="60" y="307" font-size="15" fill="#445e68" font-weight="400" text-anchor="end">120</text>
+<text x="60" y="187" font-size="15" fill="#445e68" font-weight="400" text-anchor="end">160</text>
+<circle cx="72.00" cy="662" r="5.5" fill="#14343d"/>
+<text x="87" y="649" font-size="17" fill="#14343d" font-weight="700" text-anchor="middle">A</text>
+<circle cx="654.60" cy="662" r="5.5" fill="#14343d"/>
+<text x="654.6" y="649" font-size="17" fill="#14343d" font-weight="700" text-anchor="middle">B</text>
+<text x="372" y="715" font-size="17" fill="#14343d" font-weight="600" text-anchor="middle">Distance along the station axis (m)</text>
+<line x1="363.300" y1="363.719" x2="329.300" y2="319.719" stroke="#445e68" stroke-width="1.5"/>
+<text x="323.3" y="311.7192775103880670024955962" font-size="16" fill="#445e68" font-weight="600" text-anchor="end">Outside sphere B</text>
+<text x="399" y="554" font-size="17" fill="#00675b" font-weight="700" text-anchor="middle">Inside</text>
+<text x="399" y="575" font-size="17" fill="#00675b" font-weight="700" text-anchor="middle">all three</text>
+<line x1="715.000" y1="148.000" x2="715.000" y2="712.000" stroke="#cedddc" stroke-width="1"/>
+<text x="762" y="166" font-size="21" fill="#14343d" font-weight="700" text-anchor="start">Near the highest feasible point</text>
+<text x="762" y="193" font-size="16" fill="#445e68" font-weight="400" text-anchor="start">Vertical scale expanded</text>
+<clipPath id="zoom"><rect x="803" y="216" width="348" height="240"/></clipPath>
+<clipPath id="zoom0"><ellipse cx="-1439.6667" cy="2856.0000" rx="3049.5588" ry="4206.2880" /></clipPath>
+<clipPath id="zoom1"><ellipse cx="2314.8667" cy="2856.0000" rx="2266.8107" ry="3126.6355" /></clipPath>
+<g clip-path="url(#zoom)">
+<g clip-path="url(#zoom0)"><g clip-path="url(#zoom1)">
+<ellipse cx="437.6000" cy="2856.0000" rx="2650.2153" ry="2580.2731" fill="#bce7de"/>
+</g></g>
+<line x1="803.000" y1="216.000" x2="803.000" y2="456.000" stroke="#cedddc" stroke-width="1"/>
+<line x1="919.000" y1="216.000" x2="919.000" y2="456.000" stroke="#cedddc" stroke-width="1"/>
+<line x1="1035.000" y1="216.000" x2="1035.000" y2="456.000" stroke="#cedddc" stroke-width="1"/>
+<line x1="1151.000" y1="216.000" x2="1151.000" y2="456.000" stroke="#cedddc" stroke-width="1"/>
+<line x1="803.000" y1="456.000" x2="1151.000" y2="456.000" stroke="#cedddc" stroke-width="1"/>
+<line x1="803.000" y1="376.000" x2="1151.000" y2="376.000" stroke="#cedddc" stroke-width="1"/>
+<line x1="803.000" y1="296.000" x2="1151.000" y2="296.000" stroke="#cedddc" stroke-width="1"/>
+<line x1="803.000" y1="216.000" x2="1151.000" y2="216.000" stroke="#cedddc" stroke-width="1"/>
+<ellipse cx="-1439.6667" cy="2856.0000" rx="3049.5588" ry="4206.2880" fill="none" stroke="#99481e" stroke-width="2.6" />
+<ellipse cx="2314.8667" cy="2856.0000" rx="2266.8107" ry="3126.6355" fill="none" stroke="#405aa0" stroke-width="2.6" />
+<ellipse cx="437.6000" cy="2856.0000" rx="2650.2153" ry="2580.2731" fill="none" stroke="#14343d" stroke-width="2.6" stroke-dasharray="4 4"/>
+<line x1="978.868" y1="330.114" x2="978.868" y2="456.000" stroke="#00675b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<line x1="803.000" y1="275.727" x2="1151.000" y2="275.727" stroke="#445e68" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="803.000" y1="330.114" x2="978.868" y2="330.114" stroke="#00675b" stroke-width="1.6" stroke-dasharray="6 4"/>
+<circle cx="978.868" cy="330.114" r="6.5" fill="#00675b" stroke="#fff" stroke-width="2"/>
+</g>
+<line x1="803.000" y1="216.000" x2="803.000" y2="456.000" stroke="#445e68" stroke-width="1.4"/>
+<line x1="803.000" y1="456.000" x2="1151.000" y2="456.000" stroke="#445e68" stroke-width="1.4"/>
+<text x="803.0000000000000000000000000" y="478" font-size="15" fill="#445e68" font-weight="400" text-anchor="middle">116</text>
+<text x="919.0000000000000000000000000" y="478" font-size="15" fill="#445e68" font-weight="400" text-anchor="middle">122</text>
+<text x="1035.000000000000000000000000" y="478" font-size="15" fill="#445e68" font-weight="400" text-anchor="middle">128</text>
+<text x="1151.000000000000000000000000" y="478" font-size="15" fill="#445e68" font-weight="400" text-anchor="middle">134</text>
+<text x="791" y="461.0000000000000000000000000" font-size="15" fill="#445e68" font-weight="400" text-anchor="end">90</text>
+<text x="791" y="381.0000000000000000000000000" font-size="15" fill="#445e68" font-weight="400" text-anchor="end">93</text>
+<text x="791" y="301.0000000000000000000000000" font-size="15" fill="#445e68" font-weight="400" text-anchor="end">96</text>
+<text x="791" y="221.0000000000000000000000000" font-size="15" fill="#445e68" font-weight="400" text-anchor="end">99</text>
+<text x="811" y="266" font-size="15" fill="#445e68" font-weight="400" text-anchor="start">Ellipsoid peak</text>
+<text x="977" y="506" font-size="16" fill="#445e68" font-weight="400" text-anchor="middle">Axial distance (m)</text>
+<text x="759" y="557" font-size="18" fill="#14343d" font-weight="400" text-anchor="start">Ellipsoid alone</text>
+<text x="1155" y="557" font-size="21" fill="#14343d" font-weight="600" text-anchor="end">96.761 m</text>
+<text x="759" y="595" font-size="18" fill="#00675b" font-weight="600" text-anchor="start">Joint limit</text>
+<text x="1155" y="595" font-size="24" fill="#00675b" font-weight="700" text-anchor="end">94.721 m</text>
+<line x1="759.000" y1="614.000" x2="1155.000" y2="614.000" stroke="#cedddc" stroke-width="1"/>
+<text x="759" y="645" font-size="17" fill="#14343d" font-weight="400" text-anchor="start">The two active limits meet at a point</text>
+<text x="759" y="670" font-size="17" fill="#14343d" font-weight="400" text-anchor="start">125.097 m from A along the axis.</text>
+<text x="759" y="704" font-size="16" fill="#445e68" font-weight="400" text-anchor="start">Radii round outward to a millimetre.</text>
+<text x="34" y="750" font-size="16" fill="#445e68" font-weight="400" text-anchor="start">Illustrative survey bounds. A point in the projection still needs a compatible event time.</text>
+</g></svg>

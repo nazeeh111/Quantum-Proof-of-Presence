@@ -5,10 +5,22 @@ cd "$(dirname "$0")"
 PYTHON=${PYTHON:-python3}
 export PYTHON
 resume=""
+complete=no
+if [ "${1:-}" = --all-checks ]; then
+  complete=yes
+  shift
+  case "${1:-}" in
+    --full|--resume|-h|--help) ;;
+    --status|--smoke|--all-checks) echo "Incompatible audit mode" >&2; exit 2 ;;
+    --workers|--source|--fetch|"") set -- --full "$@" ;;
+    *) echo "Use ./audit --help for the supported options" >&2; exit 2 ;;
+  esac
+fi
 case "${1:-}" in
   -h|--help)
-    printf '%s\n' 'Usage: ./audit [--full | --resume RUN_NAME] [--workers N] [--source DIR] [--fetch]' \
+    printf '%s\n' 'Usage: ./audit [--all-checks] [--full | --resume RUN_NAME] [--workers N] [--source DIR] [--fetch]' \
       'The default checks saved results. --full regenerates all outcomes. --resume is for interrupted offline audits.' \
+      '--all-checks uses --full unless --resume is given. It also checks Lean, TeX, Node, signatures and both tag studies.' \
       'Run ./audit --status RUN_NAME to revalidate a saved run. No live attempts may be restarted.'
     exit 0
     ;;
@@ -28,6 +40,22 @@ case "${1:-}" in
     [ "${1:-}" != "--full" ] || { echo "Use --resume NAME or --full separately" >&2; exit 2; }
     ;;
 esac
+if [ "$complete" = yes ]; then
+  # Fail early if this host cannot run the supplementary checks.
+  for tool in node cc lake lean; do
+    command -v "$tool" >/dev/null || { echo "Missing $tool for --all-checks. See docs/reproduce.md" >&2; exit 1; }
+  done
+  node -e 'if (Number(process.versions.node.split(".")[0]) < 18) process.exit(1)'
+  if ! "$PYTHON" -I -c 'import numpy, cryptography; assert numpy.__version__=="2.3.5"' 2>/dev/null && [ -x build/science/bin/python ]; then
+    PYTHON="$PWD/build/science/bin/python"
+  fi
+  "$PYTHON" -I -c 'import numpy, cryptography; assert numpy.__version__=="2.3.5"'
+  ./scripts/paper.sh --verify
+  "$PYTHON" -I formal/check.py
+  ./replay --node
+  ./look-replay --node
+  "$PYTHON" -I scripts/witness_demo.py
+fi
 "$PYTHON" scripts/example.py --compare
 ./reproduce "$@"
 if ! "$PYTHON" -c 'import numpy; assert numpy.__version__ == "2.3.5"' 2>/dev/null; then
@@ -55,5 +83,11 @@ elif [ "${1:-}" = "--full" ]; then
   cmp results/validation.csv "$out/extra.csv"
   "$PYTHON" scripts/check_paced.py results/clock.json --replay
   "$PYTHON" -I scripts/all_certificates.py --workers "${VALIDATION_WORKERS:-2}"
+fi
+if [ "$complete" = yes ]; then
+  "$PYTHON" -I scripts/cadence.py --check results/cadence-shared.json.gz results/cadence-after.json.gz --replay
+  "$PYTHON" -I scripts/decoder_study.py --check results/decoder.json --replay
+  "$PYTHON" -I scripts/readiness.py --check results/readiness.json.gz --replay
+  "$PYTHON" -I scripts/interruption.py --replay
 fi
 printf 'Additional checks complete in %s\n' "$out"

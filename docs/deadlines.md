@@ -49,7 +49,7 @@ Before each fresh setting, let a controller choose an active slot or a common ou
 | Common disagreement score, any look times | 165 + b seconds | Uniform target impossible |
 | Larger calibrated class, any look times | 139 + b seconds | Uniform target impossible |
 
-At the maximum budget these sufficient deadlines are 222 and 221 seconds. No member of the restricted class can guarantee the target throughout the allowed schedules by the 240-second horizon. The converse uses an allowed schedule with all outages first. Other schedules may be easier. The sufficient deadlines by themselves do not prove a one-second speedup from finer looks.
+At the maximum budget these first sufficient deadlines are 222 and 221 seconds. A [sharper analysis of missed peaks](outages.md) improves them to 221 and 219.84 seconds respectively and proves a difference of at least 0.16 s in the worst-case deadlines. No member of the restricted class can guarantee the target throughout the allowed schedules by the 240-second horizon. The converse uses an allowed schedule with all outages first. Other schedules may be easier.
 
 All-zero responses remain charged trials. The four log ticks on these slots sum to −376,199, giving a negative mean of −9.404975 × 10⁻¹¹ nats under fresh settings. Treating them as neutral or discarding them changes the statistic. Missing trusted records invalidate a run. The guarantee excludes state-dependent changes to the active law, single-detector outages, faults chosen using current outcomes and unbounded loss durations.
 
