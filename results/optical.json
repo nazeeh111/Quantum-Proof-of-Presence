@@ -1,0 +1,196 @@
+{
+  "click_export_03_43": {
+    "complete_setting_sequence": false,
+    "counter_origin_ticks": 2213760000000000,
+    "eligible_for_qpv": false,
+    "offset_metadata_ticks": 1116761838398707,
+    "original_reader": "REJECTED bad clock extent",
+    "relative_segments": "exploratory after epoch rejection",
+    "sha256": "66245906c0fa7f7f7b46bb9d8ffd9f4d1579ae1d737c87fb75e27b2cc4edb5b8",
+    "station": {
+      "alice": {
+        "count": 5089126,
+        "initial": {
+          "backwards": 0,
+          "clock_bins": 60,
+          "empty_seconds": 5,
+          "events": 259708,
+          "first_tick": 69524079819,
+          "largest_forward_gap_ticks": 400855527,
+          "last_tick": 767998846042,
+          "max_delay_ticks": 129101,
+          "other_marks": 0,
+          "peak_per_millisecond": 18,
+          "peak_per_second": 4881,
+          "per_minute": [
+            259708
+          ],
+          "settings": [
+            127804,
+            131904
+          ],
+          "ties": 0
+        },
+        "later": {
+          "backwards": 0,
+          "clock_bins": 1015,
+          "empty_seconds": 0,
+          "events": 4829418,
+          "first_tick": 768005224974,
+          "largest_forward_gap_ticks": 1902303256,
+          "last_tick": 13749378096111,
+          "max_delay_ticks": 129105,
+          "other_marks": 0,
+          "peak_per_millisecond": 261,
+          "peak_per_second": 12474,
+          "per_minute": [
+            285619,
+            286591,
+            284853,
+            284159,
+            284290,
+            284703,
+            284525,
+            283834,
+            285676,
+            285750,
+            284886,
+            285316,
+            285992,
+            286313,
+            284912,
+            283545,
+            268454
+          ],
+          "settings": [
+            2377147,
+            2452271
+          ],
+          "ties": 0
+        },
+        "pps_gaps_over_1_5s": 7,
+        "pps_largest_gap_ticks": 384000784802,
+        "pps_records": 985,
+        "pps_reversals": 0,
+        "reversals": 0
+      },
+      "bob": {
+        "count": 4345403,
+        "initial": {
+          "backwards": 0,
+          "clock_bins": 60,
+          "empty_seconds": 0,
+          "events": 241065,
+          "first_tick": 2815685955,
+          "largest_forward_gap_ticks": 41401736,
+          "last_tick": 767998800687,
+          "max_delay_ticks": 129101,
+          "other_marks": 0,
+          "peak_per_millisecond": 17,
+          "peak_per_second": 4186,
+          "per_minute": [
+            241065
+          ],
+          "settings": [
+            117581,
+            123484
+          ],
+          "ties": 0
+        },
+        "later": {
+          "backwards": 0,
+          "clock_bins": 1023,
+          "empty_seconds": 0,
+          "events": 4104338,
+          "first_tick": 768010155550,
+          "largest_forward_gap_ticks": 151717285,
+          "last_tick": 13851057357026,
+          "max_delay_ticks": 129104,
+          "other_marks": 0,
+          "peak_per_millisecond": 16,
+          "peak_per_second": 4224,
+          "per_minute": [
+            241569,
+            241478,
+            240736,
+            240946,
+            241023,
+            240225,
+            240829,
+            239729,
+            241035,
+            242090,
+            241214,
+            241273,
+            242086,
+            242610,
+            240837,
+            238369,
+            239894,
+            8395
+          ],
+          "settings": [
+            2007872,
+            2096466
+          ],
+          "ties": 0
+        },
+        "pps_gaps_over_1_5s": 0,
+        "pps_largest_gap_ticks": 12800026270,
+        "pps_records": 1082,
+        "pps_reversals": 0,
+        "reversals": 0
+      }
+    },
+    "ticks_per_second": 12800000000
+  },
+  "credit": "National Institute of Standards and Technology. 2015 Bell tests, 18 September. Diagnostic processing 2026-12-20 UTC.",
+  "training_03_31": {
+    "eligible_for_qpv": false,
+    "record_faults": [
+      "unequal-column-lengths",
+      "unresolved-setting",
+      "sync-anomalies"
+    ],
+    "sha256": "c471ae6ebac7178d4a74d228872aee9ab2f54db85a1079fb94f2ec84c06f8e57",
+    "station": {
+      "alice": {
+        "click_words": 363,
+        "first_invalid_setting": null,
+        "minimum_reported_sync_index": 363,
+        "nonzero_words": 0,
+        "pulse_masks": {
+          "112": 0,
+          "248": 0,
+          "32": 0,
+          "508": 0
+        },
+        "reported_sync_anomalies": 479804,
+        "settings": 28526907,
+        "settings_histogram": {
+          "1": 14266889,
+          "2": 14260018
+        }
+      },
+      "bob": {
+        "click_words": 363,
+        "first_invalid_setting": 1261597,
+        "minimum_reported_sync_index": 363,
+        "nonzero_words": 0,
+        "pulse_masks": {
+          "112": 0,
+          "248": 0,
+          "32": 0,
+          "508": 0
+        },
+        "reported_sync_anomalies": 479791,
+        "settings": 28526894,
+        "settings_histogram": {
+          "0": 9,
+          "1": 14266185,
+          "2": 14260700
+        }
+      }
+    }
+  }
+}
