@@ -20,6 +20,7 @@ ROOT = Path(__file__).resolve().parent
 MODULES = (
     "BellBox",
     "BellStop",
+    "PrefixCost",
     "LogTicks",
     "TickLedger",
     "Design",
@@ -37,6 +38,15 @@ PLANS = {
 }
 FOUNDATIONS = {"propext", "Classical.choice", "Quot.sound"}
 REQUIRED = {
+    "PrefixCost.tangent",
+    "PrefixCost.optimum",
+    "PrefixCost.uniform",
+    "PrefixCost.calibrated",
+    "PrefixCost.one_attempt",
+    "PrefixCost.original_covers",
+    "PrefixCost.first_slot",
+    "Audit.capped_optimum",
+    "Audit.capped_job",
     "Design.logTwo",
     "Design.lookup",
     "Design.take_deployed",

@@ -1,6 +1,7 @@
 module
 
 public import BellStop
+public import PrefixCost
 public import LogTicks
 public import TickLedger
 public import Design
@@ -158,6 +159,37 @@ theorem deployed (q : ℝ) (tree : Design.Run 0 0 0 q) : q ≤ 1 / (2 : ℝ)^64 
   have h := Design.released 0 (fun _ => 1) (fun _ _ => 1) (fun _ _ => q)
     (by intros; norm_num) (by intro; simp) (fun _ _ => tree)
   simpa using h
+
+/-- A valid certificate of optimality for a charged prefix. -/
+theorem capped_optimum {p B X U : ℝ} {qs : List PrefixCost.Rate}
+    (hp : 0 ≤ p) (hx : X ≤ B) (hs : p * (B-X) = 0)
+    (candidate : PrefixCost.Candidate p qs X U) :
+    PrefixCost.Covers B qs U ∧ ∀ D, PrefixCost.Covers B qs D → U ≤ D :=
+  PrefixCost.optimum hp candidate hx hs
+
+/-- Each ordinal includes a zero-contribution path when never launched.
+No independence between these events is required. -/
+theorem capped_job {j : ℕ} (hj : 0 < j) (prob : Fin j → ℝ)
+    (h : ∀ i, PrefixCost.Trial 480 ((2:ℝ)^64 * j) [] 0 1 (prob i)) :
+    (∑ i, prob i) ≤ 1 / (2:ℝ)^64 := by
+  have hj' : (0:ℝ) < j := by exact_mod_cast hj
+  apply (le_div_iff₀ (by positivity : (0:ℝ) < 2^64)).mpr
+  apply le_of_mul_le_mul_right _ hj'
+  rw [mul_assoc, sum_mul]
+  calc
+    _ ≤ ∑ _ : Fin j, (1:ℝ) := by
+      exact sum_le_sum (fun i _ => PrefixCost.one_attempt (h i) (by positivity))
+    _ = _ := by simp
+
+#print axioms PrefixCost.tangent
+#print axioms PrefixCost.optimum
+#print axioms PrefixCost.uniform
+#print axioms PrefixCost.calibrated
+#print axioms PrefixCost.one_attempt
+#print axioms PrefixCost.original_covers
+#print axioms PrefixCost.first_slot
+#print axioms Audit.capped_optimum
+#print axioms Audit.capped_job
 
 #print axioms Design.released
 #print axioms Design.Example.first_look

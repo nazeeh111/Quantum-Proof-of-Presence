@@ -23,6 +23,16 @@
       "Quot.sound",
       "propext"
     ],
+    "Audit.capped_job": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Audit.capped_optimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Audit.cylinder": [
       "Classical.choice",
       "Quot.sound",
@@ -137,6 +147,41 @@
       "Classical.choice",
       "Quot.sound",
       "propext"
+    ],
+    "PrefixCost.calibrated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PrefixCost.first_slot": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PrefixCost.one_attempt": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PrefixCost.optimum": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PrefixCost.original_covers": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PrefixCost.tangent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PrefixCost.uniform": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
     ]
   },
   "format": "finite-bell-proof-v1",
@@ -154,6 +199,7 @@
   "replay": [
     "BellBox",
     "BellStop",
+    "PrefixCost",
     "LogTicks",
     "TickLedger",
     "Design",
@@ -166,7 +212,7 @@
   ],
   "sha256": {
     "check.py": "c5ac707e0a9cfac29dcbdbe42d36beb344ddf3ba96a8e2dd1b8199e04a3a5424",
-    "formal/Audit.lean": "e81df8d5dae829d1cc23441abdb4f6eb4ae16b53fd2aa07941618c3e75e76200",
+    "formal/Audit.lean": "6fb7a17fcb27644aee2bb9bcef846548513a0d45ae7cfdeffb57a0c9642cc006",
     "formal/BellBox.lean": "f3b8c099588ba0bbb33d6a042721f17d883d114a9d2390dbaee96fe403fc2dab",
     "formal/BellStop.lean": "4691411219899de7648477381dea3eef3d5fb87043329a937ac41c7f61ab99fe",
     "formal/Clock.lean": "3f0090c718628866d347dfb62c19f642f082de38e1dec09fa8b04b174b355111",
@@ -176,10 +222,11 @@
     "formal/FixedRegion.lean": "04ae2997629629cef902147f5c6e59b1c05630ce82e2706a58e3cf5856ed1825",
     "formal/FixedTicks.lean": "5e796c7654d453c485b743eec75d7d02999c18ba59c98447dc72b50679d93296",
     "formal/LogTicks.lean": "ec8d24a73918b40cfeb76150f526c212edcb1fe3d0c17665f641ec1e6a8ced79",
+    "formal/PrefixCost.lean": "91b7700a0e61c6b68d9b8de57706d7fff585bbe1b2ad1315648a08c43fc7ac45",
     "formal/TickLedger.lean": "cb1a4bac5031f491438d09edcd9d439a4932e9c85fad1d47c286d62b940ccc93",
-    "formal/check.py": "8bff8125bfbf8bef5846298e4b72b12a7a290dde951aad1f392331e85f77063a",
+    "formal/check.py": "d54f52264673109e67022e47b187441845bb2427c495091139e9fc0bf7efb75f",
     "formal/lake-manifest.json": "9ca83bf7c7bcb077e24c5a2b8f937e4700a0aa19098b0f35729a592359afba77",
-    "formal/lakefile.toml": "a4b882ca6924f990a765f502befcb0bc22dabccf86485acf61963236fd822aa1",
+    "formal/lakefile.toml": "e147143fa31cd7c048007e534bd0a38106d2288be78b4107d45d7477adae3d52",
     "formal/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
     "math/deadline-1s.plan": "d04b09f502f42735abdb71ac408a480c17c56f820a01354b15d25c71036d740a",
     "math/deadline-20ms.plan": "9abc87b93fbfe514df2fc63c39ea50218a1635c131c97b597a2e0216d2a06ba0",

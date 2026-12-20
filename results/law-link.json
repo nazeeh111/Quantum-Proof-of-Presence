@@ -1,0 +1,150 @@
+{
+  "bounds": {
+    "active.averaged.144400ms": {
+      "baseline_ppb": 977371297,
+      "robust_ppb": 977345538,
+      "side": "lower"
+    },
+    "active.constant_class.165s": {
+      "baseline_ppb": 976523237,
+      "robust_ppb": 976549463,
+      "side": "upper"
+    },
+    "active.general_class.139s": {
+      "baseline_ppb": 977191759,
+      "robust_ppb": 977217618,
+      "side": "upper"
+    },
+    "active.single.144900ms": {
+      "baseline_ppb": 977184746,
+      "robust_ppb": 977210608,
+      "side": "upper"
+    },
+    "active.two.36200000slots": {
+      "baseline_ppb": 977360836,
+      "robust_ppb": 977335071,
+      "side": "lower"
+    },
+    "active.two.36225000slots": {
+      "baseline_ppb": 977330912,
+      "robust_ppb": 977305131,
+      "side": "lower"
+    },
+    "active.whole.144s": {
+      "baseline_ppb": 977038513,
+      "robust_ppb": 977064456,
+      "side": "upper"
+    },
+    "active.whole.145s": {
+      "baseline_ppb": 977436760,
+      "robust_ppb": 977411037,
+      "side": "lower"
+    },
+    "feedback.constant_class": {
+      "baseline_ppb": 976523238,
+      "robust_ppb": 976549464,
+      "side": "upper"
+    },
+    "feedback.fine": {
+      "baseline_ppb": 977322279,
+      "robust_ppb": 977296493,
+      "side": "lower"
+    },
+    "feedback.general_class": {
+      "baseline_ppb": 977193741,
+      "robust_ppb": 977219598,
+      "side": "upper"
+    },
+    "feedback.single": {
+      "baseline_ppb": 977193741,
+      "robust_ppb": 977219598,
+      "side": "upper"
+    },
+    "feedback.two.36200000slots": {
+      "baseline_ppb": 977337309,
+      "robust_ppb": 977311531,
+      "side": "lower"
+    },
+    "feedback.two.36225000slots": {
+      "baseline_ppb": 977280377,
+      "robust_ppb": 977254568,
+      "side": "lower"
+    },
+    "feedback.whole": {
+      "baseline_ppb": 977422164,
+      "robust_ppb": 977396433,
+      "side": "lower"
+    },
+    "feedback.whole_early": {
+      "baseline_ppb": 977134108,
+      "robust_ppb": 977159998,
+      "side": "upper"
+    },
+    "outage.seconds.fine": {
+      "baseline_ppb": 977316198,
+      "robust_ppb": 977290408,
+      "side": "lower"
+    },
+    "outage.seconds.whole": {
+      "baseline_ppb": 977707634,
+      "robust_ppb": 977682063,
+      "side": "lower"
+    },
+    "outage.slots.fine": {
+      "baseline_ppb": 977308347,
+      "robust_ppb": 977282553,
+      "side": "lower"
+    },
+    "outage.slots.whole": {
+      "baseline_ppb": 977412633,
+      "robust_ppb": 977386897,
+      "side": "lower"
+    }
+  },
+  "mask_edges": [
+    [
+      582966675339742,
+      585272518348956,
+      587578361358169,
+      589884204367383,
+      592190047376597,
+      1174078512681655,
+      2358171263077028
+    ],
+    [
+      2330350382028754,
+      2332656225037967,
+      2334962068047181,
+      2337267911056395,
+      2339573754065608,
+      2747934506094003,
+      4105554969766040
+    ],
+    [
+      369915508389424,
+      372221351398638,
+      374527194407852,
+      376833037417065,
+      379138880426279,
+      2080775214305858,
+      3477919131474843
+    ],
+    [
+      3599158252006172,
+      3601464095015385,
+      3603769938024599,
+      3606075781033813,
+      3608381624043026,
+      6618349281647930,
+      6707161414543666
+    ]
+  ],
+  "path_cap": "3/100000000",
+  "scope": "Theoretical probabilities at the stated laws, conditional on the divergence budget. No guarantee about a PRNG, elapsed time or a laboratory.",
+  "slot_chi2": {
+    "binary64_remainder": "3099136662480377032069199580225651611352904443073300910032239247274432539623087732412851254400978578151893589650470517354321/23873864623999468041799573264201167496614976490720347659247060849153654026601000832349779125385198305749682397198621644669253105357426786304",
+    "mask": "41377661322733622351133702492464855447570202325083312285723864472123499435888436677013263120432886360476053701555077569/318750481353752663216775918673340172722444220419010989407976962936545521137632381108185680156128670006270936547070220017785590624813056",
+    "renormalized": "8326888479274305158940612884776089275116193/64145716161929999998717085676761400000006414571616193000000"
+  },
+  "training_plus_test": "11863859827028119290069090510362237083058049060999382118315903169322383549319861250897316663578537850284282353431897275343201484375/435200657208323636178638054295333782490377175612089670871691213396030151526580744339709515306501010781895252032266540397616593066411425792"
+}

@@ -18,7 +18,7 @@ Use `python3 -I formal/check.py --inventory` for the lightweight offline source 
 
 The driver imports the toolchain's [LeanChecker](https://github.com/leanprover/lean4/blob/v4.36.0/src/LeanChecker.lean) and calls its `replayFromImports` entry point. It checks that the object resolves to the expected local build path and requires a successful process and an explicit completion line for each module. This avoids enumerating every object in mathlib for each target. It has the same trust boundary as default LeanChecker replay. Imported dependencies are trusted.
 
-The default run and `./audit --all-checks` always perform all eleven local kernel replays. On a host prone to interruptions you can instead run the following command again after a process ends.
+The default run and `./audit --all-checks` always perform all twelve local kernel replays. On a host prone to interruptions you can instead run the following command again after a process ends.
 
 ~~~sh
 python3 -I formal/check.py --resume myproof
@@ -40,6 +40,7 @@ This option trusts only a named local progress directory under `formal/.lake` in
 | [Cone](Cone.lean) | A polynomial certificate of the sharp squared transverse radius over every station distance in a survey interval, including a feasible witness and the axial bounds. |
 | [Clock](Clock.lean) | A common time for all four cones, local measurement isolation, separation of stages and the rounded prefix-time enclosure given an explicit drift model. |
 | [FixedRegion](FixedRegion.lean) | The example gates, distances, 60-million-slot horizon, and a point proving a whole-millimetre radius of 94,720 would be insufficient. |
+| [PrefixCost](PrefixCost.lean) | An optional [smaller debit](../docs/prefix-cost.md) with a supporting price, optimality, comparison with uniform allocation and the original debit, and a finite adaptive joint bound. |
 | [Audit](Audit.lean) | Applications at the intended types, gates with one and 64 starts, a one-tick rejection, a positive hit and an example where the terminal slope cannot pay for earlier spending. |
 
 ### The probability statement
@@ -77,3 +78,8 @@ The [projection](../docs/region.md) works in the specified stationary frame. The
 The clock window theorem uses a bound on each origin error that grows with nominal elapsed time. The station spacing theorem separately assumes the minimum distance between consecutive origins. With nominal spacing 4,000,000 ps and drift 1 ppb its premise is at least 3,999,999.996 ps. It is not a consequence of the individual absolute error bounds alone.
 
 If neighboring errors could take opposite extremes, subtract both magnitudes. For N = 60 million slots, offset z = 1,000 ps and drift accumulation d = 0.004 ps per slot, the weakest pairwise guarantee is P − 2z − (2N−3)d = 3,518,000.012 ps. Even that exceeds the example's 2,341,800 ps last gate. This numerical observation does not replace the stronger registered premise. The [cross-check](../tests/test_proof_inventory.py) compares the literal survey and grid definitions with the four plans, both time calculations, the axial endpoints and the exact radial witness. These are external numerical comparisons, separate from the formal inequalities.
+
+
+## Capped prefix product
+
+The [additional module](PrefixCost.lean) treats measurable caps as upper bounds on the slot factor. Its calibration lemma applies to the positive-factor signed model in BellStop. Its trial theorem separately accepts arbitrary nonnegative multiplicative factors satisfying the conditional mean inequality. The latter can include zero. The proof uses a product threshold and a certified bound on every resource allocation at a hit. It proves the sufficiency of the supporting conditions, not the completeness of a particular allocation search. The deployed integer test still uses its conservative peak slope. The [receipt](../results/formal.json) now covers 37 reports and twelve local modules including the downstream application.
