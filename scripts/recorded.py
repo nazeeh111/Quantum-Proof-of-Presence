@@ -60,13 +60,14 @@ def acquire(folder, name, fetch=False):
             "User-Agent": "Bell-record-audit/1",
         },
     )
-    with tempfile.TemporaryDirectory(dir=folder) as scratch:
-        tmp = Path(scratch) / "incoming"
-        with urlopen(request, timeout=180) as source, tmp.open("xb") as sink:
+    with tempfile.NamedTemporaryFile(dir=folder) as sink:
+        tmp = Path(sink.name)
+        with urlopen(request, timeout=180) as source:
             while b := source.read(1 << 19):
                 if sink.tell() + len(b) > size:
                     raise ValueError("archive exceeds recorded byte count")
                 sink.write(b)
+        sink.flush()
         optical.pinned(tmp, sha, size)
         os.link(tmp, dest)
 
