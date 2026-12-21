@@ -1,0 +1,75 @@
+{
+  "clocks": {
+    "cold": {
+      "cases": {
+        "25": {
+          "both_and_above_ceiling_upper_ppb": 986242115,
+          "both_and_at_least_floor_lower_ppb": 986001478,
+          "ceiling_ps_if_gap_below_k": 24163502799800,
+          "floor_ps_if_gap_at_least_k": 24836497201200,
+          "max_bad_ppb_for_lower": 4425739,
+          "max_bad_ppb_for_upper": null
+        },
+        "26": {
+          "both_and_above_ceiling_upper_ppb": 977349971,
+          "both_and_at_least_floor_lower_ppb": 977098128,
+          "ceiling_ps_if_gap_below_k": 25163502798800,
+          "floor_ps_if_gap_at_least_k": 25836497202200,
+          "max_bad_ppb_for_lower": null,
+          "max_bad_ppb_for_upper": 14
+        },
+        "27": {
+          "both_and_above_ceiling_upper_ppb": 964554116,
+          "both_and_at_least_floor_lower_ppb": 964289724,
+          "ceiling_ps_if_gap_below_k": 26163502797800,
+          "floor_ps_if_gap_at_least_k": 26836497203200,
+          "max_bad_ppb_for_lower": null,
+          "max_bad_ppb_for_upper": 6397941
+        }
+      },
+      "strict_lead_under_profile": true,
+      "target_lead_ps": [
+        24836497201200,
+        26163502797800
+      ]
+    },
+    "warm": {
+      "cases": {
+        "25": {
+          "both_and_above_ceiling_upper_ppb": 986242115,
+          "both_and_at_least_floor_lower_ppb": 986001478,
+          "ceiling_ps_if_gap_below_k": 24118502799800,
+          "floor_ps_if_gap_at_least_k": 24881497201200,
+          "max_bad_ppb_for_lower": 4425739,
+          "max_bad_ppb_for_upper": null
+        },
+        "26": {
+          "both_and_above_ceiling_upper_ppb": 977349971,
+          "both_and_at_least_floor_lower_ppb": 977098128,
+          "ceiling_ps_if_gap_below_k": 25118502798800,
+          "floor_ps_if_gap_at_least_k": 25881497202200,
+          "max_bad_ppb_for_lower": null,
+          "max_bad_ppb_for_upper": 14
+        },
+        "27": {
+          "both_and_above_ceiling_upper_ppb": 964554116,
+          "both_and_at_least_floor_lower_ppb": 964289724,
+          "ceiling_ps_if_gap_below_k": 26118502797800,
+          "floor_ps_if_gap_at_least_k": 26881497203200,
+          "max_bad_ppb_for_lower": null,
+          "max_bad_ppb_for_upper": 6397941
+        }
+      },
+      "strict_lead_under_profile": true,
+      "target_lead_ps": [
+        24881497201200,
+        26118502797800
+      ]
+    }
+  },
+  "per_job_bad_ppb": 50000,
+  "profile_sha256": "18c12d0341e2bb64cac38850e8c6d8f99587b4aad7486ca8be7f870ef0b5b40b",
+  "proof_sha256": "b8c634697d52390875ffe7d12ce8f4ac7c00d57d29947e86db96043f6766890c",
+  "scope": "Conditional paired receipt. Both procedures must cross by block 240. Receipt may follow. No measured service assumptions.",
+  "target_ppb": 977250000
+}

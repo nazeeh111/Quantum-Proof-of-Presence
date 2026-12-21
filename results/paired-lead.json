@@ -1,0 +1,118 @@
+{
+  "calculations": {
+    "absolute_pad_ppb": 3,
+    "gates": [
+      "618107863029973/7812500000000",
+      "788543190842473/7812500000000"
+    ],
+    "horizon": 240,
+    "intervals": 17324,
+    "kernel_sha256": "299867370faeaf6fd7fa7ff5d7082a109ae9187713c2113cf6126df9ce40e175",
+    "last_checked": 1000000000000,
+    "mode_limit": 640,
+    "noise": "1/100000000",
+    "step_upper_1e18": 40000,
+    "tail_l1_upper_1e18": 2371
+  },
+  "lead_seconds": {
+    "25": {
+      "allow_slower_timeout": [
+        986788116,
+        986788226
+      ],
+      "allow_slower_timeout_shift": [
+        986768339,
+        986808003
+      ],
+      "both_cross_lag_at_most_d": [
+        13211685,
+        13211788
+      ],
+      "both_return": [
+        986121741,
+        986121852
+      ],
+      "both_return_shift": [
+        986101478,
+        986142115
+      ]
+    },
+    "26": {
+      "allow_slower_timeout": [
+        977890344,
+        977890504
+      ],
+      "allow_slower_timeout_shift": [
+        977864875,
+        977915973
+      ],
+      "both_cross_lag_at_most_d": [
+        22109407,
+        22109560
+      ],
+      "both_return": [
+        977223969,
+        977224130
+      ],
+      "both_return_shift": [
+        977198128,
+        977249971
+      ]
+    },
+    "27": {
+      "allow_slower_timeout": [
+        965088183,
+        965088406
+      ],
+      "allow_slower_timeout_shift": [
+        965056390,
+        965120199
+      ],
+      "both_cross_lag_at_most_d": [
+        34911505,
+        34911721
+      ],
+      "both_return": [
+        964421808,
+        964422032
+      ],
+      "both_return_shift": [
+        964389724,
+        964454116
+      ]
+    }
+  },
+  "scope": "Analytical first crossings on a common tape. No delivery times measured.",
+  "survival_bands_sha256": "0f18bb506768c134e174c4417a558375274e188521334c5ffd26ebba0844c478",
+  "survival_ppb": {
+    "high": {
+      "214": [
+        24656499,
+        24656533
+      ],
+      "215": [
+        21884200,
+        21884231
+      ],
+      "240": [
+        666463,
+        666471
+      ]
+    },
+    "low": {
+      "172": [
+        23541228,
+        23541264
+      ],
+      "173": [
+        20618041,
+        20618074
+      ],
+      "240": [
+        89,
+        96
+      ]
+    }
+  },
+  "units": "integer ppb outward, d=required lag minus one"
+}

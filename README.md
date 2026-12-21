@@ -53,6 +53,14 @@ If outages can split any block, [the worst-case comparison](docs/outages.md) sti
 
 The [complete numerical report](docs/results.md) includes cold and shared startup, communication, acquisition, independent checking, elapsed acceptance curves, dependence-aware uncertainty, ablations and the audit of the [published experiment](https://www.nature.com/articles/s41586-026-11247-3). In the [paired time-tag replays](docs/host-measurements.md), 20 ms checks saved 1.36 s of nominal acquisition on the active tape and 0.14 s on the feedback tape. On the latter, a checked launch finished 12.371 s later and another 88.948 s earlier. The 24 launches replay just three synthetic inputs. More frequent checks did not consistently improve delivery.
 
+### Does one input really save 42 seconds?
+
+At 250,000 slots per second, holding all 32 log increments fixed, a tighter lower bound in the entanglement charge moves the modeled 97.725% acceptance quantile from **215 to 173 seconds**. On the same input the chance that both procedures accept by 240 seconds with at least that 42-second lead is only **32.134%**. The largest integer lead achieved with probability 97.725% is **25 seconds**. Allowing a timeout by the slower test increases it to 26.
+
+[![Cumulative acceptance reaches the target at 173 and 215 seconds. On the same input a 25-second lead clears the target, but a 26-second lead falls short.](output/paired-lead.svg)](docs/paired-lead.md)
+
+The [acquisition proof](docs/matched-power.md) and [paired calculation](docs/paired-lead.md) specify the honest law and allowed changes. They include discrete score ticks, conditioning, first crossings and timeouts. Run `./power-check` to regenerate the [full probability bands](results/lead-curve.json). A service still has to deliver the checked certificate.
+
 ### Can earlier loading save time?
 
 In a [separate preregistered software comparison](docs/startup.md), loading NumPy ahead of the first block reduced its handoff delay in all five complete pairs. Certificate publication improved in two of the four pairs that crossed. One active pair would give the opposite answer if measured at process exit. Eleven of twelve launches completed. A host interruption left one timeout comparison unavailable.

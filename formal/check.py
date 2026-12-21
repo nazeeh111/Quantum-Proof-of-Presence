@@ -21,6 +21,7 @@ MODULES = (
     "BellBox",
     "BellStop",
     "PrefixCost",
+    "PairedHit",
     "LogTicks",
     "TickLedger",
     "Design",
@@ -38,6 +39,19 @@ PLANS = {
 }
 FOUNDATIONS = {"propext", "Classical.choice", "Quot.sound"}
 REQUIRED = {
+    "PairedHit.order",
+    "PairedHit.spread",
+    "PairedHit.shifted",
+    "PairedHit.sandwich",
+    "PairedHit.split",
+    "PairedHit.both",
+    "PairedHit.credit",
+    "PairedHit.gates",
+    "PairedHit.same_path",
+    "PairedHit.excluded",
+    "PairedHit.transported",
+    "Audit.paired",
+    "Audit.final_cut",
     "PrefixCost.tangent",
     "PrefixCost.optimum",
     "PrefixCost.uniform",
@@ -99,6 +113,40 @@ def validate(message):
     return found
 
 
+def match_gates(reader):
+    """The two clocks apply the same raw scores to different registered gates."""
+    specs = []
+    for name, mode in (("coupled", "constant_ns"), ("same_score", "constant")):
+        path = ROOT.parent / "math" / f"matched-{name}.plan"
+        p, _ = reader.single(path)
+        if (
+            p["extension"] != mode
+            or p["block"] != 250000
+            or p["expected_slots"] != 60000000
+            or p["arm"] != "bounded"
+            or p["schedule"] != "anytime"
+            or p["slots"] != 1
+            or len(p["candidates"]) != 1
+        ):
+            raise ValueError("paired comparison scope")
+        specs.append(p)
+    if specs[0] != {**specs[1], "extension": "constant_ns", "job": specs[0]["job"]}:
+        raise ValueError("unmatched plans")
+    first, second = [reader.factors(p["candidates"][0], p["extension"]) for p in specs]
+    if first[0] != second[0]:
+        raise ValueError("different paired increments")
+    source = (ROOT / "PairedHit.lean").read_text()
+    log_two = reader.ln_bounds(Fraction(2))[1]
+    for key, (_, slope) in zip(("lowTicks", "highTicks"), (first, second), strict=True):
+        threshold = 64 * log_two + 480 * slope
+        if (
+            f"def {key} : ℝ := {threshold}\n" not in source
+            or f"{key} = 64 * {log_two} + 480 * {slope}" not in source
+        ):
+            raise ValueError("paired gate formula")
+    print("Matched the two thresholds and all paired raw ticks.", flush=True)
+
+
 def match_table():
     """Cross-check the order of x,y,a,b against each registered design."""
     matrix = json.loads((ROOT.parent / "math/deadline.json").read_bytes())["average"]
@@ -112,6 +160,7 @@ def match_table():
     spec = importlib.util.spec_from_file_location("reader", ROOT.parent / "check.py")
     reader = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(reader)
+    match_gates(reader)
     raw = list(itertools.chain.from_iterable(matrix))
     gates = [1289500, 1427300, 2341800, 2209500, 1737600, 1875400]
     for name, block in PLANS.items():
@@ -175,6 +224,8 @@ def manifest():
         "formal/check.py",
         "check.py",
         "math/deadline.json",
+        "math/matched-same_score.plan",
+        "math/matched-coupled.plan",
         "results/deadline.json",
         *("math/" + name + ".plan" for name in PLANS),
     ]

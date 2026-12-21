@@ -18,7 +18,7 @@ Use `python3 -I formal/check.py --inventory` for the lightweight offline source 
 
 The driver imports the toolchain's [LeanChecker](https://github.com/leanprover/lean4/blob/v4.36.0/src/LeanChecker.lean) and calls its `replayFromImports` entry point. It checks that the object resolves to the expected local build path and requires a successful process and an explicit completion line for each module. This avoids enumerating every object in mathlib for each target. It has the same trust boundary as default LeanChecker replay. Imported dependencies are trusted.
 
-The default run and `./audit --all-checks` always perform all twelve local kernel replays. On a host prone to interruptions you can instead run the following command again after a process ends.
+The default run and `./audit --all-checks` always perform all thirteen local kernel replays. On a host prone to interruptions you can instead run the following command again after a process ends.
 
 ~~~sh
 python3 -I formal/check.py --resume myproof
@@ -41,6 +41,7 @@ This option trusts only a named local progress directory under `formal/.lake` in
 | [Clock](Clock.lean) | A common time for all four cones, local measurement isolation, separation of stages and the rounded prefix-time enclosure given an explicit drift model. |
 | [FixedRegion](FixedRegion.lean) | The example gates, distances, 60-million-slot horizon, and a point proving a whole-millimetre radius of 94,720 would be insufficient. |
 | [PrefixCost](PrefixCost.lean) | An optional [smaller debit](../docs/prefix-cost.md) with a supporting price, optimality, comparison with uniform allocation and the original debit, and a finite adaptive joint bound. |
+| [PairedHit](PairedHit.lean) | Ordering two crossings on one tape, shifting both barriers, splitting at the finite horizon, distinguishing two timeout rules and checking the 26-second decomposition and deriving its 29 ppb margin from the nominal floors and a moment bound. |
 | [Audit](Audit.lean) | Applications at the intended types, gates with one and 64 starts, a one-tick rejection, a positive hit and an example where the terminal slope cannot pay for earlier spending. |
 
 ### The probability statement
@@ -82,4 +83,8 @@ If neighboring errors could take opposite extremes, subtract both magnitudes. Fo
 
 ## Capped prefix product
 
-The [additional module](PrefixCost.lean) treats measurable caps as upper bounds on the slot factor. Its calibration lemma applies to the positive-factor signed model in BellStop. Its trial theorem separately accepts arbitrary nonnegative multiplicative factors satisfying the conditional mean inequality. The latter can include zero. The proof uses a product threshold and a certified bound on every resource allocation at a hit. It proves the sufficiency of the supporting conditions, not the completeness of a particular allocation search. The deployed integer test still uses its conservative peak slope. The [receipt](../results/formal.json) now covers 37 reports and twelve local modules including the downstream application.
+The [additional module](PrefixCost.lean) treats measurable caps as upper bounds on the slot factor. Its calibration lemma applies to the positive-factor signed model in BellStop. Its trial theorem separately accepts arbitrary nonnegative multiplicative factors satisfying the conditional mean inequality. The latter can include zero. The proof uses a product threshold and a certified bound on every resource allocation at a hit. It proves the sufficiency of the supporting conditions. Completeness of an allocation search is outside its scope. The deployed integer test still uses its conservative peak slope.
+
+## Two barriers on one tape
+
+[PairedHit](PairedHit.lean) takes a cumulative path and substitutes horizon plus one for a missing first hit. This preserves the weak order of first hits and includes exact equality with the gate. The split at horizon minus lag accounts for late hits, which matter at a probability target this close to a decision. The [paired calculation](../docs/paired-lead.md) separately justifies and evaluates the probability recurrence. Its Fourier bounds and honest distribution are outside Lean. The [receipt](../results/formal.json) covers 50 theorem reports and thirteen local modules including the downstream application.

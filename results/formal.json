@@ -48,12 +48,22 @@
       "Quot.sound",
       "propext"
     ],
+    "Audit.final_cut": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Audit.joint": [
       "Classical.choice",
       "Quot.sound",
       "propext"
     ],
     "Audit.largest_needed": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Audit.paired": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -148,6 +158,61 @@
       "Quot.sound",
       "propext"
     ],
+    "PairedHit.both": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PairedHit.credit": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PairedHit.excluded": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PairedHit.gates": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PairedHit.order": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PairedHit.same_path": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PairedHit.sandwich": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PairedHit.shifted": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PairedHit.split": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PairedHit.spread": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PairedHit.transported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "PrefixCost.calibrated": [
       "Classical.choice",
       "Quot.sound",
@@ -200,6 +265,7 @@
     "BellBox",
     "BellStop",
     "PrefixCost",
+    "PairedHit",
     "LogTicks",
     "TickLedger",
     "Design",
@@ -212,7 +278,7 @@
   ],
   "sha256": {
     "check.py": "c5ac707e0a9cfac29dcbdbe42d36beb344ddf3ba96a8e2dd1b8199e04a3a5424",
-    "formal/Audit.lean": "6fb7a17fcb27644aee2bb9bcef846548513a0d45ae7cfdeffb57a0c9642cc006",
+    "formal/Audit.lean": "ba9a8d2c70740f7fa11cc4039c91f90b6ff2fa7ff8848ee9187cdd8f4974c1be",
     "formal/BellBox.lean": "f3b8c099588ba0bbb33d6a042721f17d883d114a9d2390dbaee96fe403fc2dab",
     "formal/BellStop.lean": "4691411219899de7648477381dea3eef3d5fb87043329a937ac41c7f61ab99fe",
     "formal/Clock.lean": "3f0090c718628866d347dfb62c19f642f082de38e1dec09fa8b04b174b355111",
@@ -222,17 +288,20 @@
     "formal/FixedRegion.lean": "04ae2997629629cef902147f5c6e59b1c05630ce82e2706a58e3cf5856ed1825",
     "formal/FixedTicks.lean": "5e796c7654d453c485b743eec75d7d02999c18ba59c98447dc72b50679d93296",
     "formal/LogTicks.lean": "ec8d24a73918b40cfeb76150f526c212edcb1fe3d0c17665f641ec1e6a8ced79",
+    "formal/PairedHit.lean": "e59776107b9f39c981c02cbe8cc2732c198702dbdc8666cc47528426638b42c9",
     "formal/PrefixCost.lean": "91b7700a0e61c6b68d9b8de57706d7fff585bbe1b2ad1315648a08c43fc7ac45",
     "formal/TickLedger.lean": "cb1a4bac5031f491438d09edcd9d439a4932e9c85fad1d47c286d62b940ccc93",
-    "formal/check.py": "d54f52264673109e67022e47b187441845bb2427c495091139e9fc0bf7efb75f",
+    "formal/check.py": "675488055021c845ea805b8da3ee28770b8477c0815c2a3c2f09b6c6cdfd3bf0",
     "formal/lake-manifest.json": "9ca83bf7c7bcb077e24c5a2b8f937e4700a0aa19098b0f35729a592359afba77",
-    "formal/lakefile.toml": "e147143fa31cd7c048007e534bd0a38106d2288be78b4107d45d7477adae3d52",
+    "formal/lakefile.toml": "a17122324894e4cb1579aae1cdb442c1a86b5956ba38f5078c2167d23250cb27",
     "formal/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
     "math/deadline-1s.plan": "d04b09f502f42735abdb71ac408a480c17c56f820a01354b15d25c71036d740a",
     "math/deadline-20ms.plan": "9abc87b93fbfe514df2fc63c39ea50218a1635c131c97b597a2e0216d2a06ba0",
     "math/deadline.json": "e86a74b9e6b77177952fd399216ef3d5907214b568acc12c372ccdd8143aba08",
     "math/looks-2415ms.plan": "69c860c99aa554826e43146dec60baa673c1ce3b66a48d571a7ff83977ef453d",
     "math/looks-800ms.plan": "4e36e8fe7e0f272ed87797b8d3d57f207ea12638384344bb4491680d6b5890a2",
+    "math/matched-coupled.plan": "f5171fafc97a59f681d007574f2f282996115be09dc389c0e9c8e5a3dad3dae6",
+    "math/matched-same_score.plan": "4fba32aba750b6936a7dd1ad3be1fd553da455fac0b85080c5850eeecc5e1bdf",
     "results/deadline.json": "305b2e45f8236ce42c96042b6a6c581c1a81c10b87dc6b144b5ec29884e078ac"
   },
   "toolchain": "leanprover/lean4:v4.36.0"

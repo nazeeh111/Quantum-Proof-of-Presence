@@ -2,6 +2,7 @@ module
 
 public import BellStop
 public import PrefixCost
+public import PairedHit
 public import LogTicks
 public import TickLedger
 public import Design
@@ -180,6 +181,44 @@ theorem capped_job {j : ℕ} (hj : 0 < j) (prob : Fin j → ℝ)
     _ ≤ ∑ _ : Fin j, (1:ℝ) := by
       exact sum_le_sum (fun i _ => PrefixCost.one_attempt (h i) (by positivity))
     _ = _ := by simp
+
+
+/-- A noise contribution of at most 10⁻⁸ nats per packet is 10⁷ ticks. -/
+theorem paired (s z : ℕ → ℝ) (d : ℕ) (init : z 0 = s 0)
+    (step : ∀ j, |(z (j+1) - z j) - (s (j+1) - s j)| ≤ 10000000) :
+    (PairedHit.Short 240 d (PairedHit.first z (PairedHit.lowTicks-2400000000) 240)
+      (PairedHit.first z (PairedHit.highTicks+2400000000) 240) →
+      PairedHit.Short 240 d (PairedHit.first s PairedHit.lowTicks 240)
+        (PairedHit.first s PairedHit.highTicks 240)) ∧
+    (PairedHit.Short 240 d (PairedHit.first s PairedHit.lowTicks 240)
+      (PairedHit.first s PairedHit.highTicks 240) →
+      PairedHit.Short 240 d (PairedHit.first z (PairedHit.lowTicks+2400000000) 240)
+        (PairedHit.first z (PairedHit.highTicks-2400000000) 240)) := by
+  apply PairedHit.sandwich
+  intro j _ last
+  have h : (j : ℝ) ≤ 240 := by exact_mod_cast last
+  have r := PairedHit.spread init step j
+  linarith
+
+/-- With d=25 the cut is after look 215. -/
+theorem final_cut (i j : ℕ) :
+    (¬ PairedHit.Short 240 25 i j) ↔
+    (i ≤ 215 ∧ i+25 < j) ∨ (215 < i ∧ 240 < j) :=
+  PairedHit.split 240 25 i j (by decide)
+
+#print axioms PairedHit.order
+#print axioms PairedHit.spread
+#print axioms PairedHit.shifted
+#print axioms PairedHit.sandwich
+#print axioms PairedHit.split
+#print axioms PairedHit.both
+#print axioms PairedHit.credit
+#print axioms PairedHit.gates
+#print axioms PairedHit.same_path
+#print axioms PairedHit.excluded
+#print axioms PairedHit.transported
+#print axioms Audit.paired
+#print axioms Audit.final_cut
 
 #print axioms PrefixCost.tangent
 #print axioms PrefixCost.optimum

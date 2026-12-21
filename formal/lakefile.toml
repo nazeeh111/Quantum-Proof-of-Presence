@@ -1,12 +1,15 @@
 name = "bellSoundness"
 version = "1.0.0"
-defaultTargets = ["Deployed", "FixedRegion", "PrefixCost"]
+defaultTargets = ["Deployed", "FixedRegion", "PrefixCost", "PairedHit"]
 
 [[lean_lib]]
 name = "BellStop"
 
 [[lean_lib]]
 name = "PrefixCost"
+
+[[lean_lib]]
+name = "PairedHit"
 
 [[lean_lib]]
 name = "LogTicks"
