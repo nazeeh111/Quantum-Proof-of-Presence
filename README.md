@@ -123,6 +123,7 @@ The [campaign monitor](docs/honest.md) checks whether paired recordings support 
 
 | Command | Scope |
 |---|---|
+| `./recorded-replay --node` | Verify [six Colorado decisions](docs/packed-results.md#recheck), their byte commitments and the 608-pair stored-input timing result. Add `--source raw` to recheck the signed files. |
 | `./look-replay` | Replay and independently check the four registered schedules on one ordered transfer |
 | `./region-check --demo` | Verify the example crossing and the jointly attainable radial bound |
 | `./feedback-check --cap 75` | Test a score-triggered interruption law with the full allowance and overlapping service delays |
