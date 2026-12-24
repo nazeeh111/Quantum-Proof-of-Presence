@@ -3,6 +3,7 @@ module
 public import BellStop
 public import PrefixCost
 public import PairedHit
+public import Monitor
 public import LogTicks
 public import TickLedger
 public import Design
@@ -205,6 +206,43 @@ theorem final_cut (i j : ℕ) :
     (¬ PairedHit.Short 240 25 i j) ↔
     (i ≤ 215 ∧ i+25 < j) ∨ (215 < i ∧ 240 < j) :=
   PairedHit.split 240 25 i j (by decide)
+
+def forQueue (above : Bool) : Monitor.Test where
+  q := 3909/4000
+  z := if above then 9/5 else 2/5
+  α := 1/13920
+  zpos := by cases above <;> norm_num
+  risk := by norm_num
+  denom := by cases above <;> norm_num [Monitor.affine]
+
+theorem queue_budget (upper : Fin 696 → Bool) (v : Fin 696 → ℝ)
+    (evidence : ∀ i, Monitor.Tree (forQueue (upper i)) Monitor.empty (v i)) :
+    ∑ i, v i ≤ 1/20 :=
+  Monitor.grouped _ _ (fun _ => rfl) evidence
+
+/-- Integer form of α z^m ≥ (q+z(1-q))^2048 for m misses.
+    Lower: at most 20 misses. Upper: at least 80 misses. -/
+theorem grouped_counts :
+    13920 * (5:ℕ)^20 * 19727^2048 ≤ 2^20 * 20000^2048 ∧
+    (2:ℕ)^21 * 20000^2048 < 13920 * 5^21 * 19727^2048 ∧
+    13920 * (5:ℕ)^80 * 20364^2048 ≤ 9^80 * 20000^2048 ∧
+    (9:ℕ)^79 * 20000^2048 < 13920 * 5^79 * 20364^2048 := by
+  decide +kernel
+
+#print axioms Monitor.certain
+#print axioms Monitor.possible
+#print axioms Monitor.bounded
+#print axioms Monitor.pos
+#print axioms Monitor.comparison
+#print axioms Monitor.update
+#print axioms Monitor.one_step
+#print axioms Monitor.witness
+#print axioms Monitor.bound
+#print axioms Monitor.adaptive
+#print axioms Monitor.family
+#print axioms Monitor.grouped
+#print axioms Audit.queue_budget
+#print axioms Audit.grouped_counts
 
 #print axioms PairedHit.order
 #print axioms PairedHit.spread

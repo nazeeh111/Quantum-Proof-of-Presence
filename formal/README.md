@@ -18,7 +18,7 @@ Use `python3 -I formal/check.py --inventory` for the lightweight offline source 
 
 The driver imports the toolchain's [LeanChecker](https://github.com/leanprover/lean4/blob/v4.36.0/src/LeanChecker.lean) and calls its `replayFromImports` entry point. It checks that the object resolves to the expected local build path and requires a successful process and an explicit completion line for each module. This avoids enumerating every object in mathlib for each target. It has the same trust boundary as default LeanChecker replay. Imported dependencies are trusted.
 
-The default run and `./audit --all-checks` always perform all thirteen local kernel replays. On a host prone to interruptions you can instead run the following command again after a process ends.
+The default run and `./audit --all-checks` always perform all fourteen local kernel replays. On a host prone to interruptions you can instead run the following command again after a process ends.
 
 ~~~sh
 python3 -I formal/check.py --resume myproof
@@ -42,6 +42,7 @@ This option trusts only a named local progress directory under `formal/.lake` in
 | [FixedRegion](FixedRegion.lean) | The example gates, distances, 60-million-slot horizon, and a point proving a whole-millimetre radius of 94,720 would be insufficient. |
 | [PrefixCost](PrefixCost.lean) | An optional [smaller debit](../docs/prefix-cost.md) with a supporting price, optimality, comparison with uniform allocation and the original debit, and a finite adaptive joint bound. |
 | [PairedHit](PairedHit.lean) | Ordering two crossings on one tape, shifting both barriers, splitting at the finite horizon, distinguishing two timeout rules and checking the 26-second decomposition and deriving its 29 ppb margin from the nominal floors and a moment bound. |
+| [Monitor](Monitor.lean) | An observable timing test for adaptive conditional probabilities, stopped inspections, incomplete clocks and a simultaneous family of deadlines. |
 | [Audit](Audit.lean) | Applications at the intended types, gates with one and 64 starts, a one-tick rejection, a positive hit and an example where the terminal slope cannot pay for earlier spending. |
 
 ### The probability statement
@@ -87,4 +88,10 @@ The [additional module](PrefixCost.lean) treats measurable caps as upper bounds 
 
 ## Two barriers on one tape
 
-[PairedHit](PairedHit.lean) takes a cumulative path and substitutes horizon plus one for a missing first hit. This preserves the weak order of first hits and includes exact equality with the gate. The split at horizon minus lag accounts for late hits, which matter at a probability target this close to a decision. The [paired calculation](../docs/paired-lead.md) separately justifies and evaluates the probability recurrence. Its Fourier bounds and honest distribution are outside Lean. The [receipt](../results/formal.json) covers 50 theorem reports and thirteen local modules including the downstream application.
+[PairedHit](PairedHit.lean) takes a cumulative path and substitutes horizon plus one for a missing first hit. This preserves the weak order of first hits and includes exact equality with the gate. The split at horizon minus lag accounts for late hits, which matter at a probability target this close to a decision. The [paired calculation](../docs/paired-lead.md) separately justifies and evaluates the probability recurrence. Its Fourier bounds and honest distribution are outside Lean. The [receipt](../results/formal.json) covers 64 theorem reports and fourteen local modules including the downstream application.
+
+## Measured delivery probabilities
+
+[Monitor](Monitor.lean) checks a finite version of the [conditional timing argument](../docs/conditional-monitors.md). A record can leave the true acceptance event unknown. A certain delivery indicator is allowed to underestimate it. A possible delivery indicator may overestimate it. The theorem uses the appropriate direction in a one-step expectation bound and permits arbitrary variation across observed histories. The downstream module checks the exact allocation over 696 tests and four integer power comparisons at the two critical miss counts. The [regression test](../tests/test_monitor.py) links these values to the actual grid and bets.
+
+This argument concerns coverage for a measured workload. Physical clock validity, truthful record keeping and the interpretation of an observed delivery are external premises. Timing coverage cannot substitute for the separate quantum soundness bound.

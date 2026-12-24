@@ -22,6 +22,7 @@ MODULES = (
     "BellStop",
     "PrefixCost",
     "PairedHit",
+    "Monitor",
     "LogTicks",
     "TickLedger",
     "Design",
@@ -39,6 +40,20 @@ PLANS = {
 }
 FOUNDATIONS = {"propext", "Classical.choice", "Quot.sound"}
 REQUIRED = {
+    "Monitor.certain",
+    "Monitor.possible",
+    "Monitor.bounded",
+    "Monitor.pos",
+    "Monitor.comparison",
+    "Monitor.update",
+    "Monitor.one_step",
+    "Monitor.witness",
+    "Monitor.bound",
+    "Monitor.adaptive",
+    "Monitor.family",
+    "Monitor.grouped",
+    "Audit.queue_budget",
+    "Audit.grouped_counts",
     "PairedHit.order",
     "PairedHit.spread",
     "PairedHit.shifted",
