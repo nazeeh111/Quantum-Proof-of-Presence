@@ -1,0 +1,309 @@
+{
+  "bytes": 1398234,
+  "commit": "23f871ea784ee9c13c7becb4bd1937624af8a5e5",
+  "git_object": "714893c711fa3a38463e37a6e2bcb1c63a0d6c7a",
+  "members": {
+    "DIcert_ibmqdata/": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "folder"
+    },
+    "DIcert_ibmqdata/cairo/": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "folder"
+    },
+    "DIcert_ibmqdata/cairo/Cairo0_1Circuit4Input.mat": {
+      "bytes": 811,
+      "sha256": "33fc4e1ebdc18dc97748e27b51bdf39e4324f4ef4e3588146dd2bca6846ace46",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/cairo/Cairo0_1Circuit4Output.mat": {
+      "bytes": 47887,
+      "sha256": "a977bca98a5bfb18181efdb70bd8a4ed69066243945c4269df7ebbbc306f29b3",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/cairo/Cairo13_14Circuit13Input.mat": {
+      "bytes": 811,
+      "sha256": "4ff2bfd7f1a65833cc2eac3d02639154f07e62bfbc91271e8e6dd1be0951d7ef",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/cairo/Cairo13_14Circuit13Output.mat": {
+      "bytes": 53046,
+      "sha256": "26c00780906a24ad1bc91c8ce20e5cd46c13db719256affcf007e55280a70942",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/cairo/Cairo13_14Circuit4Input.mat": {
+      "bytes": 815,
+      "sha256": "71b84bb4bab7c2ff8148e771b64ae9c0c6e88f3b0fab1f902097434988c83127",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/cairo/Cairo13_14Circuit4Output.mat": {
+      "bytes": 47785,
+      "sha256": "562620543c1ad4a283d82de1caf1664e0018edd154d3a603f823e13988160671",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/cairo/Cairo23_24Circuit4Input.mat": {
+      "bytes": 815,
+      "sha256": "4ecb1669ea180847641b77d65886c225d82e5e87057c30df17f02b2c34cfe6e7",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/cairo/Cairo23_24Circuit4Output.mat": {
+      "bytes": 48207,
+      "sha256": "1f06512efc01961f69bb4cbd89a02bdb4c9f9d206e119aad9ec098b25d54416a",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/cairo/Cairo7_10Circuit13Input.mat": {
+      "bytes": 811,
+      "sha256": "bdc4a6c28ef8b4bfa9f83765aaa429b92fb7d327a507029f92f1117dfb635d6b",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/cairo/Cairo7_10Circuit13Output.mat": {
+      "bytes": 52878,
+      "sha256": "dc07b74b0a782978f6d8ec4f456d8d50e8fcc4608ce3e81faa7d2e01f0a78e8c",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/cairo/Cairo7_10Circuit4Input.mat": {
+      "bytes": 816,
+      "sha256": "587c4a5cf24b5d12188bb5adfdca2a597b739b396fc1fbade6916cb191970450",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/cairo/Cairo7_10Circuit4Output.mat": {
+      "bytes": 47946,
+      "sha256": "724faec9671320ac488dcdb9ad5e65d4a1335e1b715946674ffe3ea9262ddaa7",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/geneva/": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "folder"
+    },
+    "DIcert_ibmqdata/geneva/Geneva14_16Circuit13Input.mat": {
+      "bytes": 807,
+      "sha256": "66b5efdbec6f976a66c7d6ca42e1af1ea0b1611052c900ad2066c3c455b2ea3d",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/geneva/Geneva14_16Circuit13Output.mat": {
+      "bytes": 53000,
+      "sha256": "29d8d839b79479e14b8b40a4ed9f965368bd4d47f899b6e5fcc0e080f69b1e47",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/geneva/Geneva21_23Circuit13Input.mat": {
+      "bytes": 818,
+      "sha256": "90de1aa020394d67c06e3ed10938e79d0647ef32c9ecc490890a9b2ceb634736",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/geneva/Geneva21_23Circuit13Output.mat": {
+      "bytes": 51333,
+      "sha256": "391deb089e2f4f0f1662aa15211e20615867021ec08c68671eef1824a96087d4",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/geneva/Geneva7_10Circuit13Input.mat": {
+      "bytes": 811,
+      "sha256": "6a522e35bc255df1ab5d369a9e10a327abd9547921195da170c75f6ef6be43c4",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/geneva/Geneva7_10Circuit13Output.mat": {
+      "bytes": 37561,
+      "sha256": "c7b73f65e5c931982d3bb8b74cf5c59fb549abd091cc11d063e2605e8f06b34a",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/hanoi/": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "folder"
+    },
+    "DIcert_ibmqdata/hanoi/Hanoi11_14Circuit13Input.mat": {
+      "bytes": 818,
+      "sha256": "4a9df94f2f56afdb2a74803179b89acf63d0cfebe6ae52ddd750eaa718c49fe4",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/hanoi/Hanoi11_14Circuit13Output.mat": {
+      "bytes": 52893,
+      "sha256": "077bc58cb49e7d97bc7df05a9ae6b79aa6d5e1e73141a3e82cfdbbb5ffeb9af6",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/hanoi/Hanoi11_14Circuit4Input.mat": {
+      "bytes": 811,
+      "sha256": "fa5c1f445289dd44dc3986e27150022556bfc24ca575742f4eee127bb5561912",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/hanoi/Hanoi11_14Circuit4Output.mat": {
+      "bytes": 47974,
+      "sha256": "226c908df7b2415aebf1f8822a9570f9e4ba8acf598f2907ab7615aac4205ef9",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/hanoi/Hanoi19_20Circuit13Input.mat": {
+      "bytes": 813,
+      "sha256": "ec64b675ac6904df7d05499473360842ecf37a540f4513a538ab798d0dad2bfc",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/hanoi/Hanoi19_20Circuit13Output.mat": {
+      "bytes": 53089,
+      "sha256": "d94e82f16a7c0d74c790c630deb400ea1bf76852307c1300e13e708354e20d28",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/hanoi/Hanoi19_20Circuit4Input.mat": {
+      "bytes": 814,
+      "sha256": "ce8a46a2ba041d7cce74bf3a8405fd61ced1e6bc3a3e076cd6594432755e7ea0",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/hanoi/Hanoi19_20Circuit4Output.mat": {
+      "bytes": 47615,
+      "sha256": "2390cc0fbcaa8469be25b78ba438a28713f03b3508203216ffbbb4201b6d97af",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/hanoi/Hanoi5_8Circuit13Input.mat": {
+      "bytes": 807,
+      "sha256": "0a233cf61fb641c55607e8754dca188afad82ef4bbf45320987369d65a138a97",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/hanoi/Hanoi5_8Circuit13Output.mat": {
+      "bytes": 53189,
+      "sha256": "319d9081a5e7f81bb4c4e51c8746adde53fcb66c3868684b205a3671f0cbf6a4",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/hanoi/Hanoi5_8Circuit4Input.mat": {
+      "bytes": 811,
+      "sha256": "29b136897738269c359f37eb64fa9be2432200f3c40bc0644f19532f1556ebd9",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/hanoi/Hanoi5_8Circuit4Output.mat": {
+      "bytes": 49991,
+      "sha256": "da9555153eeada0f74dbb62f4a3a213ea5791ef4f40df5f7b8f319740f7199dc",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/hanoi/Hanoi6_7Circuit4Input.mat": {
+      "bytes": 811,
+      "sha256": "dea4dd41de6c2761edf9fba9d694198832b4ec09f36bddb1a030658c81c7087b",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/hanoi/Hanoi6_7Circuit4Output.mat": {
+      "bytes": 47814,
+      "sha256": "f607cf97cf45fdd6709021f63c5ba25dc87a87abd370c957db6726e713ffc3af",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/mumbai/": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "folder"
+    },
+    "DIcert_ibmqdata/mumbai/Mumbai16_19Circuit13Input.mat": {
+      "bytes": 812,
+      "sha256": "06ef2cd657035383ba74eb3a97547e03e251cbba8b411f284be02d2cf0376445",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/mumbai/Mumbai16_19Circuit13Output.mat": {
+      "bytes": 53176,
+      "sha256": "500099e3ff4a285f2a359627325e748fa11e6f30743582368518b13e9078b470",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/mumbai/Mumbai23_24Circuit13Input.mat": {
+      "bytes": 820,
+      "sha256": "1c5642bb8f020ce10975eaf490d77b64f4c83c4196d1fbbc67a667deb51fd752",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/mumbai/Mumbai23_24Circuit13Output.mat": {
+      "bytes": 53063,
+      "sha256": "15aac5ae0c71dfe181cee527e505a261b7caeb5b32dadf8c4808d3c823f4ead2",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/mumbai/Mumbai5_8Circuit13Input.mat": {
+      "bytes": 814,
+      "sha256": "7eb48d47d9ba368f3b5a5a182aa20c3eb50e6c1fd787f88a7828ce9f924ec05a",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/mumbai/Mumbai5_8Circuit13Output.mat": {
+      "bytes": 53039,
+      "sha256": "c69d9b24a11e4e046205f631bfa5484459717861cfc27bc13d33f77a455c6651",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/washington/": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "type": "folder"
+    },
+    "DIcert_ibmqdata/washington/Washington12_17Circuit13Input.mat": {
+      "bytes": 816,
+      "sha256": "097f3a22d5d46c09405f2e7f2e2918414573b7d32e3527e8cfa6e6e0164024b7",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/washington/Washington12_17Circuit13Output.mat": {
+      "bytes": 53418,
+      "sha256": "f78b31517d87eaa149eb22b414fd5d32fca86dfd339435032d115bf166496836",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/washington/Washington12_17Circuit4Input.mat": {
+      "bytes": 814,
+      "sha256": "9b3f6294b9f8629057ef1d6f8cebe6507de7021326e3616314af4f54b70d9fef",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/washington/Washington12_17Circuit4Output.mat": {
+      "bytes": 52221,
+      "sha256": "89589bfa3d8eb91e03ea3400e903ae5da873083a2df9443b1fef84c954b79679",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/washington/Washington38_39Circuit13Input.mat": {
+      "bytes": 811,
+      "sha256": "baa0fcd3233a02a8ed8254c55decbb772c307404b6d784607bdccfad8766805b",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/washington/Washington38_39Circuit13Output.mat": {
+      "bytes": 53371,
+      "sha256": "946e1287f1c110fd9f9e6ec706fc249d6c863212c0c7de2c113632972951c3a8",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/washington/Washington38_39Circuit4Input.mat": {
+      "bytes": 811,
+      "sha256": "80660dcc36906642fc1e9e00caa55f49fd40a679b1a4e74b6a5debe43b7049ae",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/washington/Washington38_39Circuit4Output.mat": {
+      "bytes": 47891,
+      "sha256": "edfd4bfddf042a063db8cbcb8635a38161c68653d0d9bc5a6d6b5c147537acc1",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/washington/Washington79_91Circuit13Input.mat": {
+      "bytes": 805,
+      "sha256": "3108aeae18ee3bf135bb1e658b9e80c8519ce99cd2e6f54a136a3798d45835a1",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/washington/Washington79_91Circuit13Output.mat": {
+      "bytes": 53440,
+      "sha256": "7ef7b7917d84eedff2ec7ad198918e91c4739eeb123bdf0736589f84c3a255c7",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/washington/Washington79_91Circuit4Input.mat": {
+      "bytes": 814,
+      "sha256": "33d7c0988454db55205a44b9e0022e480e6a1d73c1885eb7778378bcc433f96a",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/washington/Washington79_91Circuit4Output.mat": {
+      "bytes": 48308,
+      "sha256": "fb9ccdda192bf4b173eda5bacbadcadc53ecd32082b477da60346242eaa46bc1",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/washington/Washington91_98Circuit13Input.mat": {
+      "bytes": 814,
+      "sha256": "30dbb3093eed3afc576f0a1d63c969f057659e6b5350572ebc523ec7fc8f3cae",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/washington/Washington91_98Circuit13Output.mat": {
+      "bytes": 52725,
+      "sha256": "6327b9f71bace1386aaf9eb3975049786072b2d001ce3600c41d9d55e67f3c78",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/washington/Washington91_98Circuit4Input.mat": {
+      "bytes": 811,
+      "sha256": "f68d51ab6b33112d77fad5508cc423fef4d86352e083a2b849e02e6acba759a8",
+      "type": "file"
+    },
+    "DIcert_ibmqdata/washington/Washington91_98Circuit4Output.mat": {
+      "bytes": 48018,
+      "sha256": "f6a7c42195a04c3a454d9fdecb9353d4194cd729dc6d94c88734ea19a68aee09",
+      "type": "file"
+    }
+  },
+  "sha256": "44fd11f6eb1e5db94268515b971847959fa6364a1b2de3add669361efc7b9cb9",
+  "url": "https://raw.githubusercontent.com/ycliangTW/AlmostDICertCrossTalks/23f871ea784ee9c13c7becb4bd1937624af8a5e5/IBMQ_Data.zip"
+}
