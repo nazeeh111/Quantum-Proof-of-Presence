@@ -1,4 +1,4 @@
-"""Re-evaluate the original five timing families and the six-family extension.
+"""Re-evaluate the original five timing families and their two extensions.
 
 No refitting, new observations, change to eligibility or extension of a study.
 Inputs are the audited inference records at the actual closing prefixes.
@@ -8,7 +8,7 @@ from fractions import Fraction as F
 from functools import lru_cache
 from itertools import combinations
 
-from qpv.core import require
+from qpv.core import require, wire
 from scripts import cold_stats as cold
 from scripts import fixed_stats as fixed
 from scripts import grouped as queues
@@ -228,7 +228,7 @@ def audit(p, f, s, c, warm):
 
 def signed_report(r, factor):
     """Independent grid inversion and paired tests, keeping both estimands."""
-    require(factor in (1, 6) and r["n"] == signed.N, "signed calendar")
+    require(factor in (1, 6, 7) and r["n"] == signed.N, "signed calendar")
     b = Budget("signed", r["n"], factor)
     limits = {}
     require(set(r["arms"]) == set(signed.ARMS), "signed arms")
@@ -247,23 +247,34 @@ def signed_report(r, factor):
             if b.gate("maximum_possible", hi, signed.HIGH):
                 left = t
         require(None in (left, right) or left < right, "signed quantile contradiction")
-        require(
-            [left, right] == row["limits_s" if factor == 1 else "six_limits_s"],
-            "signed confidence inversion",
+        expected = (
+            signed.limits(row["grid"], 7)
+            if factor == 7
+            else row["limits_s" if factor == 1 else "six_limits_s"]
         )
+        require([left, right] == expected, "signed confidence inversion")
         limits[name] = [left, right]
     contrasts = {}
     for earlier, later in signed.PAIRS:
         key = later + " minus " + earlier
         data = r["contrasts"][key]
         major = b.gate("minimum_wins", data["wins"], signed.WIN, HALF)
-        require(
-            major == data["paired_majority" if factor == 1 else "paired_majority_six"],
-            "signed majority test",
+        z, a = signed.WIN
+        reference = (
+            prior.reaches(signed.N, data["wins"], (z, a / factor), HALF)
+            if factor == 7
+            else data["paired_majority" if factor == 1 else "paired_majority_six"]
         )
+        require(major == reference, "signed majority test")
         az, lo, hi = limits[earlier][1], *limits[later]
         lead = None not in (az, lo, hi) and az <= lo
-        d = data if factor == 1 else data["six"]
+        d = (
+            signed.qualification(limits[earlier], limits[later])
+            if factor == 7
+            else data
+            if factor == 1
+            else data["six"]
+        )
         require(
             lead == d["qualifies"]
             and d["strict_lead_s"] == (lo - az if lead else None),
@@ -288,5 +299,25 @@ def six(p, f, s, c, warm, report):
         and sum(r["tests"] for r in result.values()) == 930
         and sum(F(r["budget"]) for r in result.values()) == F(1, 20),
         "six-family allocation",
+    )
+    return result
+
+
+def seven(p, f, s, c, warm, report, rows, expected):
+    """Use the raw serial calendar. Never take its conclusions on trust."""
+    from scripts import ingest, serial_stats
+
+    serial = serial_stats.report(rows, ingest.targets())
+    require(wire(serial) == wire(expected), "serial conclusions or counts differ")
+    result = calculate(p, f, s, c, warm, 7)
+    result["signed"] = signed_report(report, 7)
+    result["serial"] = serial["seven"]
+    require(
+        set(result) == set(SIZE) | {"serial"}
+        and result["serial"]["n"] == 1152
+        and result["serial"]["tests"] == 418
+        and sum(r["tests"] for r in result.values()) == 1348
+        and sum(F(r["budget"]) for r in result.values()) == F(1, 20),
+        "seven-family allocation",
     )
     return result

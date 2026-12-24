@@ -121,6 +121,22 @@ class TestSensitivity(unittest.TestCase):
         }
         reports = f.audit(prior, fixed, store, fresh, warm)
         expanded = f.six(prior, fixed, store, fresh, warm, self.signed_control())
+        from test_serial_clock import row
+
+        from scripts import ingest
+        from scripts import serial_stats as serial
+
+        targets = ingest.targets()
+        raw = [row(index, serial.SEED, targets) for index in range(serial.N)]
+        report = serial.report(raw, targets)
+        signed = self.signed_control()
+        joint = f.seven(prior, fixed, store, fresh, warm, signed, raw, report)
+        self.assertEqual(sum(F(r["budget"]) for r in joint.values()), F(1, 20))
+        self.assertEqual(sum(r["tests"] for r in joint.values()), 1348)
+        self.assertEqual(joint["signed"]["count_cutoffs"]["minimum_certain"], 512)
+        report["seven"]["comparisons"]["wait minus overlap"]["strict_lead_ms"] += 1
+        with self.assertRaisesRegex(ValueError, "serial conclusions"):
+            f.seven(prior, fixed, store, fresh, warm, signed, raw, report)
         self.assertEqual(sum(F(r["budget"]) for r in expanded.values()), F(1, 20))
         self.assertEqual(sum(r["tests"] for r in expanded.values()), 930)
         self.assertEqual(sum(F(r["budget"]) for r in reports.values()), F(1, 20))
