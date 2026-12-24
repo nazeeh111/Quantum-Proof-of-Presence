@@ -102,3 +102,105 @@ class Catalog(unittest.TestCase):
                 if (days - k + 1) // 2 == basic and (days - k + 3) // 4 == bounded
             ]
             self.assertEqual(options, [10, 11])
+
+    def test_known_nerdm_sidecar_shape(self):
+        v = sample()
+        v.update(status="available", accessLevel="public")
+        obj = v["components"][0]
+        obj["@id"] = "cmps/control.csv"
+        checksum = obj["checksum"]["hash"]
+        txt = {
+            "@id": "cmps/control.csv.sha256",
+            "@type": [
+                "nrdp:ChecksumFile",
+                "nrdp:DownloadableFile",
+                "dcat:Distribution",
+            ],
+            "filepath": "control.csv.sha256",
+            "downloadURL": obj["downloadURL"] + ".sha256",
+            "describes": "cmps/control.csv",
+            "algorithm": {"tag": "sha256"},
+            "checksum": {
+                "algorithm": {"tag": "sha256"},
+                "hash": hashlib.sha256(checksum.encode("ascii")).hexdigest(),
+            },
+            "size": 64,
+            "valid": True,
+        }
+        v["components"].insert(0, txt)
+        self.assertEqual(read(v)["objects"][0]["sha256"], checksum)
+        for k, val in (
+            ("describes", "cmps/other.dat"),
+            ("valid", False),
+            ("size", 65),
+            ("@type", ["nrdp:ChecksumFile", "nrdp:DataFile"]),
+            ("checksum", obj["checksum"]),
+        ):
+            with self.subTest(field=k), self.assertRaises(ValueError):
+                read({**v, "components": [obj, {**txt, k: val}]})
+        with self.assertRaises(ValueError):
+            read({**v, "components": [txt]})
+
+    def test_inconsistent_publication_types_and_resource_state(self):
+        v = sample()
+        for k, x in [
+            ("@type", "other:nrdp:DataPublicationControl"),
+            ("accessLevel", "non-public"),
+            ("status", "withdrawn"),
+            ("valid", False),
+        ]:
+            with self.subTest(field=k), self.assertRaises(ValueError):
+                read({**v, k: x})
+        primary = v["components"][0]
+        for k, x in [
+            ("@type", ["nrdp:DataFile", "nrdp:Subcollection"]),
+            ("@id", "cmps/other.csv"),
+            ("status", "invalid"),
+            ("accessLevel", "non-public"),
+        ]:
+            with self.subTest(field=k), self.assertRaises(ValueError):
+                read({**v, "components": [{**primary, k: x}]})
+        for x in ["%252e%252e/control.csv", "%00", "%rr", "bad\tcontrol.csv"]:
+            with self.assertRaises(ValueError):
+                n.target(primary["downloadURL"].replace("control.csv", x), v["@id"])
+
+    def test_local_snapshot_is_distinct_from_https(self):
+        import contextlib
+        import sys
+
+        data = json.dumps(sample()).encode()
+        pin = hashlib.sha256(data).hexdigest()
+        with (
+            tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as d,
+            contextlib.redirect_stdout(io.StringIO()),
+        ):
+            root = Path(d)
+            loc = root / "private.json"
+            loc.write_bytes(data)
+            cmd = ["inventory", str(root), "--metadata", str(loc)]
+            with (
+                patch.object(sys, "argv", cmd + ["--pin", "0" * 64]),
+                self.assertRaisesRegex(ValueError, "metadata drift"),
+            ):
+                n.main()
+            self.assertFalse((root / pin).exists())
+            with (
+                patch.object(sys, "argv", cmd),
+                patch.object(n, "public", side_effect=AssertionError),
+            ):
+                n.main()
+            snap = root / pin
+            before = (snap / "origin-local.json").read_bytes()
+            self.assertEqual(json.loads(before), n.provenance(True, pin, False))
+            self.assertNotIn(b"private.json", before)
+            with (
+                patch.object(sys, "argv", cmd[:2] + ["--pin", pin]),
+                patch.object(n, "public", return_value=Response(data)),
+            ):
+                n.main()
+            self.assertEqual(
+                json.loads((snap / "origin-nist-pinned.json").read_bytes()),
+                n.provenance(False, pin, True),
+            )
+            self.assertEqual(before, (snap / "origin-local.json").read_bytes())
+            self.assertEqual(data, (snap / "nerdm.json").read_bytes())
