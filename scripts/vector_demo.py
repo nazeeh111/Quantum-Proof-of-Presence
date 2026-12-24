@@ -20,13 +20,16 @@ SEED = b"simultaneous vector example 2026-12-24 v1"
 SPEC = b"shake256-le16-XUV-low;A-bits-little;CHSH-error-u16;identical-remote;" + SEED
 
 
-def demo_plan():
+def demo_plan(method="setting"):
     config = {
         **GATES,
         "epoch": "synthetic-vector",
         "window_ps": [0, run.HORIZON * GATES["period_ps"]],
     }
-    return run.make_plan("vector-example-v1", "simulation", digest(SPEC), config)
+    label = "" if method == "setting" else "-" + method
+    return run.make_plan(
+        "vector-example-v1" + label, "simulation", digest(SPEC), config, method
+    )
 
 
 def synthetic(p):
@@ -56,8 +59,8 @@ def synthetic(p):
         )
 
 
-def replay(folder, pin):
-    p = demo_plan()
+def replay(folder, pin, method="setting"):
+    p = demo_plan(method)
     plan = folder / "registered.json"
     require(digest(wire(p)) == pin, "fixture registration changed")
     plan.write_bytes(wire(p))
@@ -115,14 +118,25 @@ def replay(folder, pin):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument(
+        "--method",
+        choices=run.DUAL,
+        default="setting",
+        help="predeclared setting bets or a response to the first low score",
+    )
+    p.add_argument(
         "--record", type=Path, help="write a new registration control to a new path"
     )
     a = p.parse_args()
-    expected = json.loads(EXPECTED.read_bytes()) if not a.record else None
-    pin = expected["plan_sha256"] if expected else digest(wire(demo_plan()))
+    path = (
+        EXPECTED
+        if a.method == "setting"
+        else ROOT / "results" / ("vector-" + a.method + ".json")
+    )
+    expected = json.loads(path.read_bytes()) if not a.record else None
+    pin = expected["plan_sha256"] if expected else digest(wire(demo_plan(a.method)))
     (ROOT / "build").mkdir(exist_ok=True)
     folder = Path(tempfile.mkdtemp(prefix="vector-", dir=ROOT / "build"))
-    result = replay(folder, pin)
+    result = replay(folder, pin, a.method)
     if expected:
         require(wire(result) == wire(expected), "different stopped transcript")
     else:

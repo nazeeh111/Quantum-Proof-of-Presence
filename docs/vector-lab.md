@@ -54,8 +54,19 @@ A score for either return uses the count of coordinates satisfying a XOR z = X Y
 | `clip` | 100 | max or product | Three registered model comparisons in the [calculation](task-limits.md) |
 | `wide` | 512 | max or product | Constant stakes of the sharpness construction and control |
 | `setting` | 512 | dual, B=480 only | Seven predictable setting rules with price 323/419 |
+| `compact` | 259 | dual, B=480 only | Up to 34 bets on X=U=V=0, price 323/419 |
+| `recovery` | 231 | dual, B=480 only | Up to three setting bets after a low count, price 323/419 |
 
 The model count limit is 4,000 in every plan. For the dual procedure the full price of the budget is paid before earning any score. None of these plans replaces the historical scoring of single photons.
+
+## Shorter simultaneous replies
+
+Run `./vector-replay --method compact` or `./vector-replay --method recovery` for the [259-bit](../results/vector-compact.json) and [231-bit](../results/vector-recovery.json) simulation controls. The commands exercise the actual stream reader, registration and separate checker, then require rejection of a changed debit. The two pins are
+
+* `f01921896531223454e0c81ce02f6e300f7551ed4f9711f9feca10c1ac88e374` for compact,
+* `3a6b8aaf4f63d03334dd238cb01a5ed8047888b3049935884d8c56eefa396b28` for recovery.
+
+They stop at 1,615 and 1,616 tasks respectively. Neither stream estimates a probability. The [power argument](vector-width.md) and independent [behavior calculation](shared-robustness.md) use exact or outward arithmetic. The compact bet uses all three fresh bits. In particular X=Y=0 with U=V=1 is a losing setting. The recovery bet begins on the next task after either port first scores below 174. It cannot select a new stake after observing the current settings or outputs. Both rules retire the betting sequence on the first positive payout. The trace stores millionths for the compact mixture, thousandths for the other setting mixtures. Unused bits of the last byte of each string are zero, including for a late return. The byte-aligned storage layout does not imply that the link may charge the minimum bit span. A link with padding, framing or error correction needs its own budget.
 
 ## A link constraint
 

@@ -20,6 +20,42 @@ from check import TRUST, canonical, enclosure, ensure, single
 S = 10**15
 H = 1 << 148
 ORDERS = (12, 25, 53, 119, 332, 346, 754)
+COMPACT = (
+    1522,
+    1748,
+    2009,
+    2309,
+    2654,
+    3052,
+    3510,
+    4039,
+    4650,
+    5355,
+    6171,
+    7117,
+    8213,
+    9486,
+    10969,
+    12698,
+    14721,
+    17095,
+    19891,
+    23198,
+    27130,
+    31835,
+    37505,
+    44403,
+    52887,
+    63473,
+    76919,
+    94407,
+    117893,
+    150926,
+    200903,
+    286332,
+    460585,
+    987130,
+)
 R = Q(323, 419)
 ADDITIONAL = [
     "one-fresh-challenge-and-a-common-causal-cut-per-whole-vector",
@@ -76,7 +112,20 @@ def units(x, count=1, offset=Q(0), *, ceil=False):
 
 
 def specification(p):
-    fields = ["version", "job", "evidence", "source_sha256", "assumptions", "claim", "geometry", "allowance", "rule", "horizon", "slots", "attempt"]
+    fields = [
+        "version",
+        "job",
+        "evidence",
+        "source_sha256",
+        "assumptions",
+        "claim",
+        "geometry",
+        "allowance",
+        "rule",
+        "horizon",
+        "slots",
+        "attempt",
+    ]
     ensure(type(p) is dict and set(p) == set(fields), "plan fields")
     ensure(
         p["version"] == "bell-vector/1"
@@ -104,14 +153,31 @@ def specification(p):
     enclosure(p["geometry"], 4000)
     r = p["rule"]
     name, fee = r["name"], r["charge"]
-    ensure(name in ["frequency", "threshold", "clip", "setting", "wide"], "method")
+    ensure(
+        name
+        in ["frequency", "threshold", "clip", "setting", "wide", "recovery", "compact"],
+        "method",
+    )
     size = 100 if name in ("frequency", "threshold", "clip") else 512
     width = 0
     d = Q(1, 4)
     other = {}
-    if name == "setting":
+    if name in ("setting", "compact", "recovery"):
         ensure(fee == "dual" and budget == 480, "fixed price")
         d = Q(333333333, 1000000000)
+    if name == "compact":
+        size = 259
+        other = {"price": str(R), "blend_ppm": list(COMPACT), "rules": ["X=U=V=0"] * 34}
+    elif name == "recovery":
+        size = 231
+        other = {
+            "price": str(R),
+            "blend_milli": [280, 270, 560],
+            "rules": ["X=0", "X=Y=0", "X=Y=0"],
+            "trigger": "next-task-after-first-port-below-174",
+            "clipping": "(4k-693)/3-in-[-3,1]",
+        }
+    elif name == "setting":
         other = {
             "price": str(R),
             "blend_milli": list(ORDERS),
@@ -200,26 +266,32 @@ def verify(folder, pin, crossing=False):
     chain = hashlib.sha256()
     chain.update(b"vector-trace-v1\0")
     chain.update(encoded)
-    schedule_active = name == "setting"
+    strategy = plan["rule"]
+    bets = strategy.get("blend_ppm", strategy.get("blend_milli", []))
+    denominator = 1000000 if "blend_ppm" in strategy else 1000
+    cursor = None if name == "recovery" else 0
     with (
         open(folder / "trace.jsonl", "rb") as rows,
         open(folder / "capture.raw", "rb") as source,
     ):
         for i in range(4000):
-            active = schedule_active and i < 7
-            j = ORDERS[i] if active else 0
-            term = ("X=0" if i < 5 else "X=Y=0") if active else "none"
+            active = cursor is not None and cursor < len(bets)
+            j = bets[cursor] if active else 0
+            term = strategy["rules"][cursor] if active else "none"
             raw = source.read(byte_count)
             pair, flags, wins = extract(raw, i, m, plan["geometry"])
             extra = 0
             if active:
-                if i < 5:
+                if term == "X=U=V=0":
+                    extra = 8 * int(not any(raw[8:11]))
+                elif term == "X=0":
                     extra = 2 * int(pair[0] == 0)
                 else:
                     extra = 4 * int(pair == (0, 0))
-                if extra:
-                    schedule_active = False
-            c = cap * Q(1000 - j, 1000)
+                cursor = len(bets) if extra else cursor + 1
+            elif cursor is None and any(k <= 173 for k in wins):
+                cursor = 0
+            c = cap * Q(denominator - j, denominator)
             charge = max(charge, c)
             if price == "dual":
                 D += price_adjust(c)
@@ -229,14 +301,24 @@ def verify(folder, pin, crossing=False):
                 D = math.ceil(S * charge * budget)
             stats = []
             for k in wins:
-                if gap:
+                if name == "recovery":
+                    stats.append(
+                        Q(1)
+                        if k >= 174
+                        else Q(-1, 3)
+                        if k == 173
+                        else Q(-5, 3)
+                        if k == 172
+                        else Q(-3)
+                    )
+                elif gap:
                     stats.append(Q(max(-3 * gap, min(gap, k - 75)), gap))
                 elif name == "frequency":
                     stats.append(Q(4 * k - 3 * m, m))
                 else:
                     stats.append(Q(1 if k > 3 * m // 4 else -3))
             base = 1 + d * sum(stats) / 2
-            value += units((base * (1000 - j) + j * extra) / 1000)
+            value += units((base * (denominator - j) + j * extra) / denominator)
             row = {
                 "preselected": [j, term],
                 "counts": wins,

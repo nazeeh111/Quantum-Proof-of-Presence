@@ -1,0 +1,402 @@
+{
+  "budget": 480,
+  "charge": "dual",
+  "compact": {
+    "blend_ppm": [
+      1522,
+      1748,
+      2009,
+      2309,
+      2654,
+      3052,
+      3510,
+      4039,
+      4650,
+      5355,
+      6171,
+      7117,
+      8213,
+      9486,
+      10969,
+      12698,
+      14721,
+      17095,
+      19891,
+      23198,
+      27130,
+      31835,
+      37505,
+      44403,
+      52887,
+      63473,
+      76919,
+      94407,
+      117893,
+      150926,
+      200903,
+      286332,
+      460585,
+      987130
+    ],
+    "branches": [
+      {
+        "debit_ticks": 420252685212691226,
+        "first": 1,
+        "gross_ticks": 464614127795897279,
+        "margin_ticks": 23027369509
+      },
+      {
+        "debit_ticks": 420252285546298621,
+        "first": 2,
+        "gross_ticks": 464613725473752629,
+        "margin_ticks": 20371617464
+      },
+      {
+        "debit_ticks": 420251826347219773,
+        "first": 3,
+        "gross_ticks": 464613268801240528,
+        "margin_ticks": 22898184211
+      },
+      {
+        "debit_ticks": 420251298765804416,
+        "first": 4,
+        "gross_ticks": 464612741761197140,
+        "margin_ticks": 23439556180
+      },
+      {
+        "debit_ticks": 420250692605662943,
+        "first": 5,
+        "gross_ticks": 464612133951123705,
+        "margin_ticks": 21789624218
+      },
+      {
+        "debit_ticks": 420249995876428528,
+        "first": 6,
+        "gross_ticks": 464611438435552154,
+        "margin_ticks": 23003287082
+      },
+      {
+        "debit_ticks": 420249195032260812,
+        "first": 7,
+        "gross_ticks": 464610634808552884,
+        "margin_ticks": 20220455528
+      },
+      {
+        "debit_ticks": 420248274076948581,
+        "first": 8,
+        "gross_ticks": 464609714642369533,
+        "margin_ticks": 21009584408
+      },
+      {
+        "debit_ticks": 420247214584564337,
+        "first": 9,
+        "gross_ticks": 464608657514475226,
+        "margin_ticks": 23374074345
+      },
+      {
+        "debit_ticks": 420245995498797734,
+        "first": 10,
+        "gross_ticks": 464607435655434768,
+        "margin_ticks": 20600800490
+      },
+      {
+        "debit_ticks": 420244592037281571,
+        "first": 11,
+        "gross_ticks": 464606031998788033,
+        "margin_ticks": 20405669918
+      },
+      {
+        "debit_ticks": 420242975291751352,
+        "first": 12,
+        "gross_ticks": 464604419808915977,
+        "margin_ticks": 24961328081
+      },
+      {
+        "debit_ticks": 420241112071053890,
+        "first": 13,
+        "gross_ticks": 464602555105476902,
+        "margin_ticks": 23478586468
+      },
+      {
+        "debit_ticks": 420238963420663957,
+        "first": 14,
+        "gross_ticks": 464600403510144743,
+        "margin_ticks": 20533644242
+      },
+      {
+        "debit_ticks": 420236483414370497,
+        "first": 15,
+        "gross_ticks": 464597926523376431,
+        "margin_ticks": 23553169390
+      },
+      {
+        "debit_ticks": 420233618673958618,
+        "first": 16,
+        "gross_ticks": 464595059036316811,
+        "margin_ticks": 20806521649
+      },
+      {
+        "debit_ticks": 420230305966617899,
+        "first": 17,
+        "gross_ticks": 464591745919432823,
+        "margin_ticks": 20396978380
+      },
+      {
+        "debit_ticks": 420226470606311021,
+        "first": 18,
+        "gross_ticks": 464587911025006635,
+        "margin_ticks": 20862859070
+      },
+      {
+        "debit_ticks": 420222023943394392,
+        "first": 19,
+        "gross_ticks": 464583465141846213,
+        "margin_ticks": 21642615277
+      },
+      {
+        "debit_ticks": 420216860280603449,
+        "first": 20,
+        "gross_ticks": 464578300953702333,
+        "margin_ticks": 21117262340
+      },
+      {
+        "debit_ticks": 420210852745946162,
+        "first": 21,
+        "gross_ticks": 464572292915911089,
+        "margin_ticks": 20614128383
+      },
+      {
+        "debit_ticks": 420203848010432210,
+        "first": 22,
+        "gross_ticks": 464565291473753091,
+        "margin_ticks": 23907484337
+      },
+      {
+        "debit_ticks": 420195660168191232,
+        "first": 23,
+        "gross_ticks": 464557101486215955,
+        "margin_ticks": 21762188179
+      },
+      {
+        "debit_ticks": 420186061202710173,
+        "first": 24,
+        "gross_ticks": 464547504904880716,
+        "margin_ticks": 24146333999
+      },
+      {
+        "debit_ticks": 420174770614795701,
+        "first": 25,
+        "gross_ticks": 464536210148421308,
+        "margin_ticks": 19977789063
+      },
+      {
+        "debit_ticks": 420161440190476516,
+        "first": 26,
+        "gross_ticks": 464522881426998193,
+        "margin_ticks": 21680685133
+      },
+      {
+        "debit_ticks": 420145638465653520,
+        "first": 27,
+        "gross_ticks": 464507078648962363,
+        "margin_ticks": 20627472299
+      },
+      {
+        "debit_ticks": 420126836811914583,
+        "first": 28,
+        "gross_ticks": 464488278477052503,
+        "margin_ticks": 22109301376
+      },
+      {
+        "debit_ticks": 420104422892336031,
+        "first": 29,
+        "gross_ticks": 464465864860247863,
+        "margin_ticks": 22412075288
+      },
+      {
+        "debit_ticks": 420077841231721745,
+        "first": 30,
+        "gross_ticks": 464439283471981669,
+        "margin_ticks": 22684423380
+      },
+      {
+        "debit_ticks": 420047377953709078,
+        "first": 31,
+        "gross_ticks": 464408818664655453,
+        "margin_ticks": 21155109831
+      },
+      {
+        "debit_ticks": 420016276302346112,
+        "first": 32,
+        "gross_ticks": 464377717741313208,
+        "margin_ticks": 21883130552
+      },
+      {
+        "debit_ticks": 419985174650983146,
+        "first": 33,
+        "gross_ticks": 464346614618390765,
+        "margin_ticks": 20411571075
+      },
+      {
+        "debit_ticks": 419954072999620180,
+        "first": 34,
+        "gross_ticks": 464315512660786266,
+        "margin_ticks": 20105329542
+      }
+    ],
+    "hit_lower": 977815891796,
+    "miss_upper": 7127815,
+    "tasks": 1615,
+    "width": 259
+  },
+  "log_tick_unit": 1000000000000000,
+  "obstruction": {
+    "hit_upper": 977144044254,
+    "local_mixture_ppb": 37684,
+    "mean_slope_up": "83330193/250000000",
+    "tasks": 1615,
+    "width_at_most": 236,
+    "withdrawals_ppb": {
+      "57": 1523,
+      "58": 15688,
+      "59": 10370,
+      "60": 5250,
+      "61": 2598,
+      "62": 1258,
+      "63": 596,
+      "64": 276,
+      "65": 125
+    }
+  },
+  "price": "323/419",
+  "probability_unit": 1000000000000,
+  "recovery": {
+    "additional_lower": 11930802723,
+    "all_top_lower": 966646355777,
+    "blend_milli": [
+      280,
+      270,
+      560
+    ],
+    "branches": [
+      {
+        "debit_ticks": 420284134951001744,
+        "first": 0,
+        "gross_ticks": 464894228678076480,
+        "margin_ticks": 248674171238192
+      },
+      {
+        "debit_ticks": 420253033299638778,
+        "first": 1,
+        "gross_ticks": 464619791832841826,
+        "margin_ticks": 5338977366504
+      },
+      {
+        "debit_ticks": 420221931648275812,
+        "first": 2,
+        "gross_ticks": 464592041919928312,
+        "margin_ticks": 8690715815956
+      },
+      {
+        "debit_ticks": 420190829996912846,
+        "first": 3,
+        "gross_ticks": 464596964847413615,
+        "margin_ticks": 44715294664225
+      }
+    ],
+    "hit_lower": 978577158501,
+    "near_task_lower": 10645858,
+    "tasks": 1616,
+    "top_task_lower": 999979008535,
+    "width": 231
+  },
+  "risk_ticks": 44361419555836544,
+  "scenarios": [
+    {
+      "guard_each_ps": 2000,
+      "installation_mm": [
+        117850,
+        118150,
+        250
+      ],
+      "minimum_remaining_ps_down": 1711,
+      "optimistic_available_ps_down": [
+        266718,
+        260714
+      ],
+      "payload_mbps": 1000,
+      "physical": "unverified",
+      "required_rate_mbps_up": [
+        968,
+        993
+      ],
+      "span_ps_up": 230000,
+      "speed_ppm_of_c": 1000000,
+      "status": "fits specified projection",
+      "turnaround_ps": 25000,
+      "width": 231,
+      "worst_baseline_corners": [
+        {
+          "margin_ps_down": 1711,
+          "outward_legs_ps": [
+            393107,
+            260682
+          ],
+          "x_mm": 117850
+        },
+        {
+          "margin_ps_down": 1712,
+          "outward_legs_ps": [
+            394107,
+            259681
+          ],
+          "x_mm": 118150
+        }
+      ]
+    },
+    {
+      "guard_each_ps": 500,
+      "installation_mm": [
+        117850,
+        118150,
+        250
+      ],
+      "minimum_remaining_ps_down": 711,
+      "optimistic_available_ps_down": [
+        266718,
+        260714
+      ],
+      "payload_mbps": 1000,
+      "physical": "unverified",
+      "required_rate_mbps_up": [
+        975,
+        998
+      ],
+      "span_ps_up": 258000,
+      "speed_ppm_of_c": 1000000,
+      "status": "fits specified projection",
+      "turnaround_ps": 1000,
+      "width": 259,
+      "worst_baseline_corners": [
+        {
+          "margin_ps_down": 711,
+          "outward_legs_ps": [
+            393107,
+            260682
+          ],
+          "x_mm": 117850
+        },
+        {
+          "margin_ps_down": 712,
+          "outward_legs_ps": [
+            394107,
+            259681
+          ],
+          "x_mm": 118150
+        }
+      ]
+    }
+  ],
+  "scope": "Ideal independent CHSH pairs given one shared setting per task. Link projections only. No measured timing or physical certification.",
+  "target": "3909/4000"
+}

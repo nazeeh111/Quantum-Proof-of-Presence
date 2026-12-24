@@ -30,7 +30,13 @@ def audit(source=None, fetch=False, full=False, scipy=False):
     run("task_power")
     run("task_clip")
     run("task_verify", *(["--native"] if full else []))
-    run("vector_demo")
+    run("shared_robustness", *(["--independent"] if full else []))
+    run("vector_width")
+    subprocess.run(
+        [sys.executable, "-I", ROOT / "width_check.py"], cwd=ROOT, check=True
+    )
+    for method in ("setting", "compact", "recovery"):
+        run("vector_demo", "--method", method)
     print("The task model and simulation do not authenticate live position.")
 
 

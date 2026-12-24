@@ -26,6 +26,7 @@ from qpv.core import ASSUMPTIONS, CLAIM, digest, geometry, parse, require, wire
 from scripts.task_clip import value
 from scripts.task_factors import BIT, SCALE, tick
 from scripts.task_power import BASE, LAMBDA, STAKE, debit, dual_ticks
+from scripts.vector_width import RECOVERY, SCHEDULE
 
 HEADER = struct.Struct("<QBBB6q")
 SCOPE = [
@@ -40,7 +41,8 @@ VERSION = "bell-vector/1"
 TIMEOUT = "TIMEOUT"
 YES = "CROSSING"
 SUBJECT = "simulation"
-METHODS = ("threshold", "frequency", "clip", "wide", "setting")
+DUAL = ("setting", "recovery", "compact")
+METHODS = ("threshold", "frequency", "clip", "wide", *DUAL)
 
 
 def rule(method, b, charge):
@@ -50,18 +52,22 @@ def rule(method, b, charge):
         "unsupported method or allowance",
     )
     require(
-        (method == "setting" and charge == "dual" and b == 480)
-        or (method != "setting" and charge in ("max", "product")),
+        (method in DUAL and charge == "dual" and b == 480)
+        or (method not in DUAL and charge in ("max", "product")),
         "unsupported debit",
     )
     m = 512 if method in ("wide", "setting") else 100
+    if method == "compact":
+        m = 259
+    if method == "recovery":
+        m = 231
     d = F(1, 4)
     width = 0
     if method == "clip":
         width, d = (2, F(255, 1000)) if b and charge == "max" else (3, F(333, 1000))
     if method == "wide":
         d = F(31, 120) if b and charge == "max" else F(333, 1000)
-    if method == "setting":
+    if method in DUAL:
         d = BASE / 3
     t = {"name": method, "width": m, "d": str(d), "transition": width, "charge": charge}
     if method == "setting":
@@ -69,6 +75,20 @@ def rule(method, b, charge):
             price=str(LAMBDA),
             blend_milli=list(STAKE),
             rules=["X=0"] * 5 + ["X=Y=0"] * 2,
+        )
+    if method == "recovery":
+        t.update(
+            price=str(LAMBDA),
+            blend_milli=list(RECOVERY),
+            rules=["X=0", "X=Y=0", "X=Y=0"],
+            trigger="next-task-after-first-port-below-174",
+            clipping="(4k-693)/3-in-[-3,1]",
+        )
+    if method == "compact":
+        t.update(
+            price=str(LAMBDA),
+            blend_ppm=list(SCHEDULE),
+            rules=["X=U=V=0"] * len(SCHEDULE),
         )
     return t
 
@@ -121,10 +141,17 @@ def validate(p):
     geometry(p, HORIZON)
 
 
-def choose(policy, t, positive_seen):
+def choose(policy, t, positive_seen, first_low=None):
     """A predeclared function of the *next* setting, before requesting bytes."""
-    if policy == "setting" and t <= 7 and not positive_seen:
+    if positive_seen:
+        return 0, "none"
+    if policy == "setting" and t <= 7:
         return STAKE[t - 1], ("X=0" if t <= 5 else "X=Y=0")
+    if policy == "compact" and t <= len(SCHEDULE):
+        return SCHEDULE[t - 1], "X=U=V=0"
+    if policy == "recovery" and first_low is not None and 1 <= t - first_low <= 3:
+        j = t - first_low - 1
+        return RECOVERY[j], "X=0" if j == 0 else "X=Y=0"
     return 0, "none"
 
 
@@ -159,6 +186,8 @@ def parse_task(raw, index, g, m):
 
 @lru_cache(2048)
 def base_factor(method, m, d, h, k):
+    if method == "recovery":
+        return 1 + d * max(-3, min(1, F(4 * k - 3 * m, 3)))
     if method == "clip":
         return value(k, h, d)
     rate = F(k, m) if method == "frequency" else F(int(4 * k > 3 * m))
@@ -196,11 +225,12 @@ def stream(p, src, spool, trace):
     chain = hashlib.sha256(b"vector-trace-v1\x00" + wire(p))
     size = HEADER.size + 3 * ((m + 7) // 8)
     positive_seen = False
+    first_low = None
     gross = 0
     biggest = F(0)
     for t in range(1, HORIZON + 1):
-        milli, test = choose(name, t, positive_seen)
-        s = F(milli, 1000)
+        stake, test = choose(name, t, positive_seen, first_low)
+        s = F(stake, 10**6 if name == "compact" else 1000)
         c = coeff * d * (1 - s)
         biggest = max(biggest, c)
         if policy == "dual":
@@ -209,8 +239,12 @@ def stream(p, src, spool, trace):
             cost = debit(t, b, c, "max" if policy == "max" else "exact")
         raw = read_exact(src, size)
         x, y, k, l, zeros = parse_task(raw, t - 1, p["geometry"], m)
+        if name == "recovery" and first_low is None and min(k, l) < 174:
+            first_low = t
         w = (
-            2
+            8
+            if test == "X=U=V=0" and raw[8:11] == bytes(3)
+            else 2
             if test == "X=0" and not x
             else 4
             if test == "X=Y=0" and x == y == 0
@@ -224,7 +258,7 @@ def stream(p, src, spool, trace):
         row = wire(
             {
                 "task": t - 1,
-                "preselected": [milli, test],
+                "preselected": [stake, test],
                 "counts": [k, l],
                 "settings_score": w,
                 "zero_filled": zeros,
