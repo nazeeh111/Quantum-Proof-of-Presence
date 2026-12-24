@@ -1,0 +1,24 @@
+{
+  "certificate_sha256": "d98ae269fc8596084ca226d295a5d03c55fcf7d7896a000fd6d91345ccdc0568",
+  "cut_exclusive": 2031,
+  "draw": 528,
+  "enclosure": {
+    "axial_mm": [
+      76951,
+      157736
+    ],
+    "epoch_slack_ps": 1007,
+    "radius_mm": 96761,
+    "slot_count": 1615,
+    "slot_stride_ps": 4000000,
+    "window_ps": [
+      1681283,
+      6457952767
+    ]
+  },
+  "observation_sha256": "1ae163977719860c575f7d2e10a4dcbed53d5473f82fc5e0b91bf578e76b33d0",
+  "plan_sha256": "efe9c9d57a71cfc409764b9ae108ff99ed61cf8fa0453f6d812912d57e0821f5",
+  "response_sha256": "055b0015c0631f4856bd60646e091d0d5a255fcd4657efc4e9ef2b3010c016b9",
+  "scope": "Simulation with predictable sampler. No real random draw or position evidence.",
+  "status": "RANDOMIZED_ACCEPT"
+}

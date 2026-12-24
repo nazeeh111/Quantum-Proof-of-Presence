@@ -37,6 +37,8 @@ def audit(source=None, fetch=False, full=False, scipy=False):
     )
     for method in ("setting", "compact", "recovery"):
         run("vector_demo", "--method", method)
+    run("terminal_power")
+    run("terminal_demo")
     print("The task model and simulation do not authenticate live position.")
 
 
