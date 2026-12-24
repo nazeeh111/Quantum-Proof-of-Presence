@@ -1,0 +1,134 @@
+\section{Which information in the row matters?}\label{sec:comparison}
+
+At $m=100$ the exact coefficient gives necessary horizons 156
+for $B=0$, 1,825 for maximum charging at $B=480$, and 1,628 for
+product charging at $B=480$. These are the first integers at
+which the corresponding bound in Theorem~\ref{thm:power} ceases to
+exclude $q$. No optimality is asserted at this width.
+We compare two restricted classes whose limitations are more severe.
+
+\paragraph{Additive envelopes.}
+On equal returns suppose $0\le G\le D$ pointwise with
+\[
+      D=\sum_{\ell=1}^m h_\ell(X,Y,A_\ell,Z_\ell),
+      \qquad 1-c\le\E_L D\le1\quad(L\in\LL_m).
+\]
+An offset can be absorbed into one summand. The functions may
+depend on all previous data. Denote the fair single-pair parity
+boxes of win probabilities $3/4,1/4,0$ by $L_+,L_-,Q_0$.
+The first two are local. Equating the win probabilities gives
+\[
+ P_1=(1+\rho)L_+-\rho L_-
+     =(1+2\rho/3)L_+-(2\rho/3)Q_0 .
+\]
+Take products of local assignments conditional on the common setting,
+then use linearity of expectation on the sum. For the last term
+use only $D\ge0$. The mean is bounded by
+$1+\rho\min(c,2/3)$, even under arbitrary dependence between
+coordinates preserving their conditional one-coordinate marginals.
+In \eqref{eq:max} use $s=\rho$ and maximize over $0\le c\le2/3$.
+In \eqref{eq:product} replace the nonconstant ratio by
+$(1+2\rho/3)/(1+2B/(3n))$.
+This includes geometric averages dominated by an eligible
+arithmetic average.
+
+\paragraph{Binary envelopes.}
+Now let $D$ depend on the current data only through
+$H=\one_{\{K\ge76\}}$. Its two values can change with history.
+A deterministic all-zero strategy has $\Prb(H=1)=3/4$, while a
+balanced $A$ string against zero returns gives $H=0$ always.
+For $0\le u\le1/3$ construct an auxiliary law $Q$ making $H$
+independent across tasks with success probability $3(1+u)/4$.
+Fill all other fields from the ideal conditional distribution
+given $H$. Keep the same calibration and private randomness laws.
+Since the envelope sees just $H$, its mean under $Q$ is at most
+$(1+u)-u(1-c)=1+uc$. For the event $E_n$ of a hit by $n$,
+the proof of Theorem~\ref{thm:power} gives $Q(E_n)\le\beta$,
+where $\beta=\alpha$ for product charging with $nu\le B$,
+and \eqref{eq:max} with $s=u$ gives $\beta$ for maximum charging.
+
+Virtually continue each stream to $n$. Its likelihood ratio $L_j$
+of the ideal law $P$ to $Q$ depends only on the number $j$ of
+misses. It is decreasing in $j$ for the choices in
+Table~\ref{tab:binary}. With $J_n$ the miss count, integrating
+$(L_{J_n}-L_j)_+$ gives the Neyman--Pearson comparison
+\cite{np,clerico}
+\begin{equation}
+ P(E_n)\le P(J_n<j)+L_j\{\beta-Q(J_n<j)\}.
+ \label{eq:np}
+\end{equation}
+The auxiliary law need not be physically realizable. Its sole
+purpose is to bound power for binary envelopes. A score using
+current setting information separately need not be in this class.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrr}
+\toprule
+Allowance and charge & $n$ & $u$ & $j$ & Upper power\\\midrule
+Zero &190 &0 &3 & .974660107345\\
+480, maximum &1898 &$241/800$ &15 & .976330416502\\
+480, product &1754 &$240/877$ &14 & .976874194589\\\bottomrule
+\end{tabular}
+\caption{All three upper bounds in \eqref{eq:np} fall below $q$.
+The event includes every earlier authorized crossing.}
+\label{tab:binary}
+\end{table}
+
+\subsection{A clipped alternative at 100 coordinates}
+
+For $h>0$ and $0<v<1/3$ use
+\[
+             F(k)=1+v\,\cl((k-75)/h),\qquad c=3v .
+\]
+Over four settings the sum of the four win counts is at most 300.
+The same clipping proof applies. The choices in
+Table~\ref{tab:clip} were explored under the analytical law
+using means and variances, after a separate archival evaluation.
+The final first-passage enclosures use discrete logs with no
+normal approximation. No archived configurations were selected
+for the comparison.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+Allowance and charge & $h$ & $v$ & First $q$ & All & Binary & Additive\\\midrule
+Zero & 3 & .333 &160 &156&191&343\\
+480, maximum &2&.255&1842&1825&1899&2818\\
+480, product &3&.333&1648&1628&1755&2681\\\bottomrule
+\end{tabular}
+\caption{First $q$ is the exact task quantile for the indicated
+clipped rule. The final three columns are necessary task counts
+for the stated classes. The additive and binary restrictions are
+different and need not be nested.}
+\label{tab:clip}
+\end{table}
+
+For comparison set $R=K/100$. The two scores
+\[
+      G_H=1+\tfrac14(4H-3),\qquad G_R=1+\tfrac14(4R-3)
+\]
+have coefficients $3/4$ and $1/2$.
+Under maximum charging, $G_H$ reaches the target exactly at
+221 and 1,921 tasks for $B=0$ and 480. The corresponding frequency
+deadlines lie in $[450,473]$ and $[2886,2952]$.
+On a common honest tape, requiring both to accept by task 4,000,
+$G_H$ leads $G_R$ by at least 210 and 926 tasks with probabilities
+at least $.978530440409$ and $.978396602944$, respectively.
+These last statements concern paired events on one
+stream. The marginal quantiles answer a different question.
+
+\paragraph{A reversal.}
+Generate four independent ideal pairs per task and repeat each
+output 25 times on each side. This keeps all one-coordinate marginals.
+The threshold now requires four wins, with probability
+$(1-p)^4<3/4$. Its factor has mean below one, so its hit probability
+is at most $\alpha$. In contrast the inverse half-moment of $G_R$
+gives success by 696 and 3,912 tasks at the two allowances.
+A hedge for these two specified models spends $2^{-65}$ per
+branch, always charging the entire $B$ to each. The union bound
+needs no independence. Under the original law the threshold
+branch clears $q$ by tasks 224 and 1,924 at the higher gate.
+Under the copied law the frequency branch clears it by 4,000.
+No conclusion for every dependence structure follows.

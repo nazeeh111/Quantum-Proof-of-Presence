@@ -57,9 +57,8 @@ class Markup(HTMLParser):
             self.js = False
 
 
-def paper():
-    src = Path("paper")
-    archive = Path("output/bell-position-source.zip")
+def paper(src=Path("paper"), name_prefix="bell-position"):
+    archive = Path("output") / (name_prefix + "-source.zip")
     with zipfile.ZipFile(archive) as z:
         expected = {"main.tex"} | {p.name for p in src.glob("*.tex")}
         require(
@@ -88,12 +87,13 @@ def paper():
             ),
             "LaTeX references",
         )
-    pdf = Path("output/pdf/bell-position.pdf").read_bytes()
+    pdf = (Path("output/pdf") / (name_prefix + ".pdf")).read_bytes()
     require(
         pdf.startswith(b"%PDF-") and pdf.strip().endswith(b"%%EOF"), "PDF container"
     )
     print(
-        "Bundle matches",
+        name_prefix,
+        "bundle matches",
         len(expected),
         "sources and",
         len(keys),
@@ -234,4 +234,5 @@ if __name__ == "__main__":
     else:
         print("POSIX is required for the supplementary decoder study.")
     paper()
+    paper(Path("paper/tasks"), "shared-settings")
     references()

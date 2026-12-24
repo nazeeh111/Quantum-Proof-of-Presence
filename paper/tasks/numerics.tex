@@ -1,0 +1,156 @@
+\section{Directed numerical calculations}\label{sec:numbers}
+
+\paragraph{Elementary operations.}
+The finite-width proof is exact. For powers of its algebraic
+coefficients, bracket each coefficient on a rational grid of
+spacing $10^{-22}$ or finer before exponentiating.
+For general task probabilities take $D=2^{100}$, bracket $\sqrt2$
+between $\lfloor\sqrt{2D^2}\rfloor/D$ and the next grid point,
+and bound each binomial weight by products of nonnegative lower
+and upper endpoints. Round the lower mass down and the upper
+mass up to this grid. The missing one-step mass is one minus
+the sum of the lower masses. It covers all dropped outcomes.
+
+For a positive rational $x$, reduce to $x=2^k y$ with $1\le y<2$.
+With $z=(y-1)/(y+1)$, evaluate
+\[
+  0\le\log y-2\sum_{j=0}^{L-1}\frac{z^{2j+1}}{2j+1}
+        \le\frac{2z^{2L+1}}{(2L+1)(1-z^2)} .
+\]
+Use the same expression at two for $\log 2$, reversing the
+interval when multiplying by a negative $k$. Check each directed
+integer decision at both endpoints. The implementation uses at
+least 20 terms, up to 32 for dual charges. A second reader uses
+$\log y=\sum_{j\ge1}(1-1/y)^j/j$ with directed integer powers
+and a tail bound. The largest factor logarithm and the debit
+are rounded separately. A zero factor in the randomized terminal
+calculation is handled by integer products.
+
+To invert Theorem~\ref{thm:power} for maximum charging use the
+optimizer $n/B-1/s$ clipped to the allowed range for $B>0$,
+and the upper endpoint at $B=0$. Check the log bound on both
+sides of a candidate transition by monotonicity in $s$ and $n$.
+For an exponential upper bound on $e^{-x}$, $x>0$, the reciprocal
+of any positive Taylor partial sum for $e^x$ suffices.
+For \eqref{eq:np}, the likelihood ratio is the ratio of the two
+binomial masses at $j$. When the bracket multiplying it is
+negative, use a lower endpoint for the ratio. The two laws
+differ only in their scalar success probability.
+
+\paragraph{Finite terminal grid.}
+For Table~\ref{tab:bits} let level zero denote $J\le58$, levels
+$1,\ldots,4$ denote $J=59,\ldots,62$ respectively and level five
+denote $J\ge63$. Relative to the plateau the factors are
+$1,4/5,3/5,2/5,1/5,0$. Put
+$R_*=\alpha(1292/1257)^{1615}$.
+For counts $a,b,c,d$ of the four positive levels below the top
+with sum $j\le8$, and all other tasks at the top, the probability
+of acceptance conditional on these counts for an $\ell$-bit draw is
+\[
+  2^{-\ell}\left\lfloor
+       2^\ell R_*4^a3^b2^c/5^j
+       \right\rfloor .
+\]
+Weight by the multinomial mass using lower probabilities.
+There are $\binom{12}{4}=495$ terms.
+For the upper endpoint add
+$1615\delta+\binom{1615}{9}(1-P_0)^9$,
+where $\delta$ is the missing one-task mass and $P_0$ the
+lower plateau probability. This covers all omissions by positivity
+and a union over nine indices. The error before final display
+rounding is below $10^{-18}$. Even keeping only the rounding loss
+on the all-top path, the ten-bit upper bound is $.976936983108$.
+
+\paragraph{Threshold and frequency.}
+For the $m=100$ threshold count misses among survivors.
+Start with mass one at zero. At each task convolve with the two
+lower masses, then remove every state whose gross ticks have reached
+the gate. Add removed mass to a cumulative hit counter. Truncating
+the survivor array after 95 misses is allowed if all dropped mass
+is charged to the upper bound. Use accumulated hits as a lower
+probability and one minus remaining lower survivor mass as the
+upper. The two adjacent crossing intervals for maximum charging are
+\[
+\begin{array}{crcc}
+ B& n &\text{through }n-1 & \text{through }n\\ \hline
+ 0 &221 &[.928611049567,.928611049568]&[.982279306759,.982279306760]\\
+480&1921&[.972204310438,.972204310439]&[.985550713679,.985550713680]
+\end{array}
+\]
+
+For the frequency factor $F=1/4+K/100$ write
+$h=64\lceil10^{15}\log2\rceil/10^{15}+B/2$ and let $T$ be its
+first hit. For $\ell>0$ use
+\begin{align*}
+ \Prb(T\le n)&\le e^{-\ell h}
+        \max\{1,(\E F^\ell)^n\},\\
+ \Prb(T>n)&\le e^{\ell(h+n10^{-15})}(\E F^{-\ell})^n .
+\end{align*}
+The first bound follows by dividing the powered product by its
+mean at each step. The second uses the terminal log and allows
+one adverse tick per task. At $B=0,480$ respectively, use positive
+order one at $n=449,2885$, and inverse orders four and two at
+$n=473,2952$. For the paired lead subtract from the threshold
+hit lower bound the frequency early probability at 430 or 2,846
+(using orders five or two) and the timeout probability at 4,000
+(using inverse order one). No independence of the two crossing
+events is used. The four-group comparison uses $K/100$ equal
+to a binomial win count divided by four and inverse order $1/2$.
+Round inverse square roots upward using integer square roots.
+For the hedge replace 64 by 65.
+
+\paragraph{Clipped first passage.}
+Let $T_*=10^{15}$ and $l_k=\lfloor T_*\log F(k)\rfloor$.
+Set $L=\max_k l_k$, $d_k=L-l_k$ and at time $t$ put
+\[
+       b_t=tL-64\lceil T_*\log2\rceil-\lceil T_*D_t\rceil.
+\]
+A hit occurs when the accumulated deficiency is at most $b_t$.
+With grid step $g$, round each $d_k/g$ up for a subset of hits
+and down for a superset. Use cutoff $\lfloor b_t/g\rfloor$.
+Deficiencies never decrease, so states above the largest cutoff
+in the whole calculation can be discarded. Use $g=10^{12}$
+ticks except $g=250\,000\,000\,000$ for the middle row of
+Table~\ref{tab:clip}. The final horizons are 162, 1,844 and 1,650.
+
+Before the first possible hit, group paths by the number $j$
+of positive rounded deficiencies. If the lower step masses for
+zero and positive steps total $a$ and $b$, the weight for $j$
+among $t_0$ tasks is $\binom{t_0}{j}a^{t_0-j}b^j$.
+Convolve the positive weights divided by $b$ exactly $j$ times.
+Keep $j$ through the lesser of $t_0$ and the largest cutoff divided
+by the smallest positive step, rounded down. After initialization,
+at every task convolve the survivors, transfer all newly hitting
+mass to the hit counter and then proceed to the next task.
+Every grid mass is rounded down after summing its incoming terms.
+
+If $J_*$ is the largest retained $j$, $C$ the number of grid
+cells and $N$ the last horizon, add to the upper probability
+\[
+ N\delta+
+ \frac{(2J_*+1)C+J_*+1+(N-t_0)C}{D}.
+\]
+There are at most $J_*$ conditional convolutions, $J_*+1$
+weighted mixtures, $J_*+1$ scalar binomial floors and $N-t_0$
+ordinary convolutions. Nonnegative convolution of total mass
+at most one contracts the total omitted mass. No assumption about
+a density at the threshold is needed.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrr}
+\toprule
+First $q$ task & Previous upper & Current lower\\\midrule
+160 & .955504340348 & .980969896176\\
+1842 & .977236860134 & .983409236851\\
+1648 & .971139718020 & .978303748990\\\bottomrule
+\end{tabular}
+\caption{Adjacent bounds for Table~\ref{tab:clip}. In the middle row
+the previous upper bound falls only $.000013139866$ below the target.}
+\label{tab:previous}
+\end{table}
+A separate dense computation starts at the first task with
+$10^{-4}$-nat steps and probability scale $2^{62}$. Each convolution
+sum is below $2^{125}$ and fits an unsigned 128-bit accumulator.
+Its quantile decisions agree. The rational calculations above
+supply the outward guarantees.

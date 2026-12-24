@@ -1,0 +1,107 @@
+\section{Finite local certificates}\label{sec:finite}
+
+Here are the remaining data for Theorem~\ref{thm:box}.
+All loops in this appendix are finite. All weight equalities are
+in $\mathbb Q(\sqrt2)$. Both coefficients are rational and a sign
+comparison for opposite signs is reduced to squaring.
+No numerical tolerance or optimization oracle is needed.
+
+For $1\le m\le159$ use the same $a,d$ and the same upper-tail
+partner rule as in Section~\ref{sec:boxes}. Replace the columns
+of \eqref{eq:middle} by the following list. A four-digit word
+again gives the four offsets from $a$. For $d=1$ there is no
+middle mass.
+\begin{center}
+\begin{tabular}{cll}
+\toprule
+$d$ & Columns & Adjustment\\\midrule
+1 & empty &\\
+2 & \texttt{0011} &\\
+3 & \texttt{0012 0111} &\\
+4 & \texttt{0013 0022 0112} & at $m<20$ replace \texttt{0112} by \texttt{1111}\\
+5 & \texttt{0014 0023 0113 1112} &\\
+6 & \texttt{0015 0024 0033 1113 1122} & at $14,18$ replace \texttt{0033} by \texttt{0114}\\
+7 & \texttt{0016 0025 0115 1114 1123 1222} &\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $m\le11$ this verifies the extraction for local fraction
+and nonsignaling noise. For standard robustness at these widths
+use a separate signed system on the full $\pi$.
+For $12\le m\le20$ and $25\le m\le27$ the signed system acts on
+the remaining mass after extraction. The supports appear in
+Table~\ref{tab:bases}. The rows of the matrix are the counts
+$j=0,\dots,m$. Each column has entry equal to its sign times the
+multiplicity of $j$ among its four symbols. Solve for nonnegative
+entry weights using elimination. In any other case follow the
+triple procedure of Section~\ref{sec:boxes}. Exhaust the small
+counts in increasing order, each time taking the earliest available
+partner and as much mass as possible. If the weights on the two
+required subtracted boxes are $A,B$ at odd $m$, the entry weights
+on the two tuples are $(3A-B)/8$ and $(3B-A)/8$.
+At even $m$ use the corresponding constant tuples with entry weights
+$A/4$ and $B/4$.
+
+\input{columns}
+\begin{table}[ht]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{r@{\qquad}l}
+\toprule
+$m$ & \footnotesize Signed columns in base 28\\
+\midrule
+\noalign{\vskip 1pt}
+\basisrows
+\bottomrule
+\end{tabular}
+\caption{Supports for the finite signed systems. Each symbol in
+\texttt{0123456789abcdefghijklmnopqr} denotes its zero-based
+index. No shift by $a$ is made here. A positive column contributes
+a local tuple and a negative column subtracts one.}
+\label{tab:bases}
+\end{table}
+
+\paragraph{Reconstruction algorithm.}
+For precision, write $\sigma_\ell=\pm1$ for the sign of a column
+and $A_{j\ell}$ for its unsigned incidence. Its contribution to
+the law is $\sigma_\ell w_\ell A_{j\ell}$. The following pseudocode
+includes validation of the column search results. In it,
+\texttt{solve} scales the first available pivot row to one, clears
+its column in every other row and checks all surplus equations.
+The signed supports were discovered numerically. Verification
+uses only the printed integers.
+\par\medskip\noindent\begin{minipage}{\linewidth}\footnotesize
+\begin{verbatim}
+for m = 1,...,159
+    pi = coefficients of ((2+sqrt(2))+(2-sqrt(2))*x)^m / 4^m
+    H = upper-tail tuples with balanced partners
+    V = middle tuples with weights from solve(A, pi[a+1:a+d])
+    R = pi - contributions(H and V)
+    require R >= 0, R[j] = 0 for j > a, sum(R) = 1-eta
+    if m <= 11
+        W = signed tuples with weights from solve(signed matrix, pi)
+        require 3*rho > 1-eta
+    else if m in signed table
+        W = H and V and signed tuples from solve(signed matrix, R)
+    else
+        W = H and V and signed terms from triples(R)
+    require every tuple satisfies the integer tuple test
+    require each weight >= 0 and contributions(W) = pi
+    require 4*sum(negative weights in absolute value)
+            = rho if m <= 11, (1-eta)/3 otherwise
+end
+\end{verbatim}
+\end{minipage}\par\medskip
+Slices are zero-based with the right endpoint excluded.
+There are 23 exceptional signed systems with 203 columns in total.
+All checks pass. For a separate verification, generate a mask for
+each row using the omission counts from Lemma~\ref{lem:tuple}.
+Reconstruct the signed law and compare its two rational coefficient
+arrays with a polynomial convolution starting at one. On extending
+a binomial polynomial, if adjacent terms at $j$ and $j-1$ have
+coefficient pairs $(a,b)$ and $(c,d)$ in the basis $(1,\sqrt2)$,
+the new numerator pair is
+$(2(a+b+c-d),a+2b-c+2d)$. Divide by $4^m$ after the final step.
+This second check agrees in all finite cases, the next four widths
+and ten larger examples including 236, 237, 259 and 512.

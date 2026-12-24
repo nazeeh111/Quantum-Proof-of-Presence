@@ -1,0 +1,162 @@
+\section{Application to a position test}\label{sec:position}
+
+\subsection{Physical premises and observations}
+
+Use the stationary-frame, finite-dimensional spacetime circuit of
+Kavuri et al.\ \cite[Supp.~II and V]{kavuri}, with the following
+change of output alphabet. One task has one pair of challenges,
+one pretrial cut and three fixed-length strings. In particular a
+sequence of temporally separated optical trials with different
+settings cannot be read as a task.
+
+At each end $i=1,2$ let $C_i^+$ be the future light cone of the
+earliest possible challenge release and $C_i^-$ the past cone of
+the latest permitted complete response. Use all boundaries. The
+tested diamond and the region before the inputs are
+\[
+ E=C_1^+\cap C_2^+\cap C_1^-\cap C_2^-,
+ \qquad M_{\rm in}=(C_1^-\cup C_2^-)\setminus(C_1^+\cup C_2^+).
+\]
+Use the union of the scored diamonds through the reported stop.
+Survey and clock enclosures must contain all relevant events under
+all admitted errors. Task stages obey the causal separation of the
+model. The verifiers' classical controls, clocks, randomness, isolation,
+gates and authenticated logs are trusted. They cannot be used as relays.
+The local device $A'$ at the first verifier receives only the permitted
+source input. Its whole measurement interval is outside the future of
+the second release and outside the past of the second return cutoff.
+Its setting and answer cannot leak during the task. The source and
+measurement internals may be untrusted.
+
+The three bits $X,U,V$ are conditionally independent and uniform,
+independent of all pretrial systems. The verifier selects $X$ at
+$A'$ and the two stations send $U,V$. The instructed remote basis
+depends on $Y=U\oplus V$. Call the local answer $A$ and the two
+returns $Z_1,Z_2$. Gates cover the last transmitted bit. Use a
+precommitted local assignment to zero for missing, invalid or late
+responses at each port without consulting the other. Keep every task
+and every coordinate. Gaps or unidentified trusted challenges invalidate
+the attempt. Freshness and isolation must last through the complete
+input and output operations. No fair sampling assumption is made.
+
+The null allows absence or removability of the joint operation in
+every scored diamond. In the convention of \cite[Eq.~(21)]{kavuri}
+a removable map is a mixture with prior shared classical randomness
+of maps
+\[
+           (D_1\otimes D_2)\circ\Pi\circ(S_1\otimes S_2).
+\]
+Each start map splits a local input, and the wiring $\Pi$ brings one
+system from each start to each end map. Within the allowed one-round
+exchange, messages can be quantum.
+Take the bipartition $Q_{A'}J_A\mid J_B$ on leaving $M_{\rm in}$
+as in \cite[Eq.~(3)]{kavuri}. Include all source, pending, ancillary
+and memory systems. Route direct inputs to the diamond through the
+same start in the partition and the removal representation, and
+direct outputs through an end. Discarding systems when valuing the
+partition could hide a resource. A rejection concerns the need for
+at least one input-dependent quantum operation in the region under
+these premises. It does not identify the implemented gate or a person.
+
+\subsection{Conditional bound and charging}
+
+Write $\HH_{i-1}$ for the full admissible classical history before
+task $i$, including earlier calibration, announcements, internal
+control choices, past attempts and outputs. Unmeasured quantum
+memory belongs to the conditional cut state $\sigma_i$. Let
+\begin{equation}
+ r_i=\Rstate(\sigma_i)=\inf\{r\ge0:\sigma_i=(1+r)\omega-r\tau,\
+               \omega,\tau\text{ separable across the cut}\}.
+ \label{eq:state}
+\end{equation}
+This is standard robustness of entanglement \cite{vidal}. It is
+distinct from either behavior coefficient of Theorem~\ref{thm:box}.
+The pathwise condition on an attempt is $\sum_i r_i\le B$, with
+$B=0$ or $480$. Count the entire string at one cut, with no
+per-coordinate replenishment. For scale, nine ideal Bell pairs
+actually straddling that partition have robustness $2^9-1=511$
+by the pure-state formula in \cite{vidal}. The honest model is
+used to compute power and need not be an allowed null strategy.
+
+\begin{lemma}\label{lem:physical}
+Suppose a preselected finite nonnegative table $F(X,Y,A,Z)$
+has every local mean in $[1-c,1]$ for $0\le c\le1$. Set
+\begin{equation}
+ G=\tfrac12\bigl(F(X,Y,A,Z_1)+F(X,Y,A,Z_2)\bigr).
+ \label{eq:two}
+\end{equation}
+Under the physical null,
+$\E[G_i\mid\HH_{i-1}]\le1+c_i r_i$.
+\end{lemma}
+\begin{proof}
+Use the separable-input reduction in
+\cite[Supp.~V.B--C]{kavuri}. Condition on a separable component.
+The second start's output systems for its two possible input values
+can be supplied as independent banks to the ends, with a classical
+selection index. Fix a maximizing value of $U$, which preserves
+the uniform law of $(X,Y)$, and simulate $V=U\oplus Y$ for that
+choice. The resulting state shared with $A'$ is independent of the
+settings and end measurements extend to separate input choices.
+This bounds an expectation by a tripartite nonsignaling extension
+evaluated at $(X,Y,Y)$. The reduction uses only the finiteness of
+the outcome sets.
+
+Symmetrize the ends using their equal weights in \eqref{eq:two}.
+At end inputs $0,1$ the two possible response strings have a
+joint distribution independent of $X$. Draw them as the hidden
+variable, use the conditional law of $A$ given that variable and
+$X$, then return the string indexed by $Y$. Nonsignaling reproduces
+the common marginal, an instance of shareability \cite{masanes}.
+Thus the upper bound for a separable state is one.
+Apply the same reasoning to a nonnegative constant minus the table
+to obtain the lower bound $1-c$. For a fixed circuit the expectation
+is linear in the cut state, so \eqref{eq:state} gives
+$(1+r_i)-r_i(1-c_i)$. This argument never conditions on agreement
+of the two replies. Asymmetric scoring of the ports requires a
+separate reduction.
+\end{proof}
+
+One can mix \eqref{eq:two} with a setting-only $W\ge0$ of
+conditional mean one. For a predictable fraction $s$, the factor
+$(1-s)G+sW$ uses coefficient $(1-s)c$. The summand $W$ may use
+the full triple $(X,U,V)$ by linearity. In this case the table
+in \eqref{eq:two} still depends on $U,V$ only through $Y$.
+
+\begin{proposition}\label{prop:stop}
+Let each factor obey Lemma~\ref{lem:physical} or its conditional
+upper bound. For the first reported hit at any allowed prefix $t$,
+require
+\[
+     \prod_{i\le t}G_i\ \ge\ \alpha^{-1}\exp(D_t),\qquad
+ D_t\ge\max_{\substack{x_i\ge0\\\sum_{i\le t}x_i\le B}}
+                         \sum_{i\le t}\log(1+c_i x_i).
+\]
+Then the joint probability of a hit and an in-budget prefix is at
+most $\alpha$.
+\end{proposition}
+\begin{proof}
+Divide each factor by $1+c_i r_i$. The product is a nonnegative
+supermartingale starting at one. On the stated event the actual
+resource vector is feasible at the hit and the normalized product
+reaches $1/\alpha$. Apply the maximal inequality, or stop at the
+first such crossing and use the expectation bound.
+\end{proof}
+
+The full allowance is feasible even at an early look. In particular
+replacing it by $tB/n$ may invalidate the result.
+A conservative charge is $B\max_{i\le t}c_i$.
+For a constant $c$ the exact product charge is $t\log(1+Bc/t)$
+by concavity. A pointwise upper bound $M_i\ge1$ on $G_i$ permits
+$\min(M_i,1+c_i x_i)$ in both the normalizer and the product
+optimization. Such caps must hold on the full outcome space.
+
+Calibration may choose or update the table, but must earn no test
+evidence before scoring and may not use the current task. It can
+leave an arbitrary quantum memory, which is valued anew at the cut.
+An interruption cannot erase a registration. For several registered
+attempts charge each against its own predeclared risk $\alpha_j$,
+with $\sum_j\alpha_j\le\alpha$, and apply the proof conditional on
+its starting history. Any claimed resource constraint must cover the
+corresponding attempts and all carried memory. None of the numerical
+comparisons pools attempts. The joint guarantee does not give a
+conditional guarantee obtained by selecting favorable resource histories.

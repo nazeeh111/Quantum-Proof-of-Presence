@@ -1,0 +1,172 @@
+\section{Archive control and physical interpretation}\label{sec:experiment}
+
+\subsection{A negative result on grouped device data}
+
+We examined the public data of Tabia et al.\ \cite{tabia,archive}.
+The archive provides 27 pairs of matrices across five IBM devices,
+covering 18 qubit pairs with the circuit labels shown in
+Table~\ref{tab:archive}. One row has a single setting pair and
+100 output pairs. We reserved the first 600 rows of each input file
+for calibration and the remaining 1,200 for evaluation. The reservation
+preceded retrieval. Directory names, file hashes, array headers,
+published summaries and the article were available before the
+rule freeze. We froze the orientation, policies, two readers and
+analysis before inspecting the arrays of settings or outputs.
+Order here means stored row order. There is no inference of an
+execution clock from a row index.
+
+The two-bit labels were read as $00,01,10,11$, with $X$ and
+the first outcome the high bits. We kept the predicate $A\oplus Z=XY$
+in each coordinate, consistent with the declared CHSH orientation.
+No held-out file was used to select another configuration.
+The archive is a two-party test of data handling and scoring.
+There are no independently gated returns. We cannot infer fresh
+settings, a spacelike separation or any position from these files.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Label & Files paired & Prior rows & Test rows & Test wins & Rows with $K>75$\\
+\midrule
+Circuit4  & 12 & 7,200 & 14,400 & 565,502 & 0\\
+Circuit13 & 15 & 9,000 & 18,000 & 864,017 & 5,119\\
+Total & 27 & 16,200 & 32,400 & 1,429,519 & 5,119\\
+\bottomrule
+\end{tabular}
+\caption{All archived configurations, excluding the calibration
+prefix from evidence. Test wins count coordinates among 3,240,000.
+The independent input unit in the model is a row. Independence of
+the archived rows is unverified.}
+\label{tab:archive}
+\end{table}
+
+\paragraph{Causal analysis.}
+For $R=K/100$ and $H=\one_{\{K\ge76\}}$, use
+$1+v(4R-3)$ or $1+v(4H-3)$ with coefficients $2v,3v$ respectively.
+Compare a last-row look and every-row looks at $v=1/4$.
+Also choose $v=j/32$ for $j=0,\ldots,10$ by the predeclared rule
+\[
+      \min\arg\max_j\{1200 V_j-kB\max(M,C_j)\}.
+\]
+Here $k$ is the number of completed prior and test rows, $V_j$
+the sum of hypothetical lower log ticks on those rows, $C_j$
+the coefficient in the same units and $M$ the largest coefficient
+used so far in testing, initially zero. One version locks the
+initial choice. Another recomputes before each next row.
+Charge the full maximum at each look. At $v=1/8$ a ninth procedure
+floors the average of the 100 individual lower log ticks, one per
+coordinate. The geometric mean is bounded by the arithmetic mean,
+so we charge $2v$. An ineligible tenth control multiplies the same
+coordinate factors without accounting for shared questions.
+
+\paragraph{Why the product control is invalid.}
+A local all-zero assignment wins the entire row with probability
+$3/4$ and loses the entire row otherwise. With $v=1/8$, the mean
+of the uncorrected product is
+$(3/4)(9/8)^m+(1/4)(5/8)^m>1$ already at $m=2$.
+New input pairs between rows do not justify multiplication within
+a row.
+
+\paragraph{Outcome.}
+The two readers agree on all 540 configuration, rule and budget
+records and 5,400 separate column checks. Every eligible procedure
+timed out, as did the ineligible control. The empirical acceptance
+curves are zero throughout and rank $\lceil27q\rceil=27$ is
+infinite. Repeated columns, tasks and configurations have not been
+treated as independent replications. At $B=480$ the declared row
+scores cannot attain the threshold even with perfect outcomes.
+For maximum stake $u$ their best net log scores are at most
+\[
+       1200\log(1+u)-960u,\qquad
+       1200\log(1+u)-1440u .
+\]
+Their maxima occur at $u=1/4$ and zero, respectively, and are
+below $64\log 2$. This structural failure is separate from the
+zero-allowance observation.
+
+After recording the negative result, we checked all eight parity
+orientations. Requiring unequal outcomes only at $00$ would put
+eight configurations above a $75\%$ test win rate. We did not
+use that choice for a new stopping analysis. The authors' Washington
+$(91,98)$ example with labels shifted from $\{1,2\}$ to $\{0,1\}$
+matched all 7,200 fields of column 15 and the inputs of Circuit13.
+A third decoder agreed on every matrix. Label checks cannot settle
+an undocumented measurement convention. A new coded comparison
+would need a prospective map and new evaluation records.
+
+\subsection{Whole-vector delivery}
+
+Task count is only one part of elapsed time. Suppose both challenges
+must arrive before sending either return. Write the release lower
+bounds as $a_1,a_2$, the return upper bounds as $b_1,b_2$, the
+distances from the operation as $d_1,d_2$ and the verifier separation
+as $D$. For propagation speed $v$ the available time is at most
+\[
+ \min_i(b_i-d_i/v)-\max_i(a_i+d_i/v)
+       \ \le\ \min(b_1-a_2,b_2-a_1)-D/v.
+\]
+For simultaneous serial links of net rate $R$ on each channel,
+crediting a free first bit still requires span $(m-1)/R$.
+
+Take a scenario with $D\in[194.2,196.0]$ m,
+$(a_1,a_2)=(1289.5,1427.3)$ ns and
+$(b_1,b_2)=(2341.8,2209.5)$ ns, using the reference gates of
+\cite{kavuri}. At light speed the optimistic upper limits before
+processing are about 266.719 and 260.715 ns at the two extremes.
+Suppose the operation is at axial distance $118\pm.15$ m from
+the first verifier and at most $.25$ m off axis. Project 25 ns
+turnaround and a 2 ns guard on each side. Each relevant sum of
+two distances is convex in the axial coordinate and nondecreasing
+in transverse distance and baseline on this interval. Use both
+axial endpoints at the largest radius and baseline. Round flight
+times and transmission spans up to picoseconds.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{rrrl}
+\toprule
+Bits per reply & Mbit/s each & Remaining ns & Interpretation\\
+\midrule
+231 & 1,000 & $ 1.711$ & positive projected margin\\
+232 & 1,000 & $ 0.711$ & positive projected margin\\
+233 & 1,000 & $-0.289$ & no conservative margin\\
+237 & 1,000 & $-4.289$ & no conservative margin\\
+237 & 1,020 & $ 0.338$ & positive projected margin\\
+259 & 1,000 & $-26.289$ & exceeds even best-case span\\
+\bottomrule
+\end{tabular}
+\caption{Illustrative serial response limits. Calculations assume
+the stated gates and net payload rates. No link was measured.}
+\label{tab:links}
+\end{table}
+
+At the worst baseline no width above 232 fits the first rate under
+these overheads, even with optimal placement. Thus in this
+projection 1,616 is the sharp task requirement for a procedure that
+must accommodate the full baseline range, and width 231 suffices.
+For the second rate 237 fits and an additional independent draw
+permits the sharper deadline. Different overheads could also change
+the conclusion. With 1 ns turnaround and two half-nanosecond guards,
+259 bits at 1 Gbit/s leave .711 ns in this calculation.
+
+The model requires simultaneous uncompressed whole strings.
+Headers, padding and coding must be charged at the actual link.
+The throughput of the quantum measurements, timing evidence for
+the last bit, clock synchronization and the availability of the
+joint state would all require a new acquisition. For example a
+four-microsecond period leaves only about 6.46 ms for 1,615
+scheduled tasks before other costs. We have no evidence that an
+instrument can supply this many aligned pairs on that schedule.
+
+\paragraph{Verification boundary.}
+A replayable certificate binds the preselected plan, ordered raw
+prefix, two local counts, suppressed returns, cumulative charge,
+risk, number of tasks and spacetime enclosure. The independent
+reader recomputes the arithmetic and the first eligible hit. For the
+randomized rule it additionally needs an external sampler receipt.
+A replay with a predictable sample can exercise this interface
+only. Successful receipt on a real device would require timing
+startup, calibration, acquisition, processing, delivery and the
+separate verification, allowing for overlap. None of the examples
+in this article demonstrates a reduction of that full clock.

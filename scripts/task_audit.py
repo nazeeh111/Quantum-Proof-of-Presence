@@ -32,6 +32,7 @@ def audit(source=None, fetch=False, full=False, scipy=False):
     run("task_verify", *(["--native"] if full else []))
     run("shared_robustness", *(["--independent"] if full else []))
     run("vector_width")
+    run("task_frontier")
     subprocess.run(
         [sys.executable, "-I", ROOT / "width_check.py"], cwd=ROOT, check=True
     )

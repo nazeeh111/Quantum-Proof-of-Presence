@@ -1,0 +1,139 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in,headheight=14pt,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Shared settings in Bell position tests},
+  pdfauthor={},pdfsubject={Exact nonlocal robustness and finite stopping times}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Rloc}{R_{\mathrm L}}
+\newcommand{\Rns}{R_{\mathrm{NS}}}
+\newcommand{\Rstate}{\mathcal R}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\pos}[1]{(#1)_{+}}
+\newcommand{\cl}{\operatorname{clip}}
+\newcommand{\qgoal}{3909/4000}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\definecolor{ink}{RGB}{14,45,59}
+\definecolor{sea}{RGB}{2,103,91}
+\definecolor{rust}{RGB}{156,68,22}
+\definecolor{grid}{RGB}{206,217,219}
+\setlength\parindent{1.2em}
+\setlength\parskip{0pt}
+\setlength{\emergencystretch}{1.3em}
+\setlength\textfloatsep{14pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.11}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Shared settings in Bell position tests\par}
+\vspace{7pt}
+{\large Exact nonlocal robustness and sharp deadlines for aligned strings\par}
+\end{center}
+\begin{abstract}
+A verifier may receive many pairs of outcomes for one pair of settings.
+How much evidence can one such task supply?
+For independent optimal CHSH pairs conditional on those settings,
+we compute the local fraction and two robustness measures at every
+positive integer string length. A clipped Hamming score and explicit
+mixtures of local assignments give matching bounds.
+The two robustness measures coincide from length twelve onward.
+We apply the calculation to a finite class of sequential Bell position
+tests, permitting arbitrary memory under the null and a pathwise
+budget of 480 units of conditional standard entanglement robustness.
+With product charging, false acceptance at most $2^{-64}$ and ideal
+success at least $97.725\%$, the minimum is 1,616 tasks at widths
+231 through 236, and 1,615 at width 259. If each procedure may also
+use one fresh trusted draw after commitment, the least width attaining
+1,615 tasks is 237. Eleven bits suffice for an explicit rule.
+A separate replay of 27 public circuit configurations gives no eligible
+crossing. The sharp counts concern an ideal law. Achievable response
+times and the required physical isolation remain experimental questions.
+\end{abstract}
+
+\section{One input pair per task}\label{sec:intro}
+
+Suppose the outputs of two devices are recorded in rows of 100.
+There is one input pair per row. Multiplying 100 single-pair
+test factors can give large, spurious evidence even for two boxes
+that always return zeros. Conversely, reducing the row to the average
+of single-pair scores can give up useful evidence. We ask which
+functions of the \emph{whole aligned row} are effective once the
+resource accounting is imposed at the row boundary.
+
+A task has uniform independent bits $X,Y$ and output strings
+$A,Z\in\{0,1\}^m$. Define
+\[
+ J=\bigl| A\oplus Z\oplus XY\one_m\bigr|,\qquad K=m-J,
+ \qquad p=(2-\sqrt2)/4.
+\]
+Here $|\cdot|$ is Hamming weight. A coordinate wins the CHSH
+game \cite{chsh} when its error bit vanishes.
+For power calculations the ideal box $P_m$ gives, at each setting,
+a uniform string $A$ and independently an error string with independent
+Bernoulli$(p)$ coordinates. Both honest returns carry that same
+remote string, $Z_1=Z_2=Z$ almost surely. This law holds conditionally
+on every admissible pretrial history and on the full current challenges.
+Reusing an error string across tasks would violate this assumption.
+The false-acceptance analysis allows unequal returns and retains them.
+
+\paragraph{Three results.}
+First we solve a convex decomposition problem, with finite
+certificates for the exceptional lengths (Section~\ref{sec:boxes} and Appendix~\ref{sec:finite}).
+We then translate the solution into an upper limit on power and
+construct tests reaching sharp integer deadlines
+(Sections~\ref{sec:position}--\ref{sec:construction}).
+Finally we compare smaller score classes and report an archive
+control (Sections~\ref{sec:comparison}--\ref{sec:experiment}).
+The deadlines are for one registered attempt in a stated class of
+evidence tests. They are neither lower bounds for every conceivable
+position protocol nor measurements of seconds.
+
+\paragraph{Precedents.}
+Threshold games on strings with common questions have a direct
+precedent in Man\v{c}inska and Vidick \cite[Sec.~3.4]{mv}.
+An experiment retaining only the two local counts \cite{zhou,poh}
+can lose the alignment needed for $J$. Models allowing a different
+input on each copy \cite{brunner} have different local strategies.
+The consistency condition on XORs around a cycle is classical
+\cite{rosicka}. The local fraction
+\cite{fraction} and signed mixtures with local or more general noise
+\cite{geller,baek,goh} are established concepts.
+
+The clipping used below belongs to the distance family of
+Knill et al.\ \cite[Sec.~VIII]{knill}. Their work already obtains the
+$4/3$ factor scale. Take Hamming distance in units of $d/4$, truncation at four,
+$u=(1,1,1,3)$ and shift $(1-m/d)u$ in their Eq.~(22).
+Reversing the sign on the fourth edge gives the negative of
+our centered function before the uniform setting weight.
+Related fixed-setting pulse processing appears in
+\cite[App.~B]{christensen}. Predictable mixtures and sequential
+Bell evidence are well established \cite{pbr,simple}.
+We use these tools to match an explicit local decomposition to a
+witness for every width and to compare finite deadlines under the
+position-test resource constraint of \cite{nature,kavuri}.
+We make no priority claim for clipping, the game or optional stopping.
+
+\input{behavior}
+\input{position}
+\input{deadlines}
+\input{construction}
+\input{comparison}
+\input{experiment}
+\appendix
+\input{finite}
+\input{numerics}
+\input{references}
+\end{document}

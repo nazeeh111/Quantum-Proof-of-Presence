@@ -84,6 +84,21 @@ The [power calculator](docs/deadlines.md#check-a-different-honest-performance-as
   --cdf-ppb 500 --reply-errors 48
 ```
 
+## What if many outcomes share one setting?
+
+The [second paper](output/pdf/shared-settings.pdf) and its [standalone LaTeX source](output/shared-settings-source.zip) study aligned CHSH output strings. They give [exact local fraction and robustness formulas](docs/shared-robustness.md) at every positive integer width. The models for state entanglement and observed behavior are separate.
+
+With 480 units of conditional standard robustness, product charging, false acceptance at most 2⁻⁶⁴ and the same ideal 97.725% target, the sharp count is **1,616 tasks at widths 231 through 236**, and **1,615 at 259** in the stated test class. A [separate rule](docs/terminal-draw.md) reaches 1,615 at width 237 with one additional trusted 11-bit draw after commitment. A task requires simultaneous returns under a common gate. The [link margins](docs/vector-width.md) are projections. Across 27 configurations the [held-out IBM replay](docs/task-results.md) gave no eligible crossing.
+
+| Local command | Evidence |
+|---|---|
+| `./vector-replay --method recovery` | Simulated 231-bit stream with a predictable response to a low count |
+| `./vector-replay --method compact` | Simulated 259-bit stream with bets on the original three challenges |
+| `./terminal-replay` | Simulated 237-bit endpoint with a deliberately predictable example draw |
+| `python3 -I width_check.py` | Independent check of the signed local mixture, matching witness and setting schedules |
+| `./task-check --fetch --full` | Retrieve the two pinned public circuit inputs, verify the held-out analysis, recompute bounds and exercise the readers |
+| `./scripts/task_paper.sh --verify` | Recompile the distributed source and require a byte-for-byte match |
+
 ## What a certificate means
 
 Each plan fixes the schedule, score menu, calibration digest, retry allocation, physical assumptions, station survey, event gates, clock bounds, region and time window. The verifier chooses each factor before requesting the next block. Both [Python](check.py) and [JavaScript](inspector/engine.js) independently reconstruct the first eligible stop, integer log bounds, largest slope, transcript commitment and conservative enclosure.

@@ -1,0 +1,254 @@
+\section{Sharp behavior coefficients}\label{sec:boxes}
+
+Let $\LL_m$ be the convex hull of the deterministic responses
+$(A_0,A_1,Z_0,Z_1)$, each a string of length $m$.
+Correlations between coordinates within a local strategy are arbitrary.
+Let $\mathcal N_m$ be the nonsignaling boxes and define
+\begin{align*}
+ \lambda(P)&=\max\{w:P=wL+(1-w)N,\ L\in\LL_m,\ N\in\mathcal N_m,\
+                         0\le w\le1\},\\
+ R_{\mathcal C}(P)&=\min\{s\ge0:P=(1+s)L-sQ,\
+                 L\in\LL_m,\ Q\in\mathcal C\}.
+\end{align*}
+Write $\Rloc$ for local noise and $\Rns$ for nonsignaling noise.
+All identities are identities of conditional distributions at each
+setting. Means of functions of a setting and outputs also average
+over the uniform setting pair.
+
+\begin{theorem}\label{thm:box}
+Let $m\ge1$, $b=\lfloor m/4\rfloor$ and
+\[
+ a=\begin{cases}
+ b & m\in\{1,2,6,10\}\ \text{or}
+               \ (m\equiv3\bmod 4,\ m\le59),\\
+ b-1 & \text{otherwise}.
+ \end{cases}
+ \qquad d=m-4a.
+\]
+For $J\sim\mathrm{Bin}(m,p)$, put
+\[
+ \eta_m=\E\min\{4,4\pos{J-a}/d\},\qquad
+ \rho=(\sqrt2-1)/2.
+\]
+Then
+\begin{equation}
+ \lambda(P_m)=\eta_m,\qquad
+ \Rns(P_m)=\frac{1-\eta_m}{3},\qquad
+ s_m:=\Rloc(P_m)=
+ \begin{cases}
+  \rho & m\le11,\\
+  (1-\eta_m)/3 & m\ge12 .
+ \end{cases} \label{eq:coeff}
+\end{equation}
+The two robustness measures differ strictly for $m\le11$.
+For $m\ge12$ and $0\le c\le1$, the largest honest mean of a
+nonnegative factor whose local means are in $[1-c,1]$ is $1+c s_m$.
+\end{theorem}
+
+For example if $m=4b$, writing $\pi_j=\Prb(J=j)$ gives
+$\eta_m=\pi_b+2\pi_{b+1}+3\pi_{b+2}+4\Prb(J\ge b+3)$.
+The transition between $m=236$ and $237$ will matter even though
+both $s_m$ are already very close to $1/3$.
+
+\subsection{Witnesses and realizable tuples}
+
+Write $\cl(x)=\max(-3,\min(1,x))$ and
+\begin{equation}
+             f(j)=\cl((m-4j)/d).
+             \label{eq:centered}
+\end{equation}
+For a local assignment, form its four error strings in the order
+$00,01,10,11$. Their XOR is $\one_m$, since each output string
+appears twice and the target parity changes on the last edge.
+Every coordinate thus has either one or three errors. The four
+weights sum to at least $m$ and at most $3m$.
+If any centered term clips to $-3$, the other three contribute at
+most three. Otherwise upper clipping can only decrease the sum.
+Consequently the mean of $f$ lies in $[-3,0]$ on every local strategy.
+The bounds $-3\le f\le1$ hold pointwise and
+$\E_{P_m}f=1-\eta_m$. This gives $\lambda(P_m)\le\eta_m$ and
+$\Rns(P_m)\ge(1-\eta_m)/3$.
+The linear witness $(m-4j)/(2m)$ has local means in $[-1,0]$ and
+honest mean $\rho$, giving $\Rloc(P_m)\ge\rho$.
+
+Let $T_j$ denote a box with uniform $A$, an independent error mask
+chosen uniformly from the masks of weight $j$, and $Z$ determined by
+these and $X,Y$. Both marginals are uniform, so $T_j$ is nonsignaling
+and $P_m=\sum_j\pi_jT_j$.
+
+\begin{lemma}\label{lem:tuple}
+For $0\le j_i\le m$, the box $\frac14\sum_{i=1}^4 T_{j_i}$ is
+local if
+\[
+ t=(\textstyle\sum_i j_i-m)/2\in\{0,\ldots,m\},\qquad
+                  \sum_i\pos{t-j_i}\le t.
+\]
+In particular, all tuples summing to $m$ qualify.
+\end{lemma}
+\begin{proof}
+Make $t$ columns of three errors and $m-t$ columns with a single
+error. Among the former, let $u_i$ columns omit row $i$.
+Choose $u_i\ge\pos{t-j_i}$ summing to $t$. The remaining row counts
+$j_i-t+u_i$ are nonnegative and sum to $m-t$. Fill the singleton
+columns accordingly. Permute the four rows and all coordinates
+uniformly before assigning the rows to the edges. For each such
+assignment set $A_0=0^m$ and solve the first three XOR equations.
+Odd column parity gives the last equation. Adding a common uniform
+mask to all four outputs preserves the errors and gives the required
+uniform marginal independently of the error pattern.
+\end{proof}
+
+\subsection{Extracting exactly the local fraction}
+
+We give the construction first for $b\ge40$, then provide rational
+certificates for the smaller cases in Appendix~\ref{sec:finite}.
+A tuple used with \emph{entry weight} $w$ consumes mass $w$ from
+each listed box, including repeated entries. The full tuple mass
+is $4w$. We extract local tuples adding to $m$.
+
+For each $j\ge a+d$ use entry weight $\pi_j$ on $j$ and three
+integers dividing $m-j$ as evenly as possible. Each partner is
+at most $a$. For the middle indices $a+1,\ldots,a+d-1$, take
+the tuples in Table~\ref{tab:middle}, adding $a$ to every digit.
+Let $A_{i\ell}$ count occurrences of digit $i$ in column $\ell$,
+$1\le i<d$. Use the entry weights
+\begin{equation}
+       w=A^{-1}(\pi_{a+1},\ldots,\pi_{a+d-1})^{\mathsf T}.
+       \label{eq:middle}
+\end{equation}
+This spends every mass above $a$. The function
+$\min(4,4\pos{j-a}/d)$ sums to four on every tuple used, since
+the middle digits sum to $d$, and each upper-tail tuple has one
+saturated entry and three zero contributions. It vanishes on the
+remainder. Thus the mass extracted is $\eta_m$.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{clrr}
+\toprule
+$d$ & Columns & $\min w_\ell/\pi_b$ at least & Demand at $a$ over $\pi_b$ at most\\
+\midrule
+4 & \texttt{0013 0022 1111}                & .183693 & 1.632139\\
+5 & \texttt{0014 0113 0122 1112}           & .030183 & 1.082960\\
+6 & \texttt{0015 0024 0123 1113 1122}      & .055322 & .656608\\
+7 & \texttt{0016 0115 0124 1114 1123 1222} & .025857 & .308820\\
+\bottomrule
+\end{tabular}
+\caption{Uniform bounds for $b\ge40$. The last column includes
+the partners of all upper-tail counts. Each string of digits
+denotes one column before the shift by $a$.}
+\label{tab:middle}
+\end{table}
+
+\paragraph{Supply at the boundary.}
+Put $r=m-4b$, $u=p/(1-p)=3-2\sqrt2$, and $z=.515>3u$.
+Here $a=b-1$ and $d=4+r$. Starting at $\pi_b$, use
+\[
+ .171\,\frac{120+r-i+1}{40+i}
+ \ \le\ \frac{\pi_{b+i}}{\pi_{b+i-1}}
+ =u\frac{3b+r-i+1}{b+i}\ \le\ z,\qquad 1\le i\le d-2.
+\]
+These inequalities follow by monotonicity in $b$, with
+$.171<u<.172$. For reproducibility, form lower and upper products
+of the endpoints, starting with one. Apply each row of $A^{-1}$
+to these intervals using the appropriate endpoint for the sign.
+The smallest lower endpoint gives column three of
+Table~\ref{tab:middle}, rounded down. Multiply each upper endpoint
+by the number of zero digits in its column and sum. Add
+$z^{d-1}(3+2z+z^2)$ for the upper-tail contributions to $a$ and
+round up to obtain column four. These are rational operations
+on matrices of order at most six. Each final bound times
+$.172(3+(r+1)/40)$ is less than one, so the supply
+$\pi_a=\pi_b/[u(3+(r+1)/b)]$ suffices.
+
+\paragraph{Supply below the boundary.}
+At $j=a-h$, $1\le h\le a$, the five demand weights are
+$1,2,3,2,1$ starting at $\pi_k$ with $k=m-3j-2$. Terms above
+$m$ are zero. Pair the successive binomial-coefficient ratios
+in $\pi_k/\pi_j$ from the outside in. At paired indices $i,l$
+with $i+l=j+1+k$ the product without the odds is
+\[
+ \frac{(m+1-i)(m+1-l)}{il}
+    =1+\frac{(m+1)(m+1-i-l)}{il}.
+\]
+The second numerator is nonnegative. The outer pair gives the
+largest value $3(3b+r+h+1)/(b+r+3h+1)\le9$.
+Any unpaired central ratio is at most three. Including the odds
+and using $k-j=d+4h-2\ge6$, the demand divided by supply is at most
+$z^6(1+z+z^2)^2<.06$.
+
+\paragraph{First two equalities.}
+This extraction proves the local fraction formula.
+For $j\le a$, the tuple $(j,j,j,m-3j)$ gives a local
+$L$ with $T_j=(4/3)L-T_{m-3j}/3$. Combine these identities on
+the residual of mass $1-\eta_m$. The subtracted boxes are
+nonsignaling. This proves the formula for $\Rns$. For standard
+robustness we must arrange for the entire subtracted distribution
+to be local.
+
+\subsection{A local completion of the remainder}
+
+Set $K_0=\lceil m/4\rceil$. Form triples of counts as follows.
+For each remaining $j<K_0/3$, take one unit there and two units
+at some $k\ge\lceil K_0/2\rceil$ in the residual support. We may
+split weights arbitrarily. Group remaining counts with themselves.
+In a triple $(j,k,k)$ set $D$ to the element of $\{K_0,K_0+1\}$
+having the parity of $j$. Use the fourth count $m-D$.
+Indeed $j+2k\ge D$ by parity and $j\le K_0\le D$.
+Overlap the two masks of weight $k$ in $(j+2k-D)/2$ positions,
+take the mask of weight $j$ disjoint from both and complete
+their XOR of weight $D$ by the complementary mask.
+This is possible since $j+2k\le3a<m$.
+Each triple of entry weight $w$ therefore uses a positive
+local tuple of mass $4w$ and requires subtracting $wT_{m-D}$.
+
+Flipping one output string at both settings is local and sends
+$T_{m-D}$ to $T_D$. Consider just $T_{K_0}$ and $T_{K_0+1}$.
+For even $m$ either constant tuple is local. For odd $m$ use
+the tuples with one and three occurrences of $K_0+1$,
+respectively. Each assertion follows from Lemma~\ref{lem:tuple}
+since at most four triple columns are needed. Thus for odd $m$
+it suffices to show that each of the two proportions among the
+subtracted boxes is at least one quarter.
+
+\paragraph{Available partners and parity.}
+Put $L=.93^b$ and $H=1.5\cdot .87^b$.
+Markov's inequality applied to $(1-p+ps)^m$ at $s=.53,.83,1.8$
+gives
+\[
+  \Prb(J\le b/3)\le L,\qquad
+  \Prb(J\le b/2)\le .993^b,\qquad
+  \Prb(J\ge b)\le H.
+\]
+For the first two bounds, the bases are at most
+$(1-.47\cdot .146)^4/.53^{1/3}$ and
+$(1-.17\cdot .146)^4/.83^{1/2}$. For the third use
+$(1+.8\cdot .147)^4/1.8<.87$ and
+$(1+.8\cdot .147)^3<1.5$.
+The small counts satisfy $j\le b/3$. The partner interval contains
+all integers strictly between $b/2$ and $b$. Since $\eta_m\le4H$,
+enough mass remains by
+\[
+                   2L<1-.993^b-5H.
+\]
+Before extraction each parity has mass at least $1/2-2^{-81}$
+since $\E(-1)^J=2^{-m/2}$. Assign the full triple mass to its
+label $j$. This can change the mass of a parity by at most $2L$,
+as only the partners of small counts can change labels.
+After extraction and relabeling the mass of each parity is at least
+\[
+                  1/2-2^{-81}-4H-2L>1/4 .
+\]
+Both strict numerical inequalities hold at $b=40$ and strengthen
+thereafter. Normalizing the residual can only increase each lower
+bound. This proves locality of the subtracted distribution. Its mass
+is $(1-\eta_m)/3$.
+
+\paragraph{Completion of the proof.}
+Appendix~\ref{sec:finite} gives exact certificates for $m<160$,
+including the signed coefficient $\rho$ for $m\le11$.
+Finally, if a nonnegative factor has local expectations between
+$1-c$ and one, its mean under $(1+s)L-sQ$ is at most $1+sc$
+for local $L,Q$. When $m\ge12$, the factor $1+cf/3$ attains
+this number at $s=s_m$ by \eqref{eq:centered}.
+This proves Theorem~\ref{thm:box}. \hfill$\square$

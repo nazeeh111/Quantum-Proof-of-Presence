@@ -1,0 +1,170 @@
+\section{A limit on power and a sharp width transition}\label{sec:deadlines}
+
+We now ask how early a valid procedure can reach
+$q=\qgoal$ under the ideal law, fixing $\alpha=2^{-64}$.
+Use the following comparison class. At each task a nonnegative
+factor, restricted to identical returns, is bounded above by a
+function with local means in $[1-c_i,1]$, $0\le c_i\le1$.
+These requirements hold at every history, averaged over the
+current fresh settings. If a function uses the redundant split bit,
+first average that bit at fixed $(X,Y,A,Z)$, as justified by the
+specified honest law. A private symbol sampled after all responses
+may be integrated out if the class explicitly permits it.
+The rule must meet the chosen charge at every hit.
+A physical interpretation also requires a valid null bound on
+\emph{unequal} returns. The envelope only restricts honest power.
+
+\begin{theorem}\label{thm:power}
+At width $m$ write $s=s_m$. For any predictable selections,
+including adaptive calibration and all authorized looks through $n$,
+the probabilities of a hit are at most
+\begin{align}
+ \alpha\max_{0\le c\le1}(1+sc)^n e^{-Bc}
+            &\quad\text{with charge } B\max c_i,\label{eq:max}\\
+ \alpha\max\{1,(1+s)/(1+B/n)\}^{n}
+            &\quad\text{with product charging}. \label{eq:product}
+\end{align}
+The second bound includes common pointwise caps in the product
+optimization. Both remain true if one extra terminal multiplier of
+conditional mean at most one, requiring no quantum task, is allowed.
+\end{theorem}
+\begin{proof}
+The signed mixture in Theorem~\ref{thm:box} gives
+$\E[G_i\mid\HH_{i-1}]\le1+sc_i$ under the honest law. Divide
+by these upper means, also taking a minimum with the cap if
+applicable. This gives an auxiliary nonnegative supermartingale,
+now for power. Under maximum charging, at a hit with $C=\max c_i$
+its value is at least $\alpha^{-1}e^{BC}/(1+sC)^n$. The same
+stopped expectation argument as before gives \eqref{eq:max}.
+For \eqref{eq:product}, the constant allocation $B/n$ is feasible
+through every $t\le n$. The ratio
+\[
+ \frac{1+sc_i}{1+(B/n)c_i}
+\]
+is maximized at $0$ or $1$. Taking a minimum with the same cap in
+both numerator and denominator can only move a ratio above one
+toward one. The charged evidence is thus bounded by the auxiliary
+product times the $n$th power of the maximum ratio. The additional
+multiplier, when allowed, multiplies both products and preserves
+the conditional expectation inequality. The maximal inequality
+gives the result.
+\end{proof}
+
+If width may vary up to $m$, pad each shorter ideal task by
+independent coordinates and ignore their outputs. This preserves
+both the honest law seen by the procedure and the local constraints.
+Consequently the same upper bounds hold at the largest allowed
+width. No assumption of stationary bets is needed.
+
+\paragraph{A useful width-independent representation.}
+For arbitrary $m$, choose an edge of the four-setting square to
+omit uniformly. For each coordinate choose a fair root sign and
+propagate signs along the other three edges, multiplying the required
+sign on each edge by independent noise of mean $v=1/\sqrt2$.
+The omitted edge is common to all coordinates. At a given setting,
+with probability $3/4$ we see the ideal product and otherwise the
+isotropic product with visibility $-v^3$. The minus sign follows
+from the product of the four required signs. The latter product,
+$Q$, is local since its single-coordinate win probability lies in
+$[1/4,3/4]$. The endpoint behaviors use one or three errors placed
+uniformly among the four edges and a fair output flip.
+Taking independent local assignments realizes all coordinates.
+Thus $P_m=(4/3)L-Q/3$ for local $L,Q$. In particular $s_m\le1/3$
+independently of the sharper calculation.
+
+\subsection{Exact power with a final trusted draw}
+
+The next result permits a uniform draw independent of the
+\emph{entire} committed history, including any hidden resource history.
+The draw can be public afterward. This is an additional trusted
+operation permitted on both sides of the comparison.
+There is one terminal use and no retry. Randomized Markov testing
+is established \cite[Thm.~1.2 in the preprint]{ramdas}.
+
+\begin{theorem}\label{thm:sharp}
+For $B=480$ and $1\le n\le1615$, \eqref{eq:product} is the exact
+optimal power in the comparison class allowing one continuous
+terminal draw. With a uniform 11-bit terminal draw the smallest
+width attaining $q$ at task 1,615 is $237$. Even the continuous
+class cannot attain the target by task 1,614 at any width.
+\end{theorem}
+\begin{proof}
+If $s_m\le B/n$, a constant factor one with $c=0$ and acceptance
+probability $\alpha$ gives equality. This degenerate limit has no
+diagnostic value. Otherwise $m\ge12$ and take $F=1+f/3$ from
+\eqref{eq:centered}, averaged as in \eqref{eq:two}. Charge $c=1$
+on every task. At the single authorized look compute
+\[
+          R=\alpha\frac{\prod_{i=1}^n G_i}{(1+B/n)^n}.
+\]
+Since $G_i\le4/3$, this lies in $[0,1]$. Indeed the bound
+$\alpha\max\{1,(4/3)/(1+B/n)\}^n$ is increasing and at 1,615
+is below $.992125$. Accept with probability $R$.
+Equivalently use a final multiplier equal to $1/R$ on success
+and zero otherwise when $R>0$. Take multiplier one without
+acceptance at $R=0$. Conditional mean one preserves
+Proposition~\ref{prop:stop}. The denominator shown is the full
+terminal charge by concavity. Using this allocation for an
+earlier positive look would be unjustified.
+Under the ideal product law the conditional mean is exactly
+$1+s_m$, so $\E R$ equals \eqref{eq:product}.
+
+The width-independent bound at $n=1614$ and the sharp bound
+at $m=236,n=1615$ give, respectively,
+\[
+  \alpha\left(\frac{4\cdot1614}{3(1614+480)}\right)^{1614}
+  \le .767612388272,\qquad
+  \alpha\left(\frac{1+s_{236}}{1+480/1615}\right)^{1615}
+  \le .976983941219 .
+\]
+At $m=237$ we have $a=58,d=5$. For $k$ wins define
+$H_5(k)=\min(5,\max(0,k-174))$.
+The two-port factor is $2(H_5(k_1)+H_5(k_2))/15$.
+After fixing the raw records, draw $I$ uniformly in
+$\{0,\ldots,2047\}$ and accept iff $I<\lfloor2048R\rfloor$.
+The same argument uses the reciprocal of the rounded probability
+as multiplier on a favorable draw. If that probability vanishes,
+never accept. Rounding costs less than $2^{-11}$. At this width
+the exact mean of $R$ is above $.977816945586$ and the rounded
+probability is at least $.977328664336>q$.
+Appendix~\ref{sec:numbers} details the arithmetic. This proves
+both sharp thresholds.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lr}
+\toprule
+Terminal draw at width 237 & Success probability at 1,615 tasks\\
+\midrule
+Continuous & $[.977816945586,.977816945587]$\\
+Eleven bits & $[.977399837054,.977399837055]$\\
+Ten bits & $[.976916073682,.976916073683]$\\
+\bottomrule
+\end{tabular}
+\caption{Directed bounds for the specific flooring rule.
+The failure with ten bits leaves open whether another strategy
+uses fewer random bits.}
+\label{tab:bits}
+\end{table}
+
+The terminal operation uses one fresh draw after the observations
+are irreversibly committed. An operator who can repeat the draw or
+replace the record would change the experiment. An implementation
+must bind the registration, sampler and observation digests to an
+independently authenticated one-use response. Nothing in the
+arithmetic proves the quality of that sample.
+
+\begin{figure}[ht]
+\centering\small
+\setlength{\unitlength}{1pt}
+\begin{picture}(400,190)(0,-7)
+\input{limits}
+\end{picture}
+\caption{Optimal probability of acceptance through task 1,615
+in the ideal model with the additional continuous draw.
+Each dot is a separate integer width. At 236 the upper limit is
+$97.6984\%$ to four decimals, narrowly below the target.
+At 237 the finite 11-bit construction also clears the target.}
+\label{fig:sharp}
+\end{figure}

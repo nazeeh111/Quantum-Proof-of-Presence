@@ -1,0 +1,152 @@
+\section{Constructions using only the original settings}\label{sec:construction}
+
+We next dispense with the terminal draw. In these procedures the
+verifier commits to a function of the \emph{next} settings before
+seeing them. An input-dependent payoff is not permission to select
+a function after seeing the input.
+
+\begin{theorem}\label{thm:width}
+With $B=480$, product charging and the original triple of input bits,
+the least horizon attaining $q$ is $1616$ for each $231\le m\le236$.
+It is $1615$ at $m=259$ and every greater width.
+\end{theorem}
+
+The lower bounds follow from Theorem~\ref{thm:power}.
+For achievability set $\gamma=1-10^{-9}$ and fix
+$\lambda=1615/2095=323/419$. Use the same dual charge through every
+prefix, including those ending before any favorable setting.
+For $0\le c\le1$ put
+\begin{equation}
+ \phi(c)=
+ \begin{cases}
+  0 & c\le\lambda,\\
+  \log(c/\lambda)-1+\lambda/c & c>\lambda.
+ \end{cases}
+ \qquad D_t=B\lambda+\sum_{i=1}^t\phi(c_i).
+ \label{eq:dual}
+\end{equation}
+Indeed $\phi(c)=\sup_{x\ge0}(\log(1+cx)-\lambda x)$.
+For $c>\lambda$ the optimizer is $1/\lambda-1/c$.
+Summing this upper bound pays for every allocation including one
+concentrated before a stop. The price may overcharge a prefix.
+This is harmless for validity.
+
+Write $F$ for the base score, already averaged over the two ports
+as in \eqref{eq:two}. At a scheduled setting bet replace it by
+\[
+             G_i=(1-s_i)F_i+s_i W_i,\qquad
+             c_i=\gamma(1-s_i).
+\]
+On all other tasks $s_i=0$. Use integer ticks of $10^{-15}$ natural
+logarithm units. Round each log factor down, the initial price
+and each $\phi$ up separately, and use $64\lceil10^{15}\log 2\rceil$
+for the uncharged gate. The constructions below are for these
+conservative decisions.
+
+\paragraph{Width 231.}
+For $k$ wins take the single-port function
+\[
+              1+\frac{\gamma}{3}\cl((4k-693)/3).
+\]
+The argument for \eqref{eq:centered} gives local interval
+$[1-\gamma,1]$. The plateau begins at $k=174$. At $k=173$
+the value is $1-\gamma/9$.
+After the first task with either count below 174, use the
+following three bets in order, starting at the next task,
+and retire the sequence on its first positive $W$.
+Never rearm it.
+\[
+\begin{array}{c|ccc}
+ &1&2&3\\\hline
+ s_i& .28&.27&.56\\
+ W_i&2\cdot\one_{\{X=0\}}&4\cdot\one_{\{X=Y=0\}}&4\cdot\one_{\{X=Y=0\}}
+\end{array}
+\]
+Under the honest law let $P$ denote the top probability and $u$
+the probability of exactly 173 wins.
+One sufficient event is 1,616 top tasks. Another is a single
+173 among the first 1,613 tasks with all others on top, and some
+positive $W$ in the next three tasks. The setting probability for
+the latter requirement is $1-(1/2)(3/4)^2=23/32$.
+These events give a lower probability of
+\begin{equation}
+          P^{1616}+1613uP^{1615}\frac{23}{32}
+               \ \ge\ .978577158501.
+          \label{eq:recover}
+\end{equation}
+The first term alone contributes about $.966646$. The net
+log margins for the all-top case and then the three first-positive
+cases, rounded down in nats, are $.248674$, $.005338$, $.008690$
+and $.044715$. For example the second of the three betting cases
+uses one near miss, the two blended factors
+$.72(1+\gamma/3)$ and $.73(1+\gamma/3)+.27\cdot4$,
+and 1,613 unmodified top factors. Charge the two blended
+coefficients by \eqref{eq:dual} and $\gamma$ on every other task.
+Earlier hits still count on the virtually continued stream.
+Ignoring a preassigned suffix proves the same sufficient bound
+through width 236.
+
+\paragraph{Width 259.}
+Here $H=\one_{\{4k>3m\}}$ and the single-port score is
+$1+(\gamma/3)(4H-3)$. At least one of four local counts is at
+most $3m/4$. This gives the required interval.
+For at most the first 34 tasks use
+$W=8\cdot\one_{\{X=U=V=0\}}$ until the first positive payoff.
+In particular $X=Y=0$ with $U=V=1$ does not pay.
+Use the following $s_i$ in millionths, in row order.
+\begin{center}\small
+\begin{tabular}{rrrrrrrrr}
+1522 & 1748 & 2009 & 2309 & 2654 & 3052 & 3510 & 4039 & 4650\\
+5355 & 6171 & 7117 & 8213 & 9486 & 10969 & 12698 & 14721 & 17095\\
+19891 & 23198 & 27130 & 31835 & 37505 & 44403 & 52887 & 63473 & 76919\\
+94407 & 117893 & 150926 & 200903 & 286332 & 460585 & 987130 &&\\
+\end{tabular}
+\end{center}
+The stakes were found by advancing a running log deficit on the
+unfavorable branch. For a positive payoff $w$ at stake $s$ the
+net correction relative to an unmodified top is
+\[
+ \log\bigl(1+s(w/(1+\gamma/3)-1)\bigr)+
+                 \phi(\gamma)-\phi(\gamma(1-s)).
+\]
+Seek a stake clearing the deficit with a small positive margin,
+then update the deficit using $w=0$ if this bet fails.
+Only the listed stakes enter the proof. No optimization accuracy
+is assumed.
+
+On a first success at $j$, compute the gross ticks as the sum for
+$j-1$ blended failures, the blended success and $1615-j$ unmodified
+tops. Subtract the initial price, all 1,615 individual prices and
+the risk gate. All 34 integer margins are positive. The smallest,
+at $j=25$, is $19\,977\,789\,063$ ticks.
+The union bound gives
+\begin{equation}
+  1-(7/8)^{34}
+       -1615\Prb\{\mathrm{Bin}(259,p)\ge65\}
+                     \ge .977815891796 .
+                     \label{eq:compact}
+\end{equation}
+The one-task failure probability is below $.000007127815$.
+This proves Theorem~\ref{thm:width}.\hfill$\square$
+
+\paragraph{A wider control.}
+At width 512 the binary threshold has one-task failure probability
+below $569\cdot10^{-12}$. With $B=0$, $1+.333(4H-3)$ clears
+the gate on 155 successes. With $B=480$ and maximum charging,
+$1+(31/120)(4H-3)$ clears it on 1,812 successes. Using $s=1/3$
+in \eqref{eq:max} gives power at most $.943291052903$ and
+$.806617844782$ one task earlier, respectively. Thus both limits
+are sharp. With product charging the constant $.333$ rule suffices
+at 1,616. A seven-bet control at width 512 attains 1,615 using
+\eqref{eq:dual}, the same binary base with $\gamma/3$ and stakes
+$(12,25,53,119,332,346,754)/1000$. Use $W=2\cdot\one_{\{X=0\}}$
+for five tasks then $4\cdot\one_{\{X=Y=0\}}$ for two, retiring on the
+first success. The smallest of the seven positive margins is
+$189\,827\,544\,677$ ticks. The sufficient probability is
+$503/512-1615\cdot569\cdot10^{-12}>.9824$.
+
+\paragraph{Scope.}
+Theorem~\ref{thm:sharp} establishes the width threshold when
+post-commitment randomness is allowed. The constructions in
+Theorem~\ref{thm:width} leave open whether widths 237 through 258
+can attain 1,615 using the original settings alone.
