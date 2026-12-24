@@ -41,3 +41,5 @@ python3 -I check.py "$d/plan" "$d/trace.jsonl" "$d/certificate.json" \
 The example uses one deterministic schedule for all four batches. The averaged checks stop after 11,500, 12,000, 13,500 and 12,500 slots. The setting-wise checks use 15,500, 15,500, 18,500 and 16,000. The mandatory checks all use 60,000. Both Python and the separate JavaScript checker verified all twelve raw prefixes. This schedule is a software example. The probabilities above come from the finite count argument.
 
 All services generate a hypothetical split and duplicate B. There is no position conclusion, fresh randomness claim or conclusion about future quantum success. Read the [service precommitment](grouped-service.md) for the separate elapsed-time experiment.
+
+The [later joint calculation](grouped-joint.md) resolves the fourth quantile at 16,500 slots. The [elapsed-time experiment](grouped-timing.md) compares all three services and retains interruptions.
