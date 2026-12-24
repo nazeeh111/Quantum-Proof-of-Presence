@@ -3,4 +3,8 @@ set -eu
 cd "$(dirname "$0")"
 PYTHON=${PYTHON:-python3}
 export PYTHON
+if [ "${1:-}" = "--settings" ]; then
+  shift
+  exec "$PYTHON" -I scripts/setting_replay.py "$@"
+fi
 "$PYTHON" scripts/replay.py "$@"

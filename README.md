@@ -40,6 +40,7 @@ python3 -I check.py data/curby.plan "$run/transfer/trace.jsonl" \
 |---|---|---|
 | [Published workbook](docs/results.md#what-reproduced) | 224/232 basic and 102/103 bounded passes, all 335 labels matched | Endpoint scores do not reveal first crossing times |
 | [Analytical power](docs/deadlines.md) | A fixed averaged score reaches the 97.725% target by 144.40 s with 20 ms checks. Every calibrated common-disagreement score falls short through 165 s. | One specified independent honest law, acquisition only |
+| [A single early decision](docs/setting-finish.md) | Reserving the final three setting pairs moves the first qualifying slot from 36,232,677 to 35,859,714, saving 1.491852 nominal seconds | Fixed ordinary score, one-eighth reserve and a single scheduled early look. This is a model calculation. |
 | [Arbitrary interruptions](docs/outages.md) | At a 75 s cap the uniform deadline is at most 219.84 s for 20 ms checks and between 220 and 221 s for whole-second checks | Outages chosen before the next trial, active law unchanged. The worst cases may differ. |
 | [Independent simulation](docs/results.md#a-fresh-check-of-the-success-target) | The retuned average reached the bounded ready-time target 39.4 s earlier than the retuned constant rule, interval 32.6–46.1 s | Simulated jobs and projected host costs. The basic-arm comparison was inconclusive. |
 | [Adaptation ablation](results/validation.json) | Repeated adaptation versus locking the initial average gave a 0.0 s bounded difference, interval −8.1–8.1 s | No reliable extra gain from changing factors repeatedly |
@@ -125,6 +126,7 @@ The [campaign monitor](docs/honest.md) checks whether paired recordings support 
 
 | Command | Scope |
 |---|---|
+| `./replay --settings` | Exercise a [decision on three setting pairs](docs/setting-finish.md#replay-and-check). Add `--control recover` or `--control timeout` for the two losing paths. |
 | `./signed-check --node` | Check the [512 cold delivery groups](docs/ingest-results.md) against their commitments, compare the registered and six-study timing limits and replay the recorded decisions |
 | `./recorded-replay --node` | Verify [six Colorado decisions](docs/packed-results.md#recheck), their byte commitments and the 608-pair stored-input timing result. Add `--source raw` to recheck the signed files. |
 | `./look-replay` | Replay and independently check the four registered schedules on one ordered transfer |

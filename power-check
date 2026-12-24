@@ -18,7 +18,7 @@ for name in delivery feedback outage; do
   "$PYTHON" -I "scripts/$name.py" --json > "$out/$name.json"
   cmp "$out/$name.json" "results/$name.json"
 done
-for name in law_link prefix_cost matched_power paired_lead lag_delivery lead_curve; do
+for name in law_link prefix_cost matched_power paired_lead lag_delivery lead_curve setting_finish scalar_cdf; do
   printf 'Checking %s\n' "$name"
   "$PYTHON" -I "scripts/$name.py" > "$out/$name.log"
 done

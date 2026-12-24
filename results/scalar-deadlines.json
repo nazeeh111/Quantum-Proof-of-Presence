@@ -1,0 +1,69 @@
+{
+  "analytic_checks": {
+    "cauchy_bound_upper": 80907446,
+    "density_correction_ppm_upper": 47397,
+    "log_time_correction_ppm_upper": 20451
+  },
+  "cdf_error_after_shifts": "1/10000000000000",
+  "frequency_cover": {
+    "intervals": 38704,
+    "sha256": "79f88cb527532f87994d336d9662785d1baab4d6b15f69f220b121dfdab28fa6"
+  },
+  "half_width": "1/1000000000",
+  "ordinary_slot_range": [
+    34749997,
+    36500000
+  ],
+  "probability_scale": 100000000000000,
+  "rows": [
+    {
+      "earlier_upper_allowing_exact_logs": 97724998926433,
+      "first_total_slots": 36232677,
+      "ordinary_slots": 36232677,
+      "pairs": 0,
+      "power_at_first": [
+        97725000171794,
+        97725000174140
+      ],
+      "settings_ranks": 1,
+      "time_us": 144930708
+    },
+    {
+      "earlier_upper_allowing_exact_logs": 97724999804755,
+      "first_total_slots": 35995319,
+      "ordinary_slots": 35995318,
+      "pairs": 1,
+      "power_at_first": [
+        97725001052268,
+        97725001054619
+      ],
+      "settings_ranks": 4,
+      "time_us": 143981276
+    },
+    {
+      "earlier_upper_allowing_exact_logs": 97724999031253,
+      "first_total_slots": 35893774,
+      "ordinary_slots": 35893772,
+      "pairs": 2,
+      "power_at_first": [
+        97725000278763,
+        97725000281114
+      ],
+      "settings_ranks": 16,
+      "time_us": 143575096
+    },
+    {
+      "earlier_upper_allowing_exact_logs": 97724999621261,
+      "first_total_slots": 35859714,
+      "ordinary_slots": 35859711,
+      "pairs": 3,
+      "power_at_first": [
+        97725000868376,
+        97725000870726
+      ],
+      "settings_ranks": 64,
+      "time_us": 143438856
+    }
+  ],
+  "scope": "One early look with the fixed scalar average and a final setting-only bet retaining at least 1/8. Independent honest P. Nominal acquisition, no measured clock."
+}
