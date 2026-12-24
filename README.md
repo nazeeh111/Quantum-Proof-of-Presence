@@ -34,6 +34,8 @@ python3 -I check.py data/curby.plan "$run/transfer/trace.jsonl" \
 
 **The published endpoint labels reproduce. A physical speedup at matched success remains unverified.** The original ordered position-test recordings and live laboratory clocks were unavailable. The [source inventory](docs/provenance.md) distinguishes publisher data, the signed Colorado transfer, simulation and physical evidence.
 
+**Faster delivery of an identical certificate.** Starting with compressed signed files on disk, the streaming service reached the 97.725% delivery target by **8 seconds**. Staging the full recording first took **over 12 seconds**. [All 512 groups](docs/ingest-results.md) returned identical verified bytes for this comparison on a shared arm64 host. The lead survives the six-study correction. Against the reference with early stopping, the target-time comparison was inconclusive. Run `./signed-check --node` to check the release offline.
+
 | Evidence | Finding | Limit |
 |---|---|---|
 | [Published workbook](docs/results.md#what-reproduced) | 224/232 basic and 102/103 bounded passes, all 335 labels matched | Endpoint scores do not reveal first crossing times |
@@ -123,6 +125,7 @@ The [campaign monitor](docs/honest.md) checks whether paired recordings support 
 
 | Command | Scope |
 |---|---|
+| `./signed-check --node` | Check the [512 cold delivery groups](docs/ingest-results.md) against their commitments, compare the registered and six-study timing limits and replay the recorded decisions |
 | `./recorded-replay --node` | Verify [six Colorado decisions](docs/packed-results.md#recheck), their byte commitments and the 608-pair stored-input timing result. Add `--source raw` to recheck the signed files. |
 | `./look-replay` | Replay and independently check the four registered schedules on one ordered transfer |
 | `./region-check --demo` | Verify the example crossing and the jointly attainable radial bound |
