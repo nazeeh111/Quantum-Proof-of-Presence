@@ -4,6 +4,7 @@ public import BellStop
 public import PrefixCost
 public import PairedHit
 public import Monitor
+public import TaskPower
 public import LogTicks
 public import TickLedger
 public import Design
@@ -229,6 +230,28 @@ theorem grouped_counts :
     (9:ℕ)^79 * 20000^2048 < 13920 * 5^79 * 20364^2048 := by
   decide +kernel
 
+#print axioms TaskPower.clip_low
+#print axioms TaskPower.clip_high
+#print axioms TaskPower.clip_le
+#print axioms TaskPower.clip_eq
+#print axioms TaskPower.local_clip
+#print axioms TaskPower.affine
+#print axioms TaskPower.two_bounds
+#print axioms TaskPower.feasible
+#print axioms TaskPower.exact_gate
+#print axioms TaskPower.peak
+#print axioms TaskPower.peak_gate
+#print axioms TaskPower.price
+#print axioms TaskPower.tangent
+#print axioms TaskPower.power
+#print axioms TaskPower.exact_root
+#print axioms TaskPower.peak_root
+#print axioms TaskPower.dual_ratio
+#print axioms TaskPower.dual_zero
+#print axioms TaskPower.before_sharp
+#print axioms TaskPower.ratio_target
+#print axioms TaskPower.below_at_1614
+#print axioms TaskPower.branch_mass
 #print axioms Monitor.certain
 #print axioms Monitor.possible
 #print axioms Monitor.bounded

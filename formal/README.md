@@ -18,7 +18,7 @@ Use `python3 -I formal/check.py --inventory` for the lightweight offline source 
 
 The driver imports the toolchain's [LeanChecker](https://github.com/leanprover/lean4/blob/v4.36.0/src/LeanChecker.lean) and calls its `replayFromImports` entry point. It checks that the object resolves to the expected local build path and requires a successful process and an explicit completion line for each module. This avoids enumerating every object in mathlib for each target. It has the same trust boundary as default LeanChecker replay. Imported dependencies are trusted.
 
-The default run and `./audit --all-checks` always perform all fourteen local kernel replays. On a host prone to interruptions you can instead run the following command again after a process ends.
+The default run and `./audit --all-checks` always perform all fifteen local kernel replays. On a host prone to interruptions you can instead run the following command again after a process ends.
 
 ~~~sh
 python3 -I formal/check.py --resume myproof
@@ -43,6 +43,7 @@ This option trusts only a named local progress directory under `formal/.lake` in
 | [PrefixCost](PrefixCost.lean) | An optional [smaller debit](../docs/prefix-cost.md) with a supporting price, optimality, comparison with uniform allocation and the original debit, and a finite adaptive joint bound. |
 | [PairedHit](PairedHit.lean) | Ordering two crossings on one tape, shifting both barriers, splitting at the finite horizon, distinguishing two timeout rules and checking the 26-second decomposition and deriving its 29 ppb margin from the nominal floors and a moment bound. |
 | [Monitor](Monitor.lean) | An observable timing test for adaptive conditional probabilities, stopped inspections, incomplete clocks and a simultaneous family of deadlines. |
+| [TaskPower](TaskPower.lean) | Local clipping, two affine bounds, honest power on a finite tree under two debit conventions, uniform spending with caps, price inequalities and the 1,614-task exclusion. |
 | [Audit](Audit.lean) | Applications at the intended types, gates with one and 64 starts, a one-tick rejection, a positive hit and an example where the terminal slope cannot pay for earlier spending. |
 
 ### The probability statement
@@ -95,3 +96,9 @@ The [additional module](PrefixCost.lean) treats measurable caps as upper bounds 
 [Monitor](Monitor.lean) checks a finite version of the [conditional timing argument](../docs/conditional-monitors.md). A record can leave the true acceptance event unknown. A certain delivery indicator is allowed to underestimate it. A possible delivery indicator may overestimate it. The theorem uses the appropriate direction in a one-step expectation bound and permits arbitrary variation across observed histories. The downstream module checks the exact allocation over 696 tests and four integer power comparisons at the two critical miss counts. The [regression test](../tests/test_monitor.py) links these values to the actual grid and bets.
 
 This argument concerns coverage for a measured workload. Physical clock validity, truthful record keeping and the interpretation of an observed delivery are external premises. Timing coverage cannot substitute for the separate quantum soundness bound.
+
+## Shared settings and whole-string scores
+
+The [finite task argument](../docs/task-limits.md) has separate honest and null models. For the null, the same function and stake are used for both ends. A common setting for 100 outcomes is one trial, priced once for the whole vector. The [prefix theorem](PrefixCost.lean) bounds the risk when the terminal gate covers the entire feasible product. The release does not certify the existence of a vector-capable laboratory.
+
+[TaskPower](TaskPower.lean) adds 22 checked statements. The power theorem works backwards on a finite tree with arbitrary pretrial reveals, random choices, predictable scoring, early acceptance and timeout. It takes a one-step **honest** mean bound as a premise. It admits the maximum-slope charge and a capped product charge. The application `below_at_1614` instantiates the honest bound for a whole-string score to exclude 97.725% by task 1,614. The setting construction also needs a bound on the probability of missing the strict threshold on one task. The theorem `branch_mass` uses that numerical premise. The formation of the actual quantum law, the three-edge construction, multiplication of the numerical scores, the positive margins of the seven branches, and the clipped-score probability integrations are separate arguments. Run `./task-check --full` for the numerical and executable checks. The current inventory contains 86 theorem reports across fifteen local modules.

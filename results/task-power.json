@@ -1,0 +1,319 @@
+{
+  "budgets": {
+    "0": {
+      "classes": {
+        "additive": {
+          "exact": {
+            "minimum_tasks": 343,
+            "previous_cap_up": 879072729185,
+            "previous_log_nats_up_1e15": -128887643895651
+          },
+          "max": {
+            "minimum_tasks": 343,
+            "previous_cap_up": 879072729185,
+            "previous_log_nats_up_1e15": -128887643895651
+          }
+        },
+        "all": {
+          "exact": {
+            "minimum_tasks": 155,
+            "previous_cap_up": 943291052903,
+            "previous_log_nats_up_1e15": -58380398262236
+          },
+          "max": {
+            "minimum_tasks": 155,
+            "previous_cap_up": 943291052903,
+            "previous_log_nats_up_1e15": -58380398262236
+          }
+        }
+      },
+      "copy_4_frequency": {
+        "inverse_order": "1/2",
+        "lower": 977493746770,
+        "sufficient": 696
+      },
+      "frequency": {
+        "cantelli": {
+          "lower": 977483449246,
+          "tasks": 501
+        },
+        "inverse_order": 4,
+        "lower": 982345658262,
+        "necessary": 450,
+        "sufficient": 473,
+        "upper_one_before": 887757145057
+      },
+      "paired": {
+        "by": 4000,
+        "early_upper": 3748866349,
+        "frequency_early_task": 430,
+        "lead_tasks_at_least": 210,
+        "lower": 978530440409,
+        "no_hit_upper": 1,
+        "positive_order": 5
+      },
+      "threshold": {
+        "debit_ticks": 0,
+        "hit": [
+          982279306759,
+          982279306760
+        ],
+        "misses_allowed": 3,
+        "previous": [
+          928611049567,
+          928611049568
+        ],
+        "tasks": 221
+      },
+      "threshold_product_envelope": {
+        "debit_ticks": 0,
+        "hit": [
+          982279306759,
+          982279306760
+        ],
+        "misses_allowed": 3,
+        "previous": [
+          928611049567,
+          928611049568
+        ],
+        "tasks": 221
+      },
+      "two_half_risks": {
+        "copy_4_frequency_at_4000_lower": 999999999999,
+        "threshold": {
+          "debit_ticks": 0,
+          "hit": [
+            981480295628,
+            981480295629
+          ],
+          "misses_allowed": 3,
+          "previous": [
+            926252603141,
+            926252603142
+          ],
+          "tasks": 224
+        }
+      }
+    },
+    "480": {
+      "classes": {
+        "additive": {
+          "exact": {
+            "minimum_tasks": 2681,
+            "previous_cap_up": 964792397231,
+            "previous_log_nats_up_1e15": -35842333191391
+          },
+          "max": {
+            "minimum_tasks": 2818,
+            "previous_cap_up": 975272576743,
+            "previous_log_nats_up_1e15": -25038281165830
+          }
+        },
+        "all": {
+          "exact": {
+            "minimum_tasks": 1615,
+            "previous_cap_up": 767612388272,
+            "previous_log_nats_up_1e15": -264470376011206
+          },
+          "max": {
+            "minimum_tasks": 1812,
+            "previous_cap_up": 806617844782,
+            "previous_log_nats_up_1e15": -214905273328722
+          }
+        }
+      },
+      "copy_4_frequency": {
+        "inverse_order": "1/2",
+        "lower": 977959192781,
+        "sufficient": 3912
+      },
+      "frequency": {
+        "cantelli": {
+          "lower": 977497067019,
+          "tasks": 3020
+        },
+        "inverse_order": 2,
+        "lower": 978246399897,
+        "necessary": 2886,
+        "sufficient": 2952,
+        "upper_one_before": 916680002254
+      },
+      "paired": {
+        "by": 4000,
+        "early_upper": 7154110734,
+        "frequency_early_task": 2846,
+        "lead_tasks_at_least": 926,
+        "lower": 978396602944,
+        "no_hit_upper": 1,
+        "positive_order": 2
+      },
+      "threshold": {
+        "debit_ticks": 360000000000000000,
+        "hit": [
+          985550713679,
+          985550713680
+        ],
+        "misses_allowed": 15,
+        "previous": [
+          972204310438,
+          972204310439
+        ],
+        "tasks": 1921
+      },
+      "threshold_product_envelope": {
+        "debit_ticks": 327685970227905031,
+        "hit": [
+          984872938552,
+          984872938553
+        ],
+        "misses_allowed": 14,
+        "previous": [
+          970476915140,
+          970476915141
+        ],
+        "tasks": 1769
+      },
+      "two_half_risks": {
+        "copy_4_frequency_at_4000_lower": 998831973835,
+        "threshold": {
+          "debit_ticks": 360000000000000000,
+          "hit": [
+            985361370164,
+            985361370165
+          ],
+          "misses_allowed": 15,
+          "previous": [
+            971878318161,
+            971878318162
+          ],
+          "tasks": 1924
+        }
+      }
+    }
+  },
+  "optimal": {
+    "basic": {
+      "budget": 0,
+      "convention": "max",
+      "d": "333/1000",
+      "debit_upper_ticks": 0,
+      "margin_ticks": 190546829631961,
+      "success_lower": 999999911821,
+      "tasks": 155,
+      "width": 512
+    },
+    "bounded": {
+      "budget": 480,
+      "convention": "max",
+      "d": "31/120",
+      "debit_upper_ticks": 372000000000000000,
+      "margin_ticks": 14606831738392,
+      "success_lower": 999998969162,
+      "tasks": 1812,
+      "width": 512
+    },
+    "bounded_adaptive": {
+      "base": "999999999/1000000000",
+      "blend_milli": [
+        12,
+        25,
+        53,
+        119,
+        332,
+        346,
+        754
+      ],
+      "branches": [
+        {
+          "debit_upper_ticks": 420250323670497588,
+          "first": 1,
+          "gross_ticks": 464612528677556721,
+          "margin_ticks": 785451222589,
+          "weight": "1/2"
+        },
+        {
+          "debit_upper_ticks": 420244772094709798,
+          "first": 2,
+          "gross_ticks": 464606896544648248,
+          "margin_ticks": 704894101906,
+          "weight": "1/4"
+        },
+        {
+          "debit_upper_ticks": 420233459311184241,
+          "first": 3,
+          "gross_ticks": 464595311174152356,
+          "margin_ticks": 432307131571,
+          "weight": "1/8"
+        },
+        {
+          "debit_upper_ticks": 420210887746247199,
+          "first": 4,
+          "gross_ticks": 464572497129628420,
+          "margin_ticks": 189827544677,
+          "weight": "1/16"
+        },
+        {
+          "debit_upper_ticks": 420179786094884233,
+          "first": 5,
+          "gross_ticks": 464541581465849203,
+          "margin_ticks": 375815128426,
+          "weight": "1/32"
+        },
+        {
+          "debit_upper_ticks": 420148684443521267,
+          "first": 6,
+          "gross_ticks": 464510446533706037,
+          "margin_ticks": 342534348226,
+          "weight": "1/128"
+        },
+        {
+          "debit_upper_ticks": 420117582792158301,
+          "first": 7,
+          "gross_ticks": 464479372967839851,
+          "margin_ticks": 370619845006,
+          "weight": "3/512"
+        },
+        {
+          "debit_upper_ticks": 420117582792158301,
+          "first": null,
+          "gross_ticks": 462157463601793924,
+          "margin_ticks": -2321538746200921,
+          "weight": "9/512"
+        }
+      ],
+      "favorable_mass": "503/512",
+      "price": "323/419",
+      "success_lower": 982420956234,
+      "tasks": 1615,
+      "width": 512
+    },
+    "bounded_constant_control": {
+      "budget": 480,
+      "convention": "exact",
+      "d": "333/1000",
+      "debit_upper_ticks": 419914000360084197,
+      "margin_ticks": 214758657737995,
+      "success_lower": 999999080665,
+      "tasks": 1616,
+      "width": 512
+    }
+  },
+  "probability_unit": 1000000000000,
+  "scope": "Finite analytical comparison. No measurement, task rate or physical device is assumed to implement it.",
+  "target": "3909/4000",
+  "threshold_task": {
+    "100": [
+      995544125637,
+      995544125638
+    ],
+    "4": [
+      530790042944,
+      530790042945
+    ],
+    "512": [
+      999999999431,
+      999999999432
+    ]
+  },
+  "tick_unit": 1000000000000000
+}

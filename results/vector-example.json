@@ -1,0 +1,24 @@
+{
+  "capture_sha256": "ba84823247fd83aab22229e22853001a514f11bc803a35dfa27430ef1a9e5a24",
+  "certificate_sha256": "e4635d57cbedd004094309d6dcd41ee5c3f61bf14915ad06be0f73587ca71424",
+  "consumed": 1615,
+  "debit_ticks": 420244772094709798,
+  "enclosure": {
+    "axial_mm": [
+      76951,
+      157736
+    ],
+    "epoch_slack_ps": 1007,
+    "radius_mm": 96761,
+    "slot_count": 1615,
+    "slot_stride_ps": 4000000,
+    "window_ps": [
+      1681283,
+      6457952767
+    ]
+  },
+  "gross_ticks": 464606896544648248,
+  "plan_sha256": "73e0fc20ece571b394df6f35130265168f368356ae56e4027f29e1f4f2214f72",
+  "scope": "Simulator only. The registration binds a public example.",
+  "trace_sha256": "068f43ee68d50c4eab2f8e64cf7633027cde34512f1dc59852be9b8110e8251a"
+}

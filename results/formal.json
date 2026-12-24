@@ -315,6 +315,114 @@
       "Classical.choice",
       "Quot.sound",
       "propext"
+    ],
+    "TaskPower.affine": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.before_sharp": [
+      "propext"
+    ],
+    "TaskPower.below_at_1614": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.branch_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.clip_eq": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.clip_high": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.clip_le": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.clip_low": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.dual_ratio": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.dual_zero": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.exact_gate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.exact_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.feasible": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.local_clip": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.peak": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.peak_gate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.peak_root": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.power": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.ratio_target": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.tangent": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "TaskPower.two_bounds": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
     ]
   },
   "format": "finite-bell-proof-v1",
@@ -335,6 +443,7 @@
     "PrefixCost",
     "PairedHit",
     "Monitor",
+    "TaskPower",
     "LogTicks",
     "TickLedger",
     "Design",
@@ -347,7 +456,7 @@
   ],
   "sha256": {
     "check.py": "c5ac707e0a9cfac29dcbdbe42d36beb344ddf3ba96a8e2dd1b8199e04a3a5424",
-    "formal/Audit.lean": "475e3a80eb20b585d439272bcc38ae30c41b58a09a63eb5dd7e0f6439ebc7ecd",
+    "formal/Audit.lean": "a3be5713df316b60958d50cc6c7985f0603dfee63fa656f7c36eb0e69fae1efb",
     "formal/BellBox.lean": "f3b8c099588ba0bbb33d6a042721f17d883d114a9d2390dbaee96fe403fc2dab",
     "formal/BellStop.lean": "4691411219899de7648477381dea3eef3d5fb87043329a937ac41c7f61ab99fe",
     "formal/Clock.lean": "3f0090c718628866d347dfb62c19f642f082de38e1dec09fa8b04b174b355111",
@@ -360,10 +469,11 @@
     "formal/Monitor.lean": "09d4e6562058832199a00a88d7fa3392dea38f97ff283705ac41d6d251e19a82",
     "formal/PairedHit.lean": "e59776107b9f39c981c02cbe8cc2732c198702dbdc8666cc47528426638b42c9",
     "formal/PrefixCost.lean": "91b7700a0e61c6b68d9b8de57706d7fff585bbe1b2ad1315648a08c43fc7ac45",
+    "formal/TaskPower.lean": "04fa4d3e9e8c1a8bd4f4fc168fd734062d13914a156e8df095ee13246453ea5a",
     "formal/TickLedger.lean": "cb1a4bac5031f491438d09edcd9d439a4932e9c85fad1d47c286d62b940ccc93",
-    "formal/check.py": "21adab17a374779916a698fe69bfd0a6d2107a7b5997cab8f87ddcf9f2b1634b",
+    "formal/check.py": "daafd096e025cbfd639f2afc43cb37a8c7cccc0836ca574d60f359c48a96b71b",
     "formal/lake-manifest.json": "9ca83bf7c7bcb077e24c5a2b8f937e4700a0aa19098b0f35729a592359afba77",
-    "formal/lakefile.toml": "120e45647b30f649739b9403396f6094ef1510ce1206ef3854395b7630a48321",
+    "formal/lakefile.toml": "9f40c2a88cd6a0bf6ff883d6800a68d71f8ae13803eb41fab86905849a970fae",
     "formal/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
     "math/deadline-1s.plan": "d04b09f502f42735abdb71ac408a480c17c56f820a01354b15d25c71036d740a",
     "math/deadline-20ms.plan": "9abc87b93fbfe514df2fc63c39ea50218a1635c131c97b597a2e0216d2a06ba0",

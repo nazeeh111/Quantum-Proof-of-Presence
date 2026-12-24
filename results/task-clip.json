@@ -1,0 +1,175 @@
+{
+  "comparisons": [
+    {
+      "binary": {
+        "budget": 0,
+        "coefficient": "0",
+        "miss_cut": 3,
+        "n": 190,
+        "pricing": "max",
+        "required_at_least": 191,
+        "upper": 974660107345
+      },
+      "clipped": {
+        "budget": 0,
+        "error_scale": 1267650600228229401496703205376,
+        "error_units": 151387,
+        "final": 162,
+        "first_possible": 155,
+        "grid_ticks": 1000000000000,
+        "maximum_grid_index": 2202,
+        "near_target": [
+          [
+            157,
+            776586590995,
+            776586590996
+          ],
+          [
+            158,
+            897572010395,
+            897574882894
+          ],
+          [
+            159,
+            955410762351,
+            955504340348
+          ],
+          [
+            160,
+            980969896176,
+            981140575138
+          ],
+          [
+            161,
+            991950719377,
+            992060058740
+          ]
+        ],
+        "nonzero_cutoff": 25,
+        "pricing": "max",
+        "quantile": [
+          160,
+          160
+        ],
+        "stake_thousandths": 333,
+        "width": 3
+      },
+      "minimum_lead": 31
+    },
+    {
+      "binary": {
+        "budget": 480,
+        "coefficient": "241/800",
+        "miss_cut": 15,
+        "n": 1898,
+        "pricing": "max",
+        "required_at_least": 1899,
+        "upper": 976330416502
+      },
+      "clipped": {
+        "budget": 480,
+        "error_scale": 1267650600228229401496703205376,
+        "error_units": 5191667,
+        "final": 1844,
+        "first_possible": 1812,
+        "grid_ticks": 250000000000,
+        "maximum_grid_index": 29106,
+        "near_target": [
+          [
+            1839,
+            957460117591,
+            957728214209
+          ],
+          [
+            1840,
+            968604294064,
+            968821422653
+          ],
+          [
+            1841,
+            977055925226,
+            977236860134
+          ],
+          [
+            1842,
+            983409236851,
+            983550372661
+          ],
+          [
+            1843,
+            988112251811,
+            988221834677
+          ]
+        ],
+        "nonzero_cutoff": 68,
+        "pricing": "max",
+        "quantile": [
+          1842,
+          1842
+        ],
+        "stake_thousandths": 255,
+        "width": 2
+      },
+      "minimum_lead": 57
+    },
+    {
+      "binary": {
+        "budget": 480,
+        "coefficient": "240/877",
+        "miss_cut": 14,
+        "n": 1754,
+        "pricing": "exact",
+        "required_at_least": 1755,
+        "upper": 976874194589
+      },
+      "clipped": {
+        "budget": 480,
+        "error_scale": 1267650600228229401496703205376,
+        "error_units": 2402193,
+        "final": 1650,
+        "first_possible": 1616,
+        "grid_ticks": 1000000000000,
+        "maximum_grid_index": 8951,
+        "near_target": [
+          [
+            1645,
+            942686223139,
+            945076563027
+          ],
+          [
+            1646,
+            958188460839,
+            960010360002
+          ],
+          [
+            1647,
+            969765550919,
+            971139718020
+          ],
+          [
+            1648,
+            978303748990,
+            979321678972
+          ],
+          [
+            1649,
+            984451128187,
+            985189699348
+          ]
+        ],
+        "nonzero_cutoff": 104,
+        "pricing": "exact",
+        "quantile": [
+          1648,
+          1648
+        ],
+        "stake_thousandths": 333,
+        "width": 3
+      },
+      "minimum_lead": 107
+    }
+  ],
+  "probability_unit": 1000000000000,
+  "scope": "Post-evaluation ideal 100-shot law, no measurement",
+  "target": "3909/4000"
+}
