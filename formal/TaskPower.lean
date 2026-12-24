@@ -293,4 +293,113 @@ theorem branch_mass {miss : ℝ} (h : miss ≤ 569/10^12) :
     3909/4000 < 1 - (1/2:ℝ)^5 * (3/4)^2 - 1615*miss := by
   linarith
 
+
+/-- A known local fraction and a local three-edge completion of the
+    remainder reduce the maximum honest mean. -/
+theorem residual_price {w c h x y g : ℝ}
+    (lo : 0 ≤ w) (hi : w ≤ 1) (localMean : h ≤ 1)
+    (top : x ≤ 1) (floor : 1-c ≤ y)
+    (mix : g ≤ w*h + (1-w)*(4/3*x - 1/3*y)) :
+    g ≤ 1 + ((1-w)/3)*c := by
+  have one := mul_le_mul_of_nonneg_left localMean lo
+  have z : 4/3*x - 1/3*y ≤ 1 + c/3 := by linarith
+  have rest := mul_le_mul_of_nonneg_left z (sub_nonneg.mpr hi)
+  linarith
+
+/-- The centered functional is nonpositive locally and at most one
+    on every outcome. This bounds every local fraction. -/
+theorem local_fraction {w a h z : ℝ}
+    (lo : 0 ≤ w) (hi : w ≤ 1) (lh : h ≤ 0) (lz : z ≤ 1)
+    (value : 1-a = w*h + (1-w)*z) : w ≤ a := by
+  linarith [mul_le_mul_of_nonneg_left lh lo,
+    mul_le_mul_of_nonneg_left lz (sub_nonneg.mpr hi)]
+
+/-- Weak duality with the bounded centered functional. -/
+theorem signed_witness {r a h z : ℝ}
+    (hr : 0 ≤ r) (lh : h ≤ 0) (lz : -3 ≤ z)
+    (value : 1-a = (1+r)*h-r*z) : (1-a)/3 ≤ r := by
+  linarith [mul_le_mul_of_nonneg_left lh (show 0 ≤ 1+r by linarith),
+    mul_le_mul_of_nonneg_left lz hr]
+
+/-- Mixture of two local tuples with three and one members of the first
+    size, respectively. The masses are per occurrence. -/
+theorem parity_split {a b : ℝ} (h : b ≤ 3*a) (k : a ≤ 3*b) :
+    ∃ x y : ℝ, 0 ≤ x ∧ 0 ≤ y ∧ 3*x+y=a ∧ x+3*y=b := by
+  exact ⟨(3*a-b)/8, (3*b-a)/8, by linarith, by linarith, by ring, by ring⟩
+
+theorem parity_room {a b : ℝ} (h : 1/4 ≤ a) (k : 1/4 ≤ b)
+    (s : a+b ≤ 1) : b ≤ 3*a ∧ a ≤ 3*b := by
+  constructor <;> linarith
+
+/-- Supply at the adverse boundary for the three binomial tail bounds. -/
+theorem tail_room :
+    2*(93/100:ℝ)^40 <
+      1-(993/1000:ℝ)^40-5*(3/2:ℝ)*(87/100:ℝ)^40 ∧
+    1/4 < (1/2:ℝ)-1/2^81-4*(3/2:ℝ)*(87/100:ℝ)^40-2*(93/100:ℝ)^40 := by
+  norm_num
+
+/-- Price from the explicit seven-row signed extraction at width 236. -/
+theorem slope236 : (1-(37684/10^9:ℝ))/3 = 83330193/250000000 := by
+  norm_num
+
+theorem obstruction236 :
+    4000 * ((333330193:ℕ)*1615)^1615 <
+       3909 * 2^64 * (250000000*(1615+480))^1615 := by
+  decide +kernel
+
+theorem below_at_1615 {v : ℝ}
+    (h : Tree (83330193/250000000) 1 (2^64)
+      (fun q => q.upper (480/1615)) 1615 1 1 v) : v < 3909/4000 := by
+  have b := exact_root (M:=(333330193*1615)/(250000000*(1615+480))) h
+    (by norm_num) (by norm_num) (by norm_num) (by norm_num)
+  apply ratio_target (by norm_num) (by positivity) (by norm_num) b
+  exact_mod_cast obstruction236
+
+/-- A first-order lower bound suffices even after flooring the two
+    one-task success probabilities to trillionths. -/
+theorem all_good {p : ℝ} (h : 0 ≤ p) (n : ℕ) :
+    1 - (n:ℝ)*(1-p) ≤ p^n := by
+  induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [pow_succ, Nat.cast_succ]
+    have a := mul_le_mul_of_nonneg_right ih h
+    have b := mul_nonneg (Nat.cast_nonneg (α:=ℝ) n) (sq_nonneg (1-p))
+    linarith
+
+theorem recovery_chance : 1 - (1/2:ℝ)*(3/4)^2 = 23/32 := by
+  norm_num
+
+theorem recovered_mass {p u : ℝ} (hp : 999979008535/10^12 ≤ p)
+    (hu : 10645858/10^12 ≤ u) :
+    3909/4000 < p^1616 + 1613*u*p^1615*(23/32) := by
+  have h : 0 ≤ p := by linarith
+  have p1 := all_good h 1615
+  have p2 := all_good h 1616
+  norm_num only [Nat.cast_ofNat] at p1 p2
+  have q : (966/1000:ℝ) ≤ p^1615 := by linarith
+  have e := mul_le_mul hu q (by norm_num) (show 0 ≤ u by linarith)
+  linarith
+
+theorem compact_mass {miss : ℝ} (h : miss ≤ 7127815/10^12) :
+    3909/4000 < 1 - (7/8:ℝ)^34 - 1615*miss := by
+  linarith
+
+/-- The bias from clipping a four-edge score at either endpoint is
+    determined by this exact pointwise identity. -/
+theorem local_weight {j a d : ℝ} :
+    1 - clip (1 - 4*(j-a)/d) = min 4 (max 0 (4*(j-a)/d)) := by
+  set x := 4*(j-a)/d
+  unfold clip
+  rcases le_total x 0 with h|h
+  · rw [max_eq_left h, min_eq_right (by norm_num : (0:ℝ) ≤ 4),
+        min_eq_left (by linarith : 1 ≤ 1-x), max_eq_right (by norm_num : (-3:ℝ) ≤ 1)]
+    norm_num
+  rw [max_eq_right h, min_eq_right (by linarith : 1-x ≤ 1)]
+  rcases le_total x 4 with u|u
+  · rw [min_eq_right u, max_eq_right (by linarith : -3 ≤ 1-x)]
+    ring
+  rw [min_eq_left u, max_eq_left (by linarith : 1-x ≤ -3)]
+  norm_num
+
 end TaskPower
