@@ -10,6 +10,44 @@ from scripts import family as f
 
 
 class TestSensitivity(unittest.TestCase):
+    @staticmethod
+    def signed_control():
+        from test_ingest import record
+
+        from scripts import ingest
+
+        rows = [record(i) for i in range(f.signed.N)]
+        return f.signed.report(rows, ingest.targets())
+
+    def test_new_family_uses_both_tail_gates_and_all_contrasts(self):
+        data = self.signed_control()
+        for factor, (minimum, maximum) in [(1, (511, 483)), (6, (512, 481))]:
+            result = f.signed_report(data, factor)
+            self.assertEqual(result["tests"], 196)
+            self.assertEqual(result["count_cutoffs"]["minimum_certain"], minimum)
+            self.assertEqual(result["count_cutoffs"]["maximum_possible"], maximum)
+            self.assertEqual(F(result["budget"]), F(1, 20 * factor))
+            self.assertEqual(len(result["comparisons"]), 4)
+            self.assertEqual(result["open_left_s"]["streamed"], [5, 8])
+            self.assertEqual(result["open_left_s"]["staged"], [64, 80])
+            self.assertEqual(
+                result["comparisons"]["staged minus streamed"]["strict_lead_s"], 56
+            )
+            self.assertIsNone(
+                result["comparisons"]["stopped minus streamed"]["strict_lead_s"]
+            )
+            self.assertTrue(result["comparisons"]["stopped minus streamed"]["majority"])
+        for key in ("limits_s", "six_limits_s", "grid"):
+            broken = copy.deepcopy(data)
+            broken["arms"]["streamed"][key][0] = 6 if key != "grid" else [1, 0, 0]
+            with self.assertRaises(ValueError):
+                f.signed_report(broken, 6 if key == "six_limits_s" else 1)
+        with self.assertRaises(ValueError):
+            f.signed_report(data, 5)
+        data["contrasts"]["staged minus streamed"]["paired_majority_six"] = False
+        with self.assertRaises(ValueError):
+            f.signed_report(data, 6)
+
     def test_denominators_and_inversion(self):
         for n in [1, 5, 71, 144, 304, 352, 544, 672, 2048]:
             for cfg in [f.stored, f.fixed, f.cold, f.prior, f.grouped]:
@@ -82,6 +120,9 @@ class TestSensitivity(unittest.TestCase):
             "qualifies": True,
         }
         reports = f.audit(prior, fixed, store, fresh, warm)
+        expanded = f.six(prior, fixed, store, fresh, warm, self.signed_control())
+        self.assertEqual(sum(F(r["budget"]) for r in expanded.values()), F(1, 20))
+        self.assertEqual(sum(r["tests"] for r in expanded.values()), 930)
         self.assertEqual(sum(F(r["budget"]) for r in reports.values()), F(1, 20))
         self.assertEqual(sum(r["tests"] for r in reports.values()), 734)
         self.assertFalse(reports["prior"]["qualifies"])

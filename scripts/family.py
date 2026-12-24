@@ -1,4 +1,4 @@
-"""Re-evaluate all five timing families with equal top-level error allocations.
+"""Re-evaluate the original five timing families and the six-family extension.
 
 No refitting, new observations, change to eligibility or extension of a study.
 Inputs are the audited inference records at the actual closing prefixes.
@@ -13,13 +13,14 @@ from scripts import cold_stats as cold
 from scripts import fixed_stats as fixed
 from scripts import grouped as queues
 from scripts import grouped_stats as grouped
+from scripts import ingest_stats as signed
 from scripts import paired_stats as prior
 from scripts import service_stats as stored
 
 GOAL = F(3909, 4000)
 HALF = F(1, 2)
 FAMILIES = 5
-SIZE = {"prior": 2, "fixed": 3, "stored": 31, "queues": 696, "fresh": 2}
+SIZE = {"prior": 2, "fixed": 3, "stored": 31, "queues": 696, "fresh": 2, "signed": 196}
 
 
 def passes(n, successes, bet, factor=FAMILIES, q=GOAL):
@@ -223,3 +224,69 @@ def audit(p, f, s, c, warm):
     ):
         require(all(reg[k] == check[name][k] for k in keys), "registered gate mismatch")
     return calculate(p, f, s, c, warm, FAMILIES)
+
+
+def signed_report(r, factor):
+    """Independent grid inversion and paired tests, keeping both estimands."""
+    require(factor in (1, 6) and r["n"] == signed.N, "signed calendar")
+    b = Budget("signed", r["n"], factor)
+    limits = {}
+    require(set(r["arms"]) == set(signed.ARMS), "signed arms")
+    for name, row in r["arms"].items():
+        left = right = None
+        prev = 0, 0
+        for t, (s, lo, hi) in zip(signed.GRID, row["grid"], strict=True):
+            require(
+                t == s and prev[0] <= lo <= hi and prev[1] <= hi,
+                "signed deadline grid",
+            )
+            prev = lo, hi
+            passed = b.gate("minimum_certain", lo, signed.LOW)
+            if passed and right is None:
+                right = t
+            if b.gate("maximum_possible", hi, signed.HIGH):
+                left = t
+        require(None in (left, right) or left < right, "signed quantile contradiction")
+        require(
+            [left, right] == row["limits_s" if factor == 1 else "six_limits_s"],
+            "signed confidence inversion",
+        )
+        limits[name] = [left, right]
+    contrasts = {}
+    for earlier, later in signed.PAIRS:
+        key = later + " minus " + earlier
+        data = r["contrasts"][key]
+        major = b.gate("minimum_wins", data["wins"], signed.WIN, HALF)
+        require(
+            major == data["paired_majority" if factor == 1 else "paired_majority_six"],
+            "signed majority test",
+        )
+        az, lo, hi = limits[earlier][1], *limits[later]
+        lead = None not in (az, lo, hi) and az <= lo
+        d = data if factor == 1 else data["six"]
+        require(
+            lead == d["qualifies"]
+            and d["strict_lead_s"] == (lo - az if lead else None),
+            "signed lead disagreement",
+        )
+        contrasts[key] = {
+            "qualifies": lead,
+            "strict_lead_s": d["strict_lead_s"],
+            "majority": major,
+            "wins": data["wins"],
+        }
+    require(set(contrasts) == set(r["contrasts"]), "signed comparisons")
+    return b.seal({"open_left_s": limits, "comparisons": contrasts})
+
+
+def six(p, f, s, c, warm, report):
+    """Separate joint sensitivity analysis. Keep the five-family result intact."""
+    result = calculate(p, f, s, c, warm, 6)
+    result["signed"] = signed_report(report, 6)
+    require(
+        set(result) == set(SIZE)
+        and sum(r["tests"] for r in result.values()) == 930
+        and sum(F(r["budget"]) for r in result.values()) == F(1, 20),
+        "six-family allocation",
+    )
+    return result
