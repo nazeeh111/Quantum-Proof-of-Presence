@@ -25,3 +25,24 @@ python3 -I scripts/task_check.py --source raw/ibm
 ```
 
 The unexpectedly low win totals merit a post-evaluation coding check. Compare the authors' example MATLAB file with shot column 15 on Washington (91,98) and report agreement or conflict in every field. Check all 54 matrices with an external parser and tabulate the four setting-conditioned parity rates in the original order. Report all eight equivalent CHSH orientations as a diagnostic. Preserve the registered analysis regardless of that comparison. No alternative may be selected as a new performance result on the same outcomes.
+
+## Coding check after publication of the negative result
+
+We performed this diagnostic after [publishing the unchanged report](https://github.com/nazeeh111/Quantum-Proof-of-Presence/commit/605baeab63ba3f5885b0086530330814a5f48e4e). The [public example](https://github.com/ycliangTW/AlmostDICertCrossTalks/blob/23f871ea784ee9c13c7becb4bd1937624af8a5e5/Data_Washington_91_98_CircNL_BellTest15.mat) uses labels 1 and 2 in the order a,b,x,y specified by the [authors' MATLAB code](https://github.com/ycliangTW/AlmostDICertCrossTalks/blob/23f871ea784ee9c13c7becb4bd1937624af8a5e5/PBRPValueBoundForNSFromRawData.m). Subtracting one reproduced every one of the 7,200 entries in column 15 of the Washington (91,98) Circuit13 data and corresponding inputs. The same procedure on the Circuit4 pair disagreed in 918, 710, 843 and 923 entries respectively. A third decoder, SciPy 1.18.1 with NumPy 2.5.5, matched all 54 raw matrices and the example. This checks byte layout and labels. It cannot identify an undocumented physical rotation.
+
+For the following table, the named settings require unequal outputs. All others require equal outputs. Use all 27 files in each row. The denominators are 1,620,000 and 3,240,000 shots. The last two columns count configurations over 75% under the corresponding coding. These are descriptive fractions, without an adjustment for the input frequencies or testing multiple hypotheses.
+
+| Require unequal at | Calibration wins | Test wins | Calibration configurations | Test configurations |
+|---|---:|---:|---:|---:|
+| 00 | 1,063,269 | 2,134,161 | 8 | 8 |
+| 01 | 876,255 | 1,766,369 | 0 | 0 |
+| 10 | 886,743 | 1,772,289 | 0 | 0 |
+| 11, registered | 718,135 | 1,429,519 | 0 | 0 |
+| 00,01,10 | 901,865 | 1,810,481 | 0 | 0 |
+| 00,01,11 | 733,257 | 1,467,711 | 0 | 0 |
+| 00,10,11 | 743,745 | 1,473,631 | 0 | 0 |
+| 01,10,11 | 556,731 | 1,105,839 | 0 | 0 |
+
+For example, Cairo (13,14) Circuit13 shows equality in about 16%, 85%, 84% and 84% of its test shots in order 00,01,10,11. This is consistent with a different setting convention. It does not establish how the device implemented the bases. A fresh performance evaluation would need an externally fixed map or a fully predeclared calibration algorithm and new evaluation data. We computed no replacement stopping times from these alternatives.
+
+Run `python3 -I scripts/task_coding.py` to check [all saved parity cells](../results/task-coding.json) against the primary counts. Run `python3 -I scripts/task_coding.py --fetch` to rederive all cells and compare the example. Add `--scipy` for the optional independent MATLAB parser.
