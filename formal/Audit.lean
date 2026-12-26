@@ -5,6 +5,7 @@ public import PrefixCost
 public import PairedHit
 public import Monitor
 public import TaskPower
+public import Setting
 public import LogTicks
 public import TickLedger
 public import Design
@@ -59,6 +60,41 @@ def neutral (r c : ℝ) (hr : 0 ≤ r) (hc : 0 ≤ c) : Slot 1 where
   upper := by simp
   lower := by simpa using hc
   rounded := by simp
+
+/-- Embed a grouped step with arbitrary nonnegative realized costs.
+The uncharged draw first distinguishes the full three-slot histories.
+Its unique neutral successor records that history's total cost. No
+intervening hit, reveal, restart or score update is available. -/
+theorem grouped {n : ℕ} {s : State} (hs : s.ok) {B t : ℝ}
+    (a : Setting.Bet n) (z cost q : Fin n → ℝ) (hc : ∀ i, 0 ≤ cost i)
+    (hz : ∀ i, exp (z i) ≤ Setting.pay a.win a.r a.b i)
+    (rest : ∀ i, Tree B t ⟨s.score + z i, s.spent + cost i, s.peak, s.charge⟩ (q i)) :
+    Tree B t s (∑ i, a.prob i * q i) := by
+  apply Tree.step (Setting.slot a z 0 le_rfl hz) q
+  intro i
+  let r := neutral (cost i) 0 (hc i) le_rfl
+  let u := s.advance (Setting.slot a z 0 le_rfl hz) i
+  have h : ∀ k : Fin 1, Tree B t (u.advance r k) (q i) := by
+    intro k
+    have h' : u.advance r k = ⟨s.score + z i, s.spent + cost i, s.peak, s.charge⟩ := by
+      unfold u
+      rw [Setting.carry a z 0 le_rfl hz s hs i]
+      simp [r, neutral, State.advance, max_eq_left hs.2.1]
+    rw [h']
+    exact rest i
+  simpa [u, r, neutral] using Tree.step r (fun _ => q i) h
+
+/-- Apply the exact rank cutoff with signed rounding and pathwise spending
+to any valid incoming state and any adaptive continuation. -/
+theorem final_settings {n : ℕ} {s : State} (hs : s.ok) {B t : ℝ}
+    (a : Setting.DigitLaw n) (j k b d : ℕ) (hj : j ≤ 64) {u : ℝ} (hu : 0 < u)
+    (price : 0 < j → (2:ℝ)^k * u = 1/8 + 56/(j:ℝ))
+    (cost q : Fin n → ℝ) (hc : ∀ i, 0 ≤ cost i)
+    (rest : ∀ i, Tree B t
+      ⟨s.score + Setting.increment a j k b d u i, s.spent + cost i, s.peak, s.charge⟩ (q i)) :
+    Tree B t s (∑ i, a.p i * q i) :=
+  grouped hs (Setting.stake a j hj) (Setting.increment a j k b d u) cost q hc
+    (Setting.rounded_rank a j k b d hj hu price) rest
 
 /-- This is a counterexample only to an alternative *accounting inequality*.
     The test factors here are all one. Neither branch earns any evidence. -/
@@ -266,6 +302,21 @@ theorem grouped_counts :
 #print axioms TaskPower.recovered_mass
 #print axioms TaskPower.compact_mass
 #print axioms TaskPower.local_weight
+#print axioms Setting.total
+#print axioms Setting.budget
+#print axioms Setting.upper
+#print axioms Setting.equal_price
+#print axioms Setting.price64
+#print axioms Setting.mean
+#print axioms Setting.compensated
+#print axioms Setting.carry
+#print axioms Setting.uniform64
+#print axioms Setting.dyadic_win
+#print axioms Setting.dyadic_loss
+#print axioms Setting.winning_mass
+#print axioms Setting.rounded_rank
+#print axioms Audit.grouped
+#print axioms Audit.final_settings
 #print axioms Monitor.certain
 #print axioms Monitor.possible
 #print axioms Monitor.bounded

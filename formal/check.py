@@ -25,6 +25,7 @@ MODULES = (
     "Monitor",
     "TaskPower",
     "LogTicks",
+    "Setting",
     "TickLedger",
     "Design",
     "FixedTicks",
@@ -41,6 +42,21 @@ PLANS = {
 }
 FOUNDATIONS = {"propext", "Classical.choice", "Quot.sound"}
 REQUIRED = {
+    "Setting.winning_mass",
+    "Setting.rounded_rank",
+    "Audit.grouped",
+    "Audit.final_settings",
+    "Setting.total",
+    "Setting.budget",
+    "Setting.upper",
+    "Setting.equal_price",
+    "Setting.price64",
+    "Setting.mean",
+    "Setting.compensated",
+    "Setting.carry",
+    "Setting.uniform64",
+    "Setting.dyadic_win",
+    "Setting.dyadic_loss",
     "TaskPower.clip_low",
     "TaskPower.clip_high",
     "TaskPower.clip_le",
@@ -260,8 +276,25 @@ def match_table():
     )
     if fixed != "\n".join(wanted):
         raise ValueError("different tick lookup")
+    finish = json.loads((ROOT.parent / "results/setting-finish.json").read_bytes())
+    lo, hi = reader.ln_bounds(Fraction(2))
+    prices = []
+    for j in range(1, 65):
+        ratio = Fraction(1, 8) + Fraction(56, j)
+        if j * ratio + (64 - j) * Fraction(1, 8) != 64:
+            raise ValueError("terminal expectation")
+        shift = 0
+        while ratio > 2:
+            ratio /= 2
+            shift += 1
+        prices.append(64 * hi + 480 * charge - reader.ln_bounds(ratio)[0] - shift * lo)
+    if (
+        prices != finish["minimum_prefix_ticks_by_winning_count_1_to_64"]
+        or finish["floor_ticks"] != -3 * hi
+    ):
+        raise ValueError("setting rank thresholds")
     print(
-        "Matched 16 entries, four templates, geometry, 32 ticks and the debit",
+        "Matched 16 entries, four templates, geometry, 32 ticks, debit and 64 setting prices",
         flush=True,
     )
 
@@ -279,6 +312,7 @@ def manifest():
         "math/matched-same_score.plan",
         "math/matched-coupled.plan",
         "results/deadline.json",
+        "results/setting-finish.json",
         *("math/" + name + ".plan" for name in PLANS),
     ]
     versions = json.loads((ROOT / "lake-manifest.json").read_bytes())["packages"]

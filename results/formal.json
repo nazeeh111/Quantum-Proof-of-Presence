@@ -53,6 +53,16 @@
       "Quot.sound",
       "propext"
     ],
+    "Audit.final_settings": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Audit.grouped": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Audit.grouped_counts": [
       "propext"
     ],
@@ -316,6 +326,71 @@
       "Quot.sound",
       "propext"
     ],
+    "Setting.budget": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Setting.carry": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Setting.compensated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Setting.dyadic_loss": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Setting.dyadic_win": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Setting.equal_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Setting.mean": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Setting.price64": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Setting.rounded_rank": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Setting.total": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Setting.uniform64": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Setting.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "Setting.winning_mass": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "TaskPower.affine": [
       "Classical.choice",
       "Quot.sound",
@@ -513,6 +588,7 @@
     "Monitor",
     "TaskPower",
     "LogTicks",
+    "Setting",
     "TickLedger",
     "Design",
     "FixedTicks",
@@ -524,7 +600,7 @@
   ],
   "sha256": {
     "check.py": "c5ac707e0a9cfac29dcbdbe42d36beb344ddf3ba96a8e2dd1b8199e04a3a5424",
-    "formal/Audit.lean": "9ac69167291207375d59c2aa04c0786a406674ea86a8238f655a13dbce382b07",
+    "formal/Audit.lean": "bdc52c0983cfe5b2a2db9fb9b2c0daa076e749810884eea3ce62ddf5eb693232",
     "formal/BellBox.lean": "f3b8c099588ba0bbb33d6a042721f17d883d114a9d2390dbaee96fe403fc2dab",
     "formal/BellStop.lean": "4691411219899de7648477381dea3eef3d5fb87043329a937ac41c7f61ab99fe",
     "formal/Clock.lean": "3f0090c718628866d347dfb62c19f642f082de38e1dec09fa8b04b174b355111",
@@ -537,11 +613,12 @@
     "formal/Monitor.lean": "09d4e6562058832199a00a88d7fa3392dea38f97ff283705ac41d6d251e19a82",
     "formal/PairedHit.lean": "e59776107b9f39c981c02cbe8cc2732c198702dbdc8666cc47528426638b42c9",
     "formal/PrefixCost.lean": "91b7700a0e61c6b68d9b8de57706d7fff585bbe1b2ad1315648a08c43fc7ac45",
+    "formal/Setting.lean": "b0daa4a17870405cd6ea3df358a0ebdee75bd330fc25fd15312eafc208789233",
     "formal/TaskPower.lean": "1a74d86c94d029d701c97961828c35e2aa2dbe9b3f9abfba62f26c4e085fe9c6",
     "formal/TickLedger.lean": "cb1a4bac5031f491438d09edcd9d439a4932e9c85fad1d47c286d62b940ccc93",
-    "formal/check.py": "4fb5200bc3e09f28731efcba492bf836e48dfa1353d9352c8ebca950daf85f5b",
+    "formal/check.py": "36203ecd9f92d760110b7a5ec8197c3a76010188c6112f778c47ec211dccb11f",
     "formal/lake-manifest.json": "9ca83bf7c7bcb077e24c5a2b8f937e4700a0aa19098b0f35729a592359afba77",
-    "formal/lakefile.toml": "9f40c2a88cd6a0bf6ff883d6800a68d71f8ae13803eb41fab86905849a970fae",
+    "formal/lakefile.toml": "ed7b420ce95104d646530f6ff34944eeae95cdb333430990a08e4f737393f2b6",
     "formal/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
     "math/deadline-1s.plan": "d04b09f502f42735abdb71ac408a480c17c56f820a01354b15d25c71036d740a",
     "math/deadline-20ms.plan": "9abc87b93fbfe514df2fc63c39ea50218a1635c131c97b597a2e0216d2a06ba0",
@@ -550,7 +627,8 @@
     "math/looks-800ms.plan": "4e36e8fe7e0f272ed87797b8d3d57f207ea12638384344bb4491680d6b5890a2",
     "math/matched-coupled.plan": "f5171fafc97a59f681d007574f2f282996115be09dc389c0e9c8e5a3dad3dae6",
     "math/matched-same_score.plan": "4fba32aba750b6936a7dd1ad3be1fd553da455fac0b85080c5850eeecc5e1bdf",
-    "results/deadline.json": "305b2e45f8236ce42c96042b6a6c581c1a81c10b87dc6b144b5ec29884e078ac"
+    "results/deadline.json": "305b2e45f8236ce42c96042b6a6c581c1a81c10b87dc6b144b5ec29884e078ac",
+    "results/setting-finish.json": "83cc864a1f8453992ec5db5c6341eb4b3626c0caaffb554b5cac61500ca80ae6"
   },
   "toolchain": "leanprover/lean4:v4.36.0"
 }
