@@ -1,0 +1,20 @@
+#!/bin/sh
+# No study enrollment, live device or release of raw recordings.
+set -eu
+cd "$(dirname "$0")"
+py=${PYTHON:-python3}
+case "${1:-}" in
+  --tapes|--source) exec "$py" -I scripts/advance_archive.py "$@" ;;
+  --export) exec "$py" -I scripts/advance_demo.py "$@" ;;
+  --help|-h)
+    printf '%s\n' 'Usage: ./advance-check [--export NEW | --source DIR [--node] [--export NEW]]' \
+      'The default runs a constructed boundary crossing and the released order bounds when available.' \
+      'With --source, verify original recordings on disk and all fifteen advanced replays.'
+    exit 0 ;;
+  "") ;;
+  *) echo "See ./advance-check --help" >&2; exit 2 ;;
+esac
+"$py" -I scripts/advance_demo.py
+if [ -f results/advance-archive.json ]; then
+    "$py" -I scripts/advance_archive.py
+fi
