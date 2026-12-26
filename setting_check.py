@@ -46,7 +46,11 @@ def parse(p):
         c.ensure(
             type(p[key]) is str and re.fullmatch("[A-Za-z0-9_.:-]{1,128}", p[key]), key
         )
-    c.ensure(p["evidence"] in ("timed-lab", "packed-replay"), "data type")
+    c.ensure(
+        p["evidence"] in ("timed-lab", "packed-replay")
+        or (p["version"] == "bell-xy/2" and p["evidence"] == "timed-replay"),
+        "data type",
+    )
     early = c.vector([p["early_slots"]], 1, 4, BOUND - 1)[0]
     c.enclosure(p["geometry"], BOUND)
     standard = {
@@ -65,6 +69,21 @@ def parse(p):
         "claim": "reject-all-scored-diamonds-removable-Eq21-conditional-on-assumptions",
         **{k: p[k] for k in ("job", "source", "early_slots", "evidence", "geometry")},
     }
+    if p["version"] == "bell-xy/2":
+        pair_count, loss = p["pairs"], p["reserve_bits"]
+        c.ensure(
+            type(pair_count) is int
+            and type(loss) is int
+            and (pair_count, loss) in ((10, 3), (10, 22), (11, 22))
+            and early > pair_count,
+            "rank design",
+        )
+        standard.update(
+            version="bell-xy/2",
+            schedule="reserved-pairs",
+            pairs=pair_count,
+            reserve_bits=loss,
+        )
     c.ensure(c.canonical(standard) == c.canonical(p), "different protocol")
     return early
 
@@ -80,6 +99,38 @@ def payoff(count):
     return exponent * low + c.ln_bounds(price)[0]
 
 
+def large_prize(j, total, loss):
+    """Sum exact rational powers directly. Reduce at powers of two."""
+    c.ensure(1 <= j <= total, "winning set size")
+    floor = Fraction(1, 2**loss)
+    price = floor + (1 - floor) * Fraction(total, j)
+    k = price.numerator.bit_length() - price.denominator.bit_length()
+    if k and 2**k >= price:
+        k -= 1
+    reduced = price / 2**k
+    c.ensure(1 <= reduced <= 2, "price range")
+    u = (reduced - 1) / (reduced + 1)
+    partial = sum(2 * u**i / i for i in range(1, 40, 2))
+    return k * c.ln_bounds(Fraction(2))[0] + (
+        partial.numerator * c.UNIT // partial.denominator
+    )
+
+
+def cutoff(score, gate, total, loss):
+    """Build the count one bit at a time, then verify both boundary prices."""
+    j = 0
+    for shift in reversed(range(total.bit_length())):
+        candidate = j + (1 << shift)
+        if candidate <= total and score + large_prize(candidate, total, loss) >= gate:
+            j = candidate
+    gain = large_prize(j, total, loss) if j else 0
+    c.ensure(not j or score + gain >= gate, "unaffordable rank")
+    c.ensure(
+        j == total or score + large_prize(j + 1, total, loss) < gate, "missed rank"
+    )
+    return j, gain
+
+
 def verify(plan, trace, certificate, raw, pin, exact=False):
     p, encoded = c.single(plan)
     c.ensure(hashlib.sha256(encoded).hexdigest() == pin, "unregistered plan")
@@ -87,20 +138,28 @@ def verify(plan, trace, certificate, raw, pin, exact=False):
     terms, slope = c.factors(FIXED, "range")
     high = c.ln_bounds(Fraction(2))[1]
     gate = 64 * high + 480 * slope
-    payouts = [payoff(i) for i in range(1, 65)]
-    c.ensure(payouts == sorted(payouts, reverse=True), "payout order")
-    chain = hashlib.sha256(b"bell-xy/1\x00" + encoded)
-    stride = 38 if p["evidence"] == "timed-lab" else 1
+    pairs, loss = 3, 3
+    if p["version"] == "bell-xy/1":
+        payouts = [payoff(i) for i in range(1, 65)]
+        c.ensure(payouts == sorted(payouts, reverse=True), "payout order")
+    else:
+        pairs, loss = p["pairs"], p["reserve_bits"]
+    chain = hashlib.sha256(p["version"].encode("ascii") + b"\x00" + encoded)
+    stride = 1 if p["evidence"] == "packed-replay" else 38
     index = score = 0
     early_value = None
     with open(trace, "rb") as records, open(raw, "rb", buffering=0) as source:
         while index < BOUND:
-            draw = index == at - 3
+            draw = index == at - pairs
             if draw:
-                count = sum(score + prize >= gate for prize in payouts)
-                size = 3
+                if pairs == 3:
+                    count = sum(score + prize >= gate for prize in payouts)
+                    prize = payouts[count - 1] if count else 0
+                else:
+                    count, prize = cutoff(score, gate, 1 << (2 * pairs), loss)
+                size = pairs
             else:
-                limit = at - 3 if index < at - 3 else BOUND
+                limit = at - pairs if index < at - pairs else BOUND
                 size = min(limit - index, 250_000)
             block = source.read(size * stride)
             c.ensure(len(block) == size * stride, "short raw prefix")
@@ -116,11 +175,13 @@ def verify(plan, trace, certificate, raw, pin, exact=False):
                 "counts": hist,
             }
             if draw:
-                rank = 16 * (symbols[0] % 4) + 4 * (symbols[1] % 4) + symbols[2] % 4
+                rank = sum(
+                    (digit % 4) << (2 * j) for j, digit in enumerate(reversed(symbols))
+                )
                 row.update(rank=rank, winning=count)
                 gain = 0
                 if count:
-                    gain = payouts[count - 1] if rank < count else -3 * high
+                    gain = prize if rank < count else -loss * high
             else:
                 gain = sum(terms[k] * v for k, v in enumerate(hist))
             row["add_ticks"] = gain

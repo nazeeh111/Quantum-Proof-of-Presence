@@ -42,14 +42,14 @@ python3 -I check.py data/curby.plan "$run/transfer/trace.jsonl" \
 |---|---|---|
 | [Published workbook](docs/results.md#what-reproduced) | 224/232 basic and 102/103 bounded passes, all 335 labels matched | Endpoint scores do not reveal first crossing times |
 | [Analytical power](docs/deadlines.md) | A fixed averaged score reaches the 97.725% target by 144.40 s with 20 ms checks. Every calibrated common-disagreement score falls short through 165 s. | One specified independent honest law, acquisition only |
-| [A single early decision](docs/setting-finish.md) | Reserving the final three setting pairs moves the first qualifying slot from 36,232,677 to 35,859,714, saving 1.491852 nominal seconds | Fixed ordinary score, one-eighth reserve and a single scheduled early look. This is a model calculation. |
+| [A single early decision](docs/rank-budget.md) | Ten reserved pairs attain 143.383588 s with a one-eighth reserve. Allowing a smaller reserve gives 143.275924 s with ten or eleven pairs, 1.654784 s earlier than the ordinary single look. | Exact over fixed suffix lengths, with the specified ordinary score and independent model. A smaller reserve weakens recovery after losing. |
 | [Arbitrary interruptions](docs/outages.md) | At a 75 s cap the uniform deadline is at most 219.84 s for 20 ms checks and between 220 and 221 s for whole-second checks | Outages chosen before the next trial, active law unchanged. The worst cases may differ. |
 | [Independent simulation](docs/results.md#a-fresh-check-of-the-success-target) | The retuned average reached the bounded ready-time target 39.4 s earlier than the retuned constant rule, interval 32.6–46.1 s | Simulated jobs and projected host costs. The basic-arm comparison was inconclusive. |
 | [Adaptation ablation](results/validation.json) | Repeated adaptation versus locking the initial average gave a 0.0 s bounded difference, interval −8.1–8.1 s | No reliable extra gain from changing factors repeatedly |
 | [Paced requests](docs/paired-results.md) | The tuned and locked choices returned identical stopping lengths on every complete simulated input. Both were empirically faster than the stopped reference. | 144 assigned jobs, two interruptions and one reference timeout. The registered confidence test failed. |
 | [Exhaustive replay](docs/certificate-audit.md) | 180,224 regenerated policy outcomes checked, including 29,417 timeouts | A software consistency test, independent of the soundness proof |
 
-Both arms target at most 2⁻⁶⁴ false acceptance per registered job. The bounded arm permits **480 units of total conditional standard robustness**. The analytical comparison holds this allowance fixed. It gives a gap of at least 21 seconds for whole-second deadlines and greater than 20.60 seconds for arbitrary look times. The result applies to the [specified calibrated classes](docs/deadlines.md), which allow arbitrary predictable adaptation.
+Both arms target at most 2⁻⁶⁴ false acceptance per registered job. The bounded arm permits **480 units of total conditional standard robustness**. The analytical comparison holds this allowance fixed. With a bet on reserved settings, the acquisition gap over the common-disagreement class is at least 22 seconds for whole-second deadlines and greater than 21.724076 seconds for arbitrary look times. The result applies to the [specified calibrated classes](docs/deadlines.md), which allow arbitrary predictable adaptation.
 
 Under a [common score-triggered outage rule](docs/feedback.md) with a cap of 75 seconds, the **same fixed score** reaches the target by 219.40 s with 20 ms checks and needs 220 s with one-second checks. Every calibrated common-disagreement rule falls short through 240 s. This comparison holds for each controller in the specified family.
 
@@ -129,7 +129,7 @@ The [campaign monitor](docs/honest.md) checks whether paired recordings support 
 
 | Command | Scope |
 |---|---|
-| `./replay --settings` | Exercise a [decision on three setting pairs](docs/setting-finish.md#replay-and-check). Add `--control recover` or `--control timeout` for the two losing paths. |
+| `./replay --settings --pairs 10` | Check the [optimal reserved length](docs/rank-budget.md) on a manufactured input. Add `--reserve-bits 22` for the earliest look, `--control recover` or `--control timeout` for a loss. Omit `--pairs` for the [three-pair example](docs/setting-finish.md#replay-and-check). |
 | `./signed-check --node` | Check the [512 cold delivery groups](docs/ingest-results.md) against their commitments, compare the registered and six-study timing limits and replay the recorded decisions |
 | `./recorded-replay --node` | Verify [six Colorado decisions](docs/packed-results.md#recheck), their byte commitments and the 608-pair stored-input timing result. Add `--source raw` to recheck the signed files. |
 | `./look-replay` | Replay and independently check the four registered schedules on one ordered transfer |

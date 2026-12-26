@@ -1,4 +1,4 @@
-"""One registered look with a bet on three fresh setting pairs, then continuation.
+"""One registered look with a bet on fresh setting pairs, then continuation.
 
 The fixed design uses the ordinary verifier's score, geometry, tagger and
 attempt register. A dedicated verifier checks both the digits and the loss.
@@ -8,6 +8,7 @@ import argparse
 import os
 import subprocess
 import sys
+from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 
@@ -17,27 +18,59 @@ from .core import digest, log_tick, parse, require, wire
 
 ROOT = Path(__file__).resolve().parents[1]
 EARLY = 35_859_714
+DEADLINES = {
+    (3, 3): EARLY,
+    (10, 3): 35_845_897,
+    (10, 22): 35_818_981,
+    (11, 22): 35_818_981,
+}
 SLOTS = 60_000_000
 BATCH = 250_000
 BASE = "ee70ea48ef7d15f91ac4c057ab0156bf0fd6c9d1e59196cab282bf4195f57321"
 
 
-def template(job, source, look=EARLY):
+def template(job, source, look=None, *, pairs=3, reserve_bits=3):
     """Example survey only. An operator must register the actual validated geometry."""
+    require((pairs, reserve_bits) in DEADLINES, "unknown rank design")
     p = parse((ROOT / "math/deadline-1s.plan").read_bytes())
     p.update(
         version="bell-xy/1",
         schedule="three-pairs",
-        early_slots=look,
+        early_slots=DEADLINES[pairs, reserve_bits] if look is None else look,
         job=job,
         source=source,
         evidence="packed-replay",
     )
+    if pairs != 3:
+        p.update(
+            version="bell-xy/2",
+            schedule="reserved-pairs",
+            pairs=pairs,
+            reserve_bits=reserve_bits,
+        )
     rules(p)
     return p
 
 
 def rules(p):
+    modern = p["version"] == "bell-xy/2"
+    if modern:
+        pairs, bits = p["pairs"], p["reserve_bits"]
+        require(
+            type(pairs) is int
+            and type(bits) is int
+            and pairs != 3
+            and (pairs, bits) in DEADLINES
+            and p["schedule"] == "reserved-pairs",
+            "unsupported rank design",
+        )
+        p = {k: v for k, v in p.items() if k not in ("pairs", "reserve_bits")}
+    else:
+        pairs = 3
+        require(
+            p["version"] == "bell-xy/1" and p["schedule"] == "three-pairs",
+            "unsupported setting version",
+        )
     base = {
         k: v
         for k, v in p.items()
@@ -54,32 +87,56 @@ def rules(p):
     }
     require(
         digest(wire(base)) == BASE
-        and p["version"] == "bell-xy/1"
-        and p["schedule"] == "three-pairs"
-        and p["evidence"] in ("packed-replay", "timed-lab")
+        and (
+            p["evidence"] in ("packed-replay", "timed-lab")
+            or (modern and p["evidence"] == "timed-replay")
+        )
         and type(p["early_slots"]) is int
-        and 4 <= p["early_slots"] < SLOTS,
+        and pairs < p["early_slots"] < SLOTS,
         "unsupported setting plan",
     )
     ordinary = dict(p, version="bell-xor/2", schedule="endpoint")
     del ordinary["early_slots"]
+    if ordinary["evidence"] == "timed-replay":
+        # Reuse only the ordinary score and geometry validation. The actual
+        # plan and both commitments retain the synthetic timing label.
+        ordinary["evidence"] = "simulation"
     _, [(terms, slope)] = core.validate(ordinary)
     return terms, slope, 64 * log_tick(2, 1, True) + 480 * slope
 
 
-def winning_ticks(j):
-    """Lower log ticks of (j+448)/(8j) with directed range reduction."""
-    require(type(j) is int and 1 <= j <= 64, "winning count")
-    num, den = j + 448, 8 * j
+def lower_series(num, den):
+    """The positive 20-term polynomial is monotone on [1,2]."""
+    require(0 < den <= num <= 2 * den, "unreduced price")
+    u = Fraction(num - den, num + den)
+    t = 0
+    for exponent in range(39, 0, -2):
+        t = Fraction(2, exponent) + t * u * u
+    return int(core.UNIT * u * t)
+
+
+def winning_ticks(j, pairs=3, reserve_bits=3):
+    """Lower log ticks of rho+(1-rho) M/j with directed range reduction."""
+    total = 4**pairs
+    require(type(j) is int and 1 <= j <= total, "winning count")
+    q = 1 << reserve_bits
+    num, den = j + (q - 1) * total, q * j
     gain = 0
     while num > 2 * den:
         gain += log_tick(2, 1)
         den *= 2
-    return gain + log_tick(num, den)
+    return gain + (log_tick(num, den) if pairs == 3 else lower_series(num, den))
 
 
-def select(score, gate):
-    return next((j for j in range(64, 0, -1) if score + winning_ticks(j) >= gate), 0)
+def select(score, gate, pairs=3, reserve_bits=3):
+    left, right = 0, 4**pairs + 1
+    while right - left > 1:
+        j = (left + right) // 2
+        if score + winning_ticks(j, pairs, reserve_bits) >= gate:
+            left = j
+        else:
+            right = j
+    return left
 
 
 def read_exact(stream, length):
@@ -95,15 +152,17 @@ def read_exact(stream, length):
 
 def consume(plan, source, transcript, spool):
     terms, slope, gate = rules(plan)
-    tag = plan["evidence"] == "timed-lab"
-    chain = sha256(b"bell-xy/1\x00" + wire(plan))
+    tag = plan["evidence"] in ("timed-lab", "timed-replay")
+    decode = lab.fast_convert if plan["version"] == "bell-xy/2" else lab.convert
+    chain = sha256(plan["version"].encode("ascii") + b"\x00" + wire(plan))
     seen = score = 0
     early = plan["early_slots"]
+    pairs, bits = (plan.get("pairs", 3), plan.get("reserve_bits", 3))
 
     def packet(size, j=None):
         nonlocal seen, score
         raw = read_exact(source, size * (lab.TAG.size if tag else 1))
-        packed = lab.convert(raw, seen, plan["geometry"]) if tag else raw
+        packed = decode(raw, seen, plan["geometry"]) if tag else raw
         counts = core.histogram(packed)
         row = {"first": seen, "counts": counts, "raw_sha256": digest(raw)}
         if j is None:
@@ -115,9 +174,9 @@ def consume(plan, source, transcript, spool):
             add = (
                 0
                 if j == 0
-                else winning_ticks(j)
+                else winning_ticks(j, pairs, bits)
                 if rank < j
-                else -3 * log_tick(2, 1, True)
+                else -bits * log_tick(2, 1, True)
             )
             row.update(winning=j, rank=rank)
         score += add
@@ -128,11 +187,11 @@ def consume(plan, source, transcript, spool):
         spool.write(raw)
         seen += size
 
-    while seen < early - 3:
-        packet(min(BATCH, early - 3 - seen))
+    while seen < early - pairs:
+        packet(min(BATCH, early - pairs - seen))
     # This scalar is fixed before the first byte of the reserved slots is read.
-    winners = select(score, gate)
-    packet(3, winners)
+    winners = select(score, gate, pairs, bits)
+    packet(pairs, winners)
     first = score
     if first < gate:
         while seen < SLOTS:

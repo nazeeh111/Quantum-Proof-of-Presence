@@ -1,0 +1,110 @@
+{
+  "added_uniform_error": "7/100000000000",
+  "analytic": {
+    "derivative_order": 32,
+    "mixture_terms": 18,
+    "proxy_correction_ppm_upper": 37072,
+    "proxy_density_ppm_upper": 201945,
+    "proxy_length_ppm_upper": 62816,
+    "taylor_remainder_times_1e16_upper": 53
+  },
+  "probability_scale": 100000000000000,
+  "profiles": [
+    {
+      "at_deadline": [
+        {
+          "b": 10,
+          "joint_miss_at_most_two_to_minus": 27,
+          "power_lower": 97725000062613
+        }
+      ],
+      "class_floor": "1/8",
+      "exclusions": [
+        {
+          "b_max": 8,
+          "b_min": 0,
+          "last_ordinary_slots": 35845897,
+          "power_upper": 97724995161795
+        },
+        {
+          "b_max": 9,
+          "b_min": 9,
+          "last_ordinary_slots": 35845888,
+          "power_upper": 97724997895681
+        },
+        {
+          "b_max": 10,
+          "b_min": 10,
+          "last_ordinary_slots": 35845886,
+          "power_upper": 97724998961532
+        },
+        {
+          "b_max": 11,
+          "b_min": 11,
+          "last_ordinary_slots": 35845886,
+          "power_upper": 97724999915556
+        },
+        {
+          "b_max": null,
+          "b_min": 12,
+          "last_ordinary_slots": 35845885,
+          "power_upper": 97724998967874
+        }
+      ],
+      "first_total_slots": 35845897,
+      "implemented_floor": "1/8",
+      "nominal_us": 143383588
+    },
+    {
+      "at_deadline": [
+        {
+          "b": 10,
+          "joint_miss_at_most_two_to_minus": 18,
+          "power_lower": 97725000486081
+        },
+        {
+          "b": 11,
+          "joint_miss_at_most_two_to_minus": 18,
+          "power_lower": 97725000289289
+        }
+      ],
+      "class_floor": "0",
+      "exclusions": [
+        {
+          "b_max": 8,
+          "b_min": 0,
+          "last_ordinary_slots": 35818981,
+          "power_upper": 97724995316859
+        },
+        {
+          "b_max": 9,
+          "b_min": 9,
+          "last_ordinary_slots": 35818972,
+          "power_upper": 97724998315644
+        },
+        {
+          "b_max": 10,
+          "b_min": 10,
+          "last_ordinary_slots": 35818970,
+          "power_upper": 97724999444741
+        },
+        {
+          "b_max": 11,
+          "b_min": 11,
+          "last_ordinary_slots": 35818969,
+          "power_upper": 97724999144191
+        },
+        {
+          "b_max": null,
+          "b_min": 12,
+          "last_ordinary_slots": 35818969,
+          "power_upper": 97724999472139
+        }
+      ],
+      "first_total_slots": 35818981,
+      "implemented_floor": "1/4194304",
+      "nominal_us": 143275924
+    }
+  ],
+  "scope": "One deterministic early look after a fixed scalar prefix and a fair bet on any fixed number of final (X,Y) pairs. No earlier stops. Nominal independent P only."
+}

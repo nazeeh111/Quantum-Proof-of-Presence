@@ -10,29 +10,65 @@ sys.path.insert(0, str(ROOT))
 from qpv import setting
 from qpv.core import digest, parse, require, wire
 
+# Each tuple contains the exclusive cutoff, score after losing, four counts
+# for recovery at the exact gate, and four for a timeout one tick below it.
+CONTROLS = {
+    (3, 3): (
+        29,
+        67_050_093_299_786_316,
+        (760, 167840, 19109439, 4862247),
+        (2632, 2727197, 16420883, 4989574),
+    ),
+    (10, 3): (
+        490974,
+        67_050_107_595_587_178,
+        (125, 7698590, 11216435, 5238953),
+        (747, 1247183, 17987491, 4918682),
+    ),
+    (10, 22): (
+        525925,
+        53_880_296_383_439_740,
+        (1424, 4093506, 15537009, 4549080),
+        (2671, 2147481, 17578259, 4452608),
+    ),
+    (11, 22): (
+        2103746,
+        53_880_316_637_744_858,
+        (1346, 3631108, 16022455, 4526110),
+        (2593, 1685083, 18063705, 4429638),
+    ),
+}
+
+
+def example_rank(pairs, winners, kind):
+    if pairs == 3:
+        return 0 if kind == "win" else 63
+    return winners - int(kind == "win")
+
 
 def constructed(plan, kind):
     """Fill a near miss with two deliberately biased setting codes. No physical claim."""
     weights, _, gate = setting.rules(plan)
-    n = plan["early_slots"] - 3
+    pairs, bits = plan.get("pairs", 3), plan.get("reserve_bits", 3)
+    winners, _, hit, miss = CONTROLS[pairs, bits]
+    n = plan["early_slots"] - pairs
     target = gate - 690_000_000_000_000
     k = (target - n * weights[3]) // (weights[0] - weights[3])
     require(
-        0 < k < n and setting.select(k * weights[0] + (n - k) * weights[3], gate) == 29,
+        0 < k < n
+        and setting.select(k * weights[0] + (n - k) * weights[3], gate, pairs, bits)
+        == winners,
         "control",
     )
     yield bytes(k)
     yield bytes([3]) * (n - k)
-    yield bytes(3) if kind == "win" else bytes([3]) * 3
+    rank = example_rank(pairs, winners, kind)
+    yield bytes(rank // 4**j % 4 for j in reversed(range(pairs)))
     # Counts for the four setting pairs with all replies zero. The two
     # suffixes differ by exactly one log tick after retaining the same loss.
     # Leave a full unused suffix on the early crossing as well.
-    suffix = (
-        (2632, 2727197, 16420883, 4989574)
-        if kind == "timeout"
-        else (760, 167840, 19109439, 4862247)
-    )
-    require(sum(suffix) == setting.SLOTS - n - 3, "control suffix")
+    suffix = miss if kind == "timeout" else hit
+    require(sum(suffix) == setting.SLOTS - n - pairs, "control suffix")
     for symbol, count in enumerate(suffix):
         yield bytes([symbol]) * count
 
@@ -60,8 +96,55 @@ def prepare(a):
     return ("control-" + a.control, "constructed-biased-settings", None)
 
 
+def tagged(packets, gates):
+    """Inject deterministic replay times and exercise both absent and late gates."""
+    import numpy as np
+
+    start = 0
+    a, b, c, d, e, f = gates
+    records = np.empty(
+        setting.BATCH, dtype=[("idx", "<u8"), ("bits", "u1", 6), ("times", "<i4", 6)]
+    )
+    require(records.itemsize == 38, "tag layout")
+    for packet in packets:
+        for pos in range(0, len(packet), len(records)):
+            values = np.frombuffer(packet[pos : pos + len(records)], dtype="u1")
+            require(np.all(values < 64), "invalid symbol")
+            rows = records[: len(values)]
+            rows["idx"] = np.arange(start, start + len(rows), dtype="<u8")
+            rows["times"][:] = (a, b, e, f, c, d)
+            for k in range(6):
+                rows["bits"][:, k] = (values >> k) & 1
+            # Force a high payload on every zero reply. The fixed gate must
+            # suppress the first port as missing and the second as late.
+            for port, tag in ((4, -1), (5, d + 1)):
+                zero = rows["bits"][:, port] == 0
+                rows["bits"][:, port] = 1
+                rows["times"][zero, port] = tag
+            start += len(rows)
+            yield rows.tobytes()
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    p.add_argument(
+        "--synthetic-tags",
+        action="store_true",
+        help="v2 only. Use manufactured missing and late response times, requires NumPy and up to 4.6 GB",
+    )
+    p.add_argument(
+        "--pairs",
+        type=int,
+        choices=(3, 10, 11),
+        default=3,
+        help="number of preassigned setting pairs",
+    )
+    p.add_argument(
+        "--reserve-bits",
+        type=int,
+        choices=(3, 22),
+        help="retain 2^(-bits) on loss. Default 3 for three or ten pairs and 22 for eleven",
+    )
     group = p.add_mutually_exclusive_group()
     group.add_argument(
         "--control", choices=("win", "recover", "timeout"), default="win"
@@ -78,6 +161,13 @@ def main():
         help="fresh directory to keep plan, consumed prefix, trace and certificate",
     )
     a = p.parse_args()
+    bits = (
+        a.reserve_bits if a.reserve_bits is not None else (22 if a.pairs == 11 else 3)
+    )
+    if (a.pairs, bits) not in CONTROLS:
+        p.error("use 3 reserve bits with three pairs or 22 with eleven")
+    if a.synthetic_tags and a.pairs == 3:
+        p.error("synthetic times require ten or eleven pairs")
     job, source, frames = prepare(a)
     base = ROOT / "build"
     base.mkdir(exist_ok=True)
@@ -86,7 +176,10 @@ def main():
     else:
         root = a.export
         root.mkdir(parents=True, mode=0o700)
-    plan = setting.template(job, source)
+    plan = setting.template(job, source, pairs=a.pairs, reserve_bits=bits)
+    if a.synthetic_tags:
+        plan.update(evidence="timed-replay", source=source + "-synthetic-clock")
+        print("Manufactured clock and gate tags. No measured send or reply times.")
     spec = root / "registered.json"
     spec.write_bytes(wire(plan))
     pin = digest(wire(plan))
@@ -95,34 +188,46 @@ def main():
     with tempfile.TemporaryDirectory(dir=root, ignore_cleanup_errors=True) as tmp:
         tape = Path(tmp) / "offered.slots"
         with tape.open("xb") as f:
-            for packet in (
-                frames if frames is not None else constructed(plan, a.control)
-            ):
+            packets = frames if frames is not None else constructed(plan, a.control)
+            if a.synthetic_tags:
+                packets = tagged(packets, plan["geometry"]["gates_ps"])
+            for packet in packets:
                 f.write(packet)
-        require(tape.stat().st_size == setting.SLOTS, "incomplete example")
+        require(
+            tape.stat().st_size == setting.SLOTS * (38 if a.synthetic_tags else 1),
+            "incomplete example",
+        )
         result = setting.run(spec, tape, out, root / "spent.sqlite", pin)
     with (out / "trace.jsonl").open("rb") as f:
         (draw,) = [parse(row) for row in f if b'"winning"' in row]
     if frames is None:
+        count, after, _, _ = CONTROLS[a.pairs, bits]
         require(
-            draw["winning"] == 29 and draw["rank"] == (0 if a.control == "win" else 63),
+            draw["winning"] == count
+            and draw["rank"] == example_rank(a.pairs, count, a.control),
             "control rank",
         )
         require(
             result["status"] == ("TIMEOUT" if a.control == "timeout" else "CROSSING")
             and result["consumed"]
-            == (setting.EARLY if a.control == "win" else setting.SLOTS),
+            == (plan["early_slots"] if a.control == "win" else setting.SLOTS),
             "control decision",
         )
         if a.control != "win":
             require(
-                result["early_score_ticks"]
-                == 69_129_534_841_466_154 - 2_079_441_541_679_838
+                result["early_score_ticks"] == after
                 and result["log_lower_ticks"]
                 == 69_819_562_211_836_544 - int(a.control == "timeout"),
                 "lost rank was not retained exactly",
             )
     print("Final setting rank", draw["rank"], "exclusive cutoff", draw["winning"])
+    print(
+        result["status"],
+        result["consumed"],
+        "slots, early and final ticks",
+        result["early_score_ticks"],
+        result["log_lower_ticks"],
+    )
     print("Certificate SHA-256", digest(wire(result)))
     print("Verified files", out)
     print("No live acquisition or evidence of location.")
