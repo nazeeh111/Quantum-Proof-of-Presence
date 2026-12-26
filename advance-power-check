@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+PYTHON=${PYTHON:-python3}
+case "$#:$*" in
+    0:|1:--full) ;;
+    *) echo "Usage: ./advance-power-check [--full]" >&2; exit 2;;
+esac
+"$PYTHON" -I scripts/advance_power.py "$@"
+"$PYTHON" -I scripts/advance_credit.py "$@"
+"$PYTHON" -m unittest discover -s tests -p 'test_advance_power.py'

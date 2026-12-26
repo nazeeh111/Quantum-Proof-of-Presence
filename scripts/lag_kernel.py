@@ -37,7 +37,7 @@ CUTOFF = 62
 BASE = 10_000
 
 
-def verify_constants():
+def verify_constants(width=WIDTH):
     def arc(a):
         v = sum(Q((-1) ** k, (2 * k + 1) * a ** (2 * k + 1)) for k in range(24))
         return v, v + Q(1, 49 * a**49)
@@ -53,7 +53,7 @@ def verify_constants():
     max_freq = Q(2 * (PI + 1) * TERMS, PERIOD * V)
     req(max_freq < 21, "frequency range")
     # After phase reduction, powering, averaging, smoothing and conversion.
-    eps = Q(128 * RATE, V) + (max_freq * WIDTH) ** 4 / 24 + Q(2, V)
+    eps = Q(128 * RATE, V) + (max_freq * width) ** 4 / 24 + Q(2, V)
     req(eps * U < Q(1, 4) and 200 * U < V // 4, "coefficient error")
 
 
@@ -65,8 +65,8 @@ def cosine_loss(z):
     return t * (20160 * b**3 - t * (1680 * b**2 - t * (56 * b - t)))
 
 
-def band(p, ticks):
-    """Entire integer spectrum TERMS < j <= LARGEST. No skipped frequencies."""
+def band(p, ticks, largest=LARGEST):
+    """Entire integer spectrum TERMS < j <= largest. No skipped frequencies."""
     req(len(p) == len(ticks) and min(p) > 0 and sum(p) == 1, "positive law")
     den = math.lcm(*(a.denominator for a in p))
     pairs = sorted(
@@ -90,7 +90,7 @@ def band(p, ticks):
         return False
 
     cursor = TERMS
-    stack = [(TERMS + 1, LARGEST)]
+    stack = [(TERMS + 1, largest)]
     intervals = 0
     while stack:
         i, j = stack.pop()
@@ -102,18 +102,22 @@ def band(p, ticks):
             req(i < j, "unresolved frequency " + str(i))
             mid = (i + j) // 2
             stack.extend(((mid + 1, j), (i, mid)))
-    req(cursor == LARGEST, "end of band")
+    req(cursor == largest, "end of band")
     return intervals
 
 
-def budgets(p, ticks):
+def budgets(p, ticks, *, width=WIDTH, largest=LARGEST):
     """Conservative inequalities in docs/paired-lead.md with exact rationals."""
-    verify_constants()
-    count = band(p, ticks)
-    ratio = Q(ORDER * PERIOD * V, 2 * PI * LARGEST) / WIDTH
+    req(
+        isinstance(width, Q) and width > 0 and type(largest) is int and largest > TERMS,
+        "proof domain",
+    )
+    verify_constants(width)
+    count = band(p, ticks, largest)
+    ratio = Q(ORDER * PERIOD * V, 2 * PI * largest) / width
     # e^-62 with a positive Taylor lower bound on e.
     e = sum(Q(1, math.factorial(k)) for k in range(13))
-    alias = 2 * LARGEST * (e ** (-CUTOFF) + ratio**ORDER / (ORDER - 1))
+    alias = 2 * largest * (e ** (-CUTOFF) + ratio**ORDER / (ORDER - 1))
     req(alias < Q(1, 10**14), "Fourier tail")
     for direction in (-1, 1):
         mgf = sum(
@@ -121,7 +125,7 @@ def budgets(p, ticks):
             for a, t in zip(p, ticks, strict=True)
         )
         # One block of R iid increments and one smoothing variable.
-        upper = (mgf - 1) * RATE + WIDTH
+        upper = (mgf - 1) * RATE + width
         req(upper < 1 and (direction == 1 or upper < 0), "exponential envelope")
     far = 2 / e ** (PERIOD - (HIGH - LOW) - 1)
     req(far < Q(1, 10**23) and e**LOW < Q(1, 10**13), "spatial tail")
@@ -133,7 +137,7 @@ def budgets(p, ticks):
     return {
         "intervals": count,
         "mode_limit": TERMS,
-        "last_checked": LARGEST,
+        "last_checked": largest,
         "tail_l1_upper_1e18": math.ceil(alias * 10**18),
         "step_upper_1e18": math.ceil(STEP * 10**18),
         "absolute_pad_ppb": int(10**9 * PAD),
@@ -153,7 +157,7 @@ def phase(num, den):
     return fp.power((x, y), 8)
 
 
-def kernel(p, ticks, k=TERMS):
+def kernel(p, ticks, k=TERMS, *, width=WIDTH):
     """Fourier probabilities including the quadratic smoothing correction."""
     den = math.lcm(*(a.denominator for a in p))
     atoms = [(int(m * den), t) for m, t in zip(p, ticks, strict=True)]
@@ -165,7 +169,7 @@ def kernel(p, ticks, k=TERMS):
             a += mass * x
             b += mass * y
         pair = fp.power((a // den, b // den), RATE)
-        adjust = 1 - (Q(2 * j * PI, PERIOD * V) * WIDTH) ** 2 / (6 * ORDER)
+        adjust = 1 - (Q(2 * j * PI, PERIOD * V) * width) ** 2 / (6 * ORDER)
         scale = adjust * U / V
         out.append(tuple((x * scale.numerator) // scale.denominator for x in pair))
     req(out[0] == (U, 0), "transition mass")

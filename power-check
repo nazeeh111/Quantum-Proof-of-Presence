@@ -36,4 +36,5 @@ done
 "$PYTHON" -m unittest discover -s tests -p test_feedback.py
 "$PYTHON" -m unittest discover -s tests -p test_outage.py
 "$PYTHON" -m unittest discover -s tests -p test_power_at.py
+PYTHON="$PYTHON" ./advance-power-check --full
 printf 'Verified model-specific acquisition bounds and local witnesses in %s\n' "$out"
