@@ -1,0 +1,16 @@
+[
+  {
+    "file": "17_04_CH_pockel_100kHz.run.completeblind.dat.compressed.build.hdf5",
+    "id": "2015_09_18/17_04",
+    "bytes": 2600519664,
+    "sha256": "7df9c85f9b1167f82d943f2de4b20c1670d973d3be21f1105c11b119f474a931",
+    "source": "https://s3.amazonaws.com/nist-belltestdata/belldata/processed_compressed/hdf5/2015_09_18/17_04_CH_pockel_100kHz.run.completeblind.dat.compressed.build.hdf5"
+  },
+  {
+    "file": "03_12_CH_pockel_100kHz.run.Blind_2.dat.compressed.build.hdf5",
+    "id": "2015_09_19/03_12",
+    "bytes": 1314108156,
+    "sha256": "8597902bb5b2feba77909fd60f80a57c8e7c2f91919ecfb81355ce5df2cfd4a7",
+    "source": "https://s3.amazonaws.com/nist-belltestdata/belldata/processed_compressed/hdf5/2015_09_19/03_12_CH_pockel_100kHz.run.Blind_2.dat.compressed.build.hdf5"
+  }
+]
