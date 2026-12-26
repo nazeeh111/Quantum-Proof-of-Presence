@@ -1,0 +1,33 @@
+# Can the certificate arrive before the other test can read its last slot?
+
+This prospective schedule tests **delivery on the previously evaluated 8 March 2017 recording**. The [original decision freeze](march2017-design.md) preceded use of the held-out outcomes. We already know all five [crossing lengths](march2017-results.md). This is a new hardware timing panel, with no new holdout, hardware calibration, score optimization or model fitting to measured latencies.
+
+## Same inputs and different service conditions
+
+Retain every original plan, assignment, digest, input conversion, timing and geometry premise, 480-unit total standard robustness allowance and one-attempt risk 2⁻⁶⁴. Run each of the five policies separately with the same original binary files, independent history processing and validation, fresh software, registry, prefix checking and checked publication. No method can use a different tape or tune to a later packet. Compare five alternative deployments. Their union cannot issue a position claim. A copied return, synthetic setting shares and missing detector clocks rule out that interpretation.
+
+Begin at the common request before preparing the individual workers. End on controller receipt after the worker and independent checker have completed and the actual certificate bytes have been compared to the local publication and prior commitment. Include launch, calibration, fitting, source access, local communication and all waiting through this receipt. Retain the order and timing of each consecutive read. Acquisition and startup can overlap. Compare the observed elapsed clocks directly. The calibration is five million slots and the entire test is 55,110,210 slots. Use the registered 250,000-slot blocks, including the 110,210-slot final tail.
+
+| Condition | Earliest permitted completion of calibration input | Earliest release of test packet ending at slot n |
+|---|---:|---:|
+| Cold paced | 20 s, one packet each second | 20 s + n / 250,000 s |
+| Ready history | No imposed wait, still recheck and refit | n / 250,000 s |
+| Local disk | No imposed wait | No imposed wait |
+
+All offsets are from the common request. A release floor constrains **the first read of a packet**, even when the host falls behind. Test observations can enter scoring only after fitting, registration and selection of the next score. Test availability follows the external clock even if the processor lags behind. Do not skip late releases or fill a time gap with selected outcomes.
+
+The paced conditions impose the 250 kHz clock of the example plans. The original Bell experiment reported 100 kHz. No host timer measures the earlier optical acquisition. On-disk input, verified release files and the study controller are provided before each request. Any provisioning for earlier source authentication is a separate cost. Report it or mark it unknown. Include a local disk condition to separate actual software cost from imposed waiting. Use no emulated transport delay. The transfer, pipes, disk and process overheads are real. No network link to a remote laboratory is exercised.
+
+## Calendar and outcomes
+
+Enroll 30 groups in increasing order, starting at zero. Each consecutive triplet has one cold paced, one ready-history and one disk group, rotating the order left by the triplet number modulo three. Launch the five methods from the [fixed order](../scripts/paired_clock.py) rotated left by the triplet number modulo five, reversing the base order before rotation for the last five triplets. Use fresh concurrent services, all waiting at a common dispatch barrier. Each position occurs twice per method and condition. Filesystem caches and other host workloads are uncontrolled. Retain every enrollment and receipt. Interruptions are unknown on **all** five arms and can never be replaced. A recorded fault, failed byte match, invalid chronology, diagnostic or 1,500 s watchdog requires investigation. A valid timeout has infinite acceptance time. Do not inspect the measured outcomes until closure. Engineering controls use separate directories and are excluded.
+
+The primary comparison is the averaged adaptive score against the corrected reference **with valid stopping**, in all ten cold paced groups. For each elapsed pair use the minimum and maximum of monotone and UTC clocks, widened by 1 ms plus 100 ppm of the maximum with outward integer rounding. For an imposed release floor use the same downward allowance on that floor. The primary success requires both verified crossings and the upper receipt of the average at least five seconds earlier than both the lower receipt of the reference and its earliest possible delivery. The latter is bounded below by the conservative release of slot 37,000,000 at **168 s**, even with free computation. This floor assumes a causal service required to read and check the original bytes for this request. A cached answer is ineligible. The other schedules and comparisons, including the initially locked score, are descriptive.
+
+Report all timeouts and missing records, empirical time-to-checked-acceptance curves, paired bounds, worst margins and the tenth order statistic at target 3909/4000. This is the maximum with ten enrollments. An unknown contributes zero for possible acceptance and infinity for certain acceptance. A small sample cannot demonstrate a 97.725% population guarantee.
+
+## Dependence and scope
+
+Use one prospective statement for these repeated launches. Let X_i be the primary success indicator (zero if missing), and p_i its conditional expectation given the complete past just before the corresponding enrollment. The product of X_i / p_i, with the factor set to zero at p_i = 0, is a nonnegative supermartingale starting at one. If all ten succeed and their mean conditional probability is at most one half, the product is at least 2¹⁰ by the arithmetic-geometric mean inequality, outside a null event. Markov therefore bounds this joint event by 1/1024. Intervening workloads and outcomes may be arbitrary. A single failure gives no positive inference. This is a predeclared standalone check, with no selection among conditions or combined confidence claim with previous timing studies. The time brackets remain assumptions on the host clocks.
+
+Repeated deliveries of one known recording do not estimate honest optical success, physical propagation time, apparatus downtime or an experimental speedup at matched security. The cryptographic statement for fresh inputs is separate. The original data, staged spools and operator details remain local. Before running the calendar, freeze the implementation and checks after engineering controls.
