@@ -12,6 +12,10 @@ Start with five original compressed files and chain records on disk. Include sta
 
 ## Delivery at the same target
 
+![Observed deliveries and simultaneous target intervals](../output/signed-delivery.svg)
+
+The left panel counts certain arrivals by each deadline, using the later clock limit. The colored curves give the **same tuned certificate**. The dark intervals on the right refer to separate controls with different plans. Open circles mark excluded lower bounds. Filled circles mark included upper bounds. The [renderer](../scripts/signed_figure.py) checks the seven-study allocation as well as the underlying record. Run `python3 -I scripts/signed_figure.py --check` to reproduce the figure.
+
 Each median in this report uses the lower middle observation, rank 256 of 512. The median cost uses the recorded monotone clock. Paired lead bounds use both clocks and round outwards.
 
 | Service | Checked slots | Median cost, s | Observed rank 501, s | Conditional target, s |

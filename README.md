@@ -34,7 +34,9 @@ python3 -I check.py data/curby.plan "$run/transfer/trace.jsonl" \
 
 **The published endpoint labels reproduce. A physical speedup at matched success remains unverified.** The original ordered position-test recordings and live laboratory clocks were unavailable. The [source inventory](docs/provenance.md) distinguishes publisher data, the signed Colorado transfer, simulation and physical evidence.
 
-**Faster delivery of an identical certificate.** Starting with compressed signed files on disk, the streaming service reached the 97.725% delivery target by **8 seconds**. Staging the full recording first took **over 12 seconds**. [All 512 groups](docs/ingest-results.md) returned identical verified bytes for this comparison on a shared arm64 host. The lead survives the six-study correction. Against the reference with early stopping, the target-time comparison was inconclusive. Run `./signed-check --node` to check the release offline.
+**Faster delivery of an identical certificate.** Starting with compressed signed files on disk, the streaming service reached the 97.725% delivery target by **8 seconds**. Staging the full recording first took **over 12 seconds**. [All 512 groups](docs/ingest-results.md) returned identical verified bytes for these two services on a shared arm64 host. Against the reference with early stopping the result was inconclusive. Run `./signed-check --node` to check the release offline.
+
+[![At eight seconds the on-demand service had delivered the tuned certificate in all 512 groups and full staging in six. Both the tuned service and the reference with early stopping have target intervals of more than five and at most eight seconds.](output/signed-delivery.svg)](docs/ingest-results.md)
 
 | Evidence | Finding | Limit |
 |---|---|---|
@@ -44,6 +46,7 @@ python3 -I check.py data/curby.plan "$run/transfer/trace.jsonl" \
 | [Arbitrary interruptions](docs/outages.md) | At a 75 s cap the uniform deadline is at most 219.84 s for 20 ms checks and between 220 and 221 s for whole-second checks | Outages chosen before the next trial, active law unchanged. The worst cases may differ. |
 | [Independent simulation](docs/results.md#a-fresh-check-of-the-success-target) | The retuned average reached the bounded ready-time target 39.4 s earlier than the retuned constant rule, interval 32.6–46.1 s | Simulated jobs and projected host costs. The basic-arm comparison was inconclusive. |
 | [Adaptation ablation](results/validation.json) | Repeated adaptation versus locking the initial average gave a 0.0 s bounded difference, interval −8.1–8.1 s | No reliable extra gain from changing factors repeatedly |
+| [Paced requests](docs/paired-results.md) | The tuned and locked choices returned identical stopping lengths on every complete simulated input. Both were empirically faster than the stopped reference. | 144 assigned jobs, two interruptions and one reference timeout. The registered confidence test failed. |
 | [Exhaustive replay](docs/certificate-audit.md) | 180,224 regenerated policy outcomes checked, including 29,417 timeouts | A software consistency test, independent of the soundness proof |
 
 Both arms target at most 2⁻⁶⁴ false acceptance per registered job. The bounded arm permits **480 units of total conditional standard robustness**. The analytical comparison holds this allowance fixed. It gives a gap of at least 21 seconds for whole-second deadlines and greater than 20.60 seconds for arbitrary look times. The result applies to the [specified calibrated classes](docs/deadlines.md), which allow arbitrary predictable adaptation.
