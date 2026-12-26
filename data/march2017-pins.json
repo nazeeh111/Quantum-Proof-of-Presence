@@ -1,0 +1,110 @@
+{
+  "catalogue_sha256": "6573c2e9ff50a2ee0b84a1278fc2ef270d0bcf307e577d72522beeeb9b7fde22",
+  "development": [
+    29865320,
+    29809970,
+    29818959,
+    29846822
+  ],
+  "published_training": 5000000,
+  "training_sha256": "7d69a5ef25a47a0bac51d7dc8735eed53ac15e6b5d5c901fe29430f47c243144",
+  "published_test": 55110210,
+  "table_s2": [
+    [
+      3166,
+      1851,
+      2043,
+      1243520
+    ],
+    [
+      3637,
+      1338,
+      13544,
+      1230633
+    ],
+    [
+      3992,
+      13752,
+      1226,
+      1230686
+    ],
+    [
+      357,
+      17648,
+      16841,
+      1215766
+    ]
+  ],
+  "files": [
+    {
+      "file": "2017_03_07_17_03_extracted_realigned_300s_run_0.bin",
+      "sha256": "27833bae97806fd2c19b23d4417363ebf3f46f30233d3d1339ea11980b823420",
+      "bytes": 238922560
+    },
+    {
+      "file": "2017_03_07_17_14_extracted_realigned_with_PC_specific_angles_300s_run_0.bin",
+      "sha256": "d18cf9707c744ad51e42b6e0badd83934db3025b72523fe5dbc6709c502098df",
+      "bytes": 238479760
+    },
+    {
+      "file": "2017_03_07_17_34_extracted_realigned_with_PC_specific_angles_higher_power_300s_run_0.bin",
+      "sha256": "07b7b1a6b2a2d7deb8752703237f93bfd4897b7ae8db878307905017f4484c3b",
+      "bytes": 238551672
+    },
+    {
+      "file": "2017_03_07_17_57_extracted_realigned_with_PC_off_Alice_rotated_0_75_degrees_300s_run_0.bin",
+      "sha256": "4048d61625e28568a4168dc39b870e495e427253ab93801cfe4a9ec8d29a3cc3",
+      "bytes": 238774576
+    },
+    {
+      "file": "2017_03_08_15_58_extracted_shortTest_60s_run_0.bin",
+      "sha256": "7304f42f87eb449ecdd1d2c149a45a149ef37253a9b21439f672c3d74ed407ba",
+      "bytes": 47848464
+    },
+    {
+      "file": "2017_03_08_15_59_extracted_shortTest_60s_run_1.bin",
+      "sha256": "c55b6939fe5c79126772002d6e0ec8d2f7431c7dddedb76f22b408c83e09d4c7",
+      "bytes": 48250216
+    },
+    {
+      "file": "2017_03_08_16_00_extracted_shortTest_60s_run_2.bin",
+      "sha256": "6811027b1963ba92cdbc86a6afdedbf77a23c7041a60449181d48e5bd7d200b8",
+      "bytes": 47901120
+    },
+    {
+      "file": "2017_03_08_16_01_extracted_shortTest_60s_run_3.bin",
+      "sha256": "76622d4eda5357dfd5caa7756672b357f80f32a627dbdf82cc4d5a314491d577",
+      "bytes": 48341496
+    },
+    {
+      "file": "2017_03_08_16_02_extracted_shortTest_60s_run_4.bin",
+      "sha256": "545c3bf32d78e9e787e583cf9a577a469885b1cdfa46b3df9a1848b843bd534e",
+      "bytes": 47801256
+    },
+    {
+      "file": "2017_03_08_16_04_extracted_shortTest_60s_run_5.bin",
+      "sha256": "c861452adca1d5e3a9a078dd3c30355268a144ce71955de82ba21b787b877018",
+      "bytes": 48212984
+    },
+    {
+      "file": "2017_03_08_16_05_extracted_shortTest_60s_run_6.bin",
+      "sha256": "373ee3a1c1b852531dae59f1a2a20035f4446ccb8009e90c26bef3bfcbd4f662",
+      "bytes": 47864328
+    },
+    {
+      "file": "2017_03_08_16_06_extracted_shortTest_60s_run_7.bin",
+      "sha256": "db3c356748cf93380d5cf45c5591c71e8fa8d12e9f73a5da87941fb173febc4c",
+      "bytes": 48296912
+    },
+    {
+      "file": "2017_03_08_16_07_extracted_shortTest_60s_run_8.bin",
+      "sha256": "784ff5048a855474a5bac1fd1c873892a411df23066a8f064302286f10eeb0d4",
+      "bytes": 47953440
+    },
+    {
+      "file": "2017_03_08_16_08_extracted_shortTest_60s_run_9.bin",
+      "sha256": "14cb63b2d21ade75d28a69b692773dcd81dfa79d8229fe7a4c3be9c36ab2f50a",
+      "bytes": 48411464
+    }
+  ]
+}
