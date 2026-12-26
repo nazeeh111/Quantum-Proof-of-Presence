@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata from this file."
+title: "Quantum-Proof-of-Presence"
+type: software
+authors:
+  - family-names: "Abdul-Hadi"
+    given-names: "Nazeeh"
+    orcid: "https://orcid.org/0009-0002-8713-2577"
+repository-code: "https://github.com/nazeeh111/Quantum-Proof-of-Presence"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25627564"
+    description: "Zenodo version DOI: Shared settings in Bell position tests: Exact nonlocal robustness and sharp deadlines for aligned strings"
+  - type: doi
+    value: "10.5281/zenodo.25627562"
+    description: "Zenodo concept DOI: Shared settings in Bell position tests: Exact nonlocal robustness and sharp deadlines for aligned strings"
