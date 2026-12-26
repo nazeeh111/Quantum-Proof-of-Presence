@@ -1,0 +1,14 @@
+#!/bin/sh
+# Audit archived clocks without initiating another timed experiment.
+set -eu
+cd "$(dirname "$0")"
+py=${PYTHON:-python3}
+case "$#:${1:-}" in
+    0:|2:--source) ;;
+    1:--help|1:-h)
+        printf '%s\n' 'Usage: ./arrival-check [--source DIR]' 'DIR contains the original 8 March binaries.'
+        exit 0 ;;
+    *) echo 'Use ./arrival-check [--source DIR]' >&2; exit 2 ;;
+esac
+"$py" -I scripts/march_calendar.py "$@"
+"$py" -I scripts/march_figure.py

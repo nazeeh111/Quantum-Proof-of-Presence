@@ -75,3 +75,7 @@ python3 -I scripts/optical.py --inspect-full raw/extra/measure.hdf5
 ## Source custody
 
 The two Delft ZIP files came from [the public archive mirror](https://github.com/DenBraun/onto2d/tree/02eb6e81815234a19613a6acfb2e4e377c19640c/references/canonical/data). Both match the MD5 identifiers in a [separate inventory](https://github.com/tzafrir/bell-witness/blob/6fb5c81fc79b19d082757a3950efd01014cff65a/data/SOURCES.md), which are used only as catalogue cross-checks. The [retriever](../scripts/recorded.py) pins Git object IDs, byte counts and SHA-256 for all four files. These digests identify the copies used. They do not authenticate a chain from the instruments. Follow the archive owners’ terms and cite the original papers and data deposits.
+
+## Formerly blind external checks
+
+As of 26 December 2026 UTC neither of the [two reserved NIST HDF5 files](blind-design.md) completed transfer. Both official links timed out in the browser and later direct requests were refused at the network tunnel. No bit, count, timing or integrity result was obtained for either file. The recovered 03:43 file was a separate control. The material available for the [March 2017 analysis](march2017-results.md) belongs to another experimental protocol.

@@ -34,6 +34,12 @@ python3 -I check.py data/curby.plan "$run/transfer/trace.jsonl" \
 
 **The published endpoint labels reproduce. A physical speedup at matched success remains unverified.** The original ordered position-test recordings and live laboratory clocks were unavailable. The [source inventory](docs/provenance.md) distinguishes publisher data, the signed Colorado transfer, simulation and physical evidence.
 
+**Measured delivery on a NIST recording.** With paced reads from 8 March 2017, the averaged service delivered its checked result **at least 26.879 s earlier** than the reference with valid stopping in [all ten cold pairs](docs/march-delivery.md). Every comparison retained the same geometry, risk, 480-unit allowance and recording. This is one two-party tape with an imposed 250 kHz clock. It cannot establish 97.725% population success or a physical speedup. The averaged service lost twice with unrestricted disk reads. It beat its locked version in only four cold pairs.
+
+[![All ten paced cold comparisons delivered the averaged result by 148.641 seconds. The stopped reference could first read its final packet at 168 seconds. The disk-only comparison had two reversals.](output/march-delivery.svg)](docs/march-delivery.md)
+
+**A deterministic lead, including disagreements.** The [completed Bell score](docs/pointwise.md) keeps the original adaptive choices and never stops later on a commonly available ordered stream. For the fixed analytical reference it saves **at least 614 slots** on every reference-accepted tape. The [one-slot boundary control](docs/advance.md) shows why 615 cannot be promised for that score. A [post-evaluation replay](docs/advance-results.md) found 7,500,598 fewer slots on the March tape. Only 598 were due to splitting the last block. No measured times are assigned to these later designs.
+
 **Original NIST Bell trials.** The [2017 holdout](docs/march2017-results.md) crossed in 29.75 million trials with reply averaging versus 37 million with the stopped reference, using one fewer file. The [second Colorado sequence](docs/reserved-results.md) used 3.75 versus 5 million trials, both in the same file. On both tapes the adaptive rule kept its first score and tied the locked control. These are two-party recordings with one copied return. Neither supplies the [missing 2024 position trials](docs/nist-2024.md).
 
 **Faster delivery of an identical certificate.** Starting with compressed signed files on disk, the streaming service reached the 97.725% delivery target by **8 seconds**. Staging the full recording first took **over 12 seconds**. [All 512 groups](docs/ingest-results.md) returned identical verified bytes for these two services on a shared arm64 host. Against the reference with early stopping the result was inconclusive. Run `./signed-check --node` to check the release offline.
@@ -132,6 +138,8 @@ The [campaign monitor](docs/honest.md) checks whether paired recordings support 
 
 | Command | Scope |
 |---|---|
+| `./arrival-check` | Recompute the [measured cold leads](docs/march-delivery.md) and independently check all 149 retained receipt timelines. |
+| `./advance-check` | Check the [614-slot sharp control](docs/advance.md) and all 15 count-based ranges. Add `--source raw --node` for [raw replay](docs/advance-results.md). |
 | `./replay --settings --pairs 10` | Check the [optimal reserved length](docs/rank-budget.md) on a manufactured input. Add `--reserve-bits 22` for the earliest look, `--control recover` or `--control timeout` for a loss. Omit `--pairs` for the [three-pair example](docs/setting-finish.md#replay-and-check). |
 | `./delivery-check --settings` | Recompute [deadline and service margins](docs/rank-delivery.md) under dependent changes in the honest law, pipeline delay and possible service failures. These are projections. |
 | `./delivery-check --late` | Verify the [143 s bound](docs/late-grid.md) and service assumptions. Run `./replay --settings --late-ms 50 --control grid` for a checked example. |

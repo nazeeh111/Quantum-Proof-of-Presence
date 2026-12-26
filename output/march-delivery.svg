@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="526" viewBox="0 0 1160 526" role="img" aria-labelledby="title desc">
+<title id="title">Measured March replay on a shared host</title>
+<desc id="desc">Each of ten paced cold starts delivered the averaged result before the stopped reference could read its last packet. In ten separate unrestricted disk groups it arrived first eight times. The data are one two-party recording with an imposed replay clock.</desc>
+<rect width="1160" height="526" fill="#fafbf8"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="36.00" y="36.00" fill="#00685e" font-size="14" font-weight="700" text-anchor="start">NIST BELL RECORDING    /    8 MARCH 2017</text>
+<text x="36.00" y="80.00" fill="#112f3b" font-size="33" font-weight="700" text-anchor="start">When did the checked result arrive?</text>
+<text x="1124.00" y="76.00" fill="#415f6a" font-size="17" font-weight="400" text-anchor="end">One recording   ·   Independent software checks</text>
+<path d="M36.00 104.00L1124.00 104.00" stroke="#c9dada" stroke-width="1"/>
+<path d="M622.00 124.00L622.00 460.00" stroke="#c9dada" stroke-width="1"/>
+<text x="36.00" y="141.00" fill="#112f3b" font-size="21" font-weight="700" text-anchor="start">Cold start, paced at 250,000 slots per second</text>
+<text x="36.00" y="170.00" fill="#415f6a" font-size="16" font-weight="400" text-anchor="start">All 10 averaged results arrived before the reference release.</text>
+<path d="M75.00 405.00L581.00 405.00" stroke="#c9dada" stroke-width="1"/>
+<text x="58.00" y="410.00" fill="#415f6a" font-size="15" font-weight="400" text-anchor="end">0</text>
+<path d="M75.00 367.00L581.00 367.00" stroke="#c9dada" stroke-width="1"/>
+<text x="58.00" y="372.00" fill="#415f6a" font-size="15" font-weight="400" text-anchor="end">2</text>
+<path d="M75.00 329.00L581.00 329.00" stroke="#c9dada" stroke-width="1"/>
+<text x="58.00" y="334.00" fill="#415f6a" font-size="15" font-weight="400" text-anchor="end">4</text>
+<path d="M75.00 291.00L581.00 291.00" stroke="#c9dada" stroke-width="1"/>
+<text x="58.00" y="296.00" fill="#415f6a" font-size="15" font-weight="400" text-anchor="end">6</text>
+<path d="M75.00 253.00L581.00 253.00" stroke="#c9dada" stroke-width="1"/>
+<text x="58.00" y="258.00" fill="#415f6a" font-size="15" font-weight="400" text-anchor="end">8</text>
+<path d="M75.00 215.00L581.00 215.00" stroke="#c9dada" stroke-width="1"/>
+<text x="58.00" y="220.00" fill="#415f6a" font-size="15" font-weight="400" text-anchor="end">10</text>
+<path d="M130.00 405.00L130.00 215.00" stroke="#c9dada" stroke-width="1"/>
+<text x="130.00" y="430.00" fill="#415f6a" font-size="15" font-weight="400" text-anchor="middle">140</text>
+<path d="M240.00 405.00L240.00 215.00" stroke="#c9dada" stroke-width="1"/>
+<text x="240.00" y="430.00" fill="#415f6a" font-size="15" font-weight="400" text-anchor="middle">150</text>
+<path d="M350.00 405.00L350.00 215.00" stroke="#c9dada" stroke-width="1"/>
+<text x="350.00" y="430.00" fill="#415f6a" font-size="15" font-weight="400" text-anchor="middle">160</text>
+<path d="M460.00 405.00L460.00 215.00" stroke="#c9dada" stroke-width="1"/>
+<text x="460.00" y="430.00" fill="#415f6a" font-size="15" font-weight="400" text-anchor="middle">170</text>
+<path d="M570.00 405.00L570.00 215.00" stroke="#c9dada" stroke-width="1"/>
+<text x="570.00" y="430.00" fill="#415f6a" font-size="15" font-weight="400" text-anchor="middle">180</text>
+<path d="M438.00 405.00L438.00 215.00" stroke="#112f3b" stroke-width="1.3" stroke-dasharray="5,4"/>
+<text x="438.00" y="202.00" fill="#112f3b" font-size="15" font-weight="700" text-anchor="middle">168 s</text>
+<path d="M75.00 405.00L446.22 405.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M446.22 405.00L446.22 386.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M446.22 386.00L447.32 386.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M447.32 386.00L447.32 367.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M447.32 367.00L452.36 367.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M452.36 367.00L452.36 348.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M452.36 348.00L452.73 348.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M452.73 348.00L452.73 329.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M452.73 329.00L454.57 329.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M454.57 329.00L454.57 310.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M454.57 310.00L461.44 310.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M461.44 310.00L461.44 291.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M461.44 291.00L524.69 291.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M524.69 291.00L524.69 272.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M524.69 272.00L526.25 272.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M526.25 272.00L526.25 253.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M526.25 253.00L536.15 253.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M536.15 253.00L536.15 234.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M536.15 234.00L541.35 234.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M541.35 234.00L541.35 215.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M541.35 215.00L581.00 215.00" stroke="#a33d13" stroke-width="3"/>
+<path d="M75.00 405.00L127.57 405.00" stroke="#00685e" stroke-width="3"/>
+<path d="M127.57 405.00L127.57 386.00" stroke="#00685e" stroke-width="3"/>
+<path d="M127.57 386.00L131.51 386.00" stroke="#00685e" stroke-width="3"/>
+<path d="M131.51 386.00L131.51 367.00" stroke="#00685e" stroke-width="3"/>
+<path d="M131.51 367.00L139.97 367.00" stroke="#00685e" stroke-width="3"/>
+<path d="M139.97 367.00L139.97 348.00" stroke="#00685e" stroke-width="3"/>
+<path d="M139.97 348.00L146.56 348.00" stroke="#00685e" stroke-width="3"/>
+<path d="M146.56 348.00L146.56 329.00" stroke="#00685e" stroke-width="3"/>
+<path d="M146.56 329.00L146.90 329.00" stroke="#00685e" stroke-width="3"/>
+<path d="M146.90 329.00L146.90 310.00" stroke="#00685e" stroke-width="3"/>
+<path d="M146.90 310.00L156.27 310.00" stroke="#00685e" stroke-width="3"/>
+<path d="M156.27 310.00L156.27 291.00" stroke="#00685e" stroke-width="3"/>
+<path d="M156.27 291.00L178.23 291.00" stroke="#00685e" stroke-width="3"/>
+<path d="M178.23 291.00L178.23 272.00" stroke="#00685e" stroke-width="3"/>
+<path d="M178.23 272.00L194.05 272.00" stroke="#00685e" stroke-width="3"/>
+<path d="M194.05 272.00L194.05 253.00" stroke="#00685e" stroke-width="3"/>
+<path d="M194.05 253.00L218.66 253.00" stroke="#00685e" stroke-width="3"/>
+<path d="M218.66 253.00L218.66 234.00" stroke="#00685e" stroke-width="3"/>
+<path d="M218.66 234.00L225.04 234.00" stroke="#00685e" stroke-width="3"/>
+<path d="M225.04 234.00L225.04 215.00" stroke="#00685e" stroke-width="3"/>
+<path d="M225.04 215.00L581.00 215.00" stroke="#00685e" stroke-width="3"/>
+<text x="38.00" y="202.00" fill="#415f6a" font-size="14" font-weight="400" text-anchor="start">Pairs</text>
+<text x="240.00" y="250.00" fill="#00685e" font-size="17" font-weight="700" text-anchor="start">Averaged</text>
+<text x="416.00" y="337.00" fill="#a33d13" font-size="16" font-weight="700" text-anchor="end">Stopped reference</text>
+<text x="325.00" y="458.00" fill="#415f6a" font-size="16" font-weight="400" text-anchor="middle">Seconds from the common request</text>
+<text x="656.00" y="141.00" fill="#112f3b" font-size="21" font-weight="700" text-anchor="start">Seconds saved in each pair</text>
+<text x="656.00" y="170.00" fill="#415f6a" font-size="16" font-weight="400" text-anchor="start">Without pacing, the averaged rule was slower twice.</text>
+<path d="M729.00 201.00L729.00 411.00" stroke="#c9dada" stroke-width="1"/>
+<text x="729.00" y="432.00" fill="#415f6a" font-size="15" font-weight="400" text-anchor="middle">−5</text>
+<path d="M776.25 201.00L776.25 411.00" stroke="#112f3b" stroke-width="1"/>
+<text x="776.25" y="432.00" fill="#415f6a" font-size="15" font-weight="400" text-anchor="middle">0</text>
+<path d="M870.75 201.00L870.75 411.00" stroke="#c9dada" stroke-width="1"/>
+<text x="870.75" y="432.00" fill="#415f6a" font-size="15" font-weight="400" text-anchor="middle">10</text>
+<path d="M965.25 201.00L965.25 411.00" stroke="#c9dada" stroke-width="1"/>
+<text x="965.25" y="432.00" fill="#415f6a" font-size="15" font-weight="400" text-anchor="middle">20</text>
+<path d="M1059.75 201.00L1059.75 411.00" stroke="#c9dada" stroke-width="1"/>
+<text x="1059.75" y="432.00" fill="#415f6a" font-size="15" font-weight="400" text-anchor="middle">30</text>
+<text x="703.00" y="215.00" fill="#415f6a" font-size="14" font-weight="400" text-anchor="end">1</text>
+<path d="M776.25 206.50L1074.88 206.50" stroke="#00685e" stroke-width="5"/>
+<text x="703.00" y="236.00" fill="#415f6a" font-size="14" font-weight="400" text-anchor="end">2</text>
+<path d="M776.25 227.50L1043.16 227.50" stroke="#00685e" stroke-width="5"/>
+<text x="703.00" y="257.00" fill="#415f6a" font-size="14" font-weight="400" text-anchor="end">3</text>
+<path d="M776.25 248.50L1053.11 248.50" stroke="#00685e" stroke-width="5"/>
+<text x="703.00" y="278.00" fill="#415f6a" font-size="14" font-weight="400" text-anchor="end">4</text>
+<path d="M776.25 269.50L1059.94 269.50" stroke="#00685e" stroke-width="5"/>
+<text x="703.00" y="299.00" fill="#415f6a" font-size="14" font-weight="400" text-anchor="end">5</text>
+<path d="M776.25 290.50L1033.35 290.50" stroke="#00685e" stroke-width="5"/>
+<text x="703.00" y="320.00" fill="#415f6a" font-size="14" font-weight="400" text-anchor="end">6</text>
+<path d="M776.25 311.50L1051.85 311.50" stroke="#00685e" stroke-width="5"/>
+<text x="703.00" y="341.00" fill="#415f6a" font-size="14" font-weight="400" text-anchor="end">7</text>
+<path d="M776.25 332.50L1062.73 332.50" stroke="#00685e" stroke-width="5"/>
+<text x="703.00" y="362.00" fill="#415f6a" font-size="14" font-weight="400" text-anchor="end">8</text>
+<path d="M776.25 353.50L1030.26 353.50" stroke="#00685e" stroke-width="5"/>
+<text x="703.00" y="383.00" fill="#415f6a" font-size="14" font-weight="400" text-anchor="end">9</text>
+<path d="M776.25 374.50L1039.94 374.50" stroke="#00685e" stroke-width="5"/>
+<text x="703.00" y="404.00" fill="#415f6a" font-size="14" font-weight="400" text-anchor="end">10</text>
+<path d="M776.25 395.50L1040.22 395.50" stroke="#00685e" stroke-width="5"/>
+<path d="M776.25 213.50L1090.86 213.50" stroke="#a33d13" stroke-width="5"/>
+<path d="M776.25 234.50L958.72 234.50" stroke="#a33d13" stroke-width="5"/>
+<path d="M776.25 255.50L935.34 255.50" stroke="#a33d13" stroke-width="5"/>
+<path d="M776.25 276.50L888.55 276.50" stroke="#a33d13" stroke-width="5"/>
+<path d="M776.25 297.50L842.95 297.50" stroke="#a33d13" stroke-width="5"/>
+<path d="M776.25 318.50L803.90 318.50" stroke="#a33d13" stroke-width="5"/>
+<path d="M776.25 339.50L860.69 339.50" stroke="#a33d13" stroke-width="5"/>
+<path d="M776.25 360.50L764.82 360.50" stroke="#a33d13" stroke-width="5"/>
+<path d="M776.25 381.50L732.91 381.50" stroke="#a33d13" stroke-width="5"/>
+<path d="M776.25 402.50L811.64 402.50" stroke="#a33d13" stroke-width="5"/>
+<text x="702.00" y="194.00" fill="#415f6a" font-size="14" font-weight="400" text-anchor="end">Run</text>
+<path d="M764.00 454.00L784.00 454.00" stroke="#00685e" stroke-width="5"/>
+<text x="792.00" y="459.00" fill="#00685e" font-size="16" font-weight="700" text-anchor="start">Paced cold</text>
+<path d="M942.00 454.00L962.00 454.00" stroke="#a33d13" stroke-width="5"/>
+<text x="970.00" y="459.00" fill="#a33d13" font-size="16" font-weight="700" text-anchor="start">Disk only</text>
+<path d="M36.00 476.00L1124.00 476.00" stroke="#c9dada" stroke-width="1"/>
+<text x="36.00" y="506.00" fill="#415f6a" font-size="16" font-weight="400" text-anchor="start">Later clock limits for delivery counts. Lower clock limits for paired leads. Each schedule has its own ten starts.</text>
+</g>
+</svg>
