@@ -1,6 +1,6 @@
 # What the additional recordings establish
 
-**Two archival Bell results reproduce. None of the four additional files contains a position-verification trial.** They distinguish source failure, missing trials and clock normalization from statistical failure at a high threshold. We [reserved the files](transfer-reservation.md), separately [declared the optical control pair](nist2015-reservation.md) and [froze the readers](https://github.com/nazeeh111/Quantum-Proof-of-Presence/commit/565f69865a885297156d32cb7e367b191f4fa096) before processing the later data. Public outcomes were known. The [protocol](transfer-protocol.md) lists the timing and scoring rules.
+**Two archival Bell results reproduce. The Delft and NIST files here contain no position-verification trials.** They distinguish source failure, missing trials and clock normalization from statistical failure at a high threshold. We [reserved the files](transfer-reservation.md), separately [declared the optical control pair](nist2015-reservation.md) and [froze the readers](https://github.com/nazeeh111/Quantum-Proof-of-Presence/commit/565f69865a885297156d32cb7e367b191f4fa096) before processing the later data. Public outcomes were known. The [protocol](transfer-protocol.md) lists the timing and scoring rules.
 
 ## Reproduce locally
 

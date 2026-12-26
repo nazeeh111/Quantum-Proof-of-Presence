@@ -34,6 +34,8 @@ python3 -I check.py data/curby.plan "$run/transfer/trace.jsonl" \
 
 **The published endpoint labels reproduce. A physical speedup at matched success remains unverified.** The original ordered position-test recordings and live laboratory clocks were unavailable. The [source inventory](docs/provenance.md) distinguishes publisher data, the signed Colorado transfer, simulation and physical evidence.
 
+**Original NIST Bell trials.** The [2017 holdout](docs/march2017-results.md) crossed in 29.75 million trials with reply averaging versus 37 million with the stopped reference, using one fewer file. The [second Colorado sequence](docs/reserved-results.md) used 3.75 versus 5 million trials, both in the same file. On both tapes the adaptive rule kept its first score and tied the locked control. These are two-party recordings with one copied return. Neither supplies the [missing 2024 position trials](docs/nist-2024.md).
+
 **Faster delivery of an identical certificate.** Starting with compressed signed files on disk, the streaming service reached the 97.725% delivery target by **8 seconds**. Staging the full recording first took **over 12 seconds**. [All 512 groups](docs/ingest-results.md) returned identical verified bytes for these two services on a shared arm64 host. Against the reference with early stopping the result was inconclusive. Run `./signed-check --node` to check the release offline.
 
 [![At eight seconds the on-demand service had delivered the tuned certificate in all 512 groups and full staging in six. Both the tuned service and the reference with early stopping have target intervals of more than five and at most eight seconds.](output/signed-delivery.svg)](docs/ingest-results.md)
