@@ -17,6 +17,7 @@ from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 ITEM = "mds2-4322"
 ENDPOINT = f"https://data.nist.gov/od/id/{ITEM}?format=nerdm"
+RMM = f"https://data.nist.gov/rmm/records/{ITEM}"
 MAX_METADATA = 32 * 1024 * 1024
 
 
@@ -109,11 +110,25 @@ def _sidecar(part, entries, ark):
     )
 
 
-def inventory(blob, item=ITEM):
+def inventory(blob, item=ITEM, *, rmm=False):
     """The optional item parameter is for offline format controls only."""
     require(len(blob) <= MAX_METADATA, "oversized inventory")
     m = json.loads(blob.decode("utf-8"), object_pairs_hook=unique)
     require(type(m) is dict, "publication record")
+    if rmm:
+        # The public direct-ID route can answer with a JSON error via HTTP 200.
+        # Preserve the complete, unnormalized envelope for provenance.
+        require(
+            set(m)
+            in ({"ResultCount", "ResultData", "Metrics"}, {"ResultCount", "ResultData"})
+            and type(m["ResultCount"]) is int
+            and m["ResultCount"] == 1
+            and type(m["ResultData"]) is list
+            and len(m["ResultData"]) == 1
+            and type(m["ResultData"][0]) is dict,
+            "expected exactly one RMM record without an error",
+        )
+        m = m["ResultData"][0]
     ark = "ark:/88434/" + item
     doi = "10.18434/" + item
     require(
@@ -245,10 +260,10 @@ def save_once(path, blob):
             os.link(fp.name, path)
 
 
-def provenance(local, pin, external):
+def provenance(local, pin, external, *, rmm=False):
     """No local path, user name or credentials appear in this record."""
     return {
-        "source": "local copy" if local else ENDPOINT,
+        "source": "local copy" if local else (RMM if rmm else ENDPOINT),
         "metadata_sha256": pin,
         "pin_supplied": external,
         "origin_check": (
@@ -263,7 +278,12 @@ def provenance(local, pin, external):
 
 
 def main():
-    p = argparse.ArgumentParser(description=__doc__)
+    p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    p.add_argument(
+        "--rmm",
+        action="store_true",
+        help="use the public RMM direct-ID envelope, including for a local --metadata file",
+    )
     p.add_argument(
         "folder", type=Path, help="private input directory, e.g. raw/nist-2024"
     )
@@ -280,26 +300,32 @@ def main():
     p.add_argument("--pin", help="require this SHA-256 of the NERDm record")
     args = p.parse_args()
     if args.metadata is None:
-        with public(ENDPOINT) as response:
+        with public(RMM if args.rmm else ENDPOINT) as response:
             require(response.status == 200, "incomplete metadata")
             blob = response.read(MAX_METADATA + 1)
     else:
         with args.metadata.open("rb") as f:
             blob = f.read(MAX_METADATA + 1)
-    data = inventory(blob)
+    data = inventory(blob, rmm=args.rmm)
     pin = data["metadata_sha256"]
     require(args.pin is None or pin == args.pin, "metadata drift")
-    source = provenance(args.metadata is not None, pin, args.pin is not None)
+    source = provenance(
+        args.metadata is not None, pin, args.pin is not None, rmm=args.rmm
+    )
     dest = args.folder / pin
     dest.mkdir(mode=0o700, parents=True, exist_ok=True)
     require(not dest.is_symlink(), "snapshot cannot be a symlink")
-    save_once(dest / "nerdm.json", blob)
+    save_once(dest / ("rmm.json" if args.rmm else "nerdm.json"), blob)
     save_once(
         dest / "inventory.json",
         (json.dumps(data, sort_keys=True, indent=2) + "\n").encode(),
     )
     # A later fetch must not rewrite earlier evidence for the same bytes.
-    key = ("local" if args.metadata else "nist") + ("-pinned" if args.pin else "")
+    key = (
+        ("local" if args.metadata else "nist")
+        + ("-rmm" if args.rmm else "")
+        + ("-pinned" if args.pin else "")
+    )
     save_once(
         dest / ("origin-" + key + ".json"),
         (json.dumps(source, sort_keys=True, indent=2) + "\n").encode(),

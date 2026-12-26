@@ -19,6 +19,8 @@ NOTICE = "File_Folder_Descriptions_Addendum_2017_02.pdf"
 NOTICE_SHA = "4612b2e223f8bc6e5e88ff151c29fa45be6b381a6c79bd8836d6d56ec1d5cf28"
 REPORT = ROOT / "results/nist-columns.json"
 PINS = ROOT / "data/nist-columns.json"
+BLIND_REPORT = ROOT / "results/nist-blind.json"
+BLIND_PINS = ROOT / "data/nist-blind.json"
 
 
 def checked(group, key, category):
@@ -48,10 +50,11 @@ def checked(group, key, category):
     return x
 
 
-def layout(group):
+def layout(group, *, blind=False):
     a = checked(group, "settings", "|u1")
     b = checked(group, "clicks", "<u2")
-    c = checked(group, "badSyncInfo", "<i8")
+    # The two later releases use unsigned 64-bit words for this column.
+    c = checked(group, "badSyncInfo", "<u8" if blind else "<i8")
     require(
         a.ndim == b.ndim == 1
         and c.ndim == 2
@@ -98,7 +101,8 @@ def remeasure(arrays, reference):
                 *[int(np.count_nonzero(y & m)) for m in MASKS],
             ]
         )
-    idx = c[0, :].astype("<i8")
+    # Keep duplicates, source order and signedness, including a possible high bit.
+    idx = c[0, :]
     independent = {
         "settings": len(a),
         "settings_histogram": hist,
@@ -133,7 +137,7 @@ def reasons(stations):
     return issues
 
 
-def one(folder, record):
+def one(folder, record, *, blind=False):
     os.environ["HDF5_PLUGIN_PRELOAD"] = "::"
     import h5py
 
@@ -144,7 +148,7 @@ def one(folder, record):
         stations = {}
         for name in ("alice", "bob"):
             station = checked(h, name, "group")
-            arrays = layout(station)
+            arrays = layout(station, blind=blind)
             stations[name] = remeasure(arrays, frozen.health(station))
     return {
         "sha256": record["sha256"],
@@ -269,13 +273,19 @@ def main():
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     p.add_argument("--source", type=Path)
     p.add_argument("--save", type=Path)
+    p.add_argument(
+        "--blind",
+        action="store_true",
+        help="use the two previously blind 2015 files, with unsigned sync indices",
+    )
     a = p.parse_args()
-    records = json.loads(PINS.read_bytes())
+    pins, report = (BLIND_PINS, BLIND_REPORT) if a.blind else (PINS, REPORT)
+    records = json.loads(pins.read_bytes())
     if a.source:
         frozen.pinned(a.source / NOTICE, NOTICE_SHA, 49394)
         files = {}
         for row in records:
-            files[row["file"]] = one(a.source, row)
+            files[row["file"]] = one(a.source, row, blind=a.blind)
             print(row["file"], files[row["file"]]["issues"], flush=True)
         data = {
             "credit": CREDIT,
@@ -285,14 +295,14 @@ def main():
         }
     else:
         require(not a.save, "original files required")
-        data = json.loads(REPORT.read_bytes())
+        data = json.loads(report.read_bytes())
     audit(data, records)
     raw = (json.dumps(data, indent=2) + "\n").encode()
     if a.save:
         with a.save.open("xb") as file:
             file.write(raw)
     else:
-        require(raw == REPORT.read_bytes(), "report changed")
+        require(raw == report.read_bytes(), "report changed")
     print(
         "NIST column checks passed." if a.source else "NIST summary accounting only.",
         "No position evidence.",

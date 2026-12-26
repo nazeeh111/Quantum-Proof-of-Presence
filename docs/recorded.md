@@ -79,3 +79,5 @@ The two Delft ZIP files came from [the public archive mirror](https://github.com
 ## Formerly blind external checks
 
 As of 26 December 2026 UTC neither of the [two reserved NIST HDF5 files](blind-design.md) completed transfer. Both official links timed out in the browser and later direct requests were refused at the network tunnel. No bit, count, timing or integrity result was obtained for either file. The recovered 03:43 file was a separate control. The material available for the [March 2017 analysis](march2017-results.md) belongs to another experimental protocol.
+
+**Later recovery on 26 December 2026 UTC.** Both previously missing downloads completed after browser timeouts. The [frozen comparison and format correction](blind-results.md) report all rows. Neither passed intact-stream checks.

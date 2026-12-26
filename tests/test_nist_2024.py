@@ -43,6 +43,35 @@ class Response(io.BytesIO):
 
 
 class Catalog(unittest.TestCase):
+    def test_direct_rmm_preserves_the_entire_response(self):
+        obj = sample()
+        envelope = {"ResultData": [obj], "ResultCount": 1, "Metrics": {}}
+        blob = json.dumps(envelope).encode()
+        result = n.inventory(blob, rmm=True)
+        self.assertEqual(result["metadata_sha256"], hashlib.sha256(blob).hexdigest())
+        self.assertEqual(result["objects"], read(obj)["objects"])
+        self.assertEqual(n.provenance(False, "p", False, rmm=True)["source"], n.RMM)
+        self.assertEqual(
+            n.provenance(True, "p", True, rmm=True)["source"], "local copy"
+        )
+        for patch_ in (
+            {"ResultCount": True},
+            {"ResultCount": 2},
+            {"ResultData": []},
+            {"ResultData": [obj, obj]},
+            {"ResultData": [None]},
+            {"httpStatus": "404"},
+            {"message": "not found"},
+            {"ResultData": [dict(obj, status="withdrawn")]},
+            {"ResultData": [dict(obj, doi="doi:10.18434/mds2-3331")]},
+        ):
+            with self.subTest(fields=patch_.keys()), self.assertRaises(ValueError):
+                n.inventory(json.dumps({**envelope, **patch_}).encode(), rmm=True)
+        with self.assertRaisesRegex(ValueError, "RMM record"):
+            n.inventory(b'{"message":"Record not found","httpStatus":"404"}', rmm=True)
+        with self.assertRaisesRegex(ValueError, "duplicate metadata"):
+            n.inventory(b'{"ResultCount":1,"ResultCount":1}', rmm=True)
+
     def test_wrong_record(self):
         for field in ["@id", "ediid", "doi"]:
             obj = sample()

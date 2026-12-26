@@ -104,6 +104,29 @@ class Raw(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "independent station"):
                 n.remeasure(n.layout(g), dict(ref, nonzero_words=0))
 
+    def test_unsigned_indices_keep_high_bit_repetition_and_order(self):
+        import h5py
+        import numpy as np
+
+        with h5py.File("fixture.hdf5", "w", driver="core", backing_store=False) as f:
+            f.create_dataset("settings", data=[1, 2, 2, 3], dtype="u1")
+            f.create_dataset("clicks", data=[16, 32, 64, 128], dtype="<u2")
+            words = np.zeros((4, 4), dtype="<u8")
+            words[0] = [2**64 - 1, 3, 1, 3]
+            f.create_dataset("badSyncInfo", data=words)
+            with self.assertRaisesRegex(ValueError, "unrecognized data"):
+                n.layout(f)
+            ref = n.frozen.health(f)
+            stats = n.remeasure(n.layout(f, blind=True), ref)
+            n.totals(stats)
+            self.assertEqual(stats["totals"]["minimum_reported_sync_index"], 1)
+            self.assertEqual(stats["totals"]["reported_sync_anomalies"], 4)
+            self.assertEqual(
+                stats["sync_index_sha256"],
+                hashlib.sha256(words[0].tobytes()).hexdigest(),
+            )
+            self.assertEqual(stats["totals"]["first_invalid_setting"], 3)
+
     def test_layout_before_payload(self):
         import h5py
 
