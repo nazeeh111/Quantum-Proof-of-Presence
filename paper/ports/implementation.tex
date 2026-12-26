@@ -1,0 +1,61 @@
+\clearpage
+\section{Numerical certificates and evidence boundary}\label{sec:checks}
+
+\paragraph{Directed logs.}
+Use $10^{-15}$ natural-log units, flooring scores and rounding the
+threshold and debit coefficient up. For $z>0$, put $u=(z-1)/(z+1)$.
+After the odd power $m$ in $2\sum_{\ell\ {\rm odd}}u^\ell/\ell$
+bound the absolute tail by
+$2|u|^{m+2}/((m+2)(1-u^2))$. Reject unresolved rounding.
+At $c_*$ the lower win and loss ticks are $74\,643\,542\,995\,765$
+and $-264\,616\,799\,520\,785$. The charged gate is
+$118\,761\,419\,555\,836\,544$. Use the opposite rounding for the
+exclusion test and the exact derivative
+$k/(2+c_*)-3(t-k)/(2-3c_*)-480$.
+
+\paragraph{Reconstructing the boundary.}
+The executable count $h_t$ is the least integer clearing the rounded
+gate, capped at $t+1$. For the relaxation through slot 999 exclude
+all counts. Thereafter bisect on integers from zero to $h_t$,
+replacing the lower endpoint by the floor midpoint only if that
+count is excluded and otherwise decreasing the upper endpoint.
+Stop at adjacent endpoints. Verify the lower endpoint is excluded
+and use one more than it as the relaxed boundary.
+
+Use the adjacent probability numerators
+$15\,745\,280\,949\,521\,166\,914$ and its successor at denominator
+$2^{64}$, verified by squaring. Both crossing events are increasing
+in the win sequence. Propagate lower masses using the lower
+neighbor, flooring each convolution in units $2^{-112}$. For an
+upper bound take the upper neighbor and ceilings. Absorbed masses
+are added as integers. Loss counts exceeding $\max_t(t-h_t)$ can
+never contribute. For Section~\ref{sec:all} use integer binomial
+masses over common denominators, with the positive Taylor polynomial
+of degree 240 below $e^{73}$. The comparison probability for
+$K>4506$ exceeds $6.80120124439\cdot10^{-19}$ and
+$\alpha\Gamma_m<8.12889471183\cdot10^{-19}$.
+
+\paragraph{Implementation and scope.}
+The issuer checks the expansion \eqref{eq:ordered} in the sign
+basis. The independent checker recovers both contrasts and tests
+the remaining identities on all 64 deterministic assignments. This
+suffices since distinct monomials in predetermined signs are linearly
+independent. It reconstructs choices from previous packets, reads
+the raw prefix and recomputes the gate, first crossing and spacetime
+enclosure. The reported probabilities do not use replay. Observing
+an advantage on an optical link would require both ordered returns,
+fresh settings, independent timing and a new acquisition. A copied
+return cannot test the effect. Detector truth, the resource premise,
+authentic logs and registration remain external.
+
+\paragraph{Reproduction.}
+The companion command \texttt{./port-check} regenerates the extension
+witnesses and finite bounds and executes two independent raw checks.
+A constructed sequence puts 851 losses before $4\,608$ wins and
+crosses on the last slot. An additional simulation of the static
+channels crossed at $74\,000$ slots on a $1\,000$-slot grid.
+These examples exercise the algorithms. The probability bounds
+come from the sums above. To replay an independent original, the
+reader needs the authenticated plan digest, exact prefix, decision
+record and certificate. A missing receipt cannot be supplied by
+an offline recomputation.

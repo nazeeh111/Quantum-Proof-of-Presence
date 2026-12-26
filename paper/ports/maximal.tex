@@ -1,0 +1,63 @@
+\clearpage
+\section{Which scores admit no pointwise increase?}\label{sec:maximal}
+
+All means use uniform $(x,y)$. Fix an upper bound $U>0$ on the
+mean over $\NN$. A nonnegative score with this bound is maximal
+if no other such score dominates it entrywise with a strict increase.
+Full-support optimizers provide the relevant finite form of a general
+criterion for maximal testing factors \cite{larsson,clerico}.
+
+\begin{theorem}\label{thm:form}
+Modulo functions of zero mean on $\V$, the maximal tables are
+exactly the nonnegative representatives of
+\begin{equation}
+ U+u(s_{xy}AD-1/2)+v(t_{xy}AE-1/2),\qquad u,v\ge0,
+ \label{eq:ordered}
+\end{equation}
+where $s,t$ are directions and, when $uv>0$, $s_{xy}t_{xy}$ is
+constant over $x$ in each column $y$. The least mean is $U-u-v$.
+Every admissible table is dominated by a maximal table.
+\end{theorem}
+\begin{proof}
+Maximality is equivalent to attaining $U$ at a measured distribution
+with every cell positive. Indeed if some cell vanishes at every
+maximizer, increasing that entry by a sufficiently small amount is
+feasible by the finite vertex list. Mix maximizers to cover all cells.
+An unattained upper bound also allows an increase.
+The converse follows by expectation. The uniform distribution bounds
+all entries by $32U$, so maximizing their sum subject to dominance
+gives existence.
+
+At a full-support maximizer no positivity constraint is active. Per
+label at most one CHSH inequality can be tight. Opposite directions
+cannot both be tight, and distinct nonopposite directions share two
+signs, giving a sum strictly below four. By linear programming duality,
+apart from affine identities the objective is a nonnegative
+combination of active normals. This gives \eqref{eq:ordered}.
+If a column has one matching and one differing sign between $s,t$,
+both columns do by parity. At the matching $x$ the sum of the two
+signed contributions is strictly below $2P(D=E\mid y)$. At the
+other it is below $2P(D\ne E\mid y)$. Summing contradicts joint
+equality at four.
+
+For sufficiency take any unused direction equal to the other one.
+Align $E$ by multiplying it by $s_{xy}t_{xy}$, a function
+of $y$. Draw independent fair $A_0,A_1$. At the unique $y$ for
+which $s_{0y}A_0=s_{1y}A_1$, give both aligned responses that sign.
+At the other $y$ use two more independent fair signs. Undo the
+alignment. The resulting sixteen local assignments give both sums
+equal to two. Each measured triple has probability at least $1/16$.
+Negating both directions gives the minimum, since neither sum can
+be below $-2$.
+\end{proof}
+
+\paragraph{Affine identities.}
+At each setting use the basis
+$1,A,D,E,AD,AE,DE,ADE$. A zero-mean addition has constant
+coefficients summing to zero over the four settings. Its $A$
+coefficients sum to zero over $y$ for each $x$. Its $D,E,DE$
+coefficients sum to zero over $x$ for each $y$. All other coefficients
+vanish. Indeed the uniform table admits independent small perturbations
+of each moment subject only to the equalities defining $\V$. This
+also proves sufficiency by linearity. There are eight choices of $s$
+and four choices of its column signs, hence 32 compatible ordered pairs.

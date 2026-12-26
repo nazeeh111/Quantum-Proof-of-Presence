@@ -1,0 +1,66 @@
+\clearpage
+\section{Physical premise and prefix accounting}\label{sec:model}
+
+Let $C_j^+$ be the future light cone of the earliest permitted send at
+verifier $j$ and $C_j^-$ the past cone of its latest accepted reply.
+The trial region is $\bigcap_{j=1,2}(C_j^+\cap C_j^-)$, with boundaries
+included. Take the null that in each scored region the joint operation
+is absent or removable in the sense of \cite[Eq.~(21)]{kavuri}.
+A removable operation is a convex mixture of two local input maps
+that each split their input, wiring one output of each to each of two
+local output maps. Include memories and direct inputs to the region
+in the cut of \cite[Eq.~(3)]{kavuri}, assigning each such input to
+the same start for the cut and the removal.
+
+We assume the finite-dimensional circuit, laboratory isolation,
+ordering, survey, gates and independent settings of
+\cite[Supplements II and V]{kavuri}. In each trial the two fresh
+challenge bits and a local measurement setting $x$ are independent
+uniform bits conditional on the past and incoming systems. Let $y$
+be the parity of the challenges. Write $A$ for the local output and
+$B,C$ for the ordered replies, all in signs with bit zero mapped to $+1$.
+Apply fixed binary gates including a zero for late or absent responses.
+Keep all trials. The local measurement is outside the future of the
+opposite send and outside the past of the opposite deadline. Missing
+settings or broken trusted conditions invalidate the interpretation.
+
+More precisely, on the boundary leaving
+\[
+ M_{\rm in}=(C_1^-\cup C_2^-)\setminus(C_1^+\cup C_2^+)
+\]
+the bipartition is $Q_{A'}J_1\mid J_2$. The local apparatus inputs,
+source systems, ancillary systems and retained memories belong to
+the conditional state. Quantum communication allowed by the circuit
+within a trial is included. The local measurement and its setting
+must remain isolated from the adversary. Classical sampling, logging,
+gating and causal separation of successive trials are trusted.
+The resulting statement concerns the union of scored regions
+through the stop, with no identification of a particular trial.
+
+We use the reduction before symmetrization in \cite[Supplement V.C]{kavuri}.
+For a separable cut input the expected value of a nonnegative score on
+$(x,y,A,B,C)$ is bounded by its maximum on distributions admitting
+a tripartite nonsignaling extension at inputs $(x,y,y)$. Denote this
+set by $\NN$. Applying the reduction to a constant minus the score
+also gives the lower bound. No physical sufficiency of the relaxation
+is assumed.
+
+Let $R_i$ be standard robustness of the conditional cut state given
+the admissible past $\HH_{i-1}$. Thus the state
+has form $(1+R_i)\sigma-R_i\tau$ with \emph{both} states separable
+\cite{vidal}. Suppose a predictable nonnegative factor $G_i$ has
+mean in $[1-c_i,1]$ on $\NN$, with $c_i\ge0$. Linearity for the
+same fixed circuit gives $\E[G_i\mid\HH_{i-1}]\le 1+c_iR_i$.
+Consequently $\prod_{i\le t}(G_i/(1+c_iR_i))$ is a nonnegative
+supermartingale. The maximal inequality \cite{anytime} gives
+\begin{equation}
+ \Prb\!\left\{\exists t:\ \sum_{i\le t}\log G_i
+ \ge\log(1/\alpha)+\bb\max_{i\le t} c_i,\quad
+ \sum_{i\le t} R_i\le\bb\right\}\le\alpha.
+ \label{eq:gate}
+\end{equation}
+Here $\log 0=-\infty$. The bound uses $\log(1+u)\le u$ and the
+entire pathwise allowance $\bb$ even on the first look. Choices may
+use calibration and all previous records. With $K$ preallocated
+attempts, use $\alpha/K$ at each conditional start and sum
+over starts, including abandoned attempts as spent.

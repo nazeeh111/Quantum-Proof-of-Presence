@@ -1,0 +1,110 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={When return labels matter in Bell position tests},
+pdfauthor={},pdfsubject={Ordered nonsignaling marginals and finite stopping times}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\bb}{\mathsf B}
+\newcommand{\R}{\mathcal R}
+\newcommand{\V}{\mathcal V}
+\newcommand{\Qgoal}{0.97725}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\definecolor{ink}{RGB}{23,47,66}
+\definecolor{sea}{RGB}{0,102,95}
+\definecolor{rust}{RGB}{154,59,18}
+\definecolor{grid}{RGB}{204,215,220}
+\setlength\parindent{1.2em}
+\setlength\parskip{0pt}
+\setlength{\emergencystretch}{1.4em}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{14pt plus 2pt minus 2pt}
+\renewcommand{\arraystretch}{1.1}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries When return labels matter in Bell position tests\par}
+\end{center}
+\begin{abstract}
+A Bell position test receives two binary answers on the same input.
+When does it help to remember which port answered?
+We characterize the measured distributions admitting a tripartite
+nonsignaling extension. Two binary marginals suffice, subject to
+the measured nonsignaling constraints and with the joint distribution
+of the replies prescribed. We classify pointwise maximal scores and
+show that the robustness of the measured table relative to this
+extension problem equals the larger marginal robustness. We apply
+the result to sequential tests with a separate budget of 480 units of
+conditional standard entanglement robustness and false acceptance at
+most $2^{-64}$. In a model with fixed transmission probabilities $0.99$
+and $0.41$, the same bit goes to both ports. An ordered score reaches
+$97.831\%$ success by $100\,000$ trials while every exchange-symmetric
+factor process in the stated class has success at most $2^{-64}$.
+In a second model the earliest $97.725\%$ deadline among fixed CHSH
+win factors with arbitrary stopping is $5\,459$ trials. We rule out
+all predictable calibrated scores through $5\,340$ trials. A small-disagreement
+example shows how the entire finite advantage can disappear. These
+are model calculations conditional on a physical reduction.
+\end{abstract}
+
+\section{The question}
+A prover in the position test of Kavuri et al.~\cite{nature,kavuri}
+receives two challenges. It measures a quantum system according
+to their parity and sends a result to two verifiers. Conditional
+on the spacetime assumptions, the test seeks evidence for an
+input-dependent operation in a specified region. A missing pulse
+is recorded as zero. Exchanging the two return labels before
+analysis may therefore lose information about transmission.
+
+The original analysis formulates the ordered problem before adopting
+a symmetry restriction \cite[Eqs.~(13)--(17), (24)--(25)]{kavuri}.
+Paw{\l}owski and Brukner \cite[Eqs.~(3)--(10)]{pb} already choose
+a recipient as a function of the setting to obtain a local bound.
+We ask the converse question with the measured \emph{joint} table
+fixed. We then determine when two CHSH directions can be active
+together, what this implies for both extrema of a test score, and
+how the answers change a finite acquisition deadline. We make no
+assumption of independent observations for the null.
+
+\paragraph{Interpretation.}
+The two positions in the return record refer to physical stations.
+The verifier can choose the relevant position from a public setting
+rule while retaining every attempted trial. This is useful even if
+the prover always broadcasts the same bit. Figure~1 illustrates
+an example in which the assignment of the two answers to
+measurement settings changes whether a violation is visible.
+No distribution of fresh trials is inferred from an old recording.
+
+Our conclusions separate two questions. The calibrated mean bounds
+control false acceptance under the spacetime null with memory.
+The acquisition limits ask how often the same rules succeed under
+specified honest laws. They do not account for detector startup,
+communication, checking or the costs of recalibration. A comparison
+of elapsed times needs these quantities in addition to the
+statistical crossing.
+
+\input{model}
+\input{projection}
+\input{maximal}
+\input{radius}
+\input{loss}
+\input{ordered}
+\input{fixed}
+\input{all}
+\input{implementation}
+\input{references}
+\end{document}

@@ -1,0 +1,65 @@
+\clearpage
+\section{Projection with the joint table prescribed}\label{sec:projection}
+
+A conditional table has eight ordered output entries at each of four
+settings $(x,y)$. Put
+\[
+ (D,E)=
+ \begin{cases}(B,C),&y=0,\\(C,B),&y=1.\end{cases}
+\]
+Write $\V$ for the normalized nonnegative tables with $A$ independent
+of $y$ at fixed $x$, and the \emph{pair} $(B,C)$ independent of $x$
+at fixed $y$. A binary box is local if the setting-indexed pair laws
+are marginals of predetermined responses to both settings.
+
+\begin{theorem}\label{thm:extension}
+For $P\in\V$, membership in $\NN$ is equivalent to locality of
+both $(A,D)$ and $(A,E)$.
+\end{theorem}
+\begin{proof}
+For necessity, use the off-diagonal context with return settings
+$(0,1)$. The pair $(B_0,C_1)$ has a law independent of $x$. Draw
+this pair first and respond using the conditional law of $A$ given
+the pair and $x$. Nonsignaling gives precisely the measured
+$(A,D)$ marginals. Use settings $(1,0)$ for $(A,E)$. This is the
+two-recipient case of \cite{pb}.
+
+Conversely retain the entire given distribution in both equal-setting
+contexts. At $(0,1)$ use the joint local representation of $(A,D)$
+to give $(A_x,D_0,D_1)$. At $(1,0)$ use that of $(A,E)$ to give
+$(A_x,E_1,E_0)$. In each new context the return pair is independent
+of $x$. Each marginal joining $A$ to a port agrees at either setting
+of the other port. Together with $\V$ this verifies all nonsignaling
+constraints. The two local representations need not agree on a joint
+law for all predetermined responses.
+\end{proof}
+
+Let a direction $s$ be four signs $s_{xy}$ with product $-1$. Put
+$S_s(D)=\sum_{xy}s_{xy}\E(AD\mid x,y)$, and similarly for $E$.
+By Fine's theorem \cite{chsh,fine}, the marginal conditions in
+Theorem~\ref{thm:extension} are the sixteen inequalities $S\le2$.
+
+Here is a direct check. For fixed $x$ write $p_j(a)=
+P(A=a,D=+1\mid x,j)$ and $p(a)=P(A=a\mid x)$. Coupling the two
+responses conditional on $A$ yields precisely
+\[
+ \sum_a|p_0(a)-p_1(a)|\le P(D_0\ne D_1)
+ \le 1-\sum_a|p_0(a)+p_1(a)-p(a)|.
+\]
+The intervals at the two $x$ values must intersect. This also suffices,
+since the mismatch and the two fixed marginals determine the joint
+response law. Expand the two cross-inequalities over signs of the
+absolute values. A sign constant across $a$ gives a term independent
+of $x$, so that inequality follows from a single interval. Opposite
+signs in both sums give exactly the eight CHSH inequalities. The
+same argument applies to $E$.
+
+The gluing argument itself does not use binary outputs. For finite
+outcomes and any finite set of local settings, the two local
+representations again supply the two missing contexts. What is
+special to the binary problem below is the explicit facet list. A
+test of the two crossed marginals alone must still verify that the
+\emph{joint} return law is independent of $x$. For example both
+individual replies could be fair while their parity equals $x$.
+Each crossed marginal could then be independent of $A$ and local,
+yet no extension would exist.

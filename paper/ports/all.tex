@@ -1,0 +1,63 @@
+\clearpage
+\section{A limit with arbitrary predictable scores}\label{sec:all}
+
+Use the same routing law. Write $P_z$ for a one-trial distribution
+with win probability $z$ and the same conditional distribution of
+all labels given the win bit. Observations consist of $(x,y,A,B,C)$.
+Pretrial randomization and calibration have the same law in all
+comparisons and cannot predict a fresh symbol.
+
+\begin{theorem}
+Any procedure selecting predictable nonnegative scores with
+conditional mean range contained in $[1-c_i,1]$ on $\NN$, $c_i\ge0$,
+and requiring a witnessing prefix in \eqref{eq:gate} by acceptance,
+has success probability at most $0.977129325295$ through $5\,340$
+trials.
+\end{theorem}
+\begin{proof}
+$P_{3/4},P_{1/4}$ belong to $\NN$. Their $D$ laws are uniform
+mixtures on opposite local faces and $E$ is constant. Hence
+$P_1=(3P_{3/4}-P_{1/4})/2$ gives mean at most $1+c_i/2$.
+Fix $m$ positions among $n$, hidden from the procedure, with law
+$P_1$ there and $P_{3/4}$ elsewhere, independently. Divide factors
+at marked positions by $1+c_i/2$ to get a test supermartingale.
+Bounding the divisors by the peak up to the witnessing prefix gives
+acceptance probability at most $\alpha\Gamma_m$, where for $m\ge960$
+\[
+ \Gamma_m=\sup_{c\ge0}(1+c/2)^m e^{-480c}
+          =(m/960)^m e^{960-m}.
+\]
+Mix uniformly over the marked set. Under this law $Q$ the number of
+wins $K$ is $m+\mathrm{Bin}(n-m,3/4)$. Given $K$ in its support,
+permutation symmetry gives the same law of the win sequence and
+thus of the entire history as in any independent interior win model.
+Pad the mathematical experiment through $n$ even after stopping.
+
+Take $n=5340$, $m=1033$, $k=4506$. Write $P$ for independent
+trials with the lower rational win neighbor $p$ in
+Section~\ref{sec:checks}. Put $L=P(K=k)/Q(K=k)$.
+Consecutive likelihood ratios from $j-1$ to $j$, $j>m$, have
+quotient $p(1-m/j)/(3(1-p))$, greater than one for $j\ge2200$.
+For acceptance $\mathcal C$ bound the positive part of $P-LQ$
+above the low-count exception \cite{np}. Thus
+\[
+ P(\mathcal C)\le P(K<2200)+P(K>k)+
+ L\{\alpha\Gamma_m-Q(K>k)\}.
+\]
+The first term is below $2^{-100}$ by
+$2^{2200}(1-p/2)^n$. Integer binomial sums and a coupling charge
+$n\,2^{-64}$ for the win approximation give the stated bound.
+\end{proof}
+The earliest achievable deadline over this class lies between
+$5\,341$ and $5\,459$ inclusive. The intermediate 118 deadlines
+remain open.
+
+For clarity, the comparison uses the entire alphabet, including
+the ordered responses on losses. For each marked set $M$, replacing the
+factor at $i\in M$ by $G_i/(1+c_i/2)$ is valid conditional on the
+past under the comparison for that fixed set. At a witnessing time
+$t$ with $c=\max_{i\le t}c_i$, the product of these corrected
+factors is at least $e^{480c}/[\alpha(1+c/2)^m]$. This holds if
+some marks lie beyond $t$. The unknown set is averaged only after
+this argument. It is an auxiliary probability law, with no claim
+of a physical realization.

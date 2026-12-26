@@ -235,4 +235,5 @@ if __name__ == "__main__":
         print("POSIX is required for the supplementary decoder study.")
     paper()
     paper(Path("paper/tasks"), "shared-settings")
+    paper(Path("paper/ports"), "ordered-ports")
     references()

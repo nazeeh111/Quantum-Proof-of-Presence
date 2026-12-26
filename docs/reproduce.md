@@ -106,6 +106,10 @@ For actual timing replace `smoke` with `shared` while a four-worker replay is ac
 
 The two [original timing archives](host-measurements.md) contain relative times and identifiers. We compared them with all original launch markers and the completion times of the 1,216 offline batches on this host. Run `python3 -I scripts/launch_order.py --check` to verify the [released summary](../results/launch-order.json) and archive identities. The relative file times are operator-reported. Only a custodian of the original directories, with their filesystem times preserved, can repeat the source comparison with `--source OFFLINE SHARED AFTER --check`. The bounds are rounded down to seconds relative to the completion file. The underlying count uses the unrounded interval from creating the launch marker until writing the result, including the retrospective audit. Copying inputs or timing new launches cannot reproduce those timestamps.
 
+## Ordered return labels
+
+The [11-page paper](../output/pdf/ordered-ports.pdf) gives a full proof for the two-port relaxation, its maximal scores and two exact acquisition calculations. The [unbranded source bundle](../output/ordered-ports-source.zip) has one main file, all derivations, its vector figure and 12 references. Run `./scripts/port_paper.sh --verify` to extract the bundle, check every source, run pdfLaTeX three times without shell escape and compare the resulting bytes to the distributed PDF. All 11 pages were rendered and visually checked. The source and PDF contain no raw measurements. The paper has not been submitted.
+
 ## Timing the first block and certificate publication
 
 The [registered loading comparison](readiness-design.md) uses the same three synthetic recordings as the historical cadence experiment and times new launches. The program keeps all request, access, read-return, frame-completion and pipe-flush marks. Each record includes the descriptor offset immediately after the read. It brackets publication around the local rename. The child process exit is measured separately.

@@ -1,0 +1,51 @@
+\clearpage
+\section{Two fixed transmission efficiencies}\label{sec:loss}
+
+Take $s_{xy}=(-1)^{xy}$ and $G_c=1+c(s_{xy}AD-1/2)$ for
+$0\le c\le2/3$. A win $s_{xy}AD=1$ pays $1+c/2$, a loss
+$1-3c/2$. By Theorem~\ref{thm:form} this factor has mean range
+$[1-c,1]$ on $\NN$. An exchange-symmetric factor is unchanged
+when $B,C$ are interchanged. If the exchange average of each
+conditional honest law lies in $\NN$, then any such calibrated
+factor has conditional honest mean at most one. Its product is a
+supermartingale even when selection uses earlier \emph{ordered}
+outcomes. Requiring \eqref{eq:gate} therefore bounds success by
+$\alpha$ for all these symmetric procedures.
+
+Use independent pairs $(|00\rangle+|11\rangle)/\sqrt2$ and measure
+$\cos\theta\, Z+(-1)^x\sin\theta\, X$ locally. The prover measures
+$Z$ at $y=0$ and $X$ at $y=1$. Send the same result to both ports.
+Independently transmit with probabilities $\eta_B,\eta_C$ and replace
+erasures by $+1$. The local sign is fair. The returned pair is
+independent of $x$. Thus the honest law lies in $\V$ and
+\begin{align*}
+ S_s(D)&=2(\eta_B\cos\theta+\eta_C\sin\theta),\\
+ S_s(\bar D)&=(\eta_B+\eta_C)(\cos\theta+\sin\theta),
+\end{align*}
+where $\bar D$ denotes the label after random exchange.
+
+\begin{center}
+\input{channel}
+\end{center}
+\vspace{-5pt}
+\noindent{\small\textbf{Figure 1.} Signed CHSH values at efficiencies
+$0.99$ and $0.41$. Dots mark $(\cos\theta,\sin\theta)=(12/13,5/13)$.
+No loss is discarded. Both curves use the same optical settings.\par}
+
+\medskip
+For $\eta_B\ge\eta_C$ and $0\le\theta\le\pi/4$, strict separation
+$S_s(D)>2\ge S_s(\bar D)$ is possible at some angle exactly when
+$\eta_B>\eta_C$ and $\eta_B^2+\eta_C^2>1$. The maximum ordered
+half-sum is the Euclidean norm. If it exceeds one and efficiencies
+differ, at the first angle reaching one the ordered half-sum exceeds
+the symmetric one by $(\eta_B-\eta_C)(\cos\theta-\sin\theta)/2>0$.
+Increase the angle slightly. Necessity follows from the same two
+expressions. Here $s$ attains the symmetric maximum.
+
+\paragraph{Scope of the comparison.}
+Symmetry refers to each selected factor on the recorded returns,
+with the same physical gates. It permits arbitrary dependence of the
+predictor on the ordered past. Changing electronics to relabel,
+suppress or insert present answers before applying a symmetric score
+may implement an ordered score instead. Such changes are outside
+this comparison.

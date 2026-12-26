@@ -42,7 +42,7 @@ python3 -I check.py data/curby.plan "$run/transfer/trace.jsonl" \
 
 **A paired timing guarantee under stated assumptions.** Completing the fixed analytical reference gives at least **43.733 s** of cold delivery lead with probability at least **97.7539261%** on the same modeled input, counting only pairs that both accept. The [derivation and failed ablation](docs/advance-power.md) include the law and service allowances. This is a projection. A [separate hardware comparison](docs/paired-service.md) uses a known two-party recording and a different fitted plan.
 
-**Unequal return channels.** The [ordered-port analysis](docs/ordered-ports.md) characterizes all maximal ordered scores for the binary relaxation. With fixed 99% and 41% transmission and an ideal Bell pair, an ordered test reaches at least 97.831% by 100,000 slots. A low-mismatch control defeats even the ordered method. These are changed acquisition models. The [checker](docs/ports.md) reproduces the 29.5 million whole-packet result on the earlier March recording, where copying a reply eliminates any advantage from its order.
+**Unequal return channels.** The [ordered-port paper](output/pdf/ordered-ports.pdf) and [worked examples](docs/ordered-ports.md) characterize all maximal ordered scores for the binary relaxation. With fixed 99% and 41% transmission and an ideal Bell pair, an ordered test reaches at least 97.831% by 100,000 slots. A low-mismatch control defeats even the ordered method. These are changed acquisition models. The [checker](docs/ports.md) reproduces the 29.5 million whole-packet result on the earlier March recording, where copying a reply eliminates any advantage from its order.
 
 **Original NIST Bell trials.** The [2017 holdout](docs/march2017-results.md) crossed in 29.75 million trials with reply averaging versus 37 million with the stopped reference, using one fewer file. The [second Colorado sequence](docs/reserved-results.md) used 3.75 versus 5 million trials, both in the same file. On both tapes the adaptive rule kept its first score and tied the locked control. These are two-party recordings with one copied return. Neither supplies the [missing 2024 position trials](docs/nist-2024.md).
 
@@ -116,6 +116,7 @@ With 480 units of conditional standard robustness, product charging, false accep
 | `./terminal-replay` | Simulated 237-bit endpoint with a deliberately predictable example draw |
 | `python3 -I width_check.py` | Independent check of the signed local mixture, matching witness and setting schedules |
 | `./task-check --fetch --full` | Retrieve the two pinned public circuit inputs, verify the held-out analysis, recompute bounds and exercise the readers |
+| `./scripts/port_paper.sh --verify` | Compile the [ordered-port sources](output/ordered-ports-source.zip) and check the published PDF |
 | `./scripts/task_paper.sh --verify` | Recompile the distributed source and require a byte-for-byte match |
 
 ## What a certificate means

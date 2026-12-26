@@ -1,0 +1,66 @@
+\clearpage
+\section{The first qualifying slot for a fixed stake}\label{sec:fixed}
+
+Under the routing control a constant $G_c$ is a likelihood ratio for
+a Bernoulli win probability $3/4+3c/8$ against $3/4$. The
+entanglement allowance moves its log boundary by $480c$.
+Inspection may depend arbitrarily on observations so far.
+
+\begin{theorem}
+For fixed $c\in[0,2/3]$ and the crossing requirement
+\eqref{eq:gate}, the earliest attainable $\Qgoal$ deadline in the
+routing control is slot $5\,459$. The stake $c_*=31/200$ attains it
+with inspection after each slot. At this stake the single endpoint
+at that slot misses the target.
+\end{theorem}
+\begin{proof}
+For $k$ wins in $t$ slots let
+\[
+ f_{t,k}(c)=k\log(1+c/2)+(t-k)\log(1-3c/2)-480c .
+\]
+Take the one-sided limit at $2/3$. A hit requires
+$f_{t,k}(c)\ge64\log 2$. Through slot 999 it is impossible since
+$f_{t,k}(c)\le c(t/2-480)$. For later slots
+\[
+ -f''_{t,k}(c)\ge m_{t,k}=9k/64+9(t-k)/4,\qquad
+ \sup_c f_{t,k}(c)\le f_{t,k}(c_*)+
+ \frac{f'_{t,k}(c_*)^2}{2m_{t,k}} .
+\]
+The last bound maximizes the quadratic upper tangent. Exclude count
+$k$ if the derivative at zero is nonpositive or if the last bound
+falls below the threshold. One excluded count excludes all smaller
+counts by monotonicity of $f$ in $k$, regardless of monotonicity of
+the quadratic bound. Thus we may relax each boundary separately
+even though a single stake must actually be used.
+
+For either boundary $h_t$ in wins, start with survivor mass one at
+zero losses. Replace the mass at $j$ losses by $p_*v_j+(1-p_*)v_{j-1}$
+from the preceding row, taking $v_{-1}=0$. Move every entry with
+$j\le t-h_t$ to cumulative hits \cite{causey}. This counts the
+first hit only. Using the directed bounds of Section~\ref{sec:checks}
+gives the following inequalities.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Event & Slots & Probability bound\\
+\midrule
+Any fixed stake, any earlier look & $5\,458$ & $\le0.976649537608$\\
+Every look at $c_*$ & $5\,459$ & $\ge0.977335232691$\\
+Last look alone at $c_*$ & $5\,459$ & $\le0.976120662587$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last row uses the binomial upper tail from $4\,608$ wins. The
+first two rows straddle the target.
+\end{proof}
+
+The necessary count and the executable count are both $4\,608$ at
+the last two times. A path with $4\,608$ wins at $5\,458$ qualifies
+early, whereas a path with $4\,607$ wins there and a final win can
+first qualify one trial later. The probability comparison permits
+all eligible prefixes. An analyst choosing the stake after seeing
+the path would be using the relaxation in the wrong direction.
+The simultaneous bound can exclude a deadline, but it cannot
+license a statistical test. At the illustrative rate the minimum
+above corresponds to $21.836$ ms of acquisition.

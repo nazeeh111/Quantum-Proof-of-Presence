@@ -1,0 +1,61 @@
+\clearpage
+\section{A positive result and a low-mismatch obstruction}
+
+Set $\alpha=2^{-64}$, $\bb=480$ and use independent honest trials in
+the following calculations. All thresholds are for one attempt.
+The 250 kHz clock of \cite{kavuri} converts slots to nominal exposures.
+
+\begin{proposition}\label{prop:static}
+At the marked point of Figure 1 the ordered test with $c=167/5000$
+attains probability at least $0.978310604067$ by $100\,000$ slots
+($0.4$ nominal seconds). Every exchange-symmetric procedure in the
+preceding class has success at most $2^{-64}$.
+\end{proposition}
+\begin{proof}
+The win probability is $1/2+S_s(D)/8=3993/5200$ and $r(P)=93/2600$.
+At the endpoint $76\,519$ wins suffice using the directed ticks of
+Section~\ref{sec:checks}. To bound failure let $b_j$ be the probability
+of $j$ wins. Compute $b_{76518}$ by the binomial formula. Descend
+$1\,500$ times by
+\[
+ b_{j-1}/b_j=1207j/[3993(100001-j)] .
+\]
+Round the initial mass and every transition outwards in units
+$10^{-30}$. Bound the remaining sum by the geometric tail with the
+next ratio, which decreases thereafter. The resulting endpoint
+probability lies in $[0.978310604067,0.978310604068]$.
+For either label, exchange bounds each CHSH sum by
+$\sqrt2(\eta_B+\eta_C)<2$, even allowing all unbiased projective
+qubit directions on this state. Indeed the lossless sum is at most
+the sum of the lengths of the sum and difference of two unit vectors,
+at most $2\sqrt2$. Exchange scales by the mean efficiency. Apply
+Theorem~\ref{thm:extension} and Section~\ref{sec:loss}.
+\end{proof}
+
+\paragraph{Routing control.}
+For a second acquisition use the same state, local settings $Z,X$ and
+prover settings $(Z\pm X)/\sqrt2$. Send the result only to $D$,
+locking the other port to $+1$. Then $S_s(D)=2\sqrt2$ and
+$S_s(E)=0$. The exchange average is again in $\NN$. This model
+has mismatch probability $1/2$. Its win probability is
+$p_*=(2+\sqrt2)/4$. We next study the finite deadline for this law.
+
+\paragraph{Small mismatch.}
+Instead use probabilities $q-\epsilon,2\epsilon,1-q-\epsilon$
+of sending to both, to $D$ alone and to neither, where $q=1/\sqrt2$
+and $0<\epsilon\le1-q$. Erasures still give $+1$. The two sums are
+$2\pm2\sqrt2\epsilon$, mismatch is $\epsilon$, and
+$r(P)=\epsilon/\sqrt2$. At $\epsilon=10^{-6}$, even $60$ million
+trials give total comparison coefficient below 43. By
+Section~\ref{sec:radius} all charged procedures in this class,
+including ordered ones, have power at most $\alpha$.
+
+For the routing control the mismatch is large because the measured
+bit is fair. In the small-mismatch construction it is possible to
+distinguish the two distributions in expectation for every positive
+$\epsilon$ by their CHSH sums. Yet even a perfectly known conditional
+law cannot make up the whole debit when $60\,000\,000\,r(P)\le480$.
+More generally, \eqref{eq:mismatch} rules out a gain in power above
+$\alpha$ whenever $\bar P\in\NN$ and the number of independent
+trials times $d$ is at most $\bb$. This last conclusion requires the
+symmetric signal to be inside the relaxation.

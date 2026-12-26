@@ -1,0 +1,66 @@
+\clearpage
+\section{A simultaneous signed decomposition}\label{sec:radius}
+
+The support guarantee of Theorem~\ref{thm:form} is sharp when
+$u+v>0$. On an active CHSH face the losing binary cells have total
+mass one across settings. The eight cells each contain two ordered
+triples. Hence no maximizing distribution has minimum conditional
+mass above $1/16$. The witness also shows that an entrywise increase
+of total size $h$ raises the upper bound by at least $h/64$.
+
+For $P\in\V$ define the comparison coefficient
+\begin{equation}
+ r(P)=\min\{r\ge0:P=(1+r)Q-rT,\ Q,T\in\NN\}.
+ \label{eq:robust}
+\end{equation}
+This quantity measures a property of a conditional probability table.
+It gives no upper estimate of the entanglement of a cut state.
+
+\begin{theorem}\label{thm:radius}
+Even with the joint table prescribed,
+\[
+ r(P)=\tfrac14\max\{0,\ \max_s S_s(D)-2,\ \max_t S_t(E)-2\}.
+\]
+\end{theorem}
+\begin{proof}
+Each CHSH sum in either comparison law lies in $[-2,2]$, proving
+necessity. There is at most one strict violation per label. Two strict
+violations are compatible by the column argument of
+Theorem~\ref{thm:form}, now with weak inequalities on the two
+contributions in each column. If there is a violation take $T$ to be
+the simultaneous minimum witness there, filling in a missing direction
+by the active one. With $r$ as displayed, $(P+rT)/(1+r)$ reduces every
+violation to two or less. Satisfied inequalities stay satisfied by
+convexity. Theorem~\ref{thm:extension} applies. With no violation
+take $Q=P$.
+\end{proof}
+
+On one marginal this is the local-noise formula of
+Goh et al.~\cite[Eq.~(E2)]{goh} under $r=\lambda/(1-\lambda)$.
+Here a \emph{single} subtraction suffices for both marginals. If
+$\bar P$ is the port-exchange average and $d=P(B\ne C)$, then
+\begin{equation}
+ r(\bar P)\le r(P)\le r(\bar P)+d. \label{eq:mismatch}
+\end{equation}
+The first inequality uses convexity and swap invariance. Each signed
+sum changes by at most $\sum_{xy}P(B\ne C\mid x,y)=4d$.
+
+Suppose the conditional \emph{honest} laws $P_i$ lie in $\V$ with
+$\sum_i r(P_i)\le\bb$ along each path. The proof of \eqref{eq:gate}
+with $r(P_i)$ in place of $R_i$ bounds the power of any factor
+procedure in that class by $\alpha$. Conversely, for one repeated law
+with $nr(P)>\bb$, the expected log minus the debit for the maximizing
+direction with small stake $u$ has right derivative $nr(P)-\bb>0$
+at zero. This last fact alone gives no finite success guarantee.
+
+\paragraph{Pathwise comparison.}
+There is a direct check on the scale of any possible effect. Keep an
+ordered predictor and its charges unchanged, but use the arithmetic
+mean of each selected factor and its port exchange. Swap invariance
+of $\NN$ makes this valid. The symmetrized factor equals the original
+on agreement and is at least half as large elsewhere. On a prefix with
+$m$ mismatches and positive ordered product, the log loss is at most
+$m\log 2$. Flooring logs on the same grid costs less than one
+additional tick per mismatch. In particular, distinguishing the two
+labels cannot increase the score this way on a replay with a copied
+reply.
