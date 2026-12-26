@@ -150,7 +150,7 @@ def read_exact(stream, length):
     return bytes(data)
 
 
-def consume(plan, source, transcript, spool):
+def consume(plan, source, transcript, spool, ready=None):
     terms, slope, gate = rules(plan)
     tag = plan["evidence"] in ("timed-lab", "timed-replay")
     decode = lab.fast_convert if plan["version"] == "bell-xy/2" else lab.convert
@@ -182,9 +182,14 @@ def consume(plan, source, transcript, spool):
         score += add
         row["add_ticks"] = add
         payload = wire(row)
-        transcript.write(payload)
-        chain.update(payload)
         spool.write(raw)
+        transcript.write(payload)
+        if ready is not None:
+            spool.flush()
+            transcript.flush()
+            ready.write(b"\x01")
+            ready.flush()
+        chain.update(payload)
         seen += size
 
     while seen < early - pairs:
@@ -222,32 +227,35 @@ def run(planfile, raw, out, ledger, pin):
     out.mkdir(parents=True, exist_ok=False, mode=0o700)
     (out / "plan").write_bytes(wire(p))
     allocate(ledger, p)
-    source_fd = os.dup(sys.stdin.fileno()) if raw == "-" else raw
+    pending = out / "candidate"
+    command = [
+        sys.executable,
+        "-I",
+        ROOT / "setting_check.py",
+        out / "plan",
+        out / "trace.jsonl",
+        pending,
+        "--raw",
+        out / "prefix.slots",
+        "--pin",
+        pin,
+        "--exact-size",
+        "--follow",
+    ]
+    # The pipe signals publication only. The independent reader takes every
+    # data byte from the two append-only files. It must also see final EOF.
     with (
-        open(source_fd, "rb", buffering=0) as source,
         (out / "trace.jsonl").open("xb") as trace,
         (out / "prefix.slots").open("xb") as capture,
+        subprocess.Popen(command, stdin=subprocess.PIPE) as child,
     ):
-        cert = consume(p, source, trace, capture)
-    pending = out / "candidate"
-    with pending.open("xb") as f:
-        f.write(wire(cert))
-    subprocess.run(
-        [
-            sys.executable,
-            "-I",
-            ROOT / "setting_check.py",
-            out / "plan",
-            out / "trace.jsonl",
-            pending,
-            "--raw",
-            out / "prefix.slots",
-            "--pin",
-            pin,
-            "--exact-size",
-        ],
-        check=True,
-    )
+        source_fd = os.dup(sys.stdin.fileno()) if raw == "-" else raw
+        with open(source_fd, "rb", buffering=0) as source:
+            cert = consume(p, source, trace, capture, child.stdin)
+        with pending.open("xb") as f:
+            f.write(wire(cert))
+        child.stdin.close()
+        require(child.wait() == 0, "independent rejection")
     require(pending.read_bytes() == wire(cert), "candidate changed")
     os.link(pending, out / "certificate.json")
     pending.unlink()

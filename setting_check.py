@@ -131,7 +131,8 @@ def cutoff(score, gate, total, loss):
     return j, gain
 
 
-def verify(plan, trace, certificate, raw, pin, exact=False):
+def verify(plan, trace, certificate, raw, pin, exact=False, ready=None):
+    c.ensure(ready is None or exact, "following requires an exact prefix")
     p, encoded = c.single(plan)
     c.ensure(hashlib.sha256(encoded).hexdigest() == pin, "unregistered plan")
     at = parse(p)
@@ -161,6 +162,8 @@ def verify(plan, trace, certificate, raw, pin, exact=False):
             else:
                 limit = at - pairs if index < at - pairs else BOUND
                 size = min(limit - index, 250_000)
+            if ready is not None:
+                c.ensure(ready.read(1) == b"\x01", "missing or invalid frame signal")
             block = source.read(size * stride)
             c.ensure(len(block) == size * stride, "short raw prefix")
             if stride == 1:
@@ -194,6 +197,8 @@ def verify(plan, trace, certificate, raw, pin, exact=False):
                 early_value = score
                 if score >= gate:
                     break
+        if ready is not None:
+            c.ensure(ready.read(1) == b"", "signal beyond decision")
         c.ensure(records.read(1) == b"", "trace beyond decision")
         if exact:
             c.ensure(
@@ -231,8 +236,23 @@ def main():
         help="require a spool ending at the decision",
     )
     p.add_argument("--require-crossing", action="store_true")
+    p.add_argument(
+        "--follow",
+        action="store_true",
+        help="wait for byte 01 on stdin after each committed frame, then EOF at closure. Requires --exact-size",
+    )
     a = p.parse_args()
-    r = verify(a.plan, a.trace, a.certificate, a.raw, a.pin, a.exact_size)
+    if a.follow and not a.exact_size:
+        p.error("--follow requires --exact-size")
+    r = verify(
+        a.plan,
+        a.trace,
+        a.certificate,
+        a.raw,
+        a.pin,
+        a.exact_size,
+        sys.stdin.buffer if a.follow else None,
+    )
     c.ensure(not a.require_crossing or r["status"] == "CROSSING", "expected a crossing")
     print(
         "CHECKED",
@@ -243,4 +263,7 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (KeyError, OSError, TypeError, ValueError) as error:
+        raise SystemExit(f"Setting check rejected the input. {error}") from None

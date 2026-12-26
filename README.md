@@ -130,6 +130,7 @@ The [campaign monitor](docs/honest.md) checks whether paired recordings support 
 | Command | Scope |
 |---|---|
 | `./replay --settings --pairs 10` | Check the [optimal reserved length](docs/rank-budget.md) on a manufactured input. Add `--reserve-bits 22` for the earliest look, `--control recover` or `--control timeout` for a loss. Omit `--pairs` for the [three-pair example](docs/setting-finish.md#replay-and-check). |
+| `./delivery-check --settings` | Recompute [deadline and service margins](docs/rank-delivery.md) under dependent changes in the honest law, pipeline delay and possible service failures. These are projections. |
 | `./signed-check --node` | Check the [512 cold delivery groups](docs/ingest-results.md) against their commitments, compare the registered and six-study timing limits and replay the recorded decisions |
 | `./recorded-replay --node` | Verify [six Colorado decisions](docs/packed-results.md#recheck), their byte commitments and the 608-pair stored-input timing result. Add `--source raw` to recheck the signed files. |
 | `./look-replay` | Replay and independently check the four registered schedules on one ordered transfer |

@@ -1,0 +1,147 @@
+{
+  "law_cap": "3/100000000",
+  "methods": [
+    {
+      "after_exception_lower_ppb": 977250573,
+      "any_suffix_upper_ppb": 977225376,
+      "changed_law_lower_ppb": 977300573,
+      "excluded_through_ms": 143260,
+      "max_exception_ppb": 50573,
+      "ordinary_law_lower_ppb": 977326357,
+      "reserve_bits": 22,
+      "slots": 35825000,
+      "template_sha256": "4f41aa9c12f05f3de77e864be0129399ad0eb594a584f2838cbacd3f675aaf6f",
+      "times": {
+        "cold": {
+          "candidate_packets": 145,
+          "concurrent_ceiling_ps": 148538207286100,
+          "deferred_ceiling_ps": 156117708486100,
+          "last_data_upper_ps": 148379998486100,
+          "margin_ps": 1488788567900,
+          "maximum_extra_ps": 1588788567899,
+          "ordinary_tail_slots": 74990,
+          "origin_ps": [
+            5000000000000,
+            5050000000000
+          ],
+          "reference_ceiling_ps": 150190498487800,
+          "reference_floor_ps": 150026995854000,
+          "strict_lead": true
+        },
+        "warm": {
+          "candidate_packets": 145,
+          "concurrent_ceiling_ps": 143593207286100,
+          "deferred_ceiling_ps": 151172708486100,
+          "last_data_upper_ps": 143434998486100,
+          "margin_ps": 1533788567900,
+          "maximum_extra_ps": 1633788567899,
+          "ordinary_tail_slots": 74990,
+          "origin_ps": [
+            100000000000,
+            105000000000
+          ],
+          "reference_ceiling_ps": 145245498487800,
+          "reference_floor_ps": 145126995854000,
+          "strict_lead": true
+        }
+      }
+    },
+    {
+      "after_exception_lower_ppb": 977226272,
+      "any_suffix_upper_ppb": 977232803,
+      "changed_law_lower_ppb": 977276272,
+      "excluded_through_ms": 143370,
+      "max_exception_ppb": 26272,
+      "ordinary_law_lower_ppb": 977302069,
+      "reserve_bits": 3,
+      "slots": 35850000,
+      "template_sha256": "7bac86b6144203d597a8d4b779144539aa72367e6a909ed36d478f1ba105cf0c",
+      "times": {
+        "cold": {
+          "candidate_packets": 145,
+          "concurrent_ceiling_ps": 148645957286200,
+          "deferred_ceiling_ps": 156225458486200,
+          "last_data_upper_ps": 148479998486200,
+          "margin_ps": 1381038567800,
+          "maximum_extra_ps": 1481038567799,
+          "ordinary_tail_slots": 99990,
+          "origin_ps": [
+            5000000000000,
+            5050000000000
+          ],
+          "reference_ceiling_ps": 150190498487800,
+          "reference_floor_ps": 150026995854000,
+          "strict_lead": false
+        },
+        "warm": {
+          "candidate_packets": 145,
+          "concurrent_ceiling_ps": 143700957286200,
+          "deferred_ceiling_ps": 151280458486200,
+          "last_data_upper_ps": 143534998486200,
+          "margin_ps": 1426038567800,
+          "maximum_extra_ps": 1526038567799,
+          "ordinary_tail_slots": 99990,
+          "origin_ps": [
+            100000000000,
+            105000000000
+          ],
+          "reference_ceiling_ps": 145245498487800,
+          "reference_floor_ps": 145126995854000,
+          "strict_lead": false
+        }
+      }
+    },
+    {
+      "after_exception_lower_ppb": 977289617,
+      "any_suffix_upper_ppb": 977232803,
+      "changed_law_lower_ppb": 977339617,
+      "excluded_through_ms": 143370,
+      "max_exception_ppb": 89617,
+      "ordinary_law_lower_ppb": 977365379,
+      "reserve_bits": 3,
+      "slots": 35855000,
+      "template_sha256": "08eb352ff828d4cd7fb694d756d63077a1b24fb830a92ca0d39aea55ce0cfa2b",
+      "times": {
+        "cold": {
+          "candidate_packets": 145,
+          "concurrent_ceiling_ps": 148667507286220,
+          "deferred_ceiling_ps": 156247008486220,
+          "last_data_upper_ps": 148499998486220,
+          "margin_ps": 1359488567780,
+          "maximum_extra_ps": 1459488567779,
+          "ordinary_tail_slots": 104990,
+          "origin_ps": [
+            5000000000000,
+            5050000000000
+          ],
+          "reference_ceiling_ps": 150190498487800,
+          "reference_floor_ps": 150026995854000,
+          "strict_lead": true
+        },
+        "warm": {
+          "candidate_packets": 145,
+          "concurrent_ceiling_ps": 143722507286220,
+          "deferred_ceiling_ps": 151302008486220,
+          "last_data_upper_ps": 143554998486220,
+          "margin_ps": 1404488567780,
+          "maximum_extra_ps": 1504488567779,
+          "ordinary_tail_slots": 104990,
+          "origin_ps": [
+            100000000000,
+            105000000000
+          ],
+          "reference_ceiling_ps": 145245498487800,
+          "reference_floor_ps": 145126995854000,
+          "strict_lead": true
+        }
+      }
+    }
+  ],
+  "per_service_exception_ppb": 50000,
+  "profile_sha256": "18c12d0341e2bb64cac38850e8c6d8f99587b4aad7486ca8be7f870ef0b5b40b",
+  "rank_extra_ms": 100,
+  "reference_lower_145_ppb": 977411037,
+  "reference_upper_144_ppb": 977064456,
+  "scope": "Conditional model, illustrative clock profile, no observed latency or location.",
+  "target_ppb": 977250000
+}

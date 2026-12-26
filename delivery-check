@@ -1,4 +1,8 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
+if [ "${1:-}" = "--settings" ]; then
+  shift
+  exec "${PYTHON:-python3}" -I scripts/rank_delivery.py "$@"
+fi
 exec "${PYTHON:-python3}" -I scripts/delivery.py "$@"

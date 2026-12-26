@@ -128,6 +128,11 @@ def tagged(packets, gates):
 def main():
     p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     p.add_argument(
+        "--early-slots",
+        type=int,
+        help="set a different registered look for --sample or --source before replay",
+    )
+    p.add_argument(
         "--synthetic-tags",
         action="store_true",
         help="v2 only. Use manufactured missing and late response times, requires NumPy and up to 4.6 GB",
@@ -168,6 +173,13 @@ def main():
         p.error("use 3 reserve bits with three pairs or 22 with eleven")
     if a.synthetic_tags and a.pairs == 3:
         p.error("synthetic times require ten or eleven pairs")
+    if a.early_slots is not None:
+        if a.source is None and a.sample is None:
+            p.error("--early-slots needs an unmodified --sample or --source tape")
+        if not a.pairs < a.early_slots < setting.SLOTS:
+            p.error(
+                "the look needs at least one ordinary slot and must precede the horizon"
+            )
     job, source, frames = prepare(a)
     base = ROOT / "build"
     base.mkdir(exist_ok=True)
@@ -176,7 +188,9 @@ def main():
     else:
         root = a.export
         root.mkdir(parents=True, mode=0o700)
-    plan = setting.template(job, source, pairs=a.pairs, reserve_bits=bits)
+    plan = setting.template(
+        job, source, a.early_slots, pairs=a.pairs, reserve_bits=bits
+    )
     if a.synthetic_tags:
         plan.update(evidence="timed-replay", source=source + "-synthetic-clock")
         print("Manufactured clock and gate tags. No measured send or reply times.")

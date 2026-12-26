@@ -5,6 +5,8 @@
 | `./replay` | Two offline prefix decisions with positive and negative checks |
 | `python3 -I scripts/job_demo.py` | Synthetic registered job with an abandonment, a timeout and an independently checked crossing on POSIX |
 | `./replay --node` | Require both independent checkers on the same two fresh replays and altered allowances |
+| `./replay --settings --pairs 10` | Reproduce the [ten-pair boundary case](rank-budget.md#recheck-and-replay) and check the growing raw prefix independently |
+| `./delivery-check --settings` | Project cold and ready [service bounds](rank-delivery.md), including a negative comparison |
 | `./feedback-check` | Matched conditional analytical deadlines for predictable interruptions and the hypothetical service envelope |
 | `./outage-check` | [Worst-case deadlines](outages.md) with no trigger, the missed peak bound and a checker service limit for all 76 outage caps |
 | `python3 -I scripts/host_limit.py --check` | Test the example's timing assumptions against every retained read mark across the 24 launches |

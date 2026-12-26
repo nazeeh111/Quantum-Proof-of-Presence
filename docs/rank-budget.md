@@ -50,6 +50,8 @@ On the signed path the ten-pair one-eighth design used plan pin `fdd98fd92594ec1
 
 The [issuer](../qpv/setting.py) retains the original `bell-xy/1` schema for three pairs. The strict `bell-xy/2` schema adds `pairs` and `reserve_bits` and fixes the schedule to `reserved-pairs`. Both bind the version into the transcript hash. The producer finds j by binary search, evaluates each reduced polynomial by Horner's rule and fixes the cutoff before requesting the suffix. The [reader](../setting_check.py) independently constructs j bit by bit, sums exact powers and verifies both sides of the cutoff. Version 2 uses the floor of a positive 20-term log series after range reduction. The [laboratory contract](laboratory.md) still governs every setting, gate and response including on the reserved slots.
 
+For the two-stage implementation and an explicit accounting of model error, service failures and processing time, see the [delivery calculation](rank-delivery.md).
+
 ## Exercise the gate decoder
 
 ```sh
