@@ -52,6 +52,34 @@ class JobSchema(unittest.TestCase):
         for ms in [True, 0, -1]:
             self.assertRaises(ValueError, check.plans, {**j, "duration_ms": ms})
 
+    def test_protocol_separation(self):
+        import check_stream_job as extended
+        from scripts.job_demo import variant_plan
+
+        for label in ("advance", "ordered", "original"):
+            p, _ = variant_plan(label)
+            job = {
+                "version": "bell-job/1",
+                "duration_ms": 300000,
+                "starts_ps": STARTS,
+                "template": p,
+            }
+            active, other = (
+                (check, extended) if label == "original" else (extended, check)
+            )
+            self.assertRaises(ValueError, other.plans, job)
+            series = active.plans(job)
+            self.assertEqual([x["attempt"] for x in series], [1, 2, 3, 4])
+            self.assertTrue(
+                all(
+                    x["version"] == p["version"] and x["candidates"] == p["candidates"]
+                    for x in series
+                )
+            )
+            self.assertRaises(
+                ValueError, active.plans, dict(job, starts_ps=[0, 1, *STARTS[2:]])
+            )
+
     def test_tagger_range(self):
         p = example()
         p.update(slots=2, expected_slots=2, block=2)
@@ -138,6 +166,7 @@ class Jobs(unittest.TestCase):
             self.d / k for k in ("bind", "register", "raw")
         ]
         self.raw.mkdir()
+        self.control, self.reader = station, check
 
     def enroll(self, evidence="timed-lab", duration=300000):
         source = self.d / "first"
@@ -149,12 +178,12 @@ class Jobs(unittest.TestCase):
         self.head = self.pin
 
     def reserve(self, n):
-        return station.reserve(self.reg, self.folder, self.pin, self.head, n)[
+        return self.control.reserve(self.reg, self.folder, self.pin, self.head, n)[
             "reserved_sha256"
         ]
 
     def consume(self, n, stamp, fd=None):
-        result = station.consume(self.reg, self.folder, self.pin, stamp, n, fd)
+        result = self.control.consume(self.reg, self.folder, self.pin, stamp, n, fd)
         self.head = result["head_sha256"]
         return result["status"]
 
@@ -166,7 +195,7 @@ class Jobs(unittest.TestCase):
             return state, f.tell()
 
     def audit(self, independent=True):
-        return check.verify(
+        return self.reader.verify(
             self.reg,
             self.folder,
             self.pin,
@@ -304,12 +333,15 @@ class Jobs(unittest.TestCase):
         self.assertEqual(status["status"], "NO-CROSSING")
 
     def check_extended(self, variant):
+        import check_stream_job
+        import stream_station
         from scripts.job_demo import variant_plan
 
+        self.control, self.reader = stream_station, check_stream_job
         p, expected = variant_plan(variant)
         first = self.d / "first"
         first.write_bytes(wire(p))
-        registration = station.template(first, STARTS, 300000)
+        registration = self.control.template(first, STARTS, 300000)
         self.head = self.pin = station.put(self.reg, registration)
         stamp = self.reserve(1)
         # A torn final record can never add an unplanned look.

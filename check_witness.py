@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Verify an external witness journal and replay one whole Bell-XOR/2 job.
+"""Verify an external witness journal and replay one complete registered Bell job.
 
 Caller supplies a trusted raw Ed25519 public key, the prior registration digest,
 and a fresh checkpoint challenge through channels outside the evidence directory.
@@ -101,10 +101,16 @@ def verify(
     octets(challenge, 32, "checkpoint challenge")
     require(raw.is_dir() and not raw.is_symlink(), "original records directory")
     require(journal.is_file() and not journal.is_symlink(), "witness file")
-    job, series = jobs.registration(reg, pin)
+    registered, expected = jobs.load(reg)
+    require(pin == expected, "registration pin differs")
+    if registered["template"]["version"] == "bell-xor/2":
+        reader = jobs
+    else:
+        import check_stream_job as reader
+    job, series = reader.registration(reg, pin)
     n = jobs.sequence(directory, len(series))
     require(n > 0, "no witnessed attempt")
-    head, attempts, _ = jobs.examine(job, series, pin, directory, n)
+    head, attempts, _ = reader.examine(job, series, pin, directory, n)
     with journal.open("rb") as stream:
 
         def consume(expected):
@@ -120,7 +126,7 @@ def verify(
         require(prior == head, "history end")
         end = consume(event(key, pin, prev, "checkpoint", n, head, challenge))
         require(stream.read(1) == b"", "events after checkpoint")
-    outcome = jobs.verify(reg, directory, pin, head, raw, arrays=arrays)
+    outcome = reader.verify(reg, directory, pin, head, raw, arrays=arrays)
     require(
         outcome["spent"] == n
         and [v["closed_sha256"] for v in outcome["attempts"]]

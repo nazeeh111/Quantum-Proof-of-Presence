@@ -1,6 +1,6 @@
 # Verifying an externally witnessed attempt history
 
-The original [job checker](jobs.md) takes an externally authenticated registration pin and current history digest. The optional [witness checker](../check_witness.py) verifies one way to supply this evidence. It requires a pinned Ed25519 public key, an independently approved registration digest and a fresh 32-byte challenge from the relying party. It verifies a signed statement for each event and replays every completed raw prefix using the registered format's independent checker.
+The [registered job reader](jobs.md) takes an externally authenticated registration pin and current history digest. The optional [witness checker](../check_witness.py) verifies one way to supply this evidence. It requires a pinned Ed25519 public key, an independently approved registration digest and a fresh 32-byte challenge from the relying party. It verifies a signed statement for each event and replays every completed raw prefix using the registered format's independent checker.
 
 A result contains the enclosed regions and times, job and per-attempt risk denominators, source, assumptions, key fingerprint, checkpoint digest and the external trust requirements. A valid signature authenticates a statement relative to the trusted key. It cannot establish the statement's truth.
 

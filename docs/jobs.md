@@ -72,9 +72,16 @@ The job checker recomputes every plan, ordinal, link, certificate, risk denomina
 
 ## Ordered replies and earlier fragment checks
 
-The same register, controller and [witness check](witness.md) support the original plan, [completed score](advance.md) and [ordered-port](ports.md) versions. The version is part of the registered template. A job cannot change versions or its menu across attempts. The same registration, reservation, collection, closure and independent reading commands apply. Both new versions require the standard decoder. Omit `--arrays` and `--native`. The job controller already spends the ordinal before collection. It does not create a second stand-alone ledger.
+Use the same externally protected registration process, event grammar and [witness](witness.md) for all three formats. Use the controller and audit reader matching the pinned template.
 
-For `bell-advance/1` the producer emits the original fragment journal in `trace.jsonl`. For `bell-ports/1` it records one byte per selected factor in `choices.bin`. Both mirror every consumed byte into `captured.raw`. Early EOF on either exact-prefix format aborts without another look. The independent online check reads the exact spool. A subsequent audit with separately retained originals checks the consumed prefix and permits additional unscored data in those original files. The decision journal cannot continue past the stop. The checker needs `check.py` plus `advance_check.py` for these versions, and `port_check.py` for ordered plans. None imports the issuer.
+| Plan version | Register, reserve, collect and abandon | Replay every admission |
+|---|---|---|
+| Original Bell-XOR/2 | [station.py](../station.py) | [check_job.py](../check_job.py) |
+| [Completed score](advance.md) or [ordered ports](ports.md) | [stream_station.py](../stream_station.py) | [check_stream_job.py](../check_stream_job.py) |
+
+For the two extended formats substitute these filenames in the commands above. Use the standard decoder and omit both optional acceleration flags. The original controller and reader remain byte-identical to the files in the [decoder study](decoder-results.md). The extended reader checks the exact new score and version, then applies the original job spacing checks to the common geometry and schedule. Each registration fixes one version and menu for all attempts. It already allocates the ordinal before arming, so collection does not need a second ledger.
+
+For `bell-advance/1` the producer emits the original fragment journal in `trace.jsonl`. For `bell-ports/1` it records one byte per selected factor in `choices.bin`. Both mirror every consumed byte into `captured.raw`. Early EOF on either exact-prefix format aborts without another look. The independent online check reads the exact spool. A subsequent audit with separately retained originals checks the consumed prefix and permits additional unscored data in those original files. The decision journal cannot continue past the stop. Keep both job readers together. The extended verifier needs `check.py` plus `advance_check.py` for these versions, and `port_check.py` for ordered plans. None imports the issuer.
 
 Run `python3 -I scripts/witness_demo.py --variant all` in the signed environment to create three independent synthetic histories. They each allocate four attempts. Abandoning the first and timing out on the second still leave the third at risk at most 2⁻⁶⁶ with all 480 units charged through its own stop. The fourth is unavailable after a crossing. The demo tests the earlier fragment at slot 1,386 versus 2,000 for the other illustrated schedules on deliberately manufactured tags. There is no physical or comparative power claim from those patterns.
 

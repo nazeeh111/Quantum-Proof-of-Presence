@@ -89,11 +89,13 @@ def demonstrate(observer=None, variant="original"):
     first, reg, events, raw = [
         base / k for k in ("first.plan", "registration.json", "events", "originals")
     ]
+    controller = "station.py" if variant == "original" else "stream_station.py"
+    audit = "check_job.py" if variant == "original" else "check_stream_job.py"
     p, required = variant_plan(variant)
     first.write_bytes(wire(p))
     raw.mkdir()
     pin = invoke(
-        "station.py",
+        controller,
         "register",
         first,
         reg,
@@ -108,20 +110,18 @@ def demonstrate(observer=None, variant="original"):
     print("Synthetic control only. No physical evidence.", flush=True)
     for i, status in enumerate(("ABORT", "TIMEOUT", "CROSSING"), 1):
         args = [reg, events, "--pin", pin, "--attempt", i]
-        stamp = invoke("station.py", "reserve", *args, "--head", head)[
-            "reserved_sha256"
-        ]
+        stamp = invoke(controller, "reserve", *args, "--head", head)["reserved_sha256"]
         if observer is not None:
             observer("reserve", i, stamp)
         if i == 1:
             result = invoke(
-                "station.py", "abandon", *args, "--reservation", stamp, code=2
+                controller, "abandon", *args, "--reservation", stamp, code=2
             )
         else:
             data = tape(i == 3)
             (raw / f"attempt-{i:02}.raw").write_bytes(data)
             result = invoke(
-                "station.py", "collect", *args, "--reservation", stamp, source=data
+                controller, "collect", *args, "--reservation", stamp, source=data
             )
         require(result["status"] == status, "job control failed")
         head = result["head_sha256"]
@@ -129,7 +129,7 @@ def demonstrate(observer=None, variant="original"):
             observer("close", i, head)
         print("Attempt", i, status, flush=True)
     receipt = invoke(
-        "check_job.py",
+        audit,
         reg,
         events,
         "--pin",
