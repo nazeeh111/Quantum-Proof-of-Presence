@@ -1,0 +1,72 @@
+[
+  {
+    "file": "2017_03_07_17_03_extracted_realigned_300s_run_0.bin",
+    "url": "https://s3.amazonaws.com/nist-midas/1888/2017_03_07_17_03_extracted_realigned_300s_run_0.bin",
+    "checksum": "https://s3.amazonaws.com/nist-midas/1888/2017_03_07_17_03_extracted_realigned_300s_run_0.bin.sha256"
+  },
+  {
+    "file": "2017_03_07_17_14_extracted_realigned_with_PC_specific_angles_300s_run_0.bin",
+    "url": "https://s3.amazonaws.com/nist-midas/1888/2017_03_07_17_14_extracted_realigned_with_PC_specific_angles_300s_run_0.bin",
+    "checksum": "https://s3.amazonaws.com/nist-midas/1888/2017_03_07_17_14_extracted_realigned_with_PC_specific_angles_300s_run_0.bin.sha256"
+  },
+  {
+    "file": "2017_03_07_17_34_extracted_realigned_with_PC_specific_angles_higher_power_300s_run_0.bin",
+    "url": "https://s3.amazonaws.com/nist-midas/1888/2017_03_07_17_34_extracted_realigned_with_PC_specific_angles_higher_power_300s_run_0.bin",
+    "checksum": "https://s3.amazonaws.com/nist-midas/1888/2017_03_07_17_34_extracted_realigned_with_PC_specific_angles_higher_power_300s_run_0.bin.sha256"
+  },
+  {
+    "file": "2017_03_07_17_57_extracted_realigned_with_PC_off_Alice_rotated_0_75_degrees_300s_run_0.bin",
+    "url": "https://s3.amazonaws.com/nist-midas/1888/2017_03_07_17_57_extracted_realigned_with_PC_off_Alice_rotated_0_75_degrees_300s_run_0.bin",
+    "checksum": "https://s3.amazonaws.com/nist-midas/1888/2017_03_07_17_57_extracted_realigned_with_PC_off_Alice_rotated_0_75_degrees_300s_run_0.bin.sha256"
+  },
+  {
+    "file": "2017_03_08_15_58_extracted_shortTest_60s_run_0.bin",
+    "url": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_15_58_extracted_shortTest_60s_run_0.bin",
+    "checksum": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_15_58_extracted_shortTest_60s_run_0.bin.sha256"
+  },
+  {
+    "file": "2017_03_08_15_59_extracted_shortTest_60s_run_1.bin",
+    "url": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_15_59_extracted_shortTest_60s_run_1.bin",
+    "checksum": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_15_59_extracted_shortTest_60s_run_1.bin.sha256"
+  },
+  {
+    "file": "2017_03_08_16_00_extracted_shortTest_60s_run_2.bin",
+    "url": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_16_00_extracted_shortTest_60s_run_2.bin",
+    "checksum": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_16_00_extracted_shortTest_60s_run_2.bin.sha256"
+  },
+  {
+    "file": "2017_03_08_16_01_extracted_shortTest_60s_run_3.bin",
+    "url": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_16_01_extracted_shortTest_60s_run_3.bin",
+    "checksum": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_16_01_extracted_shortTest_60s_run_3.bin.sha256"
+  },
+  {
+    "file": "2017_03_08_16_02_extracted_shortTest_60s_run_4.bin",
+    "url": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_16_02_extracted_shortTest_60s_run_4.bin",
+    "checksum": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_16_02_extracted_shortTest_60s_run_4.bin.sha256"
+  },
+  {
+    "file": "2017_03_08_16_04_extracted_shortTest_60s_run_5.bin",
+    "url": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_16_04_extracted_shortTest_60s_run_5.bin",
+    "checksum": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_16_04_extracted_shortTest_60s_run_5.bin.sha256"
+  },
+  {
+    "file": "2017_03_08_16_05_extracted_shortTest_60s_run_6.bin",
+    "url": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_16_05_extracted_shortTest_60s_run_6.bin",
+    "checksum": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_16_05_extracted_shortTest_60s_run_6.bin.sha256"
+  },
+  {
+    "file": "2017_03_08_16_06_extracted_shortTest_60s_run_7.bin",
+    "url": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_16_06_extracted_shortTest_60s_run_7.bin",
+    "checksum": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_16_06_extracted_shortTest_60s_run_7.bin.sha256"
+  },
+  {
+    "file": "2017_03_08_16_07_extracted_shortTest_60s_run_8.bin",
+    "url": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_16_07_extracted_shortTest_60s_run_8.bin",
+    "checksum": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_16_07_extracted_shortTest_60s_run_8.bin.sha256"
+  },
+  {
+    "file": "2017_03_08_16_08_extracted_shortTest_60s_run_9.bin",
+    "url": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_16_08_extracted_shortTest_60s_run_9.bin",
+    "checksum": "https://s3.amazonaws.com/nist-midas/1888/2017_03_08_16_08_extracted_shortTest_60s_run_9.bin.sha256"
+  }
+]
