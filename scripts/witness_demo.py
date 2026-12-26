@@ -72,9 +72,9 @@ class Control:
         self.lines.append(encode({"event": item, "signature": signature.hex()}))
 
 
-def exercise():
+def exercise(variant="original"):
     ctrl = Control()
-    base = job_demo.demonstrate(ctrl.observe)
+    base = job_demo.demonstrate(ctrl.observe, variant)
     challenge = secrets.token_hex(32)
     ctrl.observe("checkpoint", 3, ctrl.head, challenge)
     journal = base / "witness.jsonl"
@@ -117,4 +117,17 @@ def exercise():
 
 
 if __name__ == "__main__":
-    exercise()
+    import argparse
+
+    ap = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    ap.add_argument(
+        "--variant",
+        choices=("original", "advance", "ordered", "all"),
+        default="original",
+    )
+    args = ap.parse_args()
+    for variant in (
+        ("original", "advance", "ordered") if args.variant == "all" else (args.variant,)
+    ):
+        print("Testing", variant, flush=True)
+        exercise(variant)

@@ -1,0 +1,15 @@
+#!/bin/sh
+# Read-only audit on derived evidence and new private controls. No live launches.
+set -eu
+cd "$(dirname "$0")"
+py=${PYTHON:-python3}
+case "${1:-}" in
+  --help|-h)
+    printf '%s\n' 'Usage: ./port-check [--export NEW_DIRECTORY] [--march PREVIOUS_TEST_TAPE]' \
+      'Regenerate ordered probability bounds, check the two controls and optionally replay the March tape.'
+    exit 0 ;;
+esac
+"$py" -I scripts/port_geometry.py
+"$py" -I scripts/ordered_power.py
+"$py" -I scripts/port_demo.py "$@"
+"$py" -m unittest discover -s tests -p 'test_ports.py'

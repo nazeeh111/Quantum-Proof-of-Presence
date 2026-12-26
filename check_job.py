@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Read-only check of an externally pinned Bell-XOR/2 job history.
+"""Read-only check of an externally pinned Bell job history.
 
-This module and check.py are sufficient. No producer or policy code is imported.
+The extended formats also use independent checkers. No issuer code is imported.
 The transcript is meaningful only with authentic external pins, a complete
 nonrollback register and justified physical assumptions.
 """
@@ -70,7 +70,7 @@ def plans(job):
         "template fields",
     )
     require(
-        p["version"] == "bell-xor/2"
+        p["version"] in ("bell-xor/2", "bell-advance/1", "bell-ports/1")
         and p["claim"] == CLAIM
         and p["assumptions"] == check.TRUST,
         "physical assumptions",
@@ -89,7 +89,12 @@ def plans(job):
     )
     require(
         p["schedule"] in ("endpoint", "adaptive", "anytime")
-        and p["extension"] in ("range", "constant", "floor", "constant_ns"),
+        and p["extension"]
+        in (
+            ("ordered",)
+            if p["version"] == "bell-ports/1"
+            else ("range", "constant", "floor", "constant_ns")
+        ),
         "policy",
     )
     require(
@@ -105,8 +110,17 @@ def plans(job):
     check.vector([p["expected_slots"]], 1, 1, n)
     check.vector([p["block"]], 1, 1, 15_000_000)
     starts = check.vector(job["starts_ps"], slots, 1 - 10**30, 10**30 - 1)
-    for table in p["candidates"]:
-        check.factors(table, p["extension"])
+    if p["version"] == "bell-ports/1":
+        import port_check
+
+        port_check.policy(p)
+    elif p["version"] == "bell-advance/1":
+        import advance_check
+
+        advance_check.parse(p)
+    else:
+        for table in p["candidates"]:
+            check.factors(table, p["extension"])
     check.enclosure(p["geometry"], n)
     require(starts[0] == p["geometry"]["t0_ps"], "different initial epoch")
     result = []
@@ -185,6 +199,32 @@ def opening(root, index, pin, head, p):
     return stamp
 
 
+def reason(cert):
+    """The two exact-prefix formats reject EOF rather than score a short packet."""
+    if cert["plan"]["version"] == "bell-xor/2":
+        return cert["reason"]
+    require(
+        cert["plan"]["version"] in ("bell-ports/1", "bell-advance/1")
+        and cert["status"] in ("CROSSING", "TIMEOUT"),
+        "unknown certificate",
+    )
+    return "threshold" if cert["status"] == "CROSSING" else "scheduled-end"
+
+
+def verify_prefix(p, plan, trace, certificate, source, arrays, local):
+    pin = sha(canonical(p))
+    if p["version"] == "bell-xor/2":
+        return check.check(plan, trace, certificate, source, pin=pin, arrays=arrays)
+    require(not arrays, "arrays mode unsupported on this format")
+    if p["version"] == "bell-ports/1":
+        import port_check
+
+        return port_check.verify(plan, trace, certificate, source, pin, exact=local)
+    import advance_check
+
+    return advance_check.verify(plan, trace, certificate, source, pin, exact=local)
+
+
 def closure(path, stamp, limit):
     row, head = load(path / "closed.json")
     require(
@@ -223,7 +263,7 @@ def closure(path, stamp, limit):
             cert, actual = load(path / "stream" / "certificate.json")
             require(
                 actual == row["certificate_sha256"]
-                and row["reason"] == cert["reason"]
+                and row["reason"] == reason(cert)
                 and row["status"] == cert["status"],
                 "outcome differs",
             )
@@ -253,7 +293,9 @@ def examine(job, series, pin, root, count, raw=None, *, replay=False, arrays=Fal
         if replay and status != "ABORT":
             folder = path / "stream"
             require(folder.is_dir() and not folder.is_symlink(), "attempt stream")
-            trace = folder / "trace.jsonl"
+            trace = folder / (
+                "choices.bin" if p["version"] == "bell-ports/1" else "trace.jsonl"
+            )
             require(
                 trace.is_file() and not trace.is_symlink(), "missing or linked trace"
             )
@@ -266,13 +308,14 @@ def examine(job, series, pin, root, count, raw=None, *, replay=False, arrays=Fal
                 source.is_file() and not source.is_symlink(),
                 "supply original records for every completed attempt",
             )
-            c = check.check(
+            c = verify_prefix(
+                p,
                 path / "plan.json",
                 trace,
                 folder / "certificate.json",
                 source,
-                pin=sha(canonical(p)),
-                arrays=arrays,
+                arrays,
+                raw is None,
             )
             require(
                 sha(canonical(c)) == row["certificate_sha256"]
@@ -281,7 +324,11 @@ def examine(job, series, pin, root, count, raw=None, *, replay=False, arrays=Fal
             )
             detail.update(
                 consumed=c["consumed"],
-                chain_sha256=c["chain_sha256"],
+                **(
+                    {"binding_sha256": c["binding_sha256"]}
+                    if p["version"] == "bell-ports/1"
+                    else {"chain_sha256": c["chain_sha256"]}
+                ),
                 enclosure=c["enclosure"],
             )
         outcomes.append(detail)

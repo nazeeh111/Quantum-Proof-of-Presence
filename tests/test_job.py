@@ -303,6 +303,52 @@ class Jobs(unittest.TestCase):
         )
         self.assertEqual(status["status"], "NO-CROSSING")
 
+    def check_extended(self, variant):
+        from scripts.job_demo import variant_plan
+
+        p, expected = variant_plan(variant)
+        first = self.d / "first"
+        first.write_bytes(wire(p))
+        registration = station.template(first, STARTS, 300000)
+        self.head = self.pin = station.put(self.reg, registration)
+        stamp = self.reserve(1)
+        # A torn final record can never add an unplanned look.
+        self.assertEqual(self.feed(1, stamp, tape(False)[:-1])[0], "ABORT")
+        self.assertRaises(ValueError, self.reserve, 1)
+        self.assertEqual(
+            self.feed(2, self.reserve(2), tape(True)), ("CROSSING", 38 * expected)
+        )
+        result = self.audit()
+        self.assertEqual(result["status"], "CROSSING")
+        self.assertEqual(result["attempts"][-1]["reason"], "threshold")
+        self.assertEqual(result["attempts"][-1]["consumed"], expected)
+        self.assertEqual(result["attempt_risk_denominator"], 2**66)
+        self.assertEqual(result["max_total_standard_robustness_per_attempt"], 480)
+        self.assertRaises(ValueError, self.reserve, 3)
+        # The independently saved recording may extend beyond the stopping point.
+        # A replaced prefix, different choice sequence or oversized issuer spool may not.
+        spool = check.directory(self.folder, 2) / "stream"
+        saved = spool / "captured.raw"
+        original = self.raw / "attempt-02.raw"
+        self.assertEqual(saved.read_bytes(), original.read_bytes()[: 38 * expected])
+        original.write_bytes(tape(False))
+        self.assertRaises(ValueError, self.audit)
+        original.write_bytes(tape(True))
+        self.assertEqual(self.audit(False)["status"], "CROSSING")
+        with saved.open("ab") as f:
+            f.write(b"\0")
+        self.assertRaises(ValueError, self.audit, False)
+        trace = spool / ("choices.bin" if variant == "ordered" else "trace.jsonl")
+        with trace.open("ab") as f:
+            f.write(b"\0")
+        self.assertRaises(ValueError, self.audit)
+
+    def test_ordered_job(self):
+        self.check_extended("ordered")
+
+    def test_advance_job(self):
+        self.check_extended("advance")
+
     def test_active_writer(self):
         self.enroll()
         s = self.reserve(1)

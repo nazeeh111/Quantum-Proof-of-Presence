@@ -2,6 +2,11 @@
 
 | Command | Scope |
 |---|---|
+| `./port-check` | Ordered return ports, 32 orientation witnesses, two synthetic decisions and finite deadline bounds. Add `--march FILE` for the [recorded control](ports.md). |
+| `./advance-check` | Sharp constructed stopping control and order ranges. Add `--source DIR --node` to regenerate all 15 decisions from the original tapes. |
+| `./advance-power-check --full` | Paired delivery bounds under stated law and service assumptions, including the failed ablation |
+| `./arrival-check` | Reconstruct all five service curves under each of three calendar conditions on the known March recording |
+| `python3 -I scripts/witness_demo.py --variant all` | Externally checked synthetic attempt histories for all three laboratory formats, using disposable keys |
 | `./replay` | Two offline prefix decisions with positive and negative checks |
 | `python3 -I scripts/job_demo.py` | Synthetic registered job with an abandonment, a timeout and an independently checked crossing on POSIX |
 | `./replay --node` | Require both independent checkers on the same two fresh replays and altered allowances |

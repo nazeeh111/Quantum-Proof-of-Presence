@@ -47,12 +47,78 @@ def put(path, value):
     return digest(raw)
 
 
+def valid_plan(p):
+    require(type(p) is dict, "plan schema")
+    if p.get("version") == "bell-ports/1":
+        from scripts import ports
+
+        ports.validate(p)
+    elif p.get("version") == "bell-advance/1":
+        from scripts import advance
+
+        advance.prepare(p)
+    else:
+        validate(p)
+
+
+def checked_prefix(plan, p, feed, spool):
+    """Registration and spending are owned by the job, never by a new ledger."""
+    if p["version"] == "bell-ports/1":
+        from scripts import ports
+
+        tool, trace = "port_check.py", "choices.bin"
+    else:
+        from scripts import advance
+
+        tool, trace = "advance_check.py", "trace.jsonl"
+    pending = spool / "pending"
+    raw = spool / "captured.raw"
+    journal = spool / trace
+    cmd = [
+        sys.executable,
+        "-I",
+        Path(__file__).resolve().parent / tool,
+        plan,
+        journal,
+        pending,
+        "--raw",
+        raw,
+        "--pin",
+        digest(wire(p)),
+        "--follow",
+    ]
+    if p["version"] == "bell-advance/1":
+        cmd.append("--exact-size")
+    with (
+        raw.open("xb") as copy,
+        journal.open("xb") as log,
+        subprocess.Popen(cmd, stdin=subprocess.PIPE) as child,
+    ):
+        try:
+            if p["version"] == "bell-ports/1":
+                cert = ports.consume(p, feed, copy, log, child.stdin)
+            else:
+                cert = advance.consume(p, feed, log, copy, child.stdin)
+            put(pending, cert)
+            child.stdin.close()
+            require(child.wait() == 0, "independent checker failed")
+        finally:
+            if child.poll() is None:
+                child.terminate()
+                child.wait()
+    require(pending.read_bytes() == wire(cert), "certificate changed")
+    os.link(pending, spool / "certificate.json")
+    pending.unlink()
+    sync_folder(spool)
+    return cert
+
+
 def template(source, starts, duration):
     with source.open("rb") as f:
         body = f.read(65537)
     require(len(body) <= 65536, "template line")
     p = parse(body)
-    validate(p)
+    valid_plan(p)
     job = {
         "version": records.VERSION,
         "template": p,
@@ -60,7 +126,7 @@ def template(source, starts, duration):
         "duration_ms": duration,
     }
     for spec in records.plans(job):
-        validate(spec)
+        valid_plan(spec)
     return job
 
 
@@ -95,7 +161,7 @@ def reserve(reg, root, pin, head, index):
     with lock(root):
         actual, _, p = history(reg, root, pin, index, pending=False)
         require(head == actual, "stale register head")
-        validate(p)
+        valid_plan(p)
         folder = records.directory(root, index)
         folder.mkdir(mode=0o700)
         sync_folder(root)
@@ -155,10 +221,14 @@ def consume(reg, root, pin, stamp, index, fd, *, arrays=False, native=None):
         require(not (folder / "closed.json").exists(), "attempt already closed")
         if fd is None:
             return finish(folder, stamp, "ABORT", "abandoned", None)
-        validate(p)
+        valid_plan(p)
         tagged = p["evidence"] == "timed-lab"
         require(
             tagged or (not arrays and native is None), "fast decoders require time tags"
+        )
+        require(
+            p["version"] == "bell-xor/2" or (not arrays and native is None),
+            "fast decoders unsupported on this format",
         )
         put(folder / "started.json", {"reserved_sha256": stamp})
         spool = folder / "stream"
@@ -177,7 +247,10 @@ def consume(reg, root, pin, stamp, index, fd, *, arrays=False, native=None):
             )
 
         try:
-            cert = joined(folder / "plan.json", p, feed, frames, spool, arrays)
+            if p["version"] == "bell-xor/2":
+                cert = joined(folder / "plan.json", p, feed, frames, spool, arrays)
+            else:
+                cert = checked_prefix(folder / "plan.json", p, feed, spool)
             elapsed = time.monotonic_ns() - start
         except TimeoutError:
             return finish(
@@ -189,7 +262,9 @@ def consume(reg, root, pin, stamp, index, fd, *, arrays=False, native=None):
             )
         if elapsed >= budget:
             return finish(folder, stamp, "ABORT", "deadline", elapsed)
-        return finish(folder, stamp, cert["status"], cert["reason"], elapsed, cert)
+        return finish(
+            folder, stamp, cert["status"], records.reason(cert), elapsed, cert
+        )
 
 
 def main():

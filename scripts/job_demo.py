@@ -55,13 +55,42 @@ def invoke(script, *args, source=None, code=0):
     return json.loads(run.stdout)
 
 
-def demonstrate(observer=None):
+def variant_plan(variant):
+    p = example()
+    required = 2000
+    if variant == "ordered":
+        from scripts import ports
+
+        p.update(
+            version=ports.VERSION,
+            extension=ports.EXTENSION,
+            candidates=[ports.win(1_550_000_000)],
+            job="synthetic-ordered",
+        )
+    elif variant == "advance":
+        from scripts import advance
+
+        ref = json.loads((ROOT / "math/matched-reference.plan").read_bytes())
+        p.update(
+            version=advance.VERSION,
+            extension="constant",
+            candidates=ref["candidates"],
+            job="synthetic-advance",
+        )
+        required = 1386
+    else:
+        require(variant == "original", "unsupported protocol")
+    return p, required
+
+
+def demonstrate(observer=None, variant="original"):
     (ROOT / "build").mkdir(exist_ok=True)
     base = Path(tempfile.mkdtemp(prefix="synthetic-job-", dir=ROOT / "build"))
     first, reg, events, raw = [
         base / k for k in ("first.plan", "registration.json", "events", "originals")
     ]
-    first.write_bytes(wire(example()))
+    p, required = variant_plan(variant)
+    first.write_bytes(wire(p))
     raw.mkdir()
     pin = invoke(
         "station.py",
@@ -114,7 +143,7 @@ def demonstrate(observer=None):
     require(
         receipt["spent"] == 3
         and receipt["attempt_risk_denominator"] == 1 << 66
-        and receipt["attempts"][-1]["consumed"] == 2000,
+        and receipt["attempts"][-1]["consumed"] == required,
         "allocation differs",
     )
     (base / "checked.json").write_bytes(wire(receipt))

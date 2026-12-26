@@ -1,6 +1,6 @@
 # Verifying an externally witnessed attempt history
 
-The original [job checker](jobs.md) takes an externally authenticated registration pin and current history digest. The optional [witness checker](../check_witness.py) verifies one way to supply this evidence. It requires a pinned Ed25519 public key, an independently approved registration digest and a fresh 32-byte challenge from the relying party. It verifies a signed statement for each event and replays every completed raw prefix using the unmodified checkers.
+The original [job checker](jobs.md) takes an externally authenticated registration pin and current history digest. The optional [witness checker](../check_witness.py) verifies one way to supply this evidence. It requires a pinned Ed25519 public key, an independently approved registration digest and a fresh 32-byte challenge from the relying party. It verifies a signed statement for each event and replays every completed raw prefix using the registered format's independent checker.
 
 A result contains the enclosed regions and times, job and per-attempt risk denominators, source, assumptions, key fingerprint, checkpoint digest and the external trust requirements. A valid signature authenticates a statement relative to the trusted key. It cannot establish the statement's truth.
 
@@ -15,6 +15,8 @@ python3 -I scripts/witness_demo.py
 This creates synthetic time tags, an abandoned ordinal, a timeout and a crossing. A disposable in-memory key signs registration, each reservation before input, each closure, and the response to a checkpoint challenge. A separate Python process verifies all eight signatures and both completed attempts. The signature test also uses Node's built-in public-key API if Node is available. No private key is accepted by the checker or written by the demo.
 
 This self-signed demo tests data flow only. Its local observer has neither independent custody nor durable state. A real deployment must use a separate protected witness. The program sends no data to a witness service.
+
+For the original, completed and ordered-port formats together run `python3 -I scripts/witness_demo.py --variant all`. Every format uses the original event grammar and an independently pinned template. A different plan version requires a new registration before the first input. See [decoder and capture requirements](jobs.md#ordered-replies-and-earlier-fragment-checks).
 
 ## Laboratory interface
 
