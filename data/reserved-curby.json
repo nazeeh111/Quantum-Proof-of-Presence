@@ -1,0 +1,55 @@
+{
+  "manifest": "https://github.com/christosgeorgitzikis47/cross-trial-bell-bound/blob/fabfb634e22742c8e1664cf9338243fa6236ffc0/results/curby_manifest.json",
+  "records": [
+    {
+      "round": 1000,
+      "bytes": 9187180,
+      "sha256": "d285e56ee369681167149822364eb9f88bc2f2af796221dceeef936782a761e6",
+      "url": "https://random.colorado.edu/api/curbyq/round/1000/data",
+      "requested_utc": "2023-10-31T09:38:10.087Z",
+      "precommitted_utc": "2023-10-31T09:40:58.498Z",
+      "released_utc": "2023-10-31T09:41:38.305Z",
+      "criterion": 15000000
+    },
+    {
+      "round": 15000,
+      "bytes": 9130928,
+      "sha256": "7949d5594e4b93ebcc5e69f8c01d70c51080feac2a2a74a7d8512f18851c6587",
+      "url": "https://random.colorado.edu/api/curbyq/round/15000/data",
+      "requested_utc": "2024-03-07T03:30:40.245Z",
+      "precommitted_utc": "2024-03-07T03:36:31.179Z",
+      "released_utc": "2024-03-07T03:37:38.739Z",
+      "criterion": 15000000
+    },
+    {
+      "round": 22000,
+      "bytes": 9086720,
+      "sha256": "5274c5b0c6acd01dbe3db4f786cda0e8b9f0978b56851cdf86b66e1b36817a11",
+      "url": "https://random.colorado.edu/api/curbyq/round/22000/data",
+      "requested_utc": "2024-07-17T00:18:41.621Z",
+      "precommitted_utc": "2024-07-17T00:26:44.929Z",
+      "released_utc": "2024-07-17T00:27:38.830Z",
+      "criterion": 15000000
+    },
+    {
+      "round": 23000,
+      "bytes": 9010560,
+      "sha256": "bcb3437738ce4a97da5a64e5c179689cbd296bb059f3bf4d9e0390fb99f35e29",
+      "url": "https://random.colorado.edu/api/curbyq/round/23000/data",
+      "requested_utc": "2025-05-13T10:56:39.741Z",
+      "precommitted_utc": "2025-05-13T11:05:10.233Z",
+      "released_utc": "2025-05-13T11:06:08.593Z",
+      "criterion": 15000000
+    },
+    {
+      "round": 26000,
+      "bytes": 8971712,
+      "sha256": "41d0acccc800172ba07cf132671084a9cfae88bda1a1b8826777fc0aa2baf8aa",
+      "url": "https://random.colorado.edu/api/curbyq/round/26000/data",
+      "requested_utc": "2025-06-28T07:29:39.559Z",
+      "precommitted_utc": "2025-06-28T07:39:38.298Z",
+      "released_utc": "2025-06-28T07:40:37.222Z",
+      "criterion": 15000000
+    }
+  ]
+}
