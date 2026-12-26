@@ -12,7 +12,7 @@ from unittest.mock import patch
 
 import setting_check as other
 from qpv import lab
-from qpv import setting as s
+from scripts import setting as s
 from qpv.core import digest, parse, wire
 from scripts import scalar_cdf
 from scripts import setting_finish as price

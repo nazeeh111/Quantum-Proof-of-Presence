@@ -12,11 +12,12 @@ from fractions import Fraction
 from hashlib import sha256
 from pathlib import Path
 
-from . import core, lab
-from .__main__ import allocate
-from .core import digest, log_tick, parse, require, wire
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from qpv import core, lab
+from qpv.__main__ import allocate
+from qpv.core import digest, log_tick, parse, require, wire
+
 EARLY = 35_859_714
 DEADLINES = {
     (3, 3): EARLY,

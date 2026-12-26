@@ -7,7 +7,7 @@ from pathlib import Path
 from unittest.mock import patch
 
 import setting_check
-from qpv import setting
+from scripts import setting
 from qpv.core import digest, wire
 
 

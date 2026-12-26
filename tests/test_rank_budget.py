@@ -9,7 +9,7 @@ from fractions import Fraction as Q
 from pathlib import Path
 
 import setting_check as check
-from qpv import setting as s
+from scripts import setting as s
 from qpv.core import digest, wire
 from scripts import rank_budget as r
 from scripts import setting_replay as examples

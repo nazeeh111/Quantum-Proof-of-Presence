@@ -18,6 +18,14 @@ except ImportError:
 
 
 class Records(unittest.TestCase):
+    @unittest.skipIf(numpy is None, "scientific audit needs NumPy")
+    def test_original_freeze_covers_every_core_module(self):
+        from qpv.reproduce import verify_freeze
+
+        # Extensions must leave the original study's closed input set intact.
+        with redirect_stdout(StringIO()):
+            verify_freeze()
+
     def setUp(self):
         folder = tempfile.TemporaryDirectory(ignore_cleanup_errors=True)
         self.addCleanup(folder.cleanup)

@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from qpv import setting
+from scripts import setting
 from qpv.core import digest, parse, require, wire
 
 # Each tuple contains the exclusive cutoff, score after losing, four counts
