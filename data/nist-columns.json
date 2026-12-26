@@ -1,0 +1,16 @@
+[
+  {
+    "file": "train.hdf5",
+    "id": "2015_09_18/03_31",
+    "bytes": 87774101,
+    "sha256": "c471ae6ebac7178d4a74d228872aee9ab2f54db85a1079fb94f2ec84c06f8e57",
+    "source": "https://github.com/cinfis1977/final/tree/c39f07ba20eecf72c526e454a4c252ccd08a4da8/data/nist/hdf5/2015_09_18"
+  },
+  {
+    "file": "measure.hdf5",
+    "id": "2015_09_18/03_43",
+    "bytes": 736902908,
+    "sha256": "94af31f6f8cadda9ed21fdf1adb7d6154a05a33bba551c11619e5df70b800f06",
+    "source": "https://s3.amazonaws.com/nist-belltestdata/belldata/processed_compressed/hdf5/2015_09_18/03_43_CH_pockel_100kHz.run4.afterTimingfix2_afterfixingModeLocking.dat.compressed.build.hdf5"
+  }
+]

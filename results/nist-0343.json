@@ -1,0 +1,47 @@
+{
+  "sha256": "94af31f6f8cadda9ed21fdf1adb7d6154a05a33bba551c11619e5df70b800f06",
+  "station": {
+    "alice": {
+      "settings": 107109596,
+      "settings_histogram": {
+        "1": 53564324,
+        "2": 53545270,
+        "3": 2
+      },
+      "first_invalid_setting": 76768317,
+      "click_words": 107109596,
+      "nonzero_words": 151849,
+      "pulse_masks": {
+        "32": 9453,
+        "112": 28229,
+        "248": 47062,
+        "508": 65830
+      },
+      "reported_sync_anomalies": 10,
+      "minimum_reported_sync_index": 4220443
+    },
+    "bob": {
+      "settings": 107109596,
+      "settings_histogram": {
+        "1": 53558174,
+        "2": 53551422
+      },
+      "first_invalid_setting": null,
+      "click_words": 107109596,
+      "nonzero_words": 161690,
+      "pulse_masks": {
+        "32": 9984,
+        "112": 29988,
+        "248": 50083,
+        "508": 70084
+      },
+      "reported_sync_anomalies": 8,
+      "minimum_reported_sync_index": 10806521
+    }
+  },
+  "record_faults": [
+    "unresolved-setting",
+    "sync-anomalies"
+  ],
+  "eligible_for_qpv": false
+}
