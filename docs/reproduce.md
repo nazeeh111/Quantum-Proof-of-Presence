@@ -5,6 +5,8 @@
 | `./replay` | Two offline prefix decisions with positive and negative checks |
 | `python3 -I scripts/job_demo.py` | Synthetic registered job with an abandonment, a timeout and an independently checked crossing on POSIX |
 | `./replay --node` | Require both independent checkers on the same two fresh replays and altered allowances |
+| `./delivery-check --late` | Recompute [143-second success and service bounds](late-grid.md) under the specified model. The exact calculation and example inputs are listed in [the manifest](../data/late-proof.sha256). |
+| `./replay --settings --late-ms 100 --control recover` | Use ten setting pairs after the ordinary looks and check recovery at exactly the final threshold. Replace `recover` by `timeout` for one tick short. |
 | `./replay --settings --pairs 10` | Reproduce the [ten-pair boundary case](rank-budget.md#recheck-and-replay) and check the growing raw prefix independently |
 | `./delivery-check --settings` | Project cold and ready [service bounds](rank-delivery.md), including a negative comparison |
 | `./feedback-check` | Matched conditional analytical deadlines for predictable interruptions and the hypothetical service envelope |

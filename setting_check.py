@@ -48,7 +48,10 @@ def parse(p):
         )
     c.ensure(
         p["evidence"] in ("timed-lab", "packed-replay")
-        or (p["version"] == "bell-xy/2" and p["evidence"] == "timed-replay"),
+        or (
+            p["version"] in ("bell-xy/2", "bell-xy/3")
+            and p["evidence"] == "timed-replay"
+        ),
         "data type",
     )
     early = c.vector([p["early_slots"]], 1, 4, BOUND - 1)[0]
@@ -69,7 +72,22 @@ def parse(p):
         "claim": "reject-all-scored-diamonds-removable-Eq21-conditional-on-assumptions",
         **{k: p[k] for k in ("job", "source", "early_slots", "evidence", "geometry")},
     }
-    if p["version"] == "bell-xy/2":
+    if p["version"] == "bell-xy/3":
+        c.ensure(
+            type(p["grid_slots"]) is int
+            and p["grid_slots"] in (12_500, 25_000)
+            and early == 35_750_000,
+            "late schedule",
+        )
+        standard.update(
+            version="bell-xy/3",
+            schedule="late-grid",
+            first_grid_slot=34_249_990,
+            grid_slots=p["grid_slots"],
+            pairs=10,
+            reserve_bits=22,
+        )
+    elif p["version"] == "bell-xy/2":
         pair_count, loss = p["pairs"], p["reserve_bits"]
         c.ensure(
             type(pair_count) is int
@@ -149,6 +167,9 @@ def verify(plan, trace, certificate, raw, pin, exact=False, ready=None):
     stride = 1 if p["evidence"] == "packed-replay" else 38
     index = score = 0
     early_value = None
+    ordinary = ()
+    if p["version"] == "bell-xy/3":
+        ordinary = range(34_249_990, 35_749_990 + 1, p["grid_slots"])
     with open(trace, "rb") as records, open(raw, "rb", buffering=0) as source:
         while index < BOUND:
             draw = index == at - pairs
@@ -159,6 +180,10 @@ def verify(plan, trace, certificate, raw, pin, exact=False, ready=None):
                 else:
                     count, prize = cutoff(score, gate, 1 << (2 * pairs), loss)
                 size = pairs
+            elif ordinary and index < ordinary[0]:
+                size = min(250_000, ordinary[0] - index)
+            elif index in ordinary:
+                size = ordinary.step
             else:
                 limit = at - pairs if index < at - pairs else BOUND
                 size = min(limit - index, 250_000)
@@ -193,7 +218,7 @@ def verify(plan, trace, certificate, raw, pin, exact=False, ready=None):
             chain.update(data)
             index += size
             score += gain
-            if index == at:
+            if index == at or index in ordinary:
                 early_value = score
                 if score >= gate:
                     break

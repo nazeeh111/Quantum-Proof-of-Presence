@@ -1,0 +1,97 @@
+{
+  "frequency_limit": 4096,
+  "gate_ticks": 69819562211836544,
+  "grids_ms": {
+    "100": {
+      "error_cost_upper": 29680241,
+      "gain_lower": 969601973,
+      "laplace": [
+        760162579604,
+        762402250840
+      ],
+      "mean_drawdown": [
+        356830648111,
+        359740701587
+      ],
+      "mean_extra_width": [
+        119231720624,
+        119903991533
+      ],
+      "mixed": [
+        378791420210,
+        381040520861
+      ],
+      "ordinary_looks": 61,
+      "qualifies": true,
+      "second_drawdown": [
+        354739483331,
+        356731142160
+      ],
+      "step_slots": 25000,
+      "success_lower": 977328091757
+    },
+    "50": {
+      "error_cost_upper": 32503206,
+      "gain_lower": 1039223464,
+      "laplace": [
+        736865505976,
+        739353411417
+      ],
+      "mean_drawdown": [
+        390628674175,
+        393967156824
+      ],
+      "mean_extra_width": [
+        129980733782,
+        130833477718
+      ],
+      "mixed": [
+        422962397366,
+        425957585065
+      ],
+      "ordinary_looks": 121,
+      "qualifies": true,
+      "second_drawdown": [
+        386687974736,
+        389213553308
+      ],
+      "step_slots": 12500,
+      "success_lower": 977397713248
+    }
+  },
+  "last_slot": 35750000,
+  "moment_sha256": "133945d7ec89ffeec7bcd27589dde4c2f0659bcd06ad33704904e0ee97d0000b",
+  "one_look_success_lower": 976358489784,
+  "prefix": {
+    "cover_start_end_i_j": [
+      [
+        8,
+        102,
+        0,
+        16
+      ],
+      [
+        102,
+        349,
+        0,
+        21
+      ],
+      [
+        349,
+        18000,
+        12,
+        18
+      ]
+    ],
+    "fourth_ratio_upper_1e9": 158542,
+    "mean_nats_floor_1e6": 83506875,
+    "n": 34249990,
+    "negative_skewness_magnitude_upper_1e6": 7339,
+    "remainder_coefficient_upper_1e12": 6609529,
+    "sd_nats_floor_1e6": 8987705
+  },
+  "reserve_bits": 22,
+  "scale": 1000000000000,
+  "scope": "Independent honest law P. Nominal acquisition only. One attempt at 2^-64, total standard robustness 480. No empirical outcomes.",
+  "suffix_pairs": 10
+}

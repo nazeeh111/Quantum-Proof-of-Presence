@@ -1,6 +1,10 @@
 #!/bin/sh
 set -eu
 cd "$(dirname "$0")"
+if [ "${1:-}" = "--late" ]; then
+  shift
+  exec "${PYTHON:-python3}" -I scripts/late_delivery.py "$@"
+fi
 if [ "${1:-}" = "--settings" ]; then
   shift
   exec "${PYTHON:-python3}" -I scripts/rank_delivery.py "$@"

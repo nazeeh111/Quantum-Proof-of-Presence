@@ -13,11 +13,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from scripts import setting
 from qpv.core import digest, require, wire
 from scripts import delivery as d
 from scripts import law_link as law
 from scripts import rank_budget as r
+from scripts import setting
 
 OUT = ROOT / "results/rank-delivery.json"
 DEFAULT_EXTRA_MS = 100
@@ -37,14 +37,23 @@ def comparison_inputs():
     return base["bounds"]
 
 
-def costs(spec, geometry, mode, slots, extra_ps=0):
-    """Packet path including two shorter final packets and one rank calculation."""
+def costs(spec, geometry, mode, slots, extra_ps=0, *, grid=0):
+    """Packet path through the final rank, including optional ordinary looks."""
     require(type(slots) is int and 10 < slots < setting.SLOTS, "early length")
     d.duration(extra_ps)
     start, late, producer, checker = d.origin(spec, mode)
     earliest = start + d.last_slot(geometry, 145 * 250_000)[0] + spec["transport"][0]
-    full, rem = divmod(slots - 10, setting.BATCH)
-    widths = [setting.BATCH] * full + ([rem] if rem else []) + [10]
+    require(
+        type(grid) is int
+        and (grid == 0 or (slots == 35_750_000 and grid in (12_500, 25_000))),
+        "late look spacing",
+    )
+    first = slots - 10 if not grid else 34_249_990
+    full, rem = divmod(first, setting.BATCH)
+    widths = [setting.BATCH] * full + ([rem] if rem else [])
+    if grid:
+        widths.extend([grid] * ((slots - 10 - first) // grid))
+    widths.append(10)
     consumed = total_checker = 0
     for width in widths:
         consumed += width

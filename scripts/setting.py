@@ -1,4 +1,4 @@
-"""One registered look with a bet on fresh setting pairs, then continuation.
+"""Registered Bell looks with a bet on fresh setting pairs and continuation.
 
 The fixed design uses the ordinary verifier's score, geometry, tagger and
 attempt register. A dedicated verifier checks both the digits and the loss.
@@ -30,7 +30,7 @@ BATCH = 250_000
 BASE = "ee70ea48ef7d15f91ac4c057ab0156bf0fd6c9d1e59196cab282bf4195f57321"
 
 
-def template(job, source, look=None, *, pairs=3, reserve_bits=3):
+def template(job, source, look=None, *, pairs=3, reserve_bits=3, late_ms=None):
     """Example survey only. An operator must register the actual validated geometry."""
     require((pairs, reserve_bits) in DEADLINES, "unknown rank design")
     p = parse((ROOT / "math/deadline-1s.plan").read_bytes())
@@ -49,12 +49,41 @@ def template(job, source, look=None, *, pairs=3, reserve_bits=3):
             pairs=pairs,
             reserve_bits=reserve_bits,
         )
+    if late_ms is not None:
+        require(
+            (pairs, reserve_bits) == (10, 22)
+            and look is None
+            and type(late_ms) is int
+            and late_ms in (50, 100),
+            "late look calendar",
+        )
+        p.update(
+            version="bell-xy/3",
+            schedule="late-grid",
+            early_slots=143 * BATCH,
+            first_grid_slot=137 * BATCH - pairs,
+            grid_slots=late_ms * 250,
+        )
     rules(p)
     return p
 
 
 def rules(p):
-    modern = p["version"] == "bell-xy/2"
+    grid = p["version"] == "bell-xy/3"
+    if grid:
+        require(
+            p["schedule"] == "late-grid"
+            and p["early_slots"] == 143 * BATCH
+            and p["pairs"] == 10
+            and p["reserve_bits"] == 22
+            and type(p["first_grid_slot"]) is int
+            and p["first_grid_slot"] == 137 * BATCH - 10
+            and type(p["grid_slots"]) is int
+            and p["grid_slots"] in (12_500, 25_000),
+            "unsupported look grid",
+        )
+        p = {k: v for k, v in p.items() if k not in ("first_grid_slot", "grid_slots")}
+    modern = grid or p["version"] == "bell-xy/2"
     if modern:
         pairs, bits = p["pairs"], p["reserve_bits"]
         require(
@@ -62,7 +91,7 @@ def rules(p):
             and type(bits) is int
             and pairs != 3
             and (pairs, bits) in DEADLINES
-            and p["schedule"] == "reserved-pairs",
+            and (grid or p["schedule"] == "reserved-pairs"),
             "unsupported rank design",
         )
         p = {k: v for k, v in p.items() if k not in ("pairs", "reserve_bits")}
@@ -154,7 +183,7 @@ def read_exact(stream, length):
 def consume(plan, source, transcript, spool, ready=None):
     terms, slope, gate = rules(plan)
     tag = plan["evidence"] in ("timed-lab", "timed-replay")
-    decode = lab.fast_convert if plan["version"] == "bell-xy/2" else lab.convert
+    decode = lab.convert if plan["version"] == "bell-xy/1" else lab.fast_convert
     chain = sha256(plan["version"].encode("ascii") + b"\x00" + wire(plan))
     seen = score = 0
     early = plan["early_slots"]
@@ -193,11 +222,17 @@ def consume(plan, source, transcript, spool, ready=None):
         chain.update(payload)
         seen += size
 
-    while seen < early - pairs:
-        packet(min(BATCH, early - pairs - seen))
-    # This scalar is fixed before the first byte of the reserved slots is read.
-    winners = select(score, gate, pairs, bits)
-    packet(pairs, winners)
+    start = plan.get("first_grid_slot", early - pairs)
+    while seen < start:
+        packet(min(BATCH, start - seen))
+    if plan["version"] == "bell-xy/3":
+        while seen < early - pairs and score < gate:
+            packet(plan["grid_slots"])
+    if plan["version"] != "bell-xy/3" or score < gate:
+        # Commit the cutoff before reading any digit. Earlier grid crossings
+        # have already stopped, even when the very last ordinary look won.
+        winners = select(score, gate, pairs, bits)
+        packet(pairs, winners)
     first = score
     if first < gate:
         while seen < SLOTS:

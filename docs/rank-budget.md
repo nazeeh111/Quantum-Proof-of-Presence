@@ -1,5 +1,7 @@
 # How many setting pairs should the last decision use?
 
+This optimization allows **one early decision**. Adding ordinary looks before the reserved pairs [saves another 68,981 slots](late-grid.md) relative to the best small-reserve design below. Those additional looks change the class being optimized.
+
 Under the [independent honest model](../paper/power.tex), **ten pairs** give the earliest 97.725% deadline if at least one eighth of the current capital must survive a miss. If any nonnegative payout is allowed, ten and eleven pairs tie. The latter designs still retain a small positive amount. Every design uses the same ordinary Bell score, full 480 units of total conditional standard robustness, one attempt, risk 2⁻⁶⁴, example geometry and 60-million-slot window. These are nominal acquisition times. No computer or optical speed claim follows.
 
 | Allowed multiplier floor | First total slots | All optimal numbers of pairs | Acquisition at 250 kHz | Joint miss through 240 s |

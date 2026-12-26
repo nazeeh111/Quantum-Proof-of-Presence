@@ -1,0 +1,173 @@
+{
+  "additional_ms": 100,
+  "change_budget": "3/100000000",
+  "exception_ppb": 50000,
+  "grids_ms": {
+    "100": {
+      "after_exception_lower_ppb": 977252308,
+      "max_exception_ppb": 52308,
+      "nominal_ppb": 977328091,
+      "shifted_lower_ppb": 977302308,
+      "template_sha256": "82b15d5ee48a19898c564ea3617d896d396e01aae47f314fbeea5925239f6cb4",
+      "times": {
+        "cold": {
+          "all_leads_certified": true,
+          "deferred_upper_ps": 155903459685800,
+          "latest_completion_ps": 148222710385800,
+          "margins_ps": {
+            "average": 1804285468200,
+            "coupled": 29804285440200,
+            "endpoint": 96804285373200,
+            "reference": 72804285397200,
+            "same_score": 71804285398200
+          },
+          "max_additional_ps": 1904285468199,
+          "packet_count": 198,
+          "reference_intervals_ps": {
+            "average": [
+              150026995854000,
+              150190498487800
+            ],
+            "coupled": [
+              178026995826000,
+              178190498515800
+            ],
+            "endpoint": [
+              245026995759000,
+              245190498582800
+            ],
+            "reference": [
+              221026995783000,
+              221190498558800
+            ],
+            "same_score": [
+              220026995784000,
+              220190498557800
+            ]
+          }
+        },
+        "warm": {
+          "all_leads_certified": true,
+          "deferred_upper_ps": 150958459685800,
+          "latest_completion_ps": 143277710385800,
+          "margins_ps": {
+            "average": 1849285468200,
+            "coupled": 29849285440200,
+            "endpoint": 96849285373200,
+            "reference": 72849285397200,
+            "same_score": 71849285398200
+          },
+          "max_additional_ps": 1949285468199,
+          "packet_count": 198,
+          "reference_intervals_ps": {
+            "average": [
+              145126995854000,
+              145245498487800
+            ],
+            "coupled": [
+              173126995826000,
+              173245498515800
+            ],
+            "endpoint": [
+              240126995759000,
+              240245498582800
+            ],
+            "reference": [
+              216126995783000,
+              216245498558800
+            ],
+            "same_score": [
+              215126995784000,
+              215245498557800
+            ]
+          }
+        }
+      }
+    },
+    "50": {
+      "after_exception_lower_ppb": 977321969,
+      "max_exception_ppb": 121969,
+      "nominal_ppb": 977397713,
+      "shifted_lower_ppb": 977371969,
+      "template_sha256": "a0331a10bd3cfc6f0603b05f9fd945ce93cf2d2b9d71d544ed2411f0d5ca6963",
+      "times": {
+        "cold": {
+          "all_leads_certified": true,
+          "deferred_upper_ps": 156021959685800,
+          "latest_completion_ps": 148218835385800,
+          "margins_ps": {
+            "average": 1808160468200,
+            "coupled": 29808160440200,
+            "endpoint": 96808160373200,
+            "reference": 72808160397200,
+            "same_score": 71808160398200
+          },
+          "max_additional_ps": 1908160468199,
+          "packet_count": 258,
+          "reference_intervals_ps": {
+            "average": [
+              150026995854000,
+              150190498487800
+            ],
+            "coupled": [
+              178026995826000,
+              178190498515800
+            ],
+            "endpoint": [
+              245026995759000,
+              245190498582800
+            ],
+            "reference": [
+              221026995783000,
+              221190498558800
+            ],
+            "same_score": [
+              220026995784000,
+              220190498557800
+            ]
+          }
+        },
+        "warm": {
+          "all_leads_certified": true,
+          "deferred_upper_ps": 151076959685800,
+          "latest_completion_ps": 143273835385800,
+          "margins_ps": {
+            "average": 1853160468200,
+            "coupled": 29853160440200,
+            "endpoint": 96853160373200,
+            "reference": 72853160397200,
+            "same_score": 71853160398200
+          },
+          "max_additional_ps": 1953160468199,
+          "packet_count": 258,
+          "reference_intervals_ps": {
+            "average": [
+              145126995854000,
+              145245498487800
+            ],
+            "coupled": [
+              173126995826000,
+              173245498515800
+            ],
+            "endpoint": [
+              240126995759000,
+              240245498582800
+            ],
+            "reference": [
+              216126995783000,
+              216245498558800
+            ],
+            "same_score": [
+              215126995784000,
+              215245498557800
+            ]
+          }
+        }
+      }
+    }
+  },
+  "joint_miss_upper_ppb_before_service": 3300,
+  "profile_sha256": "18c12d0341e2bb64cac38850e8c6d8f99587b4aad7486ca8be7f870ef0b5b40b",
+  "scope": "Conditional service projection. No measured timing claim.",
+  "target_ppb": 977250000
+}
