@@ -1,0 +1,167 @@
+{
+  "anchors": [
+    "bafyriqhijw5soalbtppuwwjbskfiriqy6swa5qd5trgbzx4nypnu7mp7iyhx7m2iin2nxnglmngvjgirzb7bvlisxq3uygoik7ozbybxnftiw",
+    "bafyriqe3zxf5g4ifgqhea5zozxpdcfi5qcpkfpogtxzbizmmuxdjuzuq44a2cifbr7xplo4kcfsdz2c5pxfxektavrqxxb3nvbmclxz7qiz6e"
+  ],
+  "segments": [
+    {
+      "cids": [
+        "bafyriqfwc2gqupjidm6htechshikqzgu4r2x7lpt5wusqdnopj4hxfhu4bbuyzlxuqxteltdadr54a476nizhp6lwtt5o6c44vkgxavwvt2ki",
+        "bafyriqev2rw5gktxgttpcy2nncichxrv3gu2elpwjleuuwpinl4hzsaeuqjgpiishyuyx7bebr3owpuwjbg6dwjh4dyl2udh4lzmj7fxzjfd4",
+        "bafyriqftjx6te3ihvtcp3k5wkum2draazzdwesgii4xnlyo5t2uxaihc5utpguy4eb5bkxvp5oozemzrhaprvjltz5afakzbyl2psemwhzay6",
+        "bafyriqcffegkammqiirhlrynd3r7sjvpeczyppmxq6mmlb2hpato646o3zmnhfsijwrjbxdjgyrgd6nimi7vntfqemsymelteo5efoy4ovdg6",
+        "bafyriqd3ycgcuyezfsl6xo4trdw2scnk2ehgkbsc2lgwh5srlpopon52l7vsjcsaowo3pzwwpc5qpm4e27kaqkesl2pelycq24mkwxewjfr64"
+      ],
+      "gaps_ms": [
+        12496,
+        142789,
+        13126,
+        39807
+      ],
+      "indices": [
+        2997,
+        2017,
+        2018,
+        2998,
+        2999
+      ],
+      "order": [
+        "request",
+        "queued",
+        "result",
+        "precommit",
+        "randomness"
+      ],
+      "round": 1000,
+      "sha3_512": "c6cee8d01ef5df291ccb441f8ed80222310d1d2bf31830c26a1e5018dabac1df4e059671914feb4ede9445e76648382b0f846e99b60de28f1f875a7430643fd8"
+    },
+    {
+      "cids": [
+        "bafyriqblanymexj6ywpth55mfofcvcy42nd223g6jmhjulz33opdtxp5qlmdcdxfu573ybte372352wizft6k77prefuw5keigzasnd32ujt6",
+        "bafyriqcumd6bdctcj6wysgbzogta63ohrt5qjq2mxbco7mlqyweetip657jim4rwfhsjyri2gndmtbw7ecpy3c4z6cjik357xjc452zxthsia",
+        "bafyriqbpi5rgwdgng35xfl43rziflqmuia2clniictzmulmxuudwgvfonvjvhr2gdddl3ptlzn7lug5gdnbz6a4loth5fmdjfo5uhi65ywqxm",
+        "bafyriqc2zwg6pu2rpyth4rgptiduxybz2gupqor4wvbthbh27ckfjolkdwy65hubt4bbnmhwwurvf37quqp5juyfuszkd7iys4wnv4zoeairw",
+        "bafyriqaowqwe4v4g662slkfzceo5rigm35nfmw2w2lyrw7xhrbxcz3rq6eyvbpynoqzzwqbclvbw3j6ltelcz426qv3erz3uq6lcyem4g544y"
+      ],
+      "gaps_ms": [
+        105065,
+        234261,
+        11608,
+        67560
+      ],
+      "indices": [
+        44944,
+        30223,
+        30224,
+        44945,
+        44946
+      ],
+      "order": [
+        "request",
+        "queued",
+        "result",
+        "precommit",
+        "randomness"
+      ],
+      "round": 15000,
+      "sha3_512": "14962740530ec4af4ecbbf1443327e6a04b4463a52419a8a9611001275348456682908892c78bd16c20b41fc92ffe0a7d711c80accc8d3faade6858d69e85437"
+    },
+    {
+      "cids": [
+        "bafyriqhv6zpzqxbuik6smkl7zs3vhz4z337m2ps6onvva5adoumk6fy72mllon5teex5laphfcrciruzigwtkmi2ipywlb42j47db6giutphi",
+        "bafyriqggd7jnbxxpingyule6f7sabzxp6x2tpxncajtmmitg5deikpj57eqoxea5tdptvbry2hieosovimwr4zh4zahcuurhzcnno5a6qkxhq",
+        "bafyriqbietnxv6ohek4zt4uzxvoytcox4icigacxl2ax3znwintoewxfjpg7yupiagu55h7wf7ddqdaeb4fft4pnaeix5kudi4hmssloh44pu",
+        "bafyriqc4zecv4vy7xylt744cfc3pztoao6rfdojzpaeovbyhitczzswr2yw64oby6k3gxzncryhddyu27bephyjksiyus5ywcktqvneuyhhwy",
+        "bafyriqbgir53taj2tnu7pdg372r3vmceiad3a7uwlhufepor6yqnsbvqjdvpr5vyzrgrjk6m7b5lf4z7hhztvo362s553z75oe4gdlyck4bui"
+      ],
+      "gaps_ms": [
+        165525,
+        304698,
+        13085,
+        53901
+      ],
+      "indices": [
+        65906,
+        44377,
+        44378,
+        65907,
+        65908
+      ],
+      "order": [
+        "request",
+        "queued",
+        "result",
+        "precommit",
+        "randomness"
+      ],
+      "round": 22000,
+      "sha3_512": "b5fdce6a07d784569387911b4729066cee159b28580746e8186656b41df484777f24e864d341e1c5fcac71e01fe956d51efeeea9a696c87d16084e503c1e0d80"
+    },
+    {
+      "cids": [
+        "bafyriqdca4rlqi5ckywo4j7sx7ov67ukhj64ph4f2j3u4h7t4422x7cetxmwfunwrimft3tvx7mgvogl4gz54hwxxkkswwibltmwmhz5bcry2",
+        "bafyriqcq4gdxrhxts4iynfuhyvwqlrxy6kf5ioemgoi4jrwem4qfthqnxnt2cwgf26xxt3ljdwfwbch45fdgrxbpgqi5nytscqhw37r6swmnc",
+        "bafyriqerw4pwr2btmyv3kj4xmti4owlffzdi2kii53gxqn5hrz4kqgt6r4bbzvwmgzss73lakn2ubcetiwhd5x64wwx6i3cd5wb7ijaq3t3zs",
+        "bafyriqc7erg2fe4eo7uylf2w7yc3brmykhalqve6bfleeyz5y7lsotbk2dyftzhfuezjqxbkpjs4xoovwdkwrfn5ta5p2nxe664jnonkgpgbc",
+        "bafyriqg2sexbreonbtws5gojehixutvksh72lsd5pz64aeb3ezo4svcinns3nr4272odlu7rqu6jr3idkayeirjyc77hmjp3x5nlziwl2aonk"
+      ],
+      "gaps_ms": [
+        141897,
+        362941,
+        5654,
+        58360
+      ],
+      "indices": [
+        68892,
+        46403,
+        46404,
+        68893,
+        68894
+      ],
+      "order": [
+        "request",
+        "queued",
+        "result",
+        "precommit",
+        "randomness"
+      ],
+      "round": 23000,
+      "sha3_512": "3735f5fb05bd4e38f8d53d9b785f82e5d6ab4ac05598d2bd7066109a507052377812dd8b9141876e33f5ee809e2e8160a0ff5679a4c02730f9030f36e0904730"
+    },
+    {
+      "cids": [
+        "bafyriqgm3gxttcij4jqympewcagies44lywstonyvabjsp6p6fhqz5en3a7ui3hqqehht3ezskpd3yvq46rykwy4qdm43hkpauy7tcq2jprdy",
+        "bafyriqhbnw4nn5z6wgg3e5fcdcmdpnoqni3iautezfuofi3dgmsasq7s74xu43dxd66fql5fzmcyhxnubtol4wva7kuvbzpntvqae6jol7zju",
+        "bafyriqc5cxatj47vt4ufn4kmtdtbphcqultpv53p5aliwsn6t6tu35ite5565grvx4xl2eanpdf523c5aekotkfioilm25mro5mb4wiya6a3i",
+        "bafyriqdnpnjwohpkmwhzxginunsdoypsatzehmoznd2r6skjqenphz55sgjdahwucvwktr4ieumvpbkdipqqbrlkce2tjnt3uelib6zkkpl6q",
+        "bafyriqetormdagkpti7nwzsocohhfmzr376vrvlros62gbzmkddp6y3htthxcw6q4febtfoakpv3ah6xmjgd3qbhtdv6f6ena2t4zcbly2hdc",
+        "bafyriqcx3jf3uebgzkcb3yur6xm2n3jgw4otaj57k4xzl6koa7doyvwdaax4kvqxghdq43x46etzcfnmmr5hzqs6orm2p3jueoqbm66aclsq6"
+      ],
+      "gaps_ms": [
+        169050,
+        11115,
+        408070,
+        10504,
+        58924
+      ],
+      "indices": [
+        77787,
+        53224,
+        53225,
+        53226,
+        77788,
+        77789
+      ],
+      "order": [
+        "request",
+        "queued",
+        "status",
+        "result",
+        "precommit",
+        "randomness"
+      ],
+      "round": 26000,
+      "sha3_512": "a12b550016bbd2e57683cf4f02c2855c45f33aa2b58cd1bbb7e75119c349b556a403907ac7a7364fe901b51683171b75d67a578ad98d2fafcb2748e7ea196b21"
+    }
+  ]
+}
