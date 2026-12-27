@@ -151,6 +151,34 @@ def check_panel(rows, n, summary):
     return curves, sorted(flags), adverse
 
 
+def serial_leads(rows, other):
+    """Lower medians for complete pairs and for all assignments in nanoseconds."""
+    lower, upper = [], []
+    for row in rows:
+        if row.get("interrupted"):
+            continue
+        lo, hi, _ = interval(row["services"][other])
+        a, b, _ = interval(row["services"]["overlap"])
+        expect(None not in (lo, hi, a, b), "nonaccepting serial service")
+        lower.append(lo - b)
+        upper.append(hi - a)
+    lower.sort()
+    upper.sort()
+    n = len(rows)
+    observed = len(lower)
+    k = (n - 1) // 2
+    i = (observed - 1) // 2
+    missing = n - observed
+    return {
+        "observed": observed,
+        "complete": [lower[i], upper[i]] if observed else None,
+        "all": [
+            lower[k - missing] if k >= missing else None,
+            upper[k] if k < observed else None,
+        ],
+    }
+
+
 def run(verbose=False):
     data = json.loads((ROOT / "results/measured.json").read_bytes())
     pins = verified_inputs()
@@ -160,6 +188,19 @@ def run(verbose=False):
         expect(name not in curves, "duplicate panel")
         paths, flagged, sensitivity = check_panel(observations, n, data["panels"][name])
         curves[name] = paths
+        if name == "serial":
+            for other in ("reference", "wait"):
+                limits = serial_leads(observations, other)
+                expected = data["serial_inference"]["comparisons"][
+                    other + " minus overlap"
+                ]
+                expect(
+                    limits["observed"] == expected["finite_pairs"]
+                    and limits["complete"] == expected["paired_median_ns"],
+                    "paired lower median",
+                )
+                if verbose:
+                    print("Lower median lead (ns)", other, "minus overlap", limits)
         if flagged and verbose:
             print(name, "absolute discrepancy above one second at", flagged)
             print(

@@ -2,7 +2,7 @@
 
 [Open the offline comparison](../output/delivery.html) · [Check the records](checking-times.md) · [Inspect the exact totals](../results/measured.json)
 
-**The strongest result is a speedup in replay software.** Starting with five signed Colorado files on disk, on-demand conversion delivered the same checked answer by 8 seconds at 97.725% success. Full staging required over 12 seconds. Both services imported their dependencies, verified the source, compiled a counter, calibrated, registered, scored, checked and returned. This conclusion survives a single 5% error budget across seven studies.
+**The strongest result is a speedup in replay software.** Starting with five signed Colorado files on disk, the concurrent services returned the same checked answer. For the 97.725% delivery target the simultaneous time intervals were (5, 8] seconds for on-demand conversion and (12, 18] seconds for full staging. Both services imported their dependencies, verified the source, compiled a counter, calibrated, registered, scored, checked and returned. This conclusion survives a single 5% error budget across seven studies.
 
 **The comparison with valid early stopping is harder.** In that same workload the stopped reconstruction and the tuned stream both had target times in (5, 8] seconds. The data support a majority of paired wins and leave the target-time ordering unresolved. Neither repeating an old tape nor waiting for a modeled release creates new quantum trials.
 

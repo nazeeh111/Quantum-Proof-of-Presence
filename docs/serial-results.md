@@ -27,6 +27,8 @@ The event requires a lead of **at least 100 ms**, after both clock envelopes and
 | Wait | 1,096 / 1,152 | [6.476096240, 6.493710555] | Supported | Inconclusive |
 | Stopped reference | 709 / 1,152 | [0.806688314, 0.819185144] | Supported | Inconclusive |
 
+The [independent clock reader](../scripts/receipt_clocks.py) also computes the lower median over **all 1,152 assignments**. Give each of the six unknown differences the interval [−∞,∞]. For rank 576, take ranks 570 and 576 of the finite lower and upper ends. The resulting intervals are [6.444811783, 6.522474293] s against waiting and [0.792577175, 0.831932096] s against the stopped reference. These are descriptive. Run `python3 -I scripts/receipt_clocks.py --sensitivity` to check both denominators.
+
 The registered count cutoffs are 684 and 1,143 respectively. With the error allowance divided among seven schedules they rise to 687 and 1,144. Both majority results survive. Even granting every unresolved group a win could not reach the paired probability target. The 418 tests include both directions on each of 69 grid times for three services and two paired tests per comparator. No independence approximation enters these decisions.
 
 ### Acceptance against wall time

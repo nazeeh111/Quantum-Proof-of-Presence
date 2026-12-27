@@ -71,3 +71,22 @@ class ReceiptBounds(unittest.TestCase):
         self.assertEqual(curves["a"][-1], [1_010_003, 1, 1])
         self.assertEqual(c.inverse([3] * 3910, [9] * 3909, 4000), [3, 9])
         self.assertEqual(c.inverse([3] * 3910, [9] * 3908, 4000), [3, None])
+
+    def test_median_counts_missing_at_both_ends(self):
+        def pair(later):
+            return {
+                "services": {
+                    "overlap": entry(10_000_000, 10_000_000),
+                    "wait": entry(later, later),
+                }
+            }
+
+        miss = {"interrupted": True}
+        obs = [pair(t * 10**6) for t in (11, 13, 17, 19, 23)]
+        complete = c.serial_leads(obs, "wait")
+        self.assertEqual(complete["all"], complete["complete"])
+        full = c.serial_leads(obs + [miss], "wait")
+        self.assertEqual(full["observed"], 5)
+        self.assertEqual(full["all"], [997700, 9002700])
+        self.assertEqual(full["complete"], complete["complete"])
+        self.assertEqual(c.serial_leads([miss] * 7 + obs, "wait")["all"], [None, None])
