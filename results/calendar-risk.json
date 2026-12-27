@@ -1,0 +1,142 @@
+{
+  "examples": [
+    {
+      "grid_upper_ppt": 40038306998,
+      "iid_ppt": [
+        39883666361,
+        39883666362
+      ],
+      "lower_ppt": 39883666361,
+      "misses": 0,
+      "n": 140
+    },
+    {
+      "grid_upper_ppt": 199289305794,
+      "iid_ppt": [
+        169870340561,
+        169870340562
+      ],
+      "lower_ppt": 198848749178,
+      "misses": 1,
+      "n": 140
+    },
+    {
+      "grid_upper_ppt": 15956407081,
+      "iid_ppt": [
+        15886280948,
+        15886280949
+      ],
+      "lower_ppt": 15886280948,
+      "misses": 0,
+      "n": 180
+    },
+    {
+      "grid_upper_ppt": 13171437526,
+      "iid_ppt": [
+        11959397132,
+        11959397133
+      ],
+      "lower_ppt": 13115162255,
+      "misses": 1,
+      "n": 280
+    },
+    {
+      "grid_upper_ppt": 54857388842,
+      "iid_ppt": [
+        45631778532,
+        45631778533
+      ],
+      "lower_ppt": 54688970737,
+      "misses": 2,
+      "n": 280
+    },
+    {
+      "grid_upper_ppt": 154578395845,
+      "iid_ppt": [
+        118271320159,
+        118271320160
+      ],
+      "lower_ppt": 154254143481,
+      "misses": 3,
+      "n": 280
+    },
+    {
+      "grid_upper_ppt": 16253767471,
+      "iid_ppt": [
+        13911921091,
+        13911921092
+      ],
+      "lower_ppt": 16188516092,
+      "misses": 2,
+      "n": 348
+    },
+    {
+      "grid_upper_ppt": 24647213677,
+      "iid_ppt": [
+        20080645632,
+        20080645633
+      ],
+      "lower_ppt": 24557972651,
+      "misses": 3,
+      "n": 396
+    },
+    {
+      "grid_upper_ppt": 68911233298,
+      "iid_ppt": [
+        52748576277,
+        52748576278
+      ],
+      "lower_ppt": 68723950620,
+      "misses": 4,
+      "n": 396
+    }
+  ],
+  "failure_rate": [
+    91,
+    4000
+  ],
+  "grid": 128,
+  "least_lengths": [
+    {
+      "earlier_lower_ppt": 50203995682,
+      "first": 131,
+      "misses": 0,
+      "upper_ppt": 49246175990,
+      "weakest_earlier_length": 130
+    },
+    {
+      "earlier_lower_ppt": 50675597445,
+      "first": 213,
+      "misses": 1,
+      "upper_ppt": 49860735404,
+      "weakest_earlier_length": 212
+    },
+    {
+      "earlier_lower_ppt": 50113121407,
+      "first": 286,
+      "misses": 2,
+      "upper_ppt": 49398452544,
+      "weakest_earlier_length": 285
+    },
+    {
+      "earlier_lower_ppt": 50596454944,
+      "first": 353,
+      "misses": 3,
+      "upper_ppt": 49939926534,
+      "weakest_earlier_length": 352
+    },
+    {
+      "earlier_lower_ppt": 50269968610,
+      "first": 418,
+      "misses": 4,
+      "upper_ppt": 49667113693,
+      "weakest_earlier_length": 417
+    }
+  ],
+  "risk": [
+    1,
+    20
+  ],
+  "rows_sha256": "9f792cddbe8c74e1f31769891a909893dff8f94d61ae90135165fa7e8c1a6172",
+  "unit": 1099511627776
+}

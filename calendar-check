@@ -1,0 +1,19 @@
+#!/bin/sh
+# Reproduce fixed-calendar service bounds without a new measurement.
+set -eu
+cd "$(dirname "$0")"
+py=${PYTHON:-python3}
+case "$#:${1:-}" in
+  0:|1:--full) ;;
+  1:--lower) exec "$py" -I scripts/check_calendar_risk.py ;;
+  1:-h|1:--help)
+    printf '%s\n' 'Usage: ./calendar-check [--full | --lower]' \
+      'Default runs the C11 grid, exact lower witnesses, coefficient interval and tests.' \
+      'Use --full for a separate NumPy upper recursion or --lower for counterexamples alone.'
+    exit 0 ;;
+  *) echo 'Use ./calendar-check --help' >&2; exit 2 ;;
+esac
+"$py" -I scripts/calendar_risk.py
+"$py" -I scripts/check_calendar_risk.py "$@"
+"$py" -I scripts/loss_coefficient.py
+"$py" -m unittest discover -s tests -p test_calendar_risk.py
