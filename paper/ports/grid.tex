@@ -1,0 +1,307 @@
+\clearpage
+\section{When changing the stake improves the deadline}\label{sec:grid}
+
+We now separate two changes. First keep the stake fixed and tighten
+the deterministic debit for the same adversary. Then allow smaller
+stakes during a final window. Use the routing law of
+Section~\ref{sec:fixed} throughout. A slot still requires the
+complete record even if only the fresh settings will be scored.
+
+\subsection{A charge for a finite number of slots}
+
+Take predictable $0\le c_i\le 2/3$ and write $C_t=\max_{i\le t}c_i$.
+For scored win or loss let $G_i$ be $1+c_i/2$ or $1-3c_i/2$ respectively.
+Define $D_0=0$ and
+\[
+ D_t(C)=t\log(1+C\min\{1/2,\bb/t\}),\qquad t\ge1 .
+\]
+
+\begin{proposition}\label{prop:finite}
+In \eqref{eq:gate} these factors may pay $D_t(C_t)$ in place
+of $\bb C_t$. At any scored prefix through a fixed horizon $n$,
+$D_n(C_t)$ also suffices. The same prefix charge still suffices
+if the procedure switches irrevocably at that prefix to a permitted
+conditional wager on future settings.
+\end{proposition}
+\begin{proof}
+For each honest verifier's realized history, the conditional null
+mean is bounded both by $1+c_iR_i$ and by $1+c_i/2$. Divide $G_i$
+by $1+c_i\min(R_i,1/2)$ in the proof. This gives a nonnegative
+test supermartingale. For any $t$ at which $\sum_{i\le t} R_i\le\bb$,
+\[
+ \sum_{i\le t}\log(1+c_i\min(R_i,1/2))
+   \le t\log\left(1+\frac{C_t}t\sum_{i\le t}\min(R_i,1/2)\right)
+   \le D_t(C_t).
+\]
+The first inequality uses monotonicity and concavity. With all
+$c_i=C$ equality is possible for these numerical majorants by taking
+$R_i=\min(1/2,\bb/t)$. Padding with zeros in the optimization
+gives $D_t(C)\le D_n(C)\le\bb C$. The suffix extension in the
+preceding section uses no more robustness. At a paid hit the proof
+process has reached at least $1/\alpha$. Apply the maximal inequality
+to that process.
+\end{proof}
+
+The $R_i$ are unobserved. The displayed observable correction need
+not itself give a supermartingale. In particular, using
+$t\log(1+C\bb/n)$ at $t<n$ would assume away possible early spending.
+The stated alternative charges \emph{all} of $D_n(C)$ up front.
+
+\clearpage
+\subsection{An upper envelope for all fixed stakes}
+
+\begin{theorem}\label{thm:finite}
+With charge $D_t(c)$, the first qualifying deadline at
+$\alpha=2^{-64}$, $\bb=480$ and target $\Qgoal$ among fixed win
+stakes with arbitrary ordinary stopping is $5\,439$. Allowing one
+predictable switch to fresh settings gives $5\,412$.
+\end{theorem}
+
+\begin{proof}
+Write $w=t-j$, where $j$ is the loss count. For $t\le960$ even the
+all-win score cannot exceed the debit. At $t>960$ put
+\[
+ q=\frac34+\frac{240}t,\qquad
+ a=1+c/2,\quad b=1-3c/2,\qquad
+ z(c)=\frac{qa}{1+480c/t}.
+\]
+The identity $qa+(1-q)b=1+480c/t$ yields
+\[
+ w\log a+j\log b-D_t(c)
+ =w\log\frac{z(c)}q+j\log\frac{1-z(c)}{1-q}.
+\]
+Use endpoint limits. Since $z$ increases from $q$ to one, the
+maximum is zero if $u=w/t\le q$, and otherwise is
+$t\,{\rm KL}(u\Vert q)$ with binary relative entropy.
+One can also derive this identity from the fixed-parameter
+normalization of \cite[Eqs.~(2)--(5)]{mannalath} by taking the
+loss indicator, parameter $\log(a/b)$ and average conditional loss
+bound $1-q$. The resource-to-mean reduction and the prefix event
+are essential here.
+
+For $u>q$ write $z_0=z(77/500)$. The shortfall of this reference
+constant from the pointwise maximum is $t\,{\rm KL}(u\Vert z_0)$.
+Use either of the following bounds, the second only when $u<1$,
+\begin{align*}
+ t\,{\rm KL}(u\Vert z_0)&\le \frac{t(u-z_0)^2}{z_0(1-z_0)},\\
+ t\,{\rm KL}(u\Vert z_0)&\le \frac{t(u-z_0)^2}{2}
+ \max\left\{\frac1{u(1-u)},\frac1{z_0(1-z_0)}\right\}.
+\end{align*}
+The first follows from $\log x\le x-1$. The second uses Taylor's
+theorem at $z_0$ and convexity of the second derivative as a function
+of the first argument. Adding the smaller available rational correction
+to the upward-rounded log score gives an upper bound. It allows a
+different constant for the entire past at each node.
+
+\clearpage
+Use this envelope for ordinary hits and for the immediate
+setting payoff in the backward recursion. Use $c_0=77/500$
+throughout the lower calculation. Round its log scores down,
+its log denominator and threshold up. In the switch witness
+restrict the wager to $1\le d\le6$ and reduce the log margin by
+another $40$ ticks before rounding the leaf count down. No wager
+at all is available on an ordinary miss if $d=0$.
+
+\paragraph{Omitted cells.}
+For each $t$ the exact envelope decreases weakly as $j$ increases.
+At fixed $j$ it increases weakly with $t$. Indeed an extra win
+earns $\log a$ and increasing $t$ can add at most this much to
+the debit. This follows also by removing the final term in an
+optimal numerical allocation. Thus a certified upper log margin
+at most $-18$ permits omitting that immediate option and all others
+at higher loss counts in the row. At $950$ losses this holds even
+at the largest horizon considered here. Delete all continuations
+beyond that count, adding the same single $e^{-18}$ allowance as
+in the previous switch calculation. In the ordinary upper calculation
+only absence of a possible hit is required for deletion. No ordinary
+hit is possible anywhere on the deleted paths after deletion.
+
+\paragraph{Arithmetic.}
+The bracket for the one-step win probability, coupling charge for
+the whole path, exponential bounds and probability rounding are as
+in the previous section. For the debit after slot 960 use $t$
+times an enclosure of $\log(1+480c_0/t)$. The following inequalities
+include the errors. For a lower bound, deleting a path can only
+weaken the assertion.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Permitted rule & Horizon & Probability bound\\
+\midrule
+Ordinary, all constant stakes & 5\,438 & $\le .976891044860$\\
+Ordinary, specified constant & 5\,439 & $\ge .977494197984$\\
+One switch, all constant stakes & 5\,411 & $\le .977173157348$\\
+One switch, specified constant & 5\,412 & $\ge .977291956424$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last rule has 72 positive switching states. Padding the
+experiments, including the option to ignore final settings, gives
+the two sharp deadlines.
+\end{proof}
+
+The reduction is 20 ordinary slots or 21 slots with one switch
+relative to the corresponding peak debit. Neither calculation
+yet permits changing the stake after observing a Bell trial.
+
+\clearpage
+\subsection{A conservative grid for predictable stakes}
+
+Betting as a function of time and wealth has close precedents
+\cite[Sec.~4.1]{taga} and \cite[Sec.~4]{sensitive}. For the
+binary factor of \cite[Appendix A.1]{baas}, take the null success
+parameter $3/4$ and bet $3c/2$. This gives our two factors exactly.
+That work also rounds wealth down for a lower bound on power.
+Our calculation needs an allowance on the entire prefix and a
+discrete payment on a finite setting string. We translate a grid of
+log scores with the initial stake so that this stake has no further
+discretization loss.
+
+\begin{theorem}\label{thm:moving}
+Predictable changes of stake, bounded above by the initial
+stake, improve on every fixed stake even when the fixed policy
+can make one predictable switch. With peak
+debit $\bb C$ a policy suffices in $5\,431$ slots. With finite
+debit one suffices in $5\,409$ slots, even paying $D_n(C)$ at
+every look. Both permit one such switch.
+\end{theorem}
+\begin{proof}
+Measure logs in units of $10^{-15}$. Let $A>L$ be the lower integer
+ticks on a win and a loss at the initial stake $C$, respectively.
+Let $J$ be the upper threshold plus the full upper debit for the
+chosen horizon and $m$ a positive integer. Starting at $I_0=0$,
+for an actual lower log increment $g$ update and inspect
+\[
+ I_{t+1}=I_t+\left\lceil\frac{m(A-g)}{A-L}\right\rceil,\quad
+ F(t)=\left\lfloor\frac{m(tA-J)}{A-L}\right\rfloor,\qquad
+ h_t=I_t-F(t).
+\]
+The score credited at $t$ is $tA-I_t(A-L)/m$. Each increment
+is at most $g$. Thus a hit at $h_t\le0$ is paid, and a setting
+decision based on the integer floor of this credit can use the
+same conditional wager as before. At the initial stake a win
+advances the index by zero and a loss by exactly $m$.
+
+For both policies use the initial stake until the final 400 slots.
+The ordered menus in millionths, starting with $C$, are
+\begin{align*}
+ n=5431,\ m=160:\quad &152800,\ 117153,\ 86445,\ 34837,\\
+ n=5409,\ m=512:\quad &153840,\ 143956,\ 122926,\ 113183,\ 106251,\\
+                       &92455,\ 73293,\ 61067,\ 57008,\ 40851,\ 19505.
+\end{align*}
+For the first policy apply \eqref{eq:gate}. For the second apply
+Proposition~\ref{prop:finite} with $n=5409$. In both cases $C$
+is already used at the first slot.
+
+\clearpage
+\subsection{Calculating and checking the two policies}
+
+For $d=n-t$ from 1 to 400 tabulate decisions by $h=1,\ldots,80m$.
+For each stake let $\Delta_+$ and $\Delta_-$ be the two rounded
+increments of $I$. Its successor indices are
+\[
+    h_\pm=h+F(t)-F(t+1)+\Delta_\pm .
+\]
+A nonpositive index pays one. Give zero to surviving states at
+the horizon and to states above the retained width. For a stake
+use the downward rounding of
+\[
+   p_- V_{d-1}(h_+)+(1-p_-)V_{d-1}(h_-)
+\]
+in units $2^{-84}$ with $p_-$ the lower neighbor of the win
+probability from Section~\ref{sec:checks}. For $d\le6$ compare the
+immediate setting wager as in the proof of
+Theorem~\ref{thm:finite}, including the additional 40 ticks.
+Choose a largest value with priority to the menu order, followed
+by switching. At earlier times use the usual win recursion on the
+loss count, with this table as boundary.
+
+On inputs above the retained width the running policy uses the
+initial stake. Discarding such paths in the lower calculation
+is conservative even if they subsequently return. In the initial
+segment an absolute loss count excluded at entry cannot give an
+earlier hit, since $F$ is nondecreasing. The nonnegative weights
+preserve lower bounds at every step. Charge $n2^{-64}$ for the
+replacement of the win law even though this strategy need not
+be monotone in individual outcomes.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Debit & Horizon & Adaptive lower & Fixed upper at later look\\
+\midrule
+$\bb C$ & 5\,431 & .977261758514 & .977130535935\\
+$D_n(C)$ & 5\,409 & .977258076118 & .977173157348\\
+\bottomrule
+\end{tabular}
+\end{center}
+The fixed upper bounds apply through slots $5\,432$ and $5\,411$
+respectively. For the second upper bound the fixed comparator
+may even pay the smaller $D_t(c)$. Both fixed classes include
+their optional switch. The lower bounds exceed the target and
+the corresponding upper bounds fall short.
+\end{proof}
+
+The comparison concerns these classes of fixed stakes.
+The impossibility argument of Section~\ref{sec:all} uses the
+peak gate. We make no such inference for a different debit.
+A gain of three slots over a fixed stake with one predictable
+switch at the finite charge is only $12\,\mu$s of exposure at
+250 kHz. The control costs could easily exceed this amount.
+
+\clearpage
+\subsection{Independent verification and scope}
+
+For each policy a fixed array records a menu index or a positive
+setting count. A second reader checks the log odds, integer moves,
+charge and every terminal action. For a payment on $k$ strings,
+write $r=\lfloor\log_2(8^d/k)\rfloor$ and
+$z=(8^d-k2^r)/(8^d+k2^r)$. A lower bound for the log payout is
+\[
+       r\log 2 + 2\sum_{\ell=1,3,\ldots,43} z^\ell/\ell .
+\]
+Retain a lower log tick for $\log 2$ and round fractions and
+powers down in units of $2^{-96}$. All omitted terms are
+nonnegative. This check of 10,681 and 32,859 terminal actions
+is independent of the calculation for choosing $k$.
+
+An independent forward recursion sends mass to the two successor
+states of the registered action. Use the lower 80-bit neighbor for
+the win law, mass units $2^{-112}$ and a coupling charge of
+$n2^{-80}$. Absorb each paid hit and each setting switch once.
+Discard paths reaching 1,000 losses in the initial segment and
+indices outside the window table on entry or before a remaining
+action. The following contributions are rounded down individually
+before the final charge.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Event & Peak charge & Finite charge\\
+\midrule
+Hit before the final window &.795717103370&.796188533986\\
+Ordinary hit in the window &.176828014768&.176433745789\\
+Success with one setting slot &.001619380840&.001578905694\\
+Two &.002273487640&.002183252038\\
+Three &.000490454972&.000401752136\\
+Four &.000208860942&.000448637493\\
+Five &.000062462693&.000010353763\\
+Six &.000061993285&.000012895214\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two forward lower bounds using unrounded sums and the final
+charge agree with the backward bounds through 12 decimal places.
+
+\paragraph{Decision evidence.}
+The command \texttt{./stake-check -{}-full} regenerates the bounds,
+tables and forward sums. A separate reader takes the external
+plan digest and recomputes decisions from the preceding states.
+The certificate binds both the credited log and the lower tick
+sum before lattice rounding. Two constructed finite-charge paths
+use ten stakes, then commit after 5,403 trials to 50 of 262,144
+strings. Rank 49 crosses and rank 50 times out. The observation
+window includes the entire suffix. Only the Bell prefix contributes
+position evidence. Both policies timed out on a previously used
+two-party March recording with a copied return and simulated split.
+That transfer is a software control with no new held-out inference.

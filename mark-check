@@ -1,0 +1,15 @@
+#!/bin/sh
+# Honest-power converse in the peak-charge model. No external data.
+set -eu
+cd "$(dirname "$0")"
+py=${PYTHON:-python3}
+case "$#:${1-}" in
+    0:|1:--full) ;;
+    1:-h|1:--help)
+        printf '%s\n' 'Usage: ./mark-check [--full]' 'Recompute the integer overlap and validate all transition weights.' 'Add --full for a second calculation without the C kernel.'
+        exit 0 ;;
+    *) echo 'Use ./mark-check --help' >&2; exit 2 ;;
+esac
+"$py" -I scripts/conditional_marks.py
+"$py" -I scripts/mark_check.py "$@"
+"$py" -m unittest discover -s tests -p 'test_marks.py'

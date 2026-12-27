@@ -1,0 +1,150 @@
+\clearpage
+\section{A stronger limit for the peak charge}\label{sec:marks}
+
+How much faster could unrestricted predictable scores be?  Replace
+the fixed marked set of Section~\ref{sec:all} by a hidden process
+whose decisions may depend on preceding wins. Its final number of
+marks need not be fixed. This requires keeping the charge inside
+an expectation. All comparisons in this section concern honest
+success under the routing law, with the original peak gate.
+
+\begin{theorem}\label{thm:marks}
+Under the hypotheses of Section~\ref{sec:all}, including an independent
+uniform share of each challenge, the probability of a witnessing
+prefix through $5\,372$ trials is at most $0.977148044806$.
+Consequently the earliest deadline at level $\Qgoal$ in that class
+lies between $5\,373$ and $5\,431$, inclusive.
+\end{theorem}
+
+\begin{proof}
+Let $Q$ select each hidden mark before the next symbol using earlier
+wins, marks and its own independent randomness. Draw from $P_1$ on
+a mark and $P_{3/4}$ otherwise. Use identical conditional kernels for
+the other labels and the procedure's private choices under all laws.
+In particular no mark is shown to the procedure. Continue the
+mathematical sampling after the first witness, keeping its occurrence
+fixed. Let $\mathcal C$ denote such an occurrence, $M$ the number of
+marks over the whole experiment, and set
+\[
+ \Gamma_m=\sup_{c\ge0}(1+c/2)^m e^{-480c}
+  =\begin{cases}
+     1,&m\le960,\\
+     (m/960)^m e^{960-m},&m>960 .
+    \end{cases}
+\]
+The corrected product from Section~\ref{sec:all} remains a
+supermartingale for the enlarged history, since the mark is chosen
+before the draw. At a witness with peak $c$, the product is at
+least $e^{480c}/[\alpha(1+c/2)^M]$. Stop at that witness or at
+the horizon. Nonnegativity gives
+\[
+  \E_Q[\mathbf1_{\mathcal C}/\Gamma_M]\le\alpha .
+\]
+Conditioning on $M$ could invalidate this argument. Instead project
+the weighted measure to the observed record, writing
+$R(E)=\E_Q[\mathbf1_E/\Gamma_M]$. Let $P$ use independent wins
+at the lower rational neighbor $p$ from Section~\ref{sec:checks}.
+For any $s>0$, integrating the positive part of $dP-(s/\alpha)dR$
+gives
+\begin{equation}
+ P(\mathcal C)\le s+1-\int\min\{dP,(s/\alpha)dR\}.
+ \label{eq:overlap}
+\end{equation}
+The common conditional kernels preserve this overlap on passing
+from win sequences to full histories. A procedure may use all labels.
+
+\clearpage
+\paragraph{Computing a lower bound on the common mass.}
+With $d$ steps left and $m$ marks already used, let $V(d,m,w)$ be
+the supremum of the overlap between the honest future and $w$ times
+the projected future comparison measure weighted by
+$\Gamma_m/\Gamma_M$. The supremum ranges over the mark rules just
+specified. Terminal value is $\min(1,w)$. This function increases
+weakly in $w$ and is concave. Indeed, for
+$w=\theta w_1+(1-\theta)w_2>0$, mix two nearly optimal comparison
+experiments with probabilities $\theta w_1/w$ and
+$(1-\theta)w_2/w$. Concavity of the pointwise minimum gives the
+inequality on taking the approximation errors to zero.
+At $w=0$ the claim is immediate.
+
+Choose a mark with probability $f$. Split the honest win mass in
+proportions $1-h,h$ for this calculation. Put $q=3/4$ and
+$0<a\le\Gamma_m/\Gamma_{m+1}$. In the following order use the
+honest masses $x_i$, comparison masses $y_i$ and updated counts $m_i$:
+\[
+\begin{array}{c|ccc}
+ i &x_i&y_i&m_i\\ \hline
+ 0\ \text{unmarked win}&p(1-h)&(1-f)q&m\\
+ 1\ \text{marked win}&ph&fa&m+1\\
+ 2\ \text{loss}&1-p&(1-f)(1-q)&m
+\end{array}
+\]
+The future law may depend on the hidden branch. Since the minimum
+of two sums is at least the sum of their paired minima,
+\[
+ V(d,m,w)\ge\sum_{i:x_i>0}x_i V(d-1,m_i,w y_i/x_i).
+\]
+Taking a smaller $a$ is safe by monotonicity. The split into two
+honest win branches is only an accounting device in the proof.
+
+\paragraph{The initial comparison.}
+Use 960 marks uniformly permuted among the first $4\,967$ slots.
+The first 960 marks incur no charge. Given the loss count $j$,
+the ordering has the same law in both experiments. The two masses
+$u_j,v_j$ are respectively those of $\mathrm{Bin}(4967,1-p)$ and
+$\mathrm{Bin}(4007,1/4)$. For $s=1/160$ we obtain overlap at least
+\[
+ \sum_{j:u_j v_j>0} u_j V(405,960,s v_j/(\alpha u_j)).
+\]
+Both masses may be rounded down. Each summand is the supremum of
+integrals of the minimum of two scaled measures, hence nondecreasing
+in each unnormalized mass separately.
+
+\clearpage
+\paragraph{Finite choices and rounding.}
+Use $960\le m\le1100$. For $a$ take
+$960\,e\,m^m/(m+1)^{m+1}$ with $e$ replaced by its degree-24
+Taylor sum at one, then round down to a multiple of $2^{-80}$.
+Allow $f=h=0$ everywhere and only that action at $m=1100$.
+Elsewhere add the 21 choices
+\begin{align*}
+ f&=\frac{i}{7}\,\frac{p-q}{p-q+(1-p)a},\qquad 1\le i\le7,\\
+ H&=\frac{fa}{(1-f)q+fa},\quad
+ h=H+bH(1-H),\qquad b\in\{0,1/20,-1/25\}.
+\end{align*}
+With $r=49/48$ take knots $r^j$ for $-864\le j\le864$. Interpolate
+linearly in $w$ by concavity. Outside the knots use the final value
+above and zero below, retaining the chord between the zero lower
+neighbor and the first knot in any cell straddling that boundary.
+For each branch, round down its two interpolation coefficients
+after multiplying by its honest mass. Use units $1/L$, $L=2^{31}$,
+for all coefficients and values. Start with the rounded terminal
+values. Take the largest lower bound among the available actions
+at each cell. The integer sum before division by $L$ is at most
+$L^2$ since each action spends at most one unit of honest mass.
+
+A separate reader can check the transition costs without recovering
+$f,h$. Given a branch's integer offset $k$ and weights $l,u$, its
+required honest and comparison masses are
+\[
+ \tilde x_i=(l+u)/L,\qquad \tilde y_i=r^k(l+ru)/L .
+\]
+It suffices that $\tilde x_0+\tilde x_1\le p$,
+$\tilde x_2\le1-p$ and
+$\max(\tilde y_0/q,\tilde y_2/(1-q))+\tilde y_1/a\le1$.
+Choose $f=\tilde y_1/a$. Each branch can then fund its two
+weighted continuations. Unused mass only increases the overlap.
+
+For the prefix, propagate the two binomial arrays outward from
+one interior atom each, rounding down from its exact value and at every step in
+units of $2^{-192}$. Sum the interpolated values for the contributing
+counts, omitting terms below the grid. The common mass is at least
+$0.029101955194$. With the unrounded integer sum,
+\eqref{eq:overlap} and the coupling cost $5372\,2^{-64}$ give the
+claimed upper bound. The feasible endpoint follows from
+Theorem~\ref{thm:moving}. This lower limit on deadlines does not
+apply to the smaller debit of Proposition~\ref{prop:finite}.
+\end{proof}
+The command \texttt{./mark-check} recomputes the overlap and
+verifies the mass constraints. Adding \texttt{-{}-full} also uses
+an independent integer recursion and $2^{-224}$ prefix units.

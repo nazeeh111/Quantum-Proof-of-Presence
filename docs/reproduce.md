@@ -7,6 +7,7 @@
 | `python3 -I scripts/eth_ledger.py` | Independently recompute ETH timing brackets, ranks, margins and the leave-one-out sensitivity. |
 | `python3 -I scripts/nist_columns.py --blind` | Check [both formerly blind 2015 files](blind-results.md). With h5py and NumPy add `--source raw/optical-2015` to regenerate the counts. |
 | `./finish-check --full` | Derive [5,433 and 5,434](finish.md) by backward and forward recursions and check five tagged controls. |
+| `./mark-check` | Regenerate the [5,372-slot impossibility result](conditional-marks.md) with a C11 compiler. Add `--full` for independent propagation in Python. |
 | `./stake-check --full` | Verify the [finite charge and predictable stakes](adaptive-stakes.md) by two recursions. Use `--export build/stakes` for independent raw checks. |
 | `./stream --help` | [Stream a registered plan](laboratory.md#stream-one-registered-attempt) with an independent pin, one attempt register and a separate checker. |
 | `./port-check` | Ordered return ports, 32 orientation witnesses, two synthetic decisions and finite deadline bounds. Add `--march FILE` for the [recorded control](ports.md). |
@@ -113,7 +114,7 @@ The two [original timing archives](host-measurements.md) contain relative times 
 
 ## Ordered return labels
 
-The [11-page paper](../output/pdf/ordered-ports.pdf) gives a full proof for the two-port relaxation, its maximal scores and two exact acquisition calculations. The [unbranded source bundle](../output/ordered-ports-source.zip) has one main file, all derivations, its vector figure and 12 references. Run `./scripts/port_paper.sh --verify` to extract the bundle, check every source, run pdfLaTeX three times without shell escape and compare the resulting bytes to the distributed PDF. All 11 pages were rendered and visually checked. The source and PDF contain no raw measurements. The paper has not been submitted.
+The [24-page paper](../output/pdf/ordered-ports.pdf) proves the two-port characterization, fixed-score and switching deadlines, adaptive separations and a general converse. The [unbranded source bundle](../output/ordered-ports-source.zip) has one main file, all derivations, its vector figure and 20 references. Run `./scripts/port_paper.sh --verify` to extract the bundle, check every source, run pdfLaTeX three times without shell escape and compare the resulting bytes to the distributed PDF. All 24 pages were rendered and visually checked. The source and PDF contain no raw measurements. The paper has not been submitted.
 
 ## Timing the first block and certificate publication
 

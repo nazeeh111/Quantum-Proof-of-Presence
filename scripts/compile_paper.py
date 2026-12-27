@@ -34,7 +34,7 @@ PAPERS = {
     "ordered-ports": (
         Path("paper/ports"),
         1798243200,
-        "main model projection maximal radius loss channel ordered fixed all switch implementation references",
+        "main model projection maximal radius loss channel ordered fixed all switch grid marks implementation references",
     ),
 }
 ISSUES = re.compile(
