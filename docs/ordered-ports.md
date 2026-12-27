@@ -5,7 +5,7 @@ An ordered test can certify some inputs on which every **exchange-symmetric** sc
 | Ideal law and analysis | Finding at target 97.725% |
 |---|---|
 | One return chosen by the setting | 5,459 slots suffice and are necessary for the family of fixed CHSH win factors with arbitrary valid stopping. The stated stake reaches at least 97.7335232691%. Looking only at that endpoint gives at most 97.6120662587%. |
-| Same law, arbitrary predictable calibrated factors | No procedure in the specified class reaches the target by 5,340 slots. The 118 intermediate deadlines remain open. |
+| Same law, arbitrary predictable calibrated factors | No procedure in the specified class reaches the target by 5,340 slots. [One predictable switch](finish.md) suffices at 5,433. These bounds leave 92 intermediate deadlines open. |
 | Fixed 99% and 41% return efficiencies | At least 97.8310604067% by 100,000 slots, or 0.4 nominal seconds. Both ports receive the same intended answer. |
 | One mismatch per million in a nearly local example | Even ordered factors cannot reach the target over 60 million slots with the full 480 allowance. |
 

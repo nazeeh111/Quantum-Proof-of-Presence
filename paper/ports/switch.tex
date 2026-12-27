@@ -1,0 +1,215 @@
+\clearpage
+\section{Choosing the time of a final setting test}\label{sec:switch}
+
+The deadline $5\,459$ is sharp for the stated constant scores.
+Consider the following enlargement, still in the ideal routing
+control. A fixed stake $c\in[0,2/3]$ is used until acceptance or
+one irrevocable change to a wager on fresh settings alone. Before
+each new triple $(X,U,V)$, the decision to continue scoring may
+use the complete history. The switch cannot depend on any of
+the settings to be wagered upon. From that point onward, a
+nonnegative payoff on the remaining setting strings must have
+conditional mean at most one. A test supermartingale stopped
+within that suffix is allowed by freezing it at its first hit.
+No extra random draw may smooth the terminal threshold.
+
+A \emph{fixed} commitment specifies a time before any Bell inputs
+are seen. If there is no earlier ordinary hit, switching at that time
+is mandatory. Using no suffix is allowed. A \emph{predictable}
+commitment may choose its time after any observed prefix. Once
+the rule has switched it cannot resume Bell scoring. Each fresh
+setting triple consumes a full slot, even if its physical response
+will play no role in acceptance.
+
+\begin{theorem}\label{thm:last}
+At risk $2^{-64}$, allowance 480 and honest target $\Qgoal$, the
+first feasible deadline under the routing law is $5\,433$ slots
+with a predictable switch and $5\,434$ with a fixed switch.
+The two witnesses have $c_0=191/1250$. The predictable witness
+needs a setting suffix of length at most six. The fixed witness
+uses two slots after $5\,432$ Bell scores.
+\end{theorem}
+
+\paragraph{Security.}
+Apply the compensated product in \eqref{eq:gate} up to the switch.
+Use the conditional expectation of the chosen payoff given
+successive digits to extend it over the remaining settings.
+The resulting process is a nonnegative supermartingale even
+with adaptive devices, since the new settings are uniform
+conditional on the past. A payoff of zero needs no further
+growth. Keep the entire debit $480c$ on switching. No other
+test gets an additional attempt. The same assumptions on input
+isolation, mandatory records and authentication still apply.
+The conclusion concerns the scored regions only.
+
+Randomized improvements of Markov tests and stochastic rounding
+are established techniques \cite{randommarkov,rounding}.
+Finite gambling and overshoot control are related
+\cite{yao,overshoot}. The question here is what one switch can
+achieve with eight fresh setting labels per slot and the original
+pathwise entanglement allowance. Our comparison does not establish
+priority or an unrestricted optimum.
+
+\clearpage
+\subsection{How many setting strings can pay?}
+
+\begin{proof}[Proof of Theorem~\ref{thm:last}]
+Let $H=64\log 2$. At $t$ observed Bell trials with $j$ losses put
+\[
+ x=(t-j)\log(1+c/2)+j\log(1-3c/2)-480c-H.
+\]
+Use a one-sided limit if a factor vanishes. At the empty prefix
+use $-H$. An ordinary hit has value one. On a miss with $d$
+remaining slots the greatest attainable conditional probability
+of success in the setting phase is
+\[
+        B_d(x)=8^{-d}\left\lfloor 8^d e^x\right\rfloor,\qquad x<0.
+\]
+Every successful leaf needs a multiplier at least $e^{-x}$. Even
+if hits occur early, stop the multiplier and count all descendants
+of each first hit. The mean constraint gives the stated bound.
+Conversely let $k=\lfloor8^d e^x\rfloor$. If $k>0$ choose a
+fixed subset of $k$ leaves, paying $8^d/k$ there and zero
+elsewhere. For $k=0$ the outcome is a failure. Represent a triple
+by $X+2U+4V$, earliest digit most significant, and take the first
+$k$ ranks starting at zero. Conditioning on an earlier seed cannot
+beat the bound when each conditional choice satisfies the same
+mean requirement.
+
+\paragraph{Decision recursion.}
+Let $n$ be the deadline and $p=(2+\sqrt2)/4$. At every unabsorbed
+state one may switch immediately or, for $t<n$, take the continuation
+value
+\[
+      p V(t+1,j)+(1-p)V(t+1,j+1).
+\]
+Put $V(t,j)=1$ at a paid hit, $B_0(x)=0$ at an ordinary terminal
+miss, and otherwise take the better permitted action. A fixed
+commitment replaces this maximum by its prescribed action.
+A bound uniform in $(t,j)$ dominates every history-dependent
+action at the node. Extra observed labels cannot change the
+conditional law of the next win. Induction gives a bound on the
+root value even for randomized choices among the permitted actions.
+
+For an upper bound we even allow the current reward to use the
+best \emph{constant} stake for that whole prefix, separately in
+each cell. This relaxation need not describe a single legal
+strategy. It does not cover Bell prefixes that change stakes
+during scoring. For an executable lower bound use lower log
+ticks for $c_0$ and an upper threshold. Restrict the predictable
+payoffs to $d\le6$. At a tie prefer continuation unless an
+ordinary hit or a mandatory switch has been reached.
+
+\clearpage
+\subsection{Bounding the full array}
+
+Apply the quadratic tangent of Section~\ref{sec:fixed} at $c_0$.
+For clarity the upper log reward before clipping is at most
+\[
+ x(c_0)+
+ \frac{\left((t-j)/(2+c_0)-3j/(2-3c_0)-480\right)^2}
+      {2\left(9(t-j)/64+9j/4\right)} .
+\]
+Use $-H$ instead when the derivative at zero is nonpositive.
+The exact maximum decreases with $j$ at fixed $t$ and increases
+with $t$ at fixed $j$. Whenever a proved upper value is at most
+$-18$, one may drop the immediate payoff at that and all larger
+loss counts in the row. The quadratic estimate itself need not be
+monotone. At the longest horizon $5\,434$ even $j=930$ suffices
+for this exclusion. Paths reaching 930 losses may be dropped
+entirely. No ordinary hit remains possible there.
+
+The total price of the two deletions together is at most $e^{-18}$.
+There is at most one first switch per path. Its conditional
+success probability in a deleted cell is at most this amount.
+Summing over such disjoint first switches proves the claim.
+This charge is used for the upper calculation. Dropping additional
+success opportunities is harmless for a lower bound.
+
+Use adjacent dyadic win probabilities of denominator $2^{64}$.
+Coupling charges at most $n2^{-64}$, even for nonmonotone
+strategies. All comparisons are rounded in the required direction,
+including the step to the power-of-eight grid. Use probability
+units $2^{-84}$ and, for $-18\le x\le0$, put $D=2^{20}$ and use
+\[
+       (1+x/D)^D\le e^x\le (1-x/D)^{-D}.
+\]
+Round each starting fraction and every squaring outward.
+When $3d\ge84$, granting the continuous upper reward $e^x$
+is conservative. On an upper pass through at most $5\,430$
+prefix slots we always grant this continuous relaxation at a
+switch, including at the final prefix. The following inequalities
+include all allowances.
+
+\begin{center}
+\small\normalfont
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Rule & Horizon & Probability bound\\
+\midrule
+Any predictable switch & $5\,432$ & $\le .977130535935$\\
+Specified predictable switch & $5\,433$ & $\ge .977262992171$\\
+Continuous relaxation through $5\,430$ prefix slots & $5\,433$ & $\le .977224464524$\\
+Fixed commitment after $5\,431$ & $5\,433$ & $\le .977224186925$\\
+Fixed commitment after $5\,432$ & $5\,433$ & $\le .976643483420$\\
+No setting suffix & $5\,433$ & $\le .973214478046$\\
+Fixed commitment after $5\,432$ & $5\,434$ & $\ge .977279012966$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+The continuous relaxation covers every fixed prefix of length
+at most $5\,430$. The next three upper bounds exhaust the other
+possibilities at deadline $5\,433$. Every shorter strategy can be
+padded with unused slots, since an early commitment can ignore
+additional settings. The predictable upper bound at $5\,432$
+likewise excludes all earlier deadlines. Together with the two
+lower constructions this proves the theorem.
+\end{proof}
+
+\subsection{A separate forward calculation and a stopping receipt}
+
+The predictable table contains 70 switching states. The fixed
+table contains 12 positive payouts. A separate check propagates
+survivor mass forward using units of $2^{-112}$ and the lower
+80-bit neighbor of $p$. It removes each ordinary hit, each
+committed switch and all paths with at least 1,000 losses.
+It charges the change of law once. Its two lower bounds agree
+to the displayed precision with the backward computation.
+The following contributions for the predictable witness are
+in the auxiliary rational law, rounded down separately. They
+are components of a lower sum, before the final coupling charge.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Action & Mass reaching a switch & Successful mass\\
+\midrule
+Ordinary Bell crossing & --- & .972385255423\\
+One setting slot & .002012757896 & .000751275008\\
+Two & .006757759197 & .002526267875\\
+Three & .008017138964 & .000710024489\\
+Four & .004708418644 & .000052878527\\
+Five & .002616906613 & .000003717982\\
+Six & .002994812702 & .000833572863\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The command \texttt{./finish-check --full} performs both calculations
+and checks five constructed decisions. The certificate binds
+the raw observed prefix, decision bytes and registered table.
+For every positive action the separate reader checks that
+$\log(8^d/k)$ covers the deficit by a rational log enclosure.
+The observed region and the scored region have separate endpoints.
+In two constructed controls the same $5\,427$ scored observations
+lead to a six-slot switch. The last eligible rank passes and the
+next rank fails. An ordinary all-win example stops at slot $1\,599$.
+
+The improvement over a fixed commitment is one slot. Relative to
+ordinary constant win scores it is 26 slots, or $104\,\mu$s at
+250 kHz. These figures concern the specified honest law and
+acquisition only. Switching and local control may consume more
+time than the saved exposure. A new experiment is needed to
+establish either the routing law or the timing benefit.
