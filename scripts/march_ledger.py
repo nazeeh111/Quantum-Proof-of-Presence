@@ -521,6 +521,21 @@ def inspect(name, archive, summary):
     return result
 
 
+def check_incident(book, name, commitment):
+    """Pin the whole interrupted row, including uncredited partial receipts."""
+    rows = book["rows" if name == NATIVE else "records"]
+    i = commitment["index"]
+    need(type(i) is int and 0 <= i < len(rows), "absent interrupted assignment")
+    record = rows[i]
+    need(
+        record.get("interrupted") is True
+        and record.get("index") == i
+        and sorted(record["arms"]) == commitment["retained"]
+        and sha(encode(record)) == commitment["row_sha256"],
+        "interrupted assignment changed",
+    )
+
+
 def audit(name, folder=OUT):
     with gzip.open(folder / (name + ".json.gz"), "rb") as f:
         raw = f.read(40_000_001)
@@ -530,6 +545,12 @@ def audit(name, folder=OUT):
     published = (folder / (name + ".json")).read_bytes()
     values = json.loads(published)
     need(encode(values) == published, "ambiguous summary")
+    if name in (NATIVE, TRIPLE):
+        locks = inputs(
+            "data/march-interrupted.json",
+            "f46e7f352b36ec5e4505ef9960fff29ad93fbba6ec75be41883f15e05e3c6dba",
+        )
+        check_incident(book, name, locks[name])
     answer = inspect(name, book, values)
     answer.update(archive_content_sha256=sha(raw), summary_sha256=sha(published))
     return answer

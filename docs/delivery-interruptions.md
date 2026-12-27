@@ -40,3 +40,16 @@ python3 -I scripts/undelivered.py serial
 python3 -I scripts/undelivered.py native
 python3 -I scripts/undelivered.py triple
 ~~~
+
+## Interrupted controllers on 27 December
+
+Two other assignments were active before a host restart. On resumption both controller leases were free, both saved controller processes and the five worker groups were absent, and neither assignment had a fault record or a nonempty diagnostic. No cause is assumed. Both enrollments and all attempt registrations had already been written.
+
+| Frozen study | Zero-based index | Retained records | Next unused index |
+|---|---:|---|---:|
+| [100 kHz pair](native-rate-design.md) | 89 | Two partial spools and traces, no receipt | 90 |
+| [250 kHz triple](triple-design.md) | 95 | Two complete returns for the adaptive and locked averages, one incomplete reference | 96 |
+
+Before resumption we checked the original revisions and registration, spent rows, plans, recorded prefixes, byte digests and trace prefixes. The original controllers settled both as interrupted. Comparing the captured file inventories before and after recovery left only the new settlement in each directory. No input was reissued, no partial service earned timing credit and no interim timing result was viewed. Each assignment is a failure for its joint criterion. Every arm contributes [0,∞] to the empirical acceptance clock, including both retained returns.
+
+The [commitments](../data/march-interrupted.json) cover the whole settled rows, including the enrollment and any saved receipts. After closure the [independent reader](../scripts/march_ledger.py) verifies those hashes against the released calendars. They document what the operator retained. They cannot authenticate the source clocks or establish that no other experiment was run.

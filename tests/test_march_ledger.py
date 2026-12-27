@@ -35,6 +35,23 @@ class Analysis(unittest.TestCase):
             [25950998334, 33522735255],
         )
 
+    def test_interruption_identity_and_partial_arm(self):
+        row = {"index": 0, "interrupted": True, "arms": {"test": {"bytes": 8}}}
+        book = {"records": [row]}
+        lock = {"index": 0, "retained": ["test"], "row_sha256": m.sha(m.encode(row))}
+        m.check_incident(book, m.TRIPLE, lock)
+        m.check_incident({"rows": [row]}, m.NATIVE, lock)
+        for other in (
+            [],
+            [dict(row, interrupted=False)],
+            [dict(row, index=1)],
+            [dict(row, arms={})],
+            [dict(row, arms={"test": {"bytes": 9}})],
+            [dict(row, arms={"test": {"bytes": 8}, "extra": {}})],
+        ):
+            with self.assertRaises(ValueError):
+                m.check_incident({"records": other}, m.TRIPLE, lock)
+
     def test_changed_dispatch_or_identity(self):
         for key, value in (
             ("index", False),
