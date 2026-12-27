@@ -34,6 +34,10 @@ python3 -I check.py data/curby.plan "$run/transfer/trace.jsonl" \
 
 **The published endpoint labels reproduce. A physical speedup at matched success remains unverified.** The original ordered position-test recordings and live laboratory clocks were unavailable. The [source inventory](docs/provenance.md) distinguishes publisher data, the signed Colorado transfer, simulation and physical evidence.
 
+**Forecasting a crossing on 20 ETH recordings.** The [registered comparison](docs/eth-results.md) reproduced the published CHSH and μ-MDL statistics on 1,342,177,280 trials. The forecast saved 4,000–9,000 observations on every reserved suffix. On a shared computer the warm empirical 97.725% time to checked receipt fell by **at least 31.19%**, with 12 of 20 paired leads. Reading calibration on demand or removing the release clock reversed the gain. These are two-party replays. The rank is the largest of twenty observed times.
+
+[![Twenty paired warm requests and four comparisons of empirical target deadlines on the ETH recordings.](output/eth-contrast.svg)](docs/eth-results.md)
+
 **Measured delivery on a NIST recording.** With paced reads from 8 March 2017, the averaged service delivered its checked result **at least 26.879 s earlier** than the reference with valid stopping in [all ten cold pairs](docs/march-delivery.md). Every comparison retained the same geometry, risk, 480-unit allowance and recording. This is one two-party tape with an imposed 250 kHz clock. It cannot establish 97.725% population success or a physical speedup. The averaged service lost twice with unrestricted disk reads. It beat its locked version in only four cold pairs.
 
 [![All ten paced cold comparisons delivered the averaged result by 148.641 seconds. The stopped reference could first read its final packet at 168 seconds. The disk-only comparison had two reversals.](output/march-delivery.svg)](docs/march-delivery.md)
