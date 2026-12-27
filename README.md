@@ -45,6 +45,7 @@ python3 -I check.py data/curby.plan "$run/transfer/trace.jsonl" \
 | [NIST at 250 kHz](docs/paired-delivery-results.md) | 278/280 definite paired leads for the completed score. The empirical target fell by 25.95–33.53 s. | Known tape paced at 250 kHz. The larger study missed its registered confidence criterion. |
 | [ETH superconducting circuit](docs/eth-results.md) | On 20 held-out suffixes the forecast saved 4,000–9,000 observations each. Its warm empirical target time fell by at least 31.19%. | The gain reversed with on-demand history or unrestricted disk access. The target rank here is the maximum of 20. |
 | [Fresh calibration](docs/measured-results.md) | 511 complete simulated groups and 33 unknown out of 544. | No finite upper time for the empirical 97.725% target. |
+| [Fresh simulated inputs](docs/service-transfer.md) | Under the reference law, a completed score led the stopped release by at least 25.446 s at the target, allowing arbitrary pairing with assigned costs. | Conditional projection. The paired target failed under drift and stress. |
 | [Mathematical model](docs/late-grid.md) | An averaged score with reserved final settings reaches the target by 143 acquisition seconds. | Conditional on a specified honest law, acquisition rate and available looks. |
 
 [![At eight seconds the on-demand service had delivered the tuned certificate in all 512 groups and full staging in six. Both the tuned service and the reference with early stopping have target intervals of more than five and at most eight seconds.](output/signed-delivery.svg)](docs/ingest-results.md)
@@ -90,6 +91,7 @@ The [campaign monitor](docs/honest.md) checks whether paired recordings support 
 | `./clock-check` | The seven service studies and offline delivery report |
 | `python3 -I scripts/receipt_clocks.py --sensitivity` | Independent reaggregation of 44,971 empirical timing steps |
 | `./advance-check` | The [614-slot guarantee](docs/advance.md), its one-slot boundary and 15 historical ranges |
+| `./transfer-check` | The [6,144 simulated days](docs/service-transfer.md), assigned delay distributions and 270 worst-case timing comparisons |
 | `./calendar-check --full` | The shortest delivery studies for zero through four misses, with two independent upper calculations |
 | `./region-check --demo` | The survey and time enclosure, including the tight transverse bound |
 | `./audit` | Saved scientific results, reports, controls and source commitments |

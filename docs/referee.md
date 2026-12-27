@@ -269,3 +269,11 @@ An independent proof reviewer examined packet `34d445e6fd4df99d9ad87452294825720
 The literature review identified existing weak duality, similarity recursions and shortfall formulations. The [paper](../output/pdf/ordered-ports.pdf) discusses these in section 13.1. The particular comparison here uses the observed peak at a split and covers all its later increases. We make no claim of priority.
 
 A separate implementation validated the offered masses, traversed the grid in reverse order and reproduced all 4,121,373 final entries. It replaced the original price rounding, binomial recurrence and exponential estimates. Every independent upper bound was at least as strong as the corresponding published number. The result concerns an ideal law and a specified class of factors. It does not measure a speed gain on any apparatus.
+
+## A fresh source with an assigned service delay
+
+The design review of packet `d63ae1773979b84d09558014f9d0f39681fd185d6dcaad6c6fe9b9591548cc08` caught a potential discrepancy in transmission cost. We recorded the extra 25 ms of propagation, for 52 ms total, in the [fixed design](service-transfer-design.md#clarifications-before-evaluation) before evaluation. The review checked the finite-delay formula with ties and missing mass, and independently verified all seven order limits.
+
+After evaluation, a fresh statistical reviewer checked packet `19e28c716b1a5f2e7684c5b11ddfb1ae92619397fa03f6bf084c3d997aef68ee`. Using the released simulated days and empirical clock steps, the reviewer reproduced 99 scheduled estimates, 270 unfavorable pairings and 90 independent assignments. The reviewer obtained 70,015 units immediately before the empirical deadline and 70,050 at it. Both inverse delay budgets used rank 2,045. The reviewer checked the roster of 63 verification controls without rerunning the full simulation.
+
+The review identified ambiguity in the 2,034 stress ties. The [report](service-transfer.md) distinguishes 838 joint timeouts and 1,196 equal finite stops. Both services must deliver for a paired gain. All results remain conditional on the projected cost law. The reviewers were independent AI agents, with no external peer review.
