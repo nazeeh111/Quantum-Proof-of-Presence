@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from qpv.core import digest, parse, require, wire
 from scripts import lost_pipe as pipe
+from scripts import march_ledger as ledger
 from scripts import native_calendar as native
 from scripts import retired, triples
 from scripts import serial_clock as serial
@@ -245,6 +246,17 @@ def audit(name):
     archive = json.loads(data)
     require(wire(archive) == data, "noncanonical record")
     check(name, archive)
+    if name == "triple":
+        check_late_interruption(archive)
+
+
+def check_late_interruption(archive):
+    """Check the retained returns without crediting either of them."""
+    mark = ledger.inputs(
+        "data/triple-interruption-266.json",
+        "7d18a6196c59d7398b6f8b6dc9a5d83f0a1e6a9de3fca0e297956c186e533410",
+    )
+    ledger.check_incident(archive, ledger.TRIPLE, mark)
 
 
 if __name__ == "__main__":
