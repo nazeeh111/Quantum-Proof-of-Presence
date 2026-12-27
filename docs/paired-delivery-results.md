@@ -15,6 +15,10 @@ The timer starts before both processes. Each reads the calibration, refits, regi
 
 The last 598 buffered observations save no release time. We found zero observed statistical timeouts and one interruption on each arm. For every receipt take the interval spanned by the monotone and UTC durations and enlarge it on each side by 1 ms plus 100 ppm of the larger reading. Use [0, infinity] for the unresolved assignment. Subtracting marginal rank intervals yields [25.950998334, 33.522735255] seconds. These endpoints use different requests. On paired requests, 278 improvements were certain, one pair had overlapping clock intervals, and one was unknown.
 
+### Earlier than the reference could read its final packet
+
+Even with no reference computation, its last required packet reaches the imposed release gate at 168 s. Allowing the stated 1 ms and 100 ppm error on that release gives a floor of 167.9822 s. The candidate delivery upper endpoint was strictly earlier in **278 of 280** requests. At rank 274 the lead over this floor was at least **18.337057082 s**. This separate comparison needs the first-read gate, bounded release clock and the reference's original fixed decision on this tape. It gives no credit for a slower reference implementation. A reference allowed to consult the future tape would violate the release rule.
+
 ## Why the test stopped
 
 At 180 groups there were two misses, versus the required zero. By 280 there were three, versus an allowance of one. Qualification even at 348 would require at most two misses. The rule therefore closed at 280 for futility. The registered error bounds over all three looks sum to 0.049274447032. They control false inference about the encountered service histories. They do not turn this negative finding into a positive lower confidence bound. Of 140 requests in each launch order, 139 qualified with the completed service starting first and 138 with the reference first.
@@ -23,7 +27,7 @@ At 180 groups there were two misses, versus the required zero. By 280 there were
 * In [group 31](delivery-interruptions.md) both services had pending certificates but no checked delivery. Both retained results remain unknown even after successful offline verification.
 * In group 270 the candidate was published at 141.722067833 s. Receipt came at 164.168866125 s on the monotone clock and 164.172989 s on UTC. Using publication or stopping at the acquisition deadline would have hidden this failure.
 
-## Conditional success and elapsed time
+## Retrospective sensitivity analysis of conditional delivery
 
 Counts below include all 280 assignments. An interval such as 277–279 means 277 certain receipts and at most 279 possible receipts by that second. The [supplementary bands](march-supplement.md) are rounded outward in millionths and cover the specified family for fixed rules. This secondary calculation was written after observing this workload and confers no new confirmatory status.
 

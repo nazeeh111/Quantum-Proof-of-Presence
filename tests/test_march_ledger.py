@@ -23,6 +23,10 @@ class Analysis(unittest.TestCase):
         self.assertEqual(r["risk_upper_ppt"], 49274447032)
         self.assertFalse(r["qualified"])
         self.assertEqual(r["rank"], 274)
+        comparison = r["comparisons"]["completed vs paper_stop"]
+        self.assertEqual(comparison["ideal_reference_floor_ns"], 167982200000)
+        self.assertEqual(comparison["certain_before_reference_release"], 278)
+        self.assertEqual(comparison["empirical_rank_lead_over_floor_ns"], 18337057082)
         self.assertEqual(
             r["methods"][m.PART]["seconds"][160], [160, 277, 279, 923027, 1000000]
         )

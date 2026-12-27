@@ -12,6 +12,8 @@ The 250 kHz calendars charge 20 complete calibration packets and at least 118, 1
 
 For a fixed design, time and service let $X_i$ be the binary indicator of delivery by that time and $p_i$ its conditional expectation given all previous requests. Use the actual shared-host filtration. One can apply the same proof to an underlying delivery time bracketed by the assumed clock envelopes. No clock error probability or failure of a trust premise is included. The target is the average of these conditional probabilities on the observed history, without any independence, mixing or constant-rate premise.
 
+One can avoid conditioning on inaccessible true receipt times. Use two observable indicators at every time, delivery certain and delivery possible. Both take values in $\{0,1\}$. Missing pairs have values zero and one respectively. Conditional on the same recorded history, their expectations bracket the success probability under the hard clock premise. Apply the increasing factors below only to the certain indicator and the decreasing ones only to the possible indicator. This uses the same four factors per service and time. If working directly with a latent time, the history in the martingale argument must also contain previous latent indicators.
+
 For each $r$ in $\{1/16,1/3,3,16\}$ the product with factors
 
 $$

@@ -460,10 +460,14 @@ def inspect(name, archive, summary):
             "compiler_ns": amount[a],
             "compiler_overlapping_ns": overlap[a],
         }
-    for a, b in (
-        (a, b) for a in arms if a != REF for b in (REF, LOCK) if b in arms and a != b
-    ):
-        low, high = [[], []]
+    # A separate lower bound for any causal implementation of this
+    # reference. At the native rate even waive the imposed 27 ms link.
+    ideal = bracket(*([420 * NS if native else 168 * NS] * 2))[0]
+    edges = [(a, REF) for a in arms if a != REF]
+    if name == TRIPLE:
+        edges.append((ADAPT, LOCK))
+    for a, b in edges:
+        low, high = [], []
         source = []
         for i, (x, y) in enumerate(zip(times[a], times[b], strict=True)):
             if i in possible:
@@ -471,9 +475,7 @@ def inspect(name, archive, summary):
                 continue
             low.append(y[0] - x[1])
             high.append(y[1] - x[0])
-            source.append(
-                [low[-1], high[-1], (419957000000 if native else 167982200000) - x[1]]
-            )
+            source.append([low[-1], high[-1], ideal - x[1]])
         gain, r = result["methods"][a]["rank_ns"], result["methods"][b]["rank_ns"]
         lead = [
             (r[0] - gain[1] if gain[1] is not None else None),
@@ -488,6 +490,16 @@ def inspect(name, archive, summary):
             "paired_gain_lower_ns": min(low, default=None),
             "paired_gain_upper_ns": max(high, default=None),
         }
+        if b == REF:
+            result["comparisons"][a + " vs " + b].update(
+                ideal_reference_floor_ns=ideal,
+                certain_before_reference_release=sum(
+                    v is not None and v[2] > 0 for v in source
+                ),
+                empirical_rank_lead_over_floor_ns=ideal - gain[1]
+                if gain[1] is not None
+                else None,
+            )
         if name != TRIPLE:
             need(
                 encode(source)
