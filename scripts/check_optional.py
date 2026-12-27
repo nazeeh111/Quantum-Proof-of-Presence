@@ -7,6 +7,7 @@ import json
 import shutil
 import subprocess
 import sys
+import tempfile
 from pathlib import Path
 from urllib.request import urlopen
 
@@ -15,10 +16,138 @@ import publisher_audit
 from figure_audit import HASH, ROOT, audit
 
 
+def additional_recordings(folder, node):
+    """Check all released projections. Never silently turn a broken source into counts."""
+
+    def call(name, *args):
+        subprocess.run(
+            [sys.executable, "-I", ROOT / "scripts" / (name + ".py"), *args],
+            check=True,
+            cwd=ROOT,
+        )
+
+    verify = ["--node"] if node else []
+    (ROOT / "build").mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(
+        dir=ROOT / "build", ignore_cleanup_errors=True
+    ) as work:
+        exe = Path(work) / "split"
+        for name, subdir, profile, tape in (
+            ("reserved_curby", "reserved-curby", "colorado", "full.slots"),
+            ("march2017", "midas-2017", "march", "march.slots"),
+        ):
+            directory = folder / subdir
+            if not directory.exists() and not directory.is_symlink():
+                call(name, *verify)
+                continue
+            if not directory.is_dir():
+                raise SystemExit(f"invalid recording folder {directory}")
+            if name == "reserved_curby":
+                call("reserved_proof", "--source", directory)
+            export = Path(work) / profile
+            call(name, "--source", directory, "--export", export, *verify)
+            if shutil.which("cc") is None:
+                print(
+                    "Additional independent simulation seed check requires a C compiler."
+                )
+                continue
+            if not exe.exists():
+                subprocess.run(
+                    ["cc", "-std=c11", "-O2", ROOT / "native/split_audit.c", "-o", exe],
+                    check=True,
+                )
+            subprocess.run([exe, profile, export / tape], check=True)
+
+        march = Path(work) / "march" / "march.slots"
+        raw = ["--march", march] if march.is_file() else []
+        call("port_demo", "--export", Path(work) / "ports", *raw)
+        call("stake_demo", "--export", Path(work) / "stakes", *raw)
+        call("native_rate", *(["--raw", march, *verify] if raw else []))
+        archived = folder / "eth-2026"
+        if archived.exists() or archived.is_symlink():
+            export = Path(work) / "eth"
+            call("eth26", "--source", archived, "--export", export)
+            if node:
+                subprocess.run(
+                    [node, ROOT / "scripts/eth_split.cjs", export], check=True
+                )
+        else:
+            call("eth26")
+
+    for script in ("eth_calendar", "eth_ledger", "eth_figure"):
+        call(script)
+    if all(
+        (folder / name).is_dir() for name in ("curby", "beacon")
+    ) and importlib.util.find_spec("cryptography"):
+        call("stream_replay", "--source", folder)
+
+    needed = ("midas-2017", "curby", "beacon", "reserved-curby")
+    if all((folder / name).is_dir() for name in needed) and importlib.util.find_spec(
+        "cryptography"
+    ):
+        call("advance_archive", "--source", folder, *verify)
+    else:
+        print(
+            "A full fifteen-prefix replay needs midas-2017/, curby/, beacon/, reserved-curby/ and cryptography."
+        )
+
+    blind = folder / "optical-2015"
+    if blind.exists() or blind.is_symlink():
+        if importlib.util.find_spec("h5py") is not None:
+            call("nist_columns", "--blind", "--source", blind)
+        else:
+            print(
+                "Use h5py to verify the two additional 2015 files from their raw columns."
+            )
+            call("nist_columns", "--blind")
+    else:
+        call("nist_columns", "--blind")
+
+    optical = folder / "extra"
+    full = (optical / "measure.hdf5").exists()
+    if full and importlib.util.find_spec("h5py") is not None:
+        call("nist_columns", "--source", optical)
+    else:
+        if full:
+            print("The independent optical pass requires h5py.")
+        call("nist_columns")
+
+
+def paired_calendars(folder):
+    """Replay the closed calendars only. Never dispatch service workers."""
+    march = folder / "midas-2017"
+    raw = ["--source", march] if march.is_dir() else []
+    for script, args in (
+        ("march_calendar", raw),
+        ("march_figure", []),
+        ("lost_pipe", ["paired"]),
+        ("delivery_calendar", raw),
+        ("march_ledger", ["--study", "paired-delivery"]),
+        ("native_calendar", raw),
+        ("retired", ["native"]),
+        ("undelivered", ["native"]),
+        ("march_ledger", ["--study", "native-rate"]),
+        ("lost_pipe", ["serial"]),
+        ("retired", ["serial"]),
+        ("undelivered", ["serial"]),
+    ):
+        subprocess.run(
+            [sys.executable, "-I", ROOT / "scripts" / (script + ".py"), *args],
+            check=True,
+            cwd=ROOT,
+        )
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     ap.add_argument("--source", type=Path, default=ROOT / "raw")
     ap.add_argument("--fetch", action="store_true")
+    ap.add_argument(
+        "--clock-raw",
+        action="store_true",
+        help="also regenerate every timed source and independently check its consumed raw data",
+    )
+    ap.add_argument("--workers", type=int, default=2)
     opts, _ = ap.parse_known_args()
     source_dir = opts.source.resolve()
     book_path = source_dir / "fig4.xlsx"
@@ -83,6 +212,41 @@ def main():
     if node:
         replay.append("--node")
     subprocess.run(replay, check=True)
+    additional_recordings(source_dir, node)
+    paired_calendars(source_dir)
+    tasks = [sys.executable, "-I", "scripts/task_audit.py"]
+    if opts.fetch or (source_dir / "ibm").is_dir():
+        tasks.extend(["--source", str(source_dir / "ibm")])
+    if opts.fetch:
+        tasks.append("--fetch")
+        subprocess.run(
+            [
+                sys.executable,
+                "-I",
+                "scripts/group_check.py",
+                "--source",
+                str(source_dir / "grouped"),
+                "--fetch",
+                "--examples-only",
+            ],
+            cwd=ROOT,
+            check=True,
+        )
+    if opts.clock_raw:
+        tasks.append("--full")
+    subprocess.run(tasks, check=True, cwd=ROOT)
+    clocks = [
+        sys.executable,
+        "-I",
+        "scripts/clock_audit.py",
+        "--source",
+        str(source_dir),
+    ]
+    if opts.clock_raw:
+        clocks.extend(["--full", "--refit", "--workers", str(min(opts.workers, 16))])
+    if opts.fetch:
+        clocks.append("--fetch-extra")
+    subprocess.run(clocks, cwd=ROOT, check=True)
     pdf = opts.source / "nature-supp.pdf"
     if opts.fetch and not pdf.exists():
         with urlopen(publisher_audit.SUPPLEMENT, timeout=120) as res:

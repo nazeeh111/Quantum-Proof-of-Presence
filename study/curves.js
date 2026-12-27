@@ -2,6 +2,9 @@
 const titles = {
   signed: "Compressed signed files",
   serial: "One streaming service at a time",
+  "paired-delivery": "March · Completed score at 250 kHz",
+  "native-rate": "March · Two services at 100 kHz",
+  triples: "March · Three services at 250 kHz",
   cold: "Full calibration period",
   paired: "Existing calibration summary",
   fixed: "Fixed analytical plans",
@@ -22,6 +25,7 @@ const names = {
   streamed: "Convert on demand",
   staged: "Convert everything",
   stopped: "Stopped reference",
+  completed: "Completed score",
   range_adapt: "Tuned average",
   range_fixed: "Locked average",
   paper_stop: "Stopped reference",
@@ -39,6 +43,21 @@ const names = {
   credit: "Reference timeout credited",
 };
 const focus = {
+  "paired-delivery": [
+    "paper_stop minus completed",
+    160,
+    [140, 150, 160, 168, 180, 240],
+  ],
+  "native-rate": [
+    "paper_stop minus range_adapt",
+    390,
+    [350, 370, 390, 420, 450, 600],
+  ],
+  triples: [
+    "paper_stop minus range_adapt",
+    160,
+    [140, 150, 160, 168, 180, 240],
+  ],
   signed: ["staged minus streamed", 8, [4, 5, 6, 8, 12, 15, 18]],
   serial: ["wait minus overlap", 20, [10, 20, 30, 60, 75, 120]],
   cold: ["paper_stop minus range_adapt", 773, [600, 745, 773, 805, 835, 901]],
@@ -68,6 +87,7 @@ const colors = ["#00675e", "#a04d20"];
 const current = {
   view: "measured",
   limit: 240,
+  start: 0,
   series: [],
   labels: [],
   step: 1,
@@ -91,13 +111,18 @@ function choose(id, items, value) {
   element.value = value;
 }
 function jump(x) {
-  $("time").value = String(Math.min(current.limit, Math.max(0, x)));
+  $("time").value = String(Math.min(current.limit, Math.max(current.start, x)));
   cursor();
 }
-function controls(max, step, at, quick) {
+function controls(max, step, at, quick, start = 0) {
+  current.start = start;
   current.limit = max;
   current.step = step;
-  Object.assign($("time"), { max: String(max), min: "0", step: String(step) });
+  Object.assign($("time"), {
+    max: String(max),
+    min: String(start),
+    step: String(step),
+  });
   $("jumps").replaceChildren(
     ...quick
       .filter((q) => q <= max)
@@ -129,7 +154,8 @@ function graph(series, x, max, lower, width) {
     r = w - 15,
     u = 18,
     b = h - 34;
-  const xx = (t) => l + ((r - l) * t) / max;
+  const start = current.start;
+  const xx = (t) => l + ((r - l) * (t - start)) / (max - start);
   // Keep off-scale horizontals outside the viewing area in the magnified view.
   const yy = (p) =>
     p < lower ? b + 6 : b - ((b - u) * (p - lower)) / (1 - lower);
@@ -169,7 +195,7 @@ function graph(series, x, max, lower, width) {
   }
   const nt = w < 420 ? 3 : w < 620 ? 4 : 6;
   for (let i = 0; i <= nt; i++) {
-    const t = (max * i) / nt;
+    const t = start + ((max - start) * i) / nt;
     lines.push(
       label(
         xx(t),
@@ -304,7 +330,16 @@ function cursor() {
         : names[v],
     );
     const [, a, b] = findAt(current.series[j], t);
-    if (current.view === "measured") {
+    if (current.view === "projection") {
+      const chance = findAt(current.series[j], t)[3];
+      put("value" + k, interval(percent(a), percent(b)));
+      put(
+        "detail" + k,
+        "Independent pairing " +
+          percent(chance) +
+          ". Range covers every pairing at this second.",
+      );
+    } else if (current.view === "measured") {
       const n = current.panel.n;
       put(
         "value" + k,
@@ -312,7 +347,16 @@ function cursor() {
           " / " +
           n,
       );
-      put("detail" + k, interval(percent(a), percent(b)) + " of all requests");
+      const band = current.panel.arms[v].band_ppm?.[t];
+      put(
+        "detail" + k,
+        interval(percent(a), percent(b)) +
+          " of all requests" +
+          (band
+            ? " · Conditional sensitivity band " +
+              interval(...band.map((p) => percent(p / 1e6, 4)))
+            : ""),
+      );
     } else {
       put("value" + k, interval(percent(a, 3), percent(b, 3)));
       put(
@@ -488,13 +532,27 @@ const stageTitle = {
   return_and_exit: "Return and exit",
   delivery_exit: "Delivery and exit",
 };
+const marchStages = {
+  startup: "Request to calibration",
+  calibration_hold: "Calibration waits",
+  calibration_io: "Calibration I/O",
+  calibration_decode: "Decode calibration",
+  fit: "Fit and validate",
+  registration: "Registration",
+  test_hold: "Scored packet waits",
+  test_io: "Scored packet I/O",
+  test_decode: "Decode scored packets",
+  other_stream_work: "Other work and gaps",
+  receipt: "Publication to receipt",
+};
 function breakdown(panel, key) {
   const n = panel.complete_pairs;
   const entries = current.labels.map((x) => panel.arms[x].complete_pair_costs);
   const mean = (t) => digits(t / n / ns, 4);
   put("firstClock", names[current.labels[0]]);
   put("secondClock", names[current.labels[1]]);
-  const fields = Object.keys(stageTitle).filter((k) =>
+  const labels = panel.march ? marchStages : stageTitle;
+  const fields = Object.keys(labels).filter((k) =>
     Object.hasOwn(entries[0].stage_totals_ns || {}, k),
   );
   const row = (label, values) => {
@@ -510,7 +568,7 @@ function breakdown(panel, key) {
   $("timingRows").replaceChildren(
     ...fields.map((k) =>
       row(
-        stageTitle[k],
+        labels[k],
         entries.map((e) => mean(e.stage_totals_ns[k])),
       ),
     ),
@@ -529,7 +587,20 @@ function breakdown(panel, key) {
   );
   const pair = (v) => entries.map((e) => mean(e[v].sum)).join(" and ") + " s";
   let text = "";
-  if (n && key === "serial") {
+  if (n && panel.march) {
+    text =
+      "Build time averaged " +
+      pair("compile_ns") +
+      ". It overlapped calibration by " +
+      pair("overlap_ns") +
+      ". Both are already inside the request clock. The completed score uses no separate compiler.";
+    const prep = panel.march.preparation_ns;
+    if (prep)
+      text +=
+        " Shared setup before enrollment took " +
+        prep.map((v) => digits(v / ns)).join(" and ") +
+        " s on the two clocks.";
+  } else if (n && key === "serial") {
     text =
       "Signature verification overlapped calibration and fitting by " +
       pair("overlap_ns") +
@@ -605,7 +676,74 @@ function margin(q, d, unit) {
     ? "A strict receipt lead"
     : "Receipt lead above " + d + " " + unit;
 }
+function marchFinding(panel, which) {
+  const experiment = panel.march;
+  const pair = panel.contrasts[which];
+  const [first, second] = current.labels.map((key) => names[key]);
+  const leads = pair.certain_leads;
+  const order = pair.certain_losses;
+  const gap = pair.empirical_rank_gain_ns;
+  const headroom = pair.empirical_rank_lead_over_floor_ns;
+  const misses = experiment.misses;
+  const target = experiment.qualified ? "met" : "missed";
+  const rule =
+    $("panel").value === "native-rate"
+      ? "Every pair had to deliver the tuned result by 390 s and the reference within 419.95–600 s."
+      : $("panel").value === "triples"
+        ? "Both averages had to arrive by 160 s and the reference within 167.98–300 s. The joint test allowed three misses."
+        : "The completed score had to arrive by 160 s and the reference within 167.98–300 s. Three misses made success impossible at the final look.";
+  $("coverageBox").hidden = true;
+  $("allocation").hidden = true;
+  put(
+    "finding",
+    "Registered criterion " +
+      target +
+      " · " +
+      misses +
+      " joint " +
+      (misses === 1 ? "miss" : "misses"),
+  );
+  put(
+    "evidence",
+    rule +
+      " This calendar alone has a timing error bound of at most " +
+      (Math.ceil(experiment.risk_ppt / 1e8) / 100).toFixed(2) +
+      "%. " +
+      first +
+      " arrived strictly earlier in " +
+      leads +
+      " comparisons, " +
+      second +
+      " in " +
+      order +
+      ". " +
+      pair.overlap +
+      " had overlapping clocks and " +
+      pair.unknown +
+      " were unresolved. " +
+      (gap[0] !== null && gap[1] !== null
+        ? "At the empirical target, " +
+          second.toLowerCase() +
+          " minus " +
+          first.toLowerCase() +
+          " was " +
+          interval(...gap.map(wall)) +
+          " s. "
+        : "The empirical difference lacks a finite bound on both sides. ") +
+      (headroom != null && headroom > 0
+        ? "Even against the earliest permissible reference release, " +
+          first.toLowerCase() +
+          " at rank " +
+          panel.rank +
+          " had at least " +
+          wall(headroom, 0) +
+          " s to spare."
+        : ""),
+  );
+}
+
 function finding(panel, which) {
+  if (current.panel.march) return marchFinding(current.panel, which);
   let h = "Descriptive comparison",
     t =
       "The empirical quantiles describe this cohort. The registered probability test covers a different comparison.";
@@ -817,27 +955,35 @@ function measured(reset) {
   put("heading", titles[key]);
   put(
     "interpretation",
-    key === "serial"
-      ? "Each service runs alone within the group. Both arms stream on demand from the same signed Colorado recording. The candidate prepares the prior while authenticating the files. The reference uses early looks and the same overlap. A single remote reply is copied."
-      : key === "signed"
-        ? "Four concurrent services share a clock origin and the same signed Colorado files. Times include imports, all 27 signature checks, conversion, fitting, compilation, registration, independent checking and exit. One measured return is copied. There is no live acquisition."
-        : grouped
-          ? "Four public setting lists supply both measured bits. The order across lists and the XOR split are synthetic, and one reply is copied. " +
-            (paced
-              ? "Each 500-slot block waits for an imposed 2 ms cadence with 27 ms initial delay. "
-              : "All stored responses are available immediately, without an imposed wait. ") +
-            (cold
-              ? "The clock includes a fresh process and file load."
-              : "A persistent process loads files before requests.")
-          : key === "cold"
-            ? "One request includes 600 paced calibration packets before the scored stream. Fresh workers start during the last ten seconds of calibration. The clock includes processing, local handoffs and independent checking. All observations are simulated."
-            : key === "paired"
-              ? "Five calibrated procedures share the same generated history and timed packets. Elapsed time includes fitting, registration, the release clock, local transfer and independent checking. The prior is already available."
-              : key === "fixed"
-                ? "Four fixed plans run on the same simulated trials with a separate one-pass checker per arm. A fresh process prepares the public score for each request. There is no new training period."
-                : tape
-                  ? "A signed Colorado Bell recording supplies one remote response, copied to both reply fields. The two calendars impose different availability times. Neither supplies position evidence."
-                  : "A two-party Bell recording with a copied return tests the software. From process launch to verified local receipt, the clock includes registration, checking, publication and exit. There is no optical acquisition.",
+    s.march
+      ? "Cold replay of ten NIST Bell files from 8 March 2017. The setting split is synthetic and one reply is copied. Each fresh process refits the same five million calibration slots, then checks the consumed prefix. " +
+          (key === "native-rate"
+            ? "The imposed 100 kHz clock adds 27 ms per release."
+            : "Packets arrive on an illustrative 250 kHz schedule.") +
+          (key === "triples"
+            ? " Tuned and locked choices coincide on this tape."
+            : "")
+      : key === "serial"
+        ? "Each service runs alone within the group. Both arms stream on demand from the same signed Colorado recording. The candidate prepares the prior while authenticating the files. The reference uses early looks and the same overlap. A single remote reply is copied."
+        : key === "signed"
+          ? "Four concurrent services share a clock origin and the same signed Colorado files. Times include imports, all 27 signature checks, conversion, fitting, compilation, registration, independent checking and exit. One measured return is copied. There is no live acquisition."
+          : grouped
+            ? "Four public setting lists supply both measured bits. The order across lists and the XOR split are synthetic, and one reply is copied. " +
+              (paced
+                ? "Each 500-slot block waits for an imposed 2 ms cadence with 27 ms initial delay. "
+                : "All stored responses are available immediately, without an imposed wait. ") +
+              (cold
+                ? "The clock includes a fresh process and file load."
+                : "A persistent process loads files before requests.")
+            : key === "cold"
+              ? "One request includes 600 paced calibration packets before the scored stream. Fresh workers start during the last ten seconds of calibration. The clock includes processing, local handoffs and independent checking. All observations are simulated."
+              : key === "paired"
+                ? "Five calibrated procedures share the same generated history and timed packets. Elapsed time includes fitting, registration, the release clock, local transfer and independent checking. The prior is already available."
+                : key === "fixed"
+                  ? "Four fixed plans run on the same simulated trials with a separate one-pass checker per arm. A fresh process prepares the public score for each request. There is no new training period."
+                  : tape
+                    ? "A signed Colorado Bell recording supplies one remote response, copied to both reply fields. The two calendars impose different availability times. Neither supplies position evidence."
+                    : "A two-party Bell recording with a copied return tests the software. From process launch to verified local receipt, the clock includes registration, checking, publication and exit. There is no optical acquisition.",
   );
   put("axis", "Fraction accepted by elapsed second");
   finding(key, selection);
@@ -869,10 +1015,12 @@ function measured(reset) {
       s.rank +
       " of " +
       s.n +
-      ". Intervals show timing and missingness bounds. Mean service includes timeouts on complete pairs. " +
-      (policyFor(key, selection)
-        ? "The confidence scope changes the statistical conclusion above. The empirical steps and ranks stay fixed."
-        : "No conditional population inference for this contrast."),
+      ". Intervals show timing and missingness bounds. Means include timeouts in complete groups. " +
+      (s.march
+        ? "The bands at whole seconds are a sensitivity analysis. March uses separate tests and sits outside the seven-study allocation."
+        : policyFor(key, selection)
+          ? "The confidence scope changes the statistical conclusion above. The empirical steps and ranks stay fixed."
+          : "No conditional population inference for this contrast."),
   );
   const observed = Object.values(s.arms).map(
     (a) => a.complete_pair_costs.elapsed_ns?.maximum || 0,
@@ -897,14 +1045,23 @@ function measured(reset) {
   const full = Math.max(grid * 2, Math.ceil(lim / grid) * grid);
   // Keep the discrepant clock intervals in every calculation. Only the
   // visible time range changes, and the full extent remains selectable.
-  const focusEnd = { serial: 120, cold: 930 }[key] || full;
+  const focusEnd =
+    {
+      serial: 120,
+      cold: 930,
+      "paired-delivery": 240,
+      "native-rate": 600,
+      triples: 240,
+    }[key] || full;
   $("tailBox").hidden = full <= focusEnd;
   if (reset) $("tail").checked = false;
   const limit = $("tail").checked ? full : Math.min(full, focusEnd);
   put(
     "units",
     limit < full
-      ? "Showing the first " + limit + " s. Some clock intervals extend further. All requests count."
+      ? "Showing the first " +
+          limit +
+          " s. Some clock intervals extend further. All requests count."
       : "The horizontal axis shows seconds.",
   );
   const quick =
@@ -921,19 +1078,28 @@ function measured(reset) {
         : key.startsWith("service_")
           ? limit / 2
           : selected[1];
-  const step = grouped ? 0.001 : pilot ? 0.1 : focusEnd >= 1000 ? 1 : 0.01;
+  const step = s.march
+    ? 1
+    : grouped
+      ? 0.001
+      : pilot
+        ? 0.1
+        : focusEnd >= 1000
+          ? 1
+          : 0.01;
   controls(limit, step, reset ? defaultT : Number($("time").value), quick);
 }
 function show(view) {
   current.view = view;
-  for (const id of ["measured", "passage", "lead", "queues"])
+  for (const id of ["measured", "projection", "passage", "lead", "queues"])
     $(id).setAttribute("aria-pressed", String(view === id));
   $("picker").hidden = $("tableBox").hidden = view !== "measured";
   if (view !== "measured") {
     $("coverageBox").hidden = true;
     $("allocation").hidden = true;
   }
-  $("lawBox").hidden = view === "measured" || view === "queues";
+  $("lawBox").hidden = !["lead", "passage"].includes(view);
+  $("projectionBox").hidden = view !== "projection";
   $("sampleBox").hidden = view !== "queues";
   put(
     "units",
@@ -949,7 +1115,8 @@ function show(view) {
   $("tailBox").hidden = true;
   $("full").checked = false;
   $("zoom").checked = false;
-  if (view === "measured") measured(true);
+  if (view === "projection") projection(true);
+  else if (view === "measured") measured(true);
   else if (view === "queues") queues();
   else model();
 }
@@ -971,14 +1138,20 @@ function setup() {
   $("refinement").addEventListener("change", () => queues(true));
   choose(
     "panel",
-    Object.keys(titles).map((k) => [k, titles[k]]),
+    Object.keys(titles)
+      .filter((k) => Object.hasOwn(DATA.panels, k))
+      .map((k) => [k, titles[k]]),
     "signed",
   );
-  for (const id of ["measured", "passage", "lead", "queues"])
+  for (const id of ["measured", "projection", "passage", "lead", "queues"])
     $(id).addEventListener("click", () => show(id));
   $("panel").addEventListener("change", () => measured(true));
   $("pair").addEventListener("change", () => measured(false));
-  $("tail").addEventListener("change", () => measured(false));
+  $("tail").addEventListener("change", () =>
+    current.view === "projection" ? projection(false) : measured(false),
+  );
+  for (const id of ["regime", "candidate", "prep", "penalty", "shortfall"])
+    $(id).addEventListener("change", () => projection(id === "prep"));
   $("coverage").addEventListener("change", () =>
     finding($("panel").value, $("pair").value),
   );
@@ -993,10 +1166,20 @@ function setup() {
   $("graph").addEventListener("pointerdown", (ev) => {
     const box = $("graph").getBoundingClientRect();
     const x = (ev.clientX - box.left - 50) / (box.width - 65);
-    jump(current.step * Math.round((x * current.limit) / current.step));
+    jump(
+      current.start +
+        current.step *
+          Math.round((x * (current.limit - current.start)) / current.step),
+    );
   });
   window.addEventListener("resize", renderPlot);
-  put("stamp", "Measured curves · SHA-256 prefix " + DATA.stamp);
+  put(
+    "stamp",
+    "SHA-256 prefixes · measured " +
+      DATA.stamp +
+      " · simulated " +
+      DATA.transfer.source,
+  );
   show("measured");
 }
 setup();

@@ -3,13 +3,28 @@
 import gzip
 import itertools
 import json
+import math
 import unittest
 from bisect import bisect_right
+from fractions import Fraction
 
+from scripts import delay_figure
 from scripts import delay_stress as stress
 
 
 class DelayStress(unittest.TestCase):
+    def test_exact_margin_between_cost_ticks(self):
+        # The first two lines exchange order at 1/3. Connecting tick
+        # values directly would put the displayed guarantee too high.
+        lines = [(10, 6), (9, 3), (6, 0), (7, 3)]
+        points = delay_figure.points(lines)
+        self.assertIn((Fraction(1, 3), 8), points)
+        for (x, u), (y, v) in itertools.pairwise(points):
+            for t in (x, (x + y) / 2, y):
+                shown = u + (v - u) * (t - x) / (y - x)
+                exact = max(a - math.ceil(t * d) for a, d in lines)
+                self.assertEqual(math.floor(shown), exact)
+
     def test_exact_cdf_shortfall(self):
         # Whole atoms, repetitions, a missing assignment and scale zero.
         original = [0, 1, 1, 3, None]

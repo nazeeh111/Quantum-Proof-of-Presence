@@ -453,3 +453,25 @@ footer {
   font-size: 13px;
   margin-bottom: 4px;
 }
+
+#projectionBox {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 750px) {
+  #projectionBox {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #projectionBox label {
+    min-width: 0;
+  }
+}
+@media (max-width: 415px) {
+  #projectionBox {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+}

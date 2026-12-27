@@ -20,7 +20,7 @@ case "${1:-}" in
   -h|--help)
     printf '%s\n' 'Usage: ./audit [--all-checks] [--full | --resume RUN_NAME] [--workers N] [--source DIR] [--fetch]' \
       'The default checks saved results. --full regenerates all outcomes. --resume is for interrupted offline audits.' \
-      '--all-checks uses --full unless --resume is given. It also checks Lean, TeX, Node, signatures and both tag studies.' \
+      '--all-checks uses --full unless --resume is given. It also checks Lean, TeX, Node, tag studies and all timed synthetic raw prefixes.' \
       'Run ./audit --status RUN_NAME to revalidate a saved run. No live attempts may be restarted.'
     exit 0
     ;;
@@ -51,13 +51,26 @@ if [ "$complete" = yes ]; then
   fi
   "$PYTHON" -I -c 'import numpy, cryptography; assert numpy.__version__=="2.3.5"'
   ./scripts/paper.sh --verify
+  ./scripts/task_paper.sh --verify
+  ./scripts/port_paper.sh --verify
   ./scripts/calendar_paper.sh --verify
-  ./calendar-check --full
-  ./peak-check --full
   "$PYTHON" -I formal/check.py
   ./replay --node
   ./look-replay --node
-  "$PYTHON" -I scripts/witness_demo.py
+  ./signed-check --node
+  ./replay --settings
+  ./replay --settings --control recover
+  ./replay --settings --control timeout
+  ./replay --settings --pairs 10 --reserve-bits 22 --control timeout
+  ./replay --settings --pairs 11 --control recover
+  ./replay --settings --late-ms 50 --control grid
+  ./replay --settings --late-ms 100 --control recover
+  "$PYTHON" -I scripts/witness_demo.py --variant all
+  ./finish-check --full
+  ./stake-check --full
+  ./mark-check --full
+  ./calendar-check --full
+  ./peak-check --full
 fi
 "$PYTHON" scripts/example.py --compare
 ./reproduce "$@"
@@ -67,19 +80,36 @@ fi
 "$PYTHON" -I scripts/verify_diagonal.py
 "$PYTHON" -I scripts/vertices.py
 "$PYTHON" scripts/budget_examples.py
+"$PYTHON" -I scripts/port_geometry.py
+"$PYTHON" -I scripts/ordered_power.py
 if [ "$complete" != yes ]; then
+  ./finish-check
   ./peak-check --weights
   if command -v cc >/dev/null 2>&1; then
+    ./mark-check
     ./calendar-check
   else
+    "$PYTHON" -I scripts/mark_check.py
     ./calendar-check --lower
   fi
 fi
+./advance-check
+if [ "$complete" = yes ] || [ -n "$resume" ] || [ "${1:-}" = "--full" ]; then
+  ./transfer-check --full
+else
+  ./transfer-check
+fi
+"$PYTHON" -I scripts/delay_figure.py --check
 ./power-check
 "$PYTHON" scripts/check_trace.py results
 "$PYTHON" -I scripts/all_certificates.py --summary-only
 "$PYTHON" scripts/check_release.py
-"$PYTHON" scripts/check_optional.py "$@"
+"$PYTHON" -I scripts/signed_figure.py --check
+if [ "$complete" = yes ]; then
+  "$PYTHON" scripts/check_optional.py --clock-raw "$@"
+else
+  "$PYTHON" scripts/check_optional.py "$@"
+fi
 "$PYTHON" scripts/check_paced.py results/clock.json
 out=$(mktemp -d build/additional.XXXXXXXX)
 "$PYTHON" scripts/crosscheck.py results/simulation.csv.gz "$out/crosscheck.json"

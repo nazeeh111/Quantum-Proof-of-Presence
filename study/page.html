@@ -12,10 +12,11 @@
   <header>
     <div class="overline">Bell position verification <span>/</span> Timing study</div>
     <h1>Time to a checked answer</h1>
-    <p>Threshold crossing and certificate delivery use different clocks. Each comparison keeps one attempt at 2<sup>−64</sup> with the full allowance of 480 units of conditional standard robustness. Optical plans schedule 60 million slots. The circuit replay schedules 60,000.</p>
+    <p>Threshold crossing and certificate delivery use different clocks. Each comparison keeps one attempt at 2<sup>−64</sup> with the full allowance of 480 units of conditional standard robustness. Each clock includes the steps needed to return a checked decision. The March comparisons pace prerecorded packets.</p>
   </header>
   <nav aria-label="Evidence">
     <button type="button" id="measured" aria-pressed="true">Measured receipt</button>
+    <button type="button" id="projection" aria-pressed="false">Projected receipt</button>
     <button type="button" id="passage" aria-pressed="false">Modeled crossing</button>
     <button type="button" id="lead" aria-pressed="false">Modeled paired lead</button>
     <button type="button" id="queues" aria-pressed="false">Grouped Bell records</button>
@@ -26,6 +27,41 @@
       <div id="picker">
         <label>Workload<select id="panel"></select></label>
         <label>Comparison<select id="pair"></select></label>
+      </div>
+      <div id="projectionBox" hidden>
+        <label>Source model<select id="regime">
+          <option value="reference">Reference law</option>
+          <option value="drift">Drift</option>
+          <option value="stress">Stress</option>
+        </select></label>
+        <label>Preparation<select id="prep">
+          <option value="cold">Cold start</option>
+          <option value="ready">Ready history</option>
+          <option value="share">32-job share</option>
+        </select></label>
+        <label>Candidate<select id="candidate">
+          <option value="completed">Completed score</option>
+          <option value="range_adapt">Tuned average</option>
+          <option value="range_fixed">Locked average</option>
+          <option value="constant_ns_tuned">Common score</option>
+        </select></label>
+        <label>Extra delay<select id="penalty">
+          <option value="100">1× recorded</option>
+          <option value="0">0× finite costs</option>
+          <option value="50">0.5× recorded</option>
+          <option value="150">1.5× recorded</option>
+          <option value="200">2× recorded</option>
+          <option value="300">3× recorded</option>
+        </select></label>
+        <label>Extra missing returns<select id="shortfall">
+          <option value="0">None added</option>
+          <option value="1">1 of 280</option>
+          <option value="2">2 of 280</option>
+          <option value="3">3 of 280</option>
+          <option value="4">4 of 280</option>
+          <option value="5">5 of 280</option>
+          <option value="6">6 of 280</option>
+        </select></label>
       </div>
       <div id="sampleBox" hidden>
         <label>Reserved batch<select id="sample"></select></label>
@@ -93,6 +129,9 @@
       <summary>How to interpret the bounds</summary>
       <p>Measured steps use every enrollment. The lower step counts definite acceptance by a deadline. The upper step includes possible acceptance, even if an interruption left the answer unknown. Timeouts never count as acceptance. Bands enclose timing ambiguity. The registered tests address sampling uncertainty separately.</p>
       <p>Confidence applies to quantiles of the average conditional receipt distributions on these schedules. Each registered study spends 5% separately. The five-study sensitivity check splits one 5% allowance across the original five families. The six-study check includes the signed archive request and covers 930 tests. The seven-study check also includes the serial services, covering 1,348 tests. The clocks, policies, interruptions and stopping rules stay fixed. These are statistical allowances for reporting software timings. They do not replace the security bound.</p>
+      <p>The closed March comparisons have their own tests based on a shared recording. The 5% allowance for the seven studies excludes March. The secondary March bands cover a fixed family of whole-second deadlines, services and possible inspections using a single 5% allowance. Their definition followed earlier observations. Treat them as a sensitivity analysis. A lead on paired requests and a difference between target times answer separate questions.</p>
+      <p>Projected receipt uses 2,048 independent simulated histories per source model. Each history pays 52 ms for the final link. Cold starts include 30 seconds of preparation and at least 600 seconds of calibration. The 32-job share is accounting only. Projected clocks have their own 1 ms and 100 ppm margins.</p>
+      <p>Extra delay is the excess past the final release on the earlier 280-request calendar. One unresolved pair remains infinite at every scale. The completed score and the stopped reference use their respective empirical distributions. Other candidates borrow the completed profile. The sensitivity control removes the fastest candidate returns and keeps every assignment in the denominator. Each extra miss reduces the cumulative service probability by at most 1/280 at any time. The stopped marginal is unchanged. Every plotted second permits a different pairing. The paired lead gives the stopped reference free processing and requires both deliveries. Its simultaneous limits cover Monte Carlo sampling under fixed assumptions alone.</p>
       <p>The model uses the same 32 log increments on both paths and changes the certified lower mean in the charge. It assumes independent active slots at 250,000 per second under the reference law. The wider bounds allow conditional changes with cumulative chi-square cost at most 3 × 10<sup>−8</sup>. Computed bounds include numerical error. The paired view concerns two crossings on one common stream.</p>
       <p>The circuit archive has one ordered list per setting, each from a separate job. Every list reserves 10,000 development rows and four disjoint sets of 22,500. The grouped view bounds a hypothetical uniform scheduler using the next archived outcome pair for the requested setting. Clock trials use predetermined synthetic schedules. One return is copied. No common laboratory chronology can be recovered.</p>
       <p>Timing comparisons use mutually exclusive alternatives. Certifying a location would require trusted registration, challenges, return gates, surveyed geometry, source and memory bounds, and an authenticated ordered transcript. The 2024 position-test recordings were unavailable here. No curve establishes physical position or the security bound.</p>

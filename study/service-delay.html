@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>How much delay erases the lead?</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#f9faf7;color:#102f3b;font:17px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main {max-width:1104px;margin:auto;padding:40px 32px 56px}
+h1,h2,p,figure {margin:0}
+h1,h2 {font-family:Georgia,serif;line-height:1.12;font-weight:normal;letter-spacing:-.02em;text-wrap:balance}
+h1 {font-size:clamp(36px,5vw,56px);margin:8px 0 16px}
+h2 {font-size:30px;margin:6px 0 12px}
+p {max-width:86ch;color:#334e59}
+.kicker {color:#00675e;font-size:13px;font-weight:680;letter-spacing:.09em;text-transform:uppercase}
+figure {margin:24px 0 16px;border:1px solid #cbd9d8;background:white}
+.scroll {overflow-x:auto;overscroll-behavior-x:contain}
+.scroll:focus-visible {outline:3px solid #a04d20;outline-offset:2px}
+svg {display:block;min-width:1000px;width:100%;height:auto}
+figcaption,footer {color:#405b64;font-size:15px;border-top:1px solid #cbd9d8;padding:16px 24px}
+section {padding-top:28px}
+table {border-collapse:collapse;font-size:16px;width:100%;min-width:788px;white-space:nowrap}
+th,td {padding:10px 12px;text-align:right;border-bottom:1px solid #d2dfdf}
+th:first-child {text-align:left;padding-left:0}
+thead th {font-size:14px;color:#435e68;border-bottom:1px solid #748f96}
+section .scroll {margin:16px 0}
+footer {padding:18px 0 0;margin-top:30px}
+code {font-size:14px;white-space:normal}
+@media(max-width:640px){main{padding:24px 16px 36px}figcaption{padding:12px 16px}}
+@media print{body{background:#fff;font-size:12px}main{padding:0}svg,table{min-width:0}table,thead th,figcaption,footer,code{font-size:11px}h1{font-size:32px}h2{font-size:20px}.scroll{overflow:visible}figure,section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">Projection &nbsp; / &nbsp; 2,048 simulated days</p>
+<h1>How much delay erases the lead?</h1>
+<p>With the recorded costs, the completed score has at least <strong>25.446 seconds</strong>
+to spare against a stopped reference that gets free processing. Even at double
+cost, the model leaves 12.046 seconds. Each comparison requires both services
+to deliver on the same request.</p>
+</header>
+<figure>
+<div class="scroll" role="region" aria-label="Projected delay sensitivity" tabindex="0">
+FIGURE
+</div>
+<figcaption>At 1×, use the earlier paired study’s 280 residual costs, including a missing return at infinity.
+Increasing the multiplier stretches only the finite delays. The dashed lines treat one or two additional
+returns as missing, starting with the fastest. Values below zero leave a positive lead unproven.</figcaption>
+</figure>
+<p>Each line shows the lower limit on the lead at the 97.725% target under the least favorable pairing
+of simulated days with delays. Round the line down to a whole nanosecond to recover the integer bound.
+The days include ten minutes of calibration. The timing study used only
+20 seconds of calibration. Transferring those costs assumes the extra processing fits the schedule.
+The simultaneous 95% limits cover simulation error under the reference law. Drift and stress both
+missed the paired success target.</p>
+<section>
+<p class="kicker">Measured software replay &nbsp; / &nbsp; one two-party recording</p>
+<h2>What happened on the shared computer?</h2>
+<p>Each row shows the empirical 97.725% time to a checked certificate in seconds.
+Clock uncertainty and missing receipts widen these intervals. The last two columns use
+each study’s own joint deadline test. Every assignment counts.</p>
+<div class="scroll" role="region" aria-label="Measured delivery results" tabindex="0">
+<table>
+<thead><tr><th scope="col">Candidate and pace</th><th scope="col">Candidate (s)</th><th scope="col">Stopped (s)</th><th scope="col">Qualified</th><th scope="col">Criterion</th></tr></thead>
+<tbody>
+OBSERVATIONS
+</tbody>
+</table>
+</div>
+<p>These measurements pace previously recorded NIST data from 8 March 2017.
+The settings split is synthetic and one reply is copied. Faster live position verification
+remains unverified.</p>
+</section>
+<footer>Reproduce the limits with <code>./transfer-check --delay-stress</code>.
+Rebuild this report from the archived data with <code>python3 -I scripts/delay_figure.py</code>.</footer>
+</main>
+</body>
+</html>

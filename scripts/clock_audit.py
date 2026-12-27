@@ -135,7 +135,9 @@ def main():
         help="require numeric refits to reproduce every integer plan",
     )
     p.add_argument(
-        "--csv", type=Path, help="write the empirical CDF steps to a fresh file"
+        "--csv",
+        type=Path,
+        help="write all measured panels, including closed March studies, to a fresh file",
     )
     a = p.parse_args()
     if (a.refit or a.node_all) and not a.full:
@@ -176,11 +178,10 @@ def main():
         "records"
     ]
     receipts.saved(records)
-    archive = study_report.build(
-        study_report.payload(
-            body, curves, json.loads(study_report.lead_curve.OUT.read_bytes())
-        )
+    page = study_report.payload(
+        body, curves, json.loads(study_report.lead_curve.OUT.read_bytes())
     )
+    archive = study_report.build(page)
     require(archive == study_report.OUT.read_bytes(), "offline report differs")
     if node := shutil.which("node"):
         subprocess.run(
@@ -189,7 +190,18 @@ def main():
             cwd=ROOT,
         )
     if a.csv:
-        measured.export_table(body, curves, a.csv)
+        measured.export_table(page, page["curves"], a.csv)
+    print(
+        "Measured panels including closed March comparisons",
+        len(page["panels"]),
+        "empirical steps",
+        sum(
+            len(steps) for panel in page["curves"].values() for steps in panel.values()
+        ),
+        "SHA-256 prefix",
+        page["stamp"],
+        flush=True,
+    )
     print(body["interpretation"], flush=True)
     for name in ("paired", "fixed", "service", "cold"):
         report = body[name + "_inference"]
@@ -210,7 +222,7 @@ def main():
         flush=True,
     )
     print(
-        "Verified",
+        "Seven-study family verified separately with",
         len(body["panels"]),
         "panels and",
         sum(v["tests"] for v in body["seven_inference"].values()),

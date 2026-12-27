@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>How much delay erases the lead?</title>
+<style>
+* {box-sizing:border-box}
+body {margin:0;background:#f9faf7;color:#102f3b;font:17px/1.52 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main {max-width:1104px;margin:auto;padding:40px 32px 56px}
+h1,h2,p,figure {margin:0}
+h1,h2 {font-family:Georgia,serif;line-height:1.12;font-weight:normal;letter-spacing:-.02em;text-wrap:balance}
+h1 {font-size:clamp(36px,5vw,56px);margin:8px 0 16px}
+h2 {font-size:30px;margin:6px 0 12px}
+p {max-width:86ch;color:#334e59}
+.kicker {color:#00675e;font-size:13px;font-weight:680;letter-spacing:.09em;text-transform:uppercase}
+figure {margin:24px 0 16px;border:1px solid #cbd9d8;background:white}
+.scroll {overflow-x:auto;overscroll-behavior-x:contain}
+.scroll:focus-visible {outline:3px solid #a04d20;outline-offset:2px}
+svg {display:block;min-width:1000px;width:100%;height:auto}
+figcaption,footer {color:#405b64;font-size:15px;border-top:1px solid #cbd9d8;padding:16px 24px}
+section {padding-top:28px}
+table {border-collapse:collapse;font-size:16px;width:100%;min-width:788px;white-space:nowrap}
+th,td {padding:10px 12px;text-align:right;border-bottom:1px solid #d2dfdf}
+th:first-child {text-align:left;padding-left:0}
+thead th {font-size:14px;color:#435e68;border-bottom:1px solid #748f96}
+section .scroll {margin:16px 0}
+footer {padding:18px 0 0;margin-top:30px}
+code {font-size:14px;white-space:normal}
+@media(max-width:640px){main{padding:24px 16px 36px}figcaption{padding:12px 16px}}
+@media print{body{background:#fff;font-size:12px}main{padding:0}svg,table{min-width:0}table,thead th,figcaption,footer,code{font-size:11px}h1{font-size:32px}h2{font-size:20px}.scroll{overflow:visible}figure,section{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="kicker">Projection &nbsp; / &nbsp; 2,048 simulated days</p>
+<h1>How much delay erases the lead?</h1>
+<p>With the recorded costs, the completed score has at least <strong>25.446 seconds</strong>
+to spare against a stopped reference that gets free processing. Even at double
+cost, the model leaves 12.046 seconds. Each comparison requires both services
+to deliver on the same request.</p>
+</header>
+<figure>
+<div class="scroll" role="region" aria-label="Projected delay sensitivity" tabindex="0">
+<svg xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="service-delay-title service-delay-desc" width="1000" height="532" viewBox="0 0 1000 532">
+<title id="service-delay-title">Projected lead as service delay increases</title>
+<desc id="service-delay-desc">At recorded cost the lower limits are 25.446, 23.441 and 12.656 seconds for zero, one and two additional missing returns out of 280.</desc>
+<rect width="1000" height="532" fill="#fff"/>
+<g font-family="Helvetica,Arial,sans-serif">
+<text x="24" y="28" fill="#102f3b" font-size="18" text-anchor="start" font-weight="600">Lower limit on paired lead (s)</text>
+<text x="936" y="28" fill="#435e68" font-size="17" text-anchor="end" font-weight="400">Cold start  /  reference law  /  97.725% target</text>
+<path d="M72 408H936" fill="none" stroke="#d6e1df" stroke-width="1.5"/>
+<text x="56" y="414" fill="#435e68" font-size="17" text-anchor="end" font-weight="400">−50</text>
+<path d="M72 320H936" fill="none" stroke="#d6e1df" stroke-width="1.5"/>
+<text x="56" y="326" fill="#435e68" font-size="17" text-anchor="end" font-weight="400">−25</text>
+<path d="M72 232H936" fill="none" stroke="#8ba1a6" stroke-width="1.5"/>
+<text x="56" y="238" fill="#435e68" font-size="17" text-anchor="end" font-weight="400">0</text>
+<path d="M72 144H936" fill="none" stroke="#d6e1df" stroke-width="1.5"/>
+<text x="56" y="150" fill="#435e68" font-size="17" text-anchor="end" font-weight="400">25</text>
+<path d="M72 56H936" fill="none" stroke="#d6e1df" stroke-width="1.5"/>
+<text x="56" y="62" fill="#435e68" font-size="17" text-anchor="end" font-weight="400">50</text>
+<text x="72" y="436" fill="#435e68" font-size="17" text-anchor="middle" font-weight="400">0×</text>
+<text x="216" y="436" fill="#435e68" font-size="17" text-anchor="middle" font-weight="400">0.5×</text>
+<text x="360" y="436" fill="#435e68" font-size="17" text-anchor="middle" font-weight="700">1×</text>
+<text x="504" y="436" fill="#435e68" font-size="17" text-anchor="middle" font-weight="400">1.5×</text>
+<text x="648" y="436" fill="#435e68" font-size="17" text-anchor="middle" font-weight="400">2×</text>
+<text x="792" y="436" fill="#435e68" font-size="17" text-anchor="middle" font-weight="400">2.5×</text>
+<text x="936" y="436" fill="#435e68" font-size="17" text-anchor="middle" font-weight="400">3×</text>
+<path d="M360 56V408" fill="none" stroke="#819697" stroke-dasharray="3 5"/>
+<polyline points="72.0000,88.2457 72.5677,95.4400 216.0000,141.3534 360.0000,187.4485 504.0000,233.5436 648.0000,279.6387 792.0000,325.7338 936.0000,371.8289" fill="none" stroke="#a04d20" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="3 5"/>
+<polyline points="72.0000,88.2260 72.0016,88.2462 125.1997,105.2752 216.0000,122.3719 360.0000,149.4856 504.0000,176.5993 648.0000,203.7130 792.0000,230.8267 936.0000,257.9404" fill="none" stroke="#304e77" stroke-width="2.7" stroke-linejoin="round" stroke-dasharray="9 5"/>
+<polyline points="72.0000,84.7077 72.2834,88.2991 216.0000,115.3594 358.1037,142.1160 360.0000,142.4266 504.0000,166.0108 648.0000,189.5950 792.0000,213.1792 936.0000,236.7634" fill="none" stroke="#00675e" stroke-width="3.4" stroke-linejoin="round"/>
+<circle cx="72.0000" cy="84.7077" r="4.4" fill="#00675e"/>
+<circle cx="216.0000" cy="115.3594" r="4.4" fill="#00675e"/>
+<circle cx="360.0000" cy="142.4266" r="4.4" fill="#00675e"/>
+<circle cx="504.0000" cy="166.0108" r="4.4" fill="#00675e"/>
+<circle cx="648.0000" cy="189.5950" r="4.4" fill="#00675e"/>
+<circle cx="792.0000" cy="213.1792" r="4.4" fill="#00675e"/>
+<circle cx="936.0000" cy="236.7634" r="4.4" fill="#00675e"/>
+<text x="376" y="128" fill="#00675e" font-size="19" text-anchor="start" font-weight="700">25.446 s</text>
+<text x="936" y="220" fill="#435e68" font-size="15" text-anchor="end" font-weight="400">Zero lead</text>
+<text x="504" y="468" fill="#435e68" font-size="17" text-anchor="middle" font-weight="600">Multiplier on finite delay after the last packet</text>
+<path d="M104 504h36" stroke="#00675e" stroke-width="3" fill="none"/>
+<text x="152" y="510" fill="#00675e" font-size="17" text-anchor="start" font-weight="600">Recorded missing pair</text>
+<path d="M408 504h36" stroke="#304e77" stroke-width="3" fill="none" stroke-dasharray="9 5"/>
+<text x="456" y="510" fill="#304e77" font-size="17" text-anchor="start" font-weight="600">One more missing</text>
+<path d="M684 504h36" stroke="#a04d20" stroke-width="3" fill="none" stroke-dasharray="3 5"/>
+<text x="732" y="510" fill="#a04d20" font-size="17" text-anchor="start" font-weight="600">Two more missing</text>
+</g>
+</svg>
+</div>
+<figcaption>At 1×, use the earlier paired study’s 280 residual costs, including a missing return at infinity.
+Increasing the multiplier stretches only the finite delays. The dashed lines treat one or two additional
+returns as missing, starting with the fastest. Values below zero leave a positive lead unproven.</figcaption>
+</figure>
+<p>Each line shows the lower limit on the lead at the 97.725% target under the least favorable pairing
+of simulated days with delays. Round the line down to a whole nanosecond to recover the integer bound.
+The days include ten minutes of calibration. The timing study used only
+20 seconds of calibration. Transferring those costs assumes the extra processing fits the schedule.
+The simultaneous 95% limits cover simulation error under the reference law. Drift and stress both
+missed the paired success target.</p>
+<section>
+<p class="kicker">Measured software replay &nbsp; / &nbsp; one two-party recording</p>
+<h2>What happened on the shared computer?</h2>
+<p>Each row shows the empirical 97.725% time to a checked certificate in seconds.
+Clock uncertainty and missing receipts widen these intervals. The last two columns use
+each study’s own joint deadline test. Every assignment counts.</p>
+<div class="scroll" role="region" aria-label="Measured delivery results" tabindex="0">
+<table>
+<thead><tr><th scope="col">Candidate and pace</th><th scope="col">Candidate (s)</th><th scope="col">Stopped (s)</th><th scope="col">Qualified</th><th scope="col">Criterion</th></tr></thead>
+<tbody>
+<tr><th scope="row">Completed · 250 kHz</th><td>145.057–149.646</td><td>175.596–178.581</td><td>277/280</td><td>Missed</td></tr>
+<tr><th scope="row">Tuned · 100 kHz</th><td>366.290–377.195</td><td>426.748–453.680</td><td>137/140</td><td>Missed</td></tr>
+</tbody>
+</table>
+</div>
+<p>These measurements pace previously recorded NIST data from 8 March 2017.
+The settings split is synthetic and one reply is copied. Faster live position verification
+remains unverified.</p>
+</section>
+<footer>Reproduce the limits with <code>./transfer-check --delay-stress</code>.
+Rebuild this report from the archived data with <code>python3 -I scripts/delay_figure.py</code>.</footer>
+</main>
+</body>
+</html>

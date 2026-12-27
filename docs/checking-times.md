@@ -6,6 +6,10 @@ The primary question is when the relying program has received a checked certific
 
 Start with the [seven-study findings](measured-results.md). Save the [offline explorer](../output/delivery.html) and open it locally. Choose the workload and comparison, then move the time marker. The initial confidence scope uses one 5% error budget over 1,348 tests. Changing the scope leaves the 44,971 empirical steps unchanged. For long clock discrepancies, **Show full clock** expands the view. The denominator and timing uncertainty stay the same.
 
+The closed March studies have their own [registered tests and separate clock analysis](march-supplement.md). In **Measured receipt**, choose one of the March workloads to inspect a nominal or imposed rate, paired margins, missing deliveries and costs. The shaded regions count receipts ranging from certain through possible. Changing the time marker cannot drop a failure.
+
+In **Projected receipt**, compare a candidate with the stopped reference at an identical preparation convention. The shaded regions now show the range over assignments of delays to simulated days at each second. They do not describe clock discrepancies. The single missing delay stays at infinity even at zero cost. **Extra missing returns** removes the chosen number of fastest finite candidate receipts for a post-evaluation sensitivity check. The separate [static figure](../output/service-delay.html) shows how this changes the lead. Model limits cover sampling under the chosen day laws. The earlier costs are an assumption about service on a new input.
+
 Use a POSIX system. The first two commands require Python 3.10+ and no third-party Python packages. Node 18+ enables a check of the offline controls. Run from the project root.
 
 ```sh
@@ -14,9 +18,9 @@ Use a POSIX system. The first two commands require Python 3.10+ and no third-par
 python3 -I scripts/receipt_clocks.py --sensitivity
 ```
 
-For the CSV, choose a fresh file in an existing directory. Each row is an inclusive step at an integer nanosecond with the panel, method, counts of certain and possible acceptances, and number of enrollments. Find the last step at or before a desired deadline. The denominator never decreases. A plateau below one is intentional.
+For the CSV, choose a fresh file in an existing directory. It contains all 46,639 empirical steps from 17 measured panels. The seven-study family accounts for 44,971. The additional panels are `paired-delivery` and `native-rate`. To export just the original family run `python3 -I scripts/measured.py --csv original.csv`. Projections and model curves are separate. Each row is an inclusive step at an integer nanosecond with the panel, method, counts of certain and possible acceptances, and number of enrollments. Find the last step at or before a desired deadline. The denominator never decreases. A plateau below one is intentional.
 
-The last command uses only the standard library. It independently reads the compressed archives, takes the outer receipt for the cold grouped service and uses both elapsed clocks in each comparison. It evaluates the two cumulative counts by binary search at every distinct observed limit, checks their joint hash, and gives the [clock sensitivity](measured-results.md#how-fragile-are-the-clock-intervals) separately. This is an independent check of the timing arithmetic. Both readers trust the pinned recordings of the clocks.
+The receipt clock reader uses only the standard library to check the original seven-study family. It independently reads the compressed archives, takes the outer receipt for the cold grouped service and uses both elapsed clocks in each comparison. It evaluates the two cumulative counts by binary search at every distinct observed limit, checks their joint hash, and gives the [clock sensitivity](measured-results.md#how-fragile-are-the-clock-intervals) separately. This is an independent check of the timing arithmetic. Both readers trust the pinned recordings of the clocks.
 
 With NumPy 2.3.5 and a Python installation capable of executing the pinned generators, rebuild a full simulated tape and replay the actual decision. Add `--node` with Node 18+ and `--both` with a trusted C11 compiler to check the consumed raw prefix three ways.
 

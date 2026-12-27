@@ -20,10 +20,10 @@ for (const [tag, s] of [
 const dataText = code.split("\n")[1];
 assert.equal(dataText.startsWith("const DATA="), true);
 const DATA = JSON.parse(dataText.slice(11, -1));
-const own = fs.readFileSync(
-  path.resolve(__dirname, "../study/curves.js"),
-  "utf8",
-);
+const own =
+  fs.readFileSync(path.resolve(__dirname, "../study/projection.js"), "utf8") +
+  "\n" +
+  fs.readFileSync(path.resolve(__dirname, "../study/curves.js"), "utf8");
 assert.equal(code, '"use strict";\n' + dataText + "\n" + own);
 assert.equal(
   css,
@@ -69,6 +69,11 @@ function el(id) {
   return elements.get(id);
 }
 el("law").value = "shift";
+el("candidate").value = "completed";
+el("regime").value = "reference";
+el("prep").value = "cold";
+el("penalty").value = "100";
+el("shortfall").value = "0";
 el("refinement").value = "registered";
 const world = vm.createContext({
   window: control(),
@@ -123,7 +128,21 @@ assert.equal(el("coverage").value, "seven");
 for (const [panel, record] of Object.entries(DATA.panels)) {
   el("panel").emit("change", panel);
   svg(panel);
-  const focus = { serial: 120, cold: 930 }[panel];
+  const planned = {
+    serial: 120,
+    cold: 930,
+    "paired-delivery": 240,
+    "native-rate": 600,
+    triples: 240,
+  }[panel];
+  const largest = Math.max(
+    ...Object.values(DATA.curves[panel]).map((a) => a.at(-1)[0] / ns),
+  );
+  const grid = largest > 1000 ? 300 : 30;
+  const focus =
+    record.march && Math.ceil(largest / grid) * grid <= planned
+      ? null
+      : planned;
   assert.equal(el("tailBox").hidden, !focus);
   if (focus) {
     assert.equal(Number(el("time").max), focus);
@@ -134,7 +153,9 @@ for (const [panel, record] of Object.entries(DATA.panels)) {
     el("tail").checked = true;
     el("tail").emit("change");
     assert.deepEqual(
-      ["valueA", "valueB", "finding", "evidence"].map((id) => el(id).textContent),
+      ["valueA", "valueB", "finding", "evidence"].map(
+        (id) => el(id).textContent,
+      ),
       snapshot,
     );
     const end = Number(el("time").max);
@@ -184,6 +205,46 @@ for (const [panel, record] of Object.entries(DATA.panels)) {
     contrasts++;
     el("pair").emit("change", label);
     timing(record, label);
+    if (record.march) {
+      assert.ok(el("coverageBox").hidden && el("allocation").hidden);
+      assert.match(
+        el("finding").textContent,
+        record.march.qualified ? /criterion met/ : /criterion missed/,
+      );
+      assert.ok(
+        el("finding").textContent.includes(record.march.misses + " joint"),
+      );
+      assert.equal(Number(el("time").step), 1);
+      assert.doesNotMatch(
+        el("evidence").textContent + el("overlap").textContent,
+        /undefined|null|NaN/,
+      );
+      const pair = record.contrasts[label];
+      assert.equal(
+        pair.certain_leads + pair.certain_losses + pair.overlap + pair.unknown,
+        record.n,
+      );
+      const r = label.split(" minus ").reverse();
+      for (const [j, k] of r.entries()) {
+        const b = record.arms[k].band_ppm;
+        assert.equal(b.length, panel === "native-rate" ? 601 : 301);
+        for (const t of [0, panel === "native-rate" ? 390 : 160]) {
+          el("time").emit("input", String(t));
+          for (const p of b[t])
+            assert.ok(
+              el(j ? "detailB" : "detailA").textContent.includes(
+                (p / 10000).toFixed(4) + "%",
+              ),
+            );
+        }
+      }
+      if (panel === "paired-delivery") {
+        assert.match(el("evidence").textContent, /278 comparisons/);
+        assert.match(el("evidence").textContent, /18\.337 s/);
+        assert.match(el("evidence").textContent, /25\.950 – 33\.523 s/);
+        assert.match(el("detailA").textContent, /92\.3027%/);
+      }
+    }
     if (!el("coverageBox").hidden) {
       const before = [el("time").value, el("graph").innerHTML];
       const scopes =
@@ -354,6 +415,110 @@ el("refinement").emit("change", "registered");
 assert.equal(Number(el("time").value), 16000);
 assert.match(el("detailB").textContent, /Unresolved/);
 assert.match(el("finding").textContent, /13,000 vs 16,000–16,500/);
+el("projection").emit("click");
+assert.ok(
+  !el("projectionBox").hidden && el("picker").hidden && el("tableBox").hidden,
+);
+assert.equal(el("projection").attrs["aria-pressed"], "true");
+for (const [caseName, mode, key, factor, h = 0] of [
+  ["reference", "cold", "completed", 100],
+  ["drift", "ready", "range_adapt", 50],
+  ["stress", "share", "range_fixed", 200],
+  ["reference", "ready", "constant_ns_tuned", 0],
+  ["reference", "cold", "completed", 300],
+  ...Array.from({ length: 7 }, (_, h) =>
+    [0, 100, 200].map((s) => ["reference", "cold", "completed", s, h]),
+  ).flat(),
+]) {
+  el("regime").value = caseName;
+  el("prep").value = mode;
+  el("candidate").value = key;
+  el("penalty").value = String(factor);
+  el("prep").emit("change");
+  el("shortfall").emit("change", String(h));
+  const offset = mode === "cold" ? 600 : 0;
+  assert.equal(Number(el("time").min), offset);
+  assert.ok(el("coverageBox").hidden && !el("allocation").hidden);
+  assert.doesNotMatch(
+    el("evidence").textContent + el("allocation").textContent,
+    /undefined|NaN/,
+  );
+  const projection = DATA.transfer,
+    state = projection.cases[caseName][mode];
+  const { n } = projection;
+  const lag = (a) =>
+    projection.delays[a].map((_, i) => {
+      const x = projection.delays[a][i + (a === "completed" ? h : 0)];
+      return x == null ? null : Math.ceil((x * factor) / 100);
+    });
+  for (const second of [
+    offset,
+    offset + 125,
+    offset + 150,
+    offset + 190,
+    offset + 260,
+  ]) {
+    el("time").emit("input", String(second));
+    for (const [a, s, d] of [
+      [key, "A", "completed"],
+      ["paper_stop", "B", "paper_stop"],
+    ]) {
+      const hits = state[a].hits;
+      const costs = lag(d);
+      let low = 0,
+        high = n * costs.length;
+      for (const [i, v] of costs.entries()) {
+        const tally =
+          v == null
+            ? 0
+            : hits.filter(([t]) => t + v <= second * ns).at(-1)?.[1] || 0;
+        low = Math.max(low, costs.length * tally - (costs.length - i - 1) * n);
+        high = Math.min(high, costs.length * tally + i * n);
+      }
+      const shown = Array.from(
+        new Set(
+          [low, high].map(
+            (v) => (100 * (v / (n * costs.length))).toFixed(2) + "%",
+          ),
+        ),
+      ).join(" – ");
+      assert.equal(el("value" + s).textContent, shown);
+    }
+  }
+  const req = state["vs_stop." + key].ranks;
+  const paired = lag("completed").reverse();
+  const ok = req.some(
+    (r, i) => r[2] !== null && paired[i] !== null && r[2] + paired[i] < 0,
+  );
+  assert.equal(el("finding").textContent.includes("at least"), ok);
+  if (
+    caseName === "reference" &&
+    mode === "cold" &&
+    key === "completed" &&
+    [0, 100, 200].includes(factor)
+  ) {
+    const lower = {
+      0: ["41.844", "40.844", "40.839", "38.847"],
+      100: ["25.446", "23.441", "12.656"],
+      200: ["12.046", "8.036"],
+    }[factor];
+    assert.equal(ok, h < lower.length);
+    if (ok) assert.ok(el("finding").textContent.includes(lower[h]));
+  }
+  el("graph").clientWidth = 295;
+  world.window.emit("resize");
+  svg("projection-" + caseName + "-" + factor + "-" + h);
+  el("graph").handlers.pointerdown({ clientX: 61 });
+  assert.equal(Number(el("time").value), offset);
+  el("graph").clientWidth = 752;
+  if (!el("tailBox").hidden) {
+    el("tail").checked = true;
+    el("tail").emit("change");
+    assert.equal(Number(el("time").min), 0);
+    el("tail").checked = false;
+    el("tail").emit("change");
+  }
+}
 el("measured").emit("click");
 assert.ok(!el("tableBox").hidden && el("lawBox").hidden);
 console.log(

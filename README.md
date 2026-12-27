@@ -50,7 +50,7 @@ python3 -I check.py data/curby.plan "$run/transfer/trace.jsonl" \
 
 [![At eight seconds the on-demand service had delivered the tuned certificate in all 512 groups and full staging in six. Both the tuned service and the reference with early stopping have target intervals of more than five and at most eight seconds.](output/signed-delivery.svg)](docs/ingest-results.md)
 
-The [seven-study report](docs/measured-results.md) separates a lead on the same input from a difference of target times. It includes one 5% error budget across 1,348 timing tests. The [full evidence guide](docs/evidence.md) covers the other experiments, disjoint costs, ablations, projections and negative results. The two-party transfers split a setting synthetically and copy one return. A replay cannot establish the security bound.
+The [delay chart](output/service-delay.html) shows when extra processing or missing receipts erase the projected lead. The [seven-study report](docs/measured-results.md) separates a lead on the same input from a difference of target times. It includes one 5% error budget across 1,348 timing tests. The [full evidence guide](docs/evidence.md) covers the other experiments, disjoint costs, ablations, projections and negative results. The two-party transfers split a setting synthetically and copy one return. A replay cannot establish the security bound.
 
 ## What a certificate means
 
@@ -88,7 +88,7 @@ The [campaign monitor](docs/honest.md) checks whether paired recordings support 
 | Command | What it checks |
 |---|---|
 | `./replay --node` | Both standalone readers on two crossings and a rejected change |
-| `./clock-check` | The seven service studies and offline delivery report |
+| `./clock-check` | All 17 measured panels and the [offline delivery report](docs/checking-times.md) |
 | `python3 -I scripts/receipt_clocks.py --sensitivity` | Independent reaggregation of 44,971 empirical timing steps |
 | `./advance-check` | The [614-slot guarantee](docs/advance.md), its one-slot boundary and 15 historical ranges |
 | `./transfer-check` | The [6,144 simulated days](docs/service-transfer.md), assigned delay distributions and 270 worst-case timing comparisons |

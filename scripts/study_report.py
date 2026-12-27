@@ -103,12 +103,134 @@ def queue_model():
     }
 
 
+def transfer_panel(simulation, costs):
+    """Send only cumulative counts and the seven rank triples to the page."""
+    from scripts import transfer_bounds as t
+
+    payload = {}
+    for key in t.CASES:
+        episodes = simulation["cases"][key]
+        require(len(episodes) == t.N, "missing simulation")
+        payload[key] = {}
+        for mode in t.CLOCKS:
+            days = [t.quantities(row, mode) for row in episodes]
+            forecasts = {}
+            for name in (*t.ARMS[1:], *t.COMPARE):
+                xs = t.sorted_finite(day[name] for day in days)
+                record = {
+                    "ranks": [
+                        [t.point(xs, j) for j in t.ranks(t.N, q, t.INVERSE)]
+                        for q in t.LEVELS
+                    ]
+                }
+                if name in t.ARMS:
+                    hits = []
+                    for index, ns in enumerate(xs, 1):
+                        if hits and hits[-1][0] == ns:
+                            hits[-1][1] = index
+                        else:
+                            hits.append([ns, index])
+                    record["hits"] = hits
+                require(
+                    all(abs(ns) < 10**13 for ns in xs),
+                    "projection exceeds safe integer range",
+                )
+                forecasts[name] = record
+            payload[key][mode] = forecasts
+    require(
+        all(
+            len(d) == 280 and d[-1] is None and all(0 <= x < 10**13 for x in d[:-1])
+            for d in costs.values()
+        ),
+        "projected delays",
+    )
+    return {
+        "cases": payload,
+        "delays": costs,
+        "n": t.N,
+        "source": hashlib.sha256(wire(simulation)).hexdigest()[:16],
+    }
+
+
+def released_projection():
+    from scripts import transfer_bounds as t
+
+    inputs, stamp = t.read_rows(t.ARCHIVE)
+    costs = t.delays()
+    require(
+        t.encode(t.summarize(inputs, stamp, costs)) == t.REPORT.read_bytes(),
+        "changed projection",
+    )
+    return transfer_panel(inputs, costs)
+
+
+def march_panel(name):
+    """Attach only a closed calendar, after independent reconstruction."""
+    from scripts import march_ledger as reader
+
+    report = reader.audit(name)
+    summary = reader.inputs(f"results/{name}.json", report["summary_sha256"])
+    source = summary["panels" if name == reader.NATIVE else "arms"]
+    n = report["enrolled"]
+    unknown = len(report["unknown"])
+    data = {
+        "n": n,
+        "rank": report["rank"],
+        "complete_pairs": n - unknown,
+        "arms": {},
+        "contrasts": {
+            " minus ".join(reversed(label.split(" vs "))): value
+            for label, value in report["comparisons"].items()
+        },
+        "march": {
+            "misses": len(report["misses"]),
+            "qualified": report["qualified"],
+            "risk_ppt": report["risk_upper_ppt"],
+            "preparation_ns": report["preparation_ns"],
+        },
+    }
+    curves = {}
+    for arm, service in report["methods"].items():
+        info = source[arm]
+        curve = [row[:3] for row in info["empirical_cdf"]]
+        if not curve or curve[0][0] > 0:
+            curve.insert(0, [0, 0, 0])
+        curves[arm] = curve
+        costs = {
+            "stage_totals_ns": info["total_parts_ns"],
+            "elapsed_ns": {"sum": service["monotone_sum_ns"]},
+            "compile_ns": {"sum": service["compiler_ns"]},
+            "overlap_ns": {"sum": service["compiler_overlapping_ns"]},
+        }
+        require(
+            sum(costs["stage_totals_ns"].values()) == costs["elapsed_ns"]["sum"],
+            "March clock partition",
+        )
+        data["arms"][arm] = {
+            "crossings": info["crossings"],
+            "timeouts": info["timeouts"],
+            "unresolved": unknown,
+            "target_acceptance_ns": service["rank_ns"],
+            "complete_pair_costs": costs,
+            "band_ppm": [row[3:] for row in service["seconds"]],
+        }
+    return data, curves
+
+
 def payload(body, curves, law):
     require(
         body["cdf_sha256"] == hashlib.sha256(wire(curves)).hexdigest(), "plotted data"
     )
+    panels = dict(body["panels"])
+    curves = dict(curves)
+    for name in (
+        "paired-delivery",
+        "native-rate",
+    ):
+        panels[name], curves[name] = march_panel(name)
     return {
-        "panels": body["panels"],
+        "transfer": released_projection(),
+        "panels": panels,
         "curves": curves,
         "tests": {
             tag: body[tag + "_inference"]
@@ -117,7 +239,7 @@ def payload(body, curves, law):
         "five": body["simultaneous_inference"],
         "six": body["six_inference"],
         "seven": body["seven_inference"],
-        "stamp": body["cdf_sha256"][:16],
+        "stamp": hashlib.sha256(wire(curves)).hexdigest()[:16],
         "model": model(law),
         "queues": queue_model(),
     }
@@ -151,7 +273,9 @@ def pin(s):
 def build(data):
     css = (SOURCE / "style.css").read_text(encoding="utf8")
     html = (SOURCE / "page.html").read_text(encoding="utf8")
-    code = (SOURCE / "curves.js").read_text(encoding="utf8")
+    code = "\n".join(
+        (SOURCE / s).read_text(encoding="utf8") for s in ("projection.js", "curves.js")
+    )
     literal = wire(data).decode("ascii").strip().replace("<", "\\u003c")
     script = '"use strict";\nconst DATA=' + literal + ";\n" + code
     require(
