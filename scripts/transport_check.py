@@ -329,7 +329,7 @@ def inspect(source, summary):
                         "clock_sha256": CLOCK,
                     }
     must(num == 270, "coverage")
-    return example
+    return plan, v, example
 
 
 def main():
@@ -344,7 +344,7 @@ def main():
         "--save", type=Path, help="fresh file for the empirical primary coupling"
     )
     args = p.parse_args()
-    example = inspect(args.archive, args.summary)
+    _, _, example = inspect(args.archive, args.summary)
     payload = (
         json.dumps(example, sort_keys=True, separators=(",", ":")) + "\n"
     ).encode("ascii")
