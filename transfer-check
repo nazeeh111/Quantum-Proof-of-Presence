@@ -1,0 +1,27 @@
+#!/bin/sh
+# No new hardware measurements or live position attempts.
+set -eu
+cd "$(dirname "$0")"
+py=${PYTHON:-python3}
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+if [ ! -f results/service-transfer.json.gz ] && [ "${1:-}" != "--help" ] && [ "${1:-}" != "-h" ]; then
+    echo "The released simulation archive is required. Run the development controls with python3 -I scripts/service_transfer.py --control." >&2
+    exit 2
+fi
+case "$#:${1:-}" in
+    0:) ;;
+    1:--full) "$py" -I scripts/service_transfer.py --verify ;;
+    2:--example)
+        "$py" -I scripts/transfer_bounds.py
+        exec "$py" -I scripts/service_transfer.py --example "$2" ;;
+    4:--curve) exec "$py" -I scripts/transfer_bounds.py "$@" ;;
+    1:-h|1:--help)
+        printf '%s\n' 'Usage: ./transfer-check [--full | --example NEW_DIR | --curve CASE CLOCK ARM]' \
+         'Default rechecks the released simulation summaries and delay analysis.' \
+         '--full also repeats all 6144 days with NumPy 2.3.5.' \
+         '--example exports a synthetic prefix for both checkers, up to 60 MB.' \
+         '--curve reference cold completed prints empirical bounds as CSV.'
+        exit 0 ;;
+    *) echo 'Use ./transfer-check --help' >&2; exit 2 ;;
+esac
+exec "$py" -I scripts/transfer_bounds.py
