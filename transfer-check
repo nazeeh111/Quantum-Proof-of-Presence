@@ -14,6 +14,8 @@ case "$#:${1:-}" in
     1:--budget|2:--budget)
         shift
         exec "$py" -I scripts/service_budget.py "$@" ;;
+    1:--delay-stress)
+        exec "$py" -I scripts/delay_stress.py ;;
     2:--assignment)
         exec "$py" -I scripts/transport_check.py --save "$2" ;;
     2:--example)
@@ -22,9 +24,10 @@ case "$#:${1:-}" in
     4:--curve) exec "$py" -I scripts/transfer_bounds.py "$@" ;;
     1:-h|1:--help)
         printf '%s\n' 'Usage: ./transfer-check [--full | --example NEW_DIR | --curve CASE CLOCK ARM]' \
-         '       ./transfer-check --budget [LEAD_NS] | --assignment NEW_FILE' \
+         '       ./transfer-check --budget [LEAD_NS] | --assignment NEW_FILE | --delay-stress' \
          'Default rechecks the projections, exact ranks and 270 unfavorable delay assignments.' \
          '--budget computes finite cost multipliers for the requested lead (default 1 ns).' \
+         '--delay-stress tests a deficit of up to 6/280 in the delay CDF of the primary projection.' \
          '--assignment saves the primary empirical pairing at the preceding nanosecond.' \
          '--full also repeats all 6144 days with NumPy 2.3.5.' \
          '--example exports a synthetic prefix for both checkers, up to 60 MB.' \

@@ -86,6 +86,34 @@ The empirical lead is 28.590896823 s with simultaneous limits **[25.446983203, 3
 
 Represent each day by 35 equal units and each delay by 256. Of 71,680 units at least 70,050 must satisfy the target. For the primary empirical comparison, an unfavorable assignment gives only **70,015** at a candidate-minus-reference cutoff of −28.590896824 s. One nanosecond later the minimum is 70,050. The [independent checker](../scripts/transport_check.py) uses clock distribution steps and integer assignments to check all 270 adverse quantiles. This is the resolution of an integer calculation. Clock accuracy is much coarser.
 
+## If the delay distribution is too optimistic
+
+This is a **post-evaluation sensitivity analysis**. The primary estimate and frozen decision above are unchanged. We ask how much the assumed service distribution could overstate delivery at any deadline.
+
+For scale $s$ let $G_s(t)$ be the fraction of the 280 service costs at or below time $t$ after multiplying finite delays by $s$. One cost is already infinite. Suppose the true service distribution in a new scenario has cumulative probability at least
+
+$
+ \max(0,G_s(t)-h/280)
+$
+
+for every finite threshold $t$. Here $h$ is a nonnegative integer. This assumption permits up to $h$ additional missing receipts per 280 assignments. It also covers any other redistribution respecting this one-sided bound. It applies to the marginal delay distribution, with no independence from the day. Absorb any failure of either service into an infinite delay for the pair.
+
+**The least favorable distribution is attained.** Replace the $h$ fastest scaled assignments by infinity. At each $t$ exactly the lesser of $h$ and the previous count at $t$ disappears. Thus this replacement realizes the displayed lower envelope, even if several delays tie or $s=0$. Every admissible distribution has weakly smaller ordered quantiles. Coupling by the same uniform rank, randomizing inside atoms if needed, enlarges any admissible delay to one from this worst distribution while keeping the day's marginal unchanged. Consequently the previous adverse pairing calculation is sharp here too.
+
+The following entries give conservative lower bounds on the primary paired lead in seconds, rounded down. A dash means the simultaneous upper limit on candidate minus reference time is nonnegative or infinite. An empty guarantee does not establish that the candidate is slower.
+
+| Additional shortfall per 280 | Zero finite cost | Recorded finite cost | Double finite cost |
+|---:|---:|---:|---:|
+| 0 | 41.844 | 25.446 | 12.046 |
+| 1 | 40.844 | 23.441 | 8.036 |
+| 2 | 40.839 | 12.656 | — |
+| 3 | 38.847 | — | — |
+| 4–6 | — | — | — |
+
+The large change at three extra losses reflects a recorded clock discrepancy. The largest finite residual exceeds 1,036 seconds. The last two of the seven order limits already have infinite upper endpoints. At six extra losses the worst distribution puts 7/280 at infinity. Its maximum finite success probability is 97.5%, below the 97.725% target even for an instantaneous candidate.
+
+Run `./transfer-check --delay-stress` for the exact bounds and empirical estimates. The CSV uses candidate time **minus** reference floor in nanoseconds. Negative is favorable. For example, with $h=1$ and doubled finite costs, the upper endpoint is −8,036,067,764 ns. An additional deterministic candidate-only delay of eight seconds would still leave 36,067,764 ns under these assumptions. This calculation reuses the simultaneous order limits. It supplies no probability that a future service meets the assumed delay envelope.
+
 ## Reproduce
 
 The first command requires only the Python standard library. It rechecks the [simulated days](../results/service-transfer.json.gz), [summary](../results/service-transfer.json), registration, cost profiles, ranks and delay assignments. Use fresh paths for outputs.
