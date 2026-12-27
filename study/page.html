@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-SCRIPTDIGEST'; style-src 'sha256-STYLEDIGEST'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Time to a checked answer · Bell position verification</title>
+<style>STYLEBODY</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="overline">Bell position verification <span>/</span> Timing study</div>
+    <h1>Time to a checked answer</h1>
+    <p>Threshold crossing and certificate delivery use different clocks. Each comparison keeps one attempt at 2<sup>−64</sup> with the full allowance of 480 units of conditional standard robustness. Optical plans schedule 60 million slots. The circuit replay schedules 60,000.</p>
+  </header>
+  <nav aria-label="Evidence">
+    <button type="button" id="measured" aria-pressed="true">Measured receipt</button>
+    <button type="button" id="passage" aria-pressed="false">Modeled crossing</button>
+    <button type="button" id="lead" aria-pressed="false">Modeled paired lead</button>
+    <button type="button" id="queues" aria-pressed="false">Grouped Bell records</button>
+  </nav>
+  <section aria-labelledby="heading">
+    <div class="toolbar">
+      <div><p class="overline" id="source"></p><h2 id="heading"></h2></div>
+      <div id="picker">
+        <label>Workload<select id="panel"></select></label>
+        <label>Comparison<select id="pair"></select></label>
+      </div>
+      <div id="sampleBox" hidden>
+        <label>Reserved batch<select id="sample"></select></label>
+        <label>Probability bounds<select id="refinement">
+          <option value="registered">As registered</option>
+          <option value="later">Post-evaluation refinement</option>
+        </select></label>
+      </div>
+      <label id="lawBox" hidden>Honest law<select id="law">
+        <option value="shift">With the change-of-law allowance</option>
+        <option value="base">Exact reference law</option>
+      </select></label>
+    </div>
+    <p id="interpretation"></p>
+    <div class="work">
+      <div class="plot">
+        <div class="plothead">
+          <h3 id="axis"></h3>
+          <label class="zoom" id="fullBox" hidden><input id="full" type="checkbox"> Full 240 s</label>
+          <label class="zoom" id="tailBox" hidden><input id="tail" type="checkbox"> Show full clock</label>
+          <label class="zoom"><input id="zoom" type="checkbox"> Focus on 94–100%</label>
+        </div>
+        <p class="key">The dotted line marks the 97.725% target. <span id="units">The horizontal axis shows seconds.</span></p>
+        <div id="graph"></div>
+        <label class="sr" id="timeLabel" for="time">Time in seconds</label>
+        <input type="range" id="time" min="0" max="240" step="1" value="190">
+        <div class="rail"><span id="sliderHelp">Drag the time marker or use the arrow keys.</span><span id="jumps"></span></div>
+      </div>
+      <aside aria-live="polite" aria-atomic="true">
+        <h3 id="cursor"></h3>
+        <div class="series"><div><span class="line c"></span><span id="nameA"></span></div><strong id="valueA"></strong><p id="detailA"></p></div>
+        <div class="series"><div><span class="line r"></span><span id="nameB"></span></div><strong id="valueB"></strong><p id="detailB"></p></div>
+      </aside>
+    </div>
+    <div class="reading">
+      <div class="conclusion">
+        <h3 id="finding" aria-live="polite"></h3>
+        <label id="coverageBox">Confidence scope<select id="coverage"></select></label>
+      </div>
+      <p id="evidence"></p>
+      <p class="small" id="allocation"></p>
+    </div>
+    <div id="tableBox">
+      <h3>All services in this workload</h3>
+      <div class="scroll" role="region" aria-label="Per-service outcomes" tabindex="0">
+        <table>
+          <thead><tr><th scope="col">Service</th><th scope="col">Crossings</th><th scope="col">Timeouts</th><th scope="col">Unresolved</th><th scope="col">97.725% receipt (s)</th><th scope="col">Mean service (s)</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="small" id="cost"></p>
+      <details>
+        <summary>Where the elapsed time went</summary>
+        <p id="basis"></p>
+        <div class="scroll" role="region" aria-label="Mean wall time in seconds" tabindex="0">
+          <table>
+            <thead><tr><th scope="col">Interval (s)</th><th id="firstClock" scope="col"></th><th id="secondClock" scope="col"></th></tr></thead>
+            <tbody id="timingRows"></tbody>
+          </table>
+        </div>
+        <p class="small" id="overlap"></p>
+      </details>
+    </div>
+    <details>
+      <summary>How to interpret the bounds</summary>
+      <p>Measured steps use every enrollment. The lower step counts definite acceptance by a deadline. The upper step includes possible acceptance, even if an interruption left the answer unknown. Timeouts never count as acceptance. Bands enclose timing ambiguity. The registered tests address sampling uncertainty separately.</p>
+      <p>Confidence applies to quantiles of the average conditional receipt distributions on these schedules. Each registered study spends 5% separately. The five-study sensitivity check splits one 5% allowance across the original five families. The six-study check includes the signed archive request and covers 930 tests. The seven-study check also includes the serial services, covering 1,348 tests. The clocks, policies, interruptions and stopping rules stay fixed. These are statistical allowances for reporting software timings. They do not replace the security bound.</p>
+      <p>The model uses the same 32 log increments on both paths and changes the certified lower mean in the charge. It assumes independent active slots at 250,000 per second under the reference law. The wider bounds allow conditional changes with cumulative chi-square cost at most 3 × 10<sup>−8</sup>. Computed bounds include numerical error. The paired view concerns two crossings on one common stream.</p>
+      <p>The circuit archive has one ordered list per setting, each from a separate job. Every list reserves 10,000 development rows and four disjoint sets of 22,500. The grouped view bounds a hypothetical uniform scheduler using the next archived outcome pair for the requested setting. Clock trials use predetermined synthetic schedules. One return is copied. No common laboratory chronology can be recovered.</p>
+      <p>Timing comparisons use mutually exclusive alternatives. Certifying a location would require trusted registration, challenges, return gates, surveyed geometry, source and memory bounds, and an authenticated ordered transcript. The 2024 position-test recordings were unavailable here. No curve establishes physical position or the security bound.</p>
+    </details>
+  </section>
+  <footer><span>Offline study · no network requests</span><span id="stamp"></span></footer>
+</main>
+<noscript>Enable local JavaScript to explore the curves. The same results are available in the accompanying tables and paper.</noscript>
+<script>SCRIPTBODY</script>
+</body>
+</html>

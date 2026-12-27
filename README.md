@@ -36,6 +36,8 @@ python3 -I check.py data/curby.plan "$run/transfer/trace.jsonl" \
 
 **The published endpoint labels reproduce. A physical speedup at matched success remains unverified.** The original ordered position-test recordings and live laboratory clocks were unavailable. The [source inventory](docs/provenance.md) distinguishes publisher data, the signed Colorado transfer, simulation and physical evidence.
 
+**Explore the measured results.** Open the [offline delivery comparison](output/delivery.html) locally or read the [seven-study summary](docs/measured-results.md). The 15 panels show certain and possible acceptance against elapsed time, including timeouts, interruptions and overlapping work. Compare the original and joint confidence limits. A fresh ten-minute calibration missed the target. The signed-input speedup over full staging survived the joint correction.
+
 **Forecasting a crossing on 20 ETH recordings.** The [registered comparison](docs/eth-results.md) reproduced the published CHSH and μ-MDL statistics on 1,342,177,280 trials. The forecast saved 4,000–9,000 observations on every reserved suffix. On a shared computer the warm empirical 97.725% time to checked receipt fell by **at least 31.19%**, with 12 of 20 paired leads. Reading calibration on demand or removing the release clock reversed the gain. These are two-party replays. The rank is the largest of twenty observed times.
 
 [![Twenty paired warm requests and four comparisons of empirical target deadlines on the ETH recordings.](output/eth-contrast.svg)](docs/eth-results.md)

@@ -1,0 +1,6 @@
+#!/bin/sh
+# Rebuild measurements and report controls without any relaunch or network calls.
+set -eu
+cd "$(dirname "$0")"
+PYTHON=${PYTHON:-python3}
+exec "$PYTHON" -I scripts/clock_audit.py "$@"

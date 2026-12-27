@@ -2,6 +2,8 @@
 
 | Command | Scope |
 |---|---|
+| `./clock-check` | Verify [seven service studies](measured-results.md), the 15-panel [offline explorer](../output/delivery.html) and the timing tests. Add `--csv steps.csv` to export empirical acceptance. |
+| `python3 -I scripts/receipt_clocks.py --sensitivity` | Independently recompute the 44,971 steps directly from the receipt clocks, including the [clock discrepancy diagnostic](checking-times.md). |
 | `./eth-check` | Check all 100 ETH replay decisions and both Bell statistics. The [guide](eth-results.md) gives the private original-data check. |
 | `python3 -I scripts/eth_calendar.py` | Check 320 measured ETH receipts. Add `--csv build/eth-delivery.csv` to export curves. |
 | `python3 -I scripts/eth_ledger.py` | Independently recompute ETH timing brackets, ranks, margins and the leave-one-out sensitivity. |
