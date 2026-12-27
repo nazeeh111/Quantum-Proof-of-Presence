@@ -1,0 +1,51 @@
+\clearpage
+\section{Conditional recursion and curvature}
+
+At count $j$ let $x$ be the remaining distance to $c_j$.
+Use $0\le x\le c_j$. A step of conditional failure probability $p$
+has two continuations. For functions $U$ with $U_{m+1}=0$, write
+\[
+ \mathcal{T}_p U
+  =(1-p)U_j(\pos{x-p})+pU_{j+1}(x+d_j-p).
+\]
+The second argument is nonnegative since $d_j\ge1$. Let $F_{n,j}(x)$
+be the optimal reduced hit probability from this state with $n$ steps
+left. For $j\le m$, $F_{n,j}(0)=1$, and $F_{0,j}(x)=0$ at $x>0$.
+For $n\ge1$ and $x>0$,
+\[
+ F_{n,j}(x)=\sup_{0\le p\le1}\mathcal{T}_p F_{n-1}.
+\]
+The functions are upper semicontinuous by induction, compact
+maximization and the value one at zero. Thus the bound applies by
+conditional expectation on any filtration. The reverse inequality
+follows by joining two near-optimal continuations after one binary
+draw. There is no need to condition on an entire future control path.
+
+\paragraph{Curvature.}
+We recall the argument to fix the signs needed below.
+$V_m=e^{-x}$. If $j<m$, put $W=V_{j+1}$. Positivity follows by an
+integrating factor. We have $V'_j(0)=W(d_j)-1<0$ and
+$(e^x V'_j)'=e^x W'(x+d_j)<0$. Strict convexity of $W$ gives
+\[
+ W'(d_j)>\frac{W(d_j)-1}{d_j}\ge W(d_j)-1.
+\]
+Hence $v_j(0)>0$ and $(e^x v_j)'=e^x W''(x+d_j)>0$. These smooth
+curvatures have a common positive lower bound $\gamma$ on the
+respective intervals $[0,c_j+1]$.
+
+\paragraph{One-step loss.}
+Put $\Delta=V_j(x)-\mathcal{T}_p V$. For $p\le x$,
+\begin{equation}\label{eq:local}
+ \Delta=V_j(x)-V_j(x-p)-pV'_j(x-p)
+       =\tfrac12 v_j(x)p^2+O(p^3).
+\end{equation}
+For $p>x$ and $j<m$, $\mathcal T_pV=1-p[1-W(x+d_j-p)]$.
+Concavity of $1-W$ and $(p-x)(d_j-p)\ge0$ bound this above by
+$1-x[1-W(d_j)]$, the value at $p=x$. At $j=m$ use $1-p$.
+Consequently $\Delta\ge\gamma\min(p,x)^2/2$ in all cases.
+
+Set $\cost_{n,j}=V_j-F_{n,j}$. Nonnegativity follows by induction.
+At $x>0$ the recursion is
+\begin{equation}\label{eq:D}
+ \cost_{n,j}(x)=\inf_p\{\Delta+\mathcal T_p\cost_{n-1}\}.
+\end{equation}

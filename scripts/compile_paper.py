@@ -31,6 +31,11 @@ PAPERS = {
         1798070400,
         "main behavior position deadlines limits construction comparison experiment finite columns numerics references",
     ),
+    "finite-delivery": (
+        Path("paper/calendar"),
+        1798329600,
+        "main boundary recursion coefficient barriers example grid lengths delivery references",
+    ),
     "ordered-ports": (
         Path("paper/ports"),
         1798243200,
@@ -48,6 +53,23 @@ def sources(name):
     directory, _, names = PAPERS[name]
     files = {n + ".tex": (directory / (n + ".tex")).read_bytes() for n in names.split()}
     require(set(files) == {p.name for p in directory.glob("*.tex")}, "source inventory")
+    if name == "finite-delivery":
+        risks = json.loads((ROOT / "results/calendar-risk.json").read_bytes())
+        require(len(risks["least_lengths"]) == 5, "least lengths")
+        for row in risks["least_lengths"]:
+            line = (
+                f"{row['misses']}&{row['first']}&0.{row['earlier_lower_ppt']:012d}"
+                f"&0.{row['upper_ppt']:012d}" + r"\\"
+            )
+            require(line.encode("ascii") in files["lengths.tex"], "calendar minima")
+        for row in risks["examples"]:
+            if row["n"] in (180, 348):
+                continue
+            line = (
+                f"{row['n']}&{row['misses']}&0.{row['iid_ppt'][1]:012d}"
+                f"&0.{row['lower_ppt']:012d}&0.{row['grid_upper_ppt']:012d}" + r"\\"
+            )
+            require(line.encode("ascii") in files["delivery.tex"], "calendar examples")
     if name == "shared-settings":
         data = json.loads(Path("data/shared-bases.json").read_bytes())
         rows = "".join(

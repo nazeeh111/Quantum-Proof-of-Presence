@@ -37,6 +37,18 @@ class Risk(unittest.TestCase):
             once = z * p * (1 - p) ** (z - 1) * F(43, 44) ** 44
             self.assertEqual(primary.construction(n, 1), first + once)
 
+    def test_strictly_lower_success(self):
+        # Identical conditional exposure on every path, above 91*n/4000.
+        from math import comb
+
+        p = (F(23, 1000) * 280 - 2) / 192
+        a = [comb(192, i) * p**i * (1 - p) ** (192 - i) for i in range(3)]
+        b = F(43, 44) ** 44
+        c = F(43, 44) ** 43
+        probability = a[0] + a[1] * b * (1 + c) + a[2] * b**2
+        self.assertEqual(math.floor(probability * 10**12), 51804537377)
+        self.assertGreater(p * 192 + 2, primary.RHO * 280)
+
     def test_coefficient(self):
         a, b = coeff.inverse_e(10**9)
         self.assertEqual((a, b), (367879441, 367879442))

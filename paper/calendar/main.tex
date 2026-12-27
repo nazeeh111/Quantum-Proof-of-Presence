@@ -1,0 +1,87 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={The finite-horizon cost of controlling an adaptive failure count},
+pdfauthor={},pdfsubject={Compensator tails and fixed-length delivery tests}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Fil}{\mathcal F}
+\newcommand{\cost}{\mathcal D}
+\newcommand{\pos}[1]{(#1)_+}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\setlength{\emergencystretch}{1.1em}
+\setlength{\parindent}{1.25em}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries The finite-horizon cost of controlling\\[3pt]
+an adaptive failure count\par}
+\end{center}
+
+\begin{abstract}
+A monitor sees a sequence of indicators whose conditional probabilities
+may change after every observation. How likely is it to see few failures
+despite a large sum of conditional failure probabilities?
+For a fixed finite count-dependent boundary, Storopoli determined the
+supremum over horizons and proved that the loss at horizon $n$ has
+order $1/n$. We determine its leading coefficient by a triangular
+system of differential equations. Two shifted comparison functions
+control the singular behavior at the stopping boundary. At one
+allowed failure and exposure two, the coefficient lies between
+$0.350389$ and $0.350404$. A separate finite calculation treats a
+boundary proportional to $n$. For a $97.725\%$ delivery criterion
+at one-sided level $5\%$, the least lengths allowing zero through
+four failures are $131,213,286,353,418$, respectively. At 280 requests
+and two failures a binomial test can declare success too often.
+\end{abstract}
+
+\section{The probability of a favorable count}
+
+Let $X_i$ be an adapted indicator on an arbitrary filtered probability
+space. Use the convention that one means failure. Write
+\[
+ p_i=\E[X_i\mid\Fil_{i-1}],\qquad
+ S_t=\sum_{i=1}^{t}X_i,\qquad A_t=\sum_{i=1}^{t}p_i .
+\]
+A decision rule at one fixed length $n$ might allow at most $m$
+failures and report that the average conditional failure probability
+is below $\rho$. Its worst joint error is
+\begin{equation}\label{eq:joint}
+ \sup\Prb\{S_n\le m,\ A_n\ge n\rho\}.
+\end{equation}
+The probability integrates over the full history. Conditioning on
+the realized vector $(p_1,\ldots,p_n)$ could reveal earlier outcomes.
+A monitor can observe $S_n$ without observing $A_n$.
+
+For constant exposure this is related to the sequential allocation
+problem of Derman, Lieberman and Ross~\cite{dlr}. Complementing all
+indicators changes a cap on failures to a required number of successes
+and a lower exposure bound to an upper one.
+
+We study two regimes. With fixed total exposure and a fixed finite
+list of counts we give a first-order expansion. With a fixed
+\emph{rate} $\rho$ we use a finite upper calculation and explicit
+lower examples. A stopping-time argument about a fixed exposure
+does not justify repeatedly applying a fixed-rate test.
+
+\input{boundary}
+\input{recursion}
+\input{coefficient}
+\input{barriers}
+\input{example}
+\input{grid}
+\input{lengths}
+\input{delivery}
+\input{references}
+\end{document}

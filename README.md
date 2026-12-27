@@ -68,7 +68,7 @@ For a laboratory with a protected register, the optional [witness checker](docs/
 
 ## Assess repeated honest jobs
 
-The [campaign monitor](docs/honest.md) checks whether paired recordings support earlier delivery at the same 97.725% target under drift and repeated inspection. It includes failed jobs and treats uncertain clock intervals conservatively. Run `./honest-check --demo` for a manufactured control. Even 103 perfect observations would fall short of the 131 needed for a single prespecified one-sided 5% perfect-prefix test. This performance calculation is separate from position security.
+The [campaign monitor](docs/honest.md) checks whether paired recordings support earlier delivery at the same 97.725% target under drift and repeated inspection. It includes failed jobs and treats uncertain clock intervals conservatively. Run `./honest-check --demo` for a manufactured control. Even 103 perfect observations would fall short of the 131 needed for a single prespecified one-sided 5% perfect-prefix test. Allowing two misses at one fixed inspection requires at least [286 requests](docs/calendar-risk.md) under feedback. This performance calculation is separate from position security.
 
 ## Papers
 
@@ -77,6 +77,7 @@ The [campaign monitor](docs/honest.md) checks whether paired recordings support 
 | [Stopping a Bell position test](output/pdf/bell-position.pdf) | Conditional soundness, adaptive calibration, geometry, endpoint reconstruction and measured delivery | [LaTeX](output/bell-position-source.zip) |
 | [Shared settings](output/pdf/shared-settings.pdf) | Exact [local fractions and robustness](docs/shared-robustness.md) for parallel CHSH strings | [LaTeX](output/shared-settings-source.zip) |
 | [When return labels matter](output/pdf/ordered-ports.pdf) | [Ordered scores](docs/ordered-ports.md), unequal channels and [predictable stakes](docs/adaptive-stakes.md) | [LaTeX](output/ordered-ports-source.zip) |
+| [Controlling an adaptive failure count](output/pdf/finite-delivery.pdf) | Finite-horizon correction and [minimum numbers of delivery requests](docs/calendar-risk.md) | [LaTeX](output/finite-delivery-source.zip) |
 
 ## Reproduce the research
 
@@ -86,6 +87,7 @@ The [campaign monitor](docs/honest.md) checks whether paired recordings support 
 | `./clock-check` | The seven service studies and offline delivery report |
 | `python3 -I scripts/receipt_clocks.py --sensitivity` | Independent reaggregation of 44,971 empirical timing steps |
 | `./advance-check` | The [614-slot guarantee](docs/advance.md), its one-slot boundary and 15 historical ranges |
+| `./calendar-check --full` | The shortest delivery studies for zero through four misses, with two independent upper calculations |
 | `./region-check --demo` | The survey and time enclosure, including the tight transverse bound |
 | `./audit` | Saved scientific results, reports, controls and source commitments |
 | `./audit --all-checks --resume study1 --workers 4` | Full regeneration, Lean kernel replay, raw simulations, time tags and compilation of the bundled manuscripts |

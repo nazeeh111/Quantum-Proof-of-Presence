@@ -1,0 +1,54 @@
+\clearpage
+\section{An upper calculation at a fixed rate}\label{sec:grid}
+
+For $\rho=91/4000$ we return to~\eqref{eq:joint}. Here the required
+exposure $n\rho$ changes with $n$. We use no asymptotic estimate.
+Work directly with remaining exposure $x$ and $k$ failures still
+allowed. At positive $x$, a step $p$ leaves $y=x-p$, with
+allowances $k$ and $k-1$ in the two branches. Restrict to
+$0\le p\le\min(1,x)$. A step exceeding $x$ can be shortened to $x$,
+meeting the exposure requirement with weakly fewer failures.
+Negative allowance has value zero. At $x=0$ any nonnegative allowance
+has value one.
+
+\begin{lemma}\label{lem:grid}
+Suppose two upper bounds for the continuations are linear between
+grid points $j/D$ and take values $F_j,B_j$ in $[0,1]$ there.
+Write $R_j=F_j-B_j$ and
+\[
+ e_j=\max\{0,R_{j-1}-R_j,R_j-R_{j+1}\}
+\]
+omitting missing neighbors. An upper bound one step earlier is the
+linear interpolant of
+\begin{equation}\label{eq:node}
+ U_i=\min\left\{1,\
+ \max_{\max(0,i-D)\le j\le i}
+ \left[F_j-\frac{i-j}{D}R_j+\frac{e_j}{4D}\right]\right\}.
+\end{equation}
+Upward rounding at each node preserves the assertion.
+\end{lemma}
+
+\begin{proof}
+At $x=i/D$ the admissible interval of $y$ has grid endpoints.
+For $y=(j+t)/D$ in one complete cell write $f(t)$ for the expected
+interpolated bound. Direct multiplication gives
+\[
+ f(t)=(1-t)f(0)+t f(1)
+           +\frac{t(1-t)}{D}(R_j-R_{j+1}),\qquad 0\le t\le1.
+\]
+Both endpoints in~\eqref{eq:node} receive enough extra mass.
+The cap is valid since $f$ is an average of values at most one.
+
+For fixed $y$, the desired average is affine in $x$ throughout
+$[y,y+1]$. It suffices to dominate it at grid points and both ends,
+clipping at the upper end of the grid if necessary.
+The ends correspond to $p=0,1$. These choices are included at
+each applicable grid point, so interpolation dominates $F(y)$ at
+$x=y$ and $B(y)$ at $x=y+1$. The two grids align since $D$ is an
+integer. This proves the result at arbitrary real $x$.
+\end{proof}
+
+At zero remaining steps use the value one only at $x=0$ for
+nonnegative allowance. Interpolation then dominates the exact step
+function. The proof uses no convexity of the true finite value and
+covers arbitrary real conditional probabilities.

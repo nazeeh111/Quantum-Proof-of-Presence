@@ -1,0 +1,103 @@
+\clearpage
+\section{Uniform bounds on the loss}
+
+\subsection{The lower estimate}
+
+Fix $0<a<1$ and choose $\eta>0$ such that $a<1-\eta$.
+Take $0<\delta<1$ small enough that, for $x\ge\delta$,
+\[
+ a\,v_j(x-\delta)\le (1-\eta)v_j(x).
+\]
+Such a choice is uniform over the finite family by continuity and
+the common curvature bound. Let $H_j(x)=G_j(\pos{x-\delta})$,
+with the failure row zero. We claim that for a sufficiently large
+constant $B>0$,
+\begin{equation}\label{eq:lower}
+ \cost_{n,j}(x)\ge\frac{a H_j(x)}{n+B}.
+\end{equation}
+At $n=0$ the claim follows for large $B$ by the positive minimum of
+$V_j$ and the vanishing of $H_j$ at zero. It is always true in the
+failure row and for $x\le\delta$.
+
+Otherwise put $y=x-\delta$, $h=n-1+B$.
+First take $p$ below a fixed small cutoff $\epsilon\le\delta$.
+The one-sided regularity established above gives
+\[
+ G_j(\pos{y-p})\ge G_j(y)-pG'_j(y)-C p^2 .
+\]
+This includes $p>y$ because the extension has a nonnegative derivative
+jump at zero. For the other branch the argument $y+d_j-p$ is
+nonnegative. Using a uniform derivative bound there and then
+\eqref{eq:G}, also satisfied by the prescribed last row, gives
+\[
+ \mathcal T_p H\ge G_j(y)-p\sqrt{2v_j(y)G_j(y)}-C' p^2.
+\]
+Choose $0<\eta'<\eta$. By~\eqref{eq:local}, first reducing
+$\epsilon$ and then increasing $B$ gives
+\[
+ \Delta-a C'p^2/h \ \ge\ (1-\eta')v_j(x)p^2/2 .
+\]
+Apply the induction hypothesis and minimize the quadratic in $p$.
+For these steps the expression inside~\eqref{eq:D} satisfies
+\begin{align*}
+ \Delta+\mathcal T_p\cost_{n-1}
+ &\ge \frac{aG_j(y)}{h}
+    -\frac{a^2 v_j(y)G_j(y)}{(1-\eta')v_j(x)h^2}\\
+ &\ge \frac{aG_j(y)}{h+1}.
+\end{align*}
+Indeed $(1-\eta)/(1-\eta')<1$, so it is at most $h/(h+1)$ for
+large enough $h$. For $p>\epsilon$, including all overshoots,
+$\Delta$ alone is at least $\gamma\epsilon^2/2$. Increasing $B$
+once more covers this remaining case and completes the induction.
+
+\clearpage
+\subsection{The upper estimate}
+
+Take $a>1$. Fix $\delta>0$ so small that
+$a\,v_j(x+\delta)\ge(1+\eta)v_j(x)$ uniformly for some $\eta>0$.
+Now set $H_j(x)=G_j(x+\delta)$ in nonfailure states. These functions
+have a positive minimum and bounded second derivatives. We prove
+\begin{equation}\label{eq:upper}
+ \cost_{n,j}(x)\le\frac{a H_j(x)}{n-B},\qquad n\ge B+h_0 .
+\end{equation}
+Here $h_0$ is a sufficiently large fixed integer and then $B$ is
+chosen sufficiently large and integral. By~\eqref{eq:init} the bound
+holds at the first index $B+h_0$.
+
+For the induction put $h=n-1-B$ and $y=x+\delta$. When $x>0$
+consider the step
+\begin{equation}\label{eq:step}
+ p=\frac{a\sqrt{2v_j(y)G_j(y)}}{h\,v_j(x)} .
+\end{equation}
+It is uniformly $O(1/h)$ and at most one.
+If $p\le x$, ordinary Taylor estimates now suffice. Even a step
+landing at zero can use the positive upper bound for the
+subsequent loss. From~\eqref{eq:D} we obtain
+\begin{align*}
+ \cost_{n,j}(x)
+ &\le \tfrac12 v_j(x)p^2+\frac{a}{h}
+       \left(G_j(y)-p\sqrt{2v_j(y)G_j(y)}\right)+O(h^{-3})\\
+ &=\frac{aG_j(y)}{h}
+    -\frac{a^2v_j(y)G_j(y)}{v_j(x)h^2}+O(h^{-3})\\
+ &\le\frac{aG_j(y)}{h+1}.
+\end{align*}
+The strict curvature ratio and the positive minimum absorb the
+uniform remainder. If the proposal exceeds $x$, take $p=x$.
+The immediate loss is $O(x^2)$. The branch observing zero now
+has exactly zero loss. The other branch contributes $O(x/h)$.
+Since $x=O(1/h)$, the total is $O(h^{-2})$, again sufficient.
+At $x=0$ no step is needed.
+
+\begin{proof}[Conclusion of Theorem~\ref{thm:loss}]
+Hold the shifts and multipliers fixed in~\eqref{eq:lower}
+and~\eqref{eq:upper} and let $n$ tend to infinity. Then take $a$
+toward one on each side and admissible $\delta$ toward zero.
+Uniform continuity gives $n\cost_{n,j}(x)\to G_j(x)$ uniformly.
+The two reduced horizons in~\eqref{eq:sandwich} have the same
+leading coefficient since $n/(n-m)\to1$.
+\end{proof}
+
+The step~\eqref{eq:step} specifies a feasible choice after clipping.
+Constants in this argument can depend on the boundary. There is no
+uniformity here for increasing exposure, an increasing number of
+counts or a changing cap on the probabilities.

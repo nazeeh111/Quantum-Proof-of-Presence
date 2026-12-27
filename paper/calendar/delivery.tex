@@ -1,0 +1,55 @@
+\clearpage
+\section{Delivery comparisons with feedback}
+
+One application is a comparison of services which return checked
+certificates for a Bell position test such as~\cite{kavuri}.
+Start the clock before dispatch. Define a success to require an early
+checked receipt and a valid reference receipt inside a specified later
+interval. Requiring two early services at once gives another single
+indicator. Count missing returns, interruptions, timeouts and
+clock intervals not contained in their required sets as failures.
+With a fixed input and changing load the sequence of such indicators
+need not be independent.
+
+If a joint success requires an early receipt by $a$ and a reference
+receipt in $[b,c]$ with $b>a$, its probability lower bounds both
+marginal deadline probabilities and the probability of a paired lead
+of at least $b-a$. A reference
+receipt strictly before $b$ is disjoint from success. Its probability
+is at most one minus the success probability. These implications
+survive averaging the conditional laws over encountered histories.
+They concern delivery on this workload. They supply no security bound,
+no physical position claim and no optical success probability.
+
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$n$ & $m$ & Binomial upper & Adaptive lower & Adaptive upper\\
+\midrule
+140&0&0.039883666362&0.039883666361&0.040038306998\\
+140&1&0.169870340562&0.198848749178&0.199289305794\\
+280&1&0.011959397133&0.013115162255&0.013171437526\\
+280&2&0.045631778533&0.054688970737&0.054857388842\\
+280&3&0.118271320160&0.154254143481&0.154578395845\\
+396&3&0.020080645633&0.024557972651&0.024647213677\\
+396&4&0.052748576278&0.068723950620&0.068911233298\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Here the binomial column uses identical independent trials at rate
+$\rho$. The last two columns enclose the arbitrary-feedback supremum
+by the proof of Theorem~\ref{thm:lengths}. For $m=0$ the binomial
+value is already exact before rounding. At $n=280,m=2$ the two
+models yield opposite decisions at $5\%$. Even the stricter
+event $A_n>n\rho$ gives the same obstruction. For example, with $\rho'=0.023$ take $p=(280\rho'-2)/192$
+on the opening block and keep both 44-step blocks unchanged.
+The lower probability exceeds $0.0518045$, with
+$A_n=280\rho'>280\rho$ on every path.
+
+\paragraph{Interpretation.}
+The lengths are minima for a single fixed inspection with a specified
+count cutoff. They make no assertion of optimality for a rule that
+uses additional information. If several inspections are allowed, a
+valid simultaneous argument is needed. The calculation does not
+reclassify any earlier experimental result. It uses no observations.

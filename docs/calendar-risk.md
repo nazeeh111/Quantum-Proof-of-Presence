@@ -1,5 +1,7 @@
 # How many requests can distinguish a delivery improvement?
 
+[Paper](../output/pdf/finite-delivery.pdf) · [LaTeX source](../output/finite-delivery-source.zip) · [Checked results](../results/calendar-risk.json)
+
 A candidate delivers its independently checked certificate by an early deadline. A reference delivers its own inside a specified later interval. Count the entire request as a miss if either condition fails. The rule can include a third service. Count interruptions, timeouts, uncertain clocks crossing a required limit and missing final receipts as misses. Keep every enrollment.
 
 **With 280 requests and two misses a binomial calculation can be misleading.** At a true 97.725% conditional-average success rate, the independent constant-rate model puts the probability of at most two misses below 4.564%. In an explicit adaptive process with exactly the same total conditional failure probability it exceeds 5.468%. Thus a simple count threshold of two misses would not provide a 5% test. This remains true for a slightly lower success rate by continuity.
@@ -14,7 +16,7 @@ A candidate delivers its independently checked certificate by an early deadline.
 | 3 | 353 | 0.050596454944 | 0.049939926534 |
 | 4 | 418 | 0.050269968610 | 0.049667113693 |
 
-These are minima over positive integer lengths for the **specified count rules**. All upper entries use one common deterministic calculation. At zero misses the exact value is the target raised to the sample size. The two bounds in each row concern different lengths. Neither identifies an exact worst-case error at the minimum. Each shorter length was checked separately. No monotonicity assumption in sample size is needed.
+These are minima over positive integer lengths for the **specified count rules**. All upper entries use one common deterministic calculation. At zero misses the exact value is the target raised to the sample size. The two tabulated bounds concern different lengths. They are conservative enclosures. For example, the exact risk at zero misses in 131 requests is about 0.049062. Each shorter length was checked separately. No monotonicity assumption in sample size is needed.
 
 Formally, let $X_i$ indicate a miss and let $p_i$ be its probability conditional on the entire history before request $i$. Put $S_n=\sum_iX_i$ and $A_n=\sum_i p_i$. The error being bounded is
 

@@ -1,0 +1,58 @@
+\clearpage
+\section{One failure and exposure two}
+
+Take $m=1$ and both original thresholds equal to two.
+Then $c=(1,2)$ and
+\[
+ V_1(x)=e^{-x},\qquad V_0(x)=e^{-x}(1+x/e).
+\]
+For $n=2L$, a grid with probability step $1/L$ attains its optimal
+value by using that step up to the reduced hit and completing
+with certain failures as needed~\cite[Theorem 1]{sto}. At the first
+$L$ decisions it wins with no failures. Its other winning paths
+have exactly one failure in the first half and none thereafter.
+The probability is
+\[
+ (1-1/L)^L+(1-1/L)^{2L-1}
+   = e^{-1}+e^{-2}-e^{-1}/n+O(n^{-2}).
+\]
+Thus this grid, though optimal under its restriction, pays a strictly
+larger first-order cost than unrestricted conditional probabilities.
+
+\begin{proposition}
+For the unrestricted problem, $0.350389\le G_0(1)\le0.350404$.
+\end{proposition}
+
+\begin{proof}
+For $0\le x\le1$ write $Y(x)=e^xG_0(x)$ and $r=e^{-1}$.
+Equation~\eqref{eq:G} becomes
+\[
+ Y(0)=0,\qquad Y'=A+\sqrt{B Y},\qquad
+ A=r(1+x)^2/2,\qquad B=2(1+(x-2)r).
+\]
+All three quantities $A,B,Y$ are nonnegative and increasing.
+Use $M=65\,536$ equal intervals and integer units $1/T=10^{-24}$.
+Bracket $r$ by the alternating sums through degrees 29 and 30,
+then round out to these units. For $A$ use the same endpoint of
+the $r$ interval as the desired bound. For $B$ use the opposite one.
+
+Starting from zero use the left endpoints for the lower sequence.
+Add $\lfloor (A_-+\lfloor\sqrt{B_-u}\rfloor)/M\rfloor$ to its current
+integer $u$, with $A_-,B_-$ rounded down in integer units.
+For the upper sequence use right endpoints with upward rounding.
+From the old upper integer $b$ form
+\[
+ w=b+\lceil A_+/M\rceil,\qquad v=\lceil B_+/M^2\rceil .
+\]
+The new exact value $z=TY$ satisfies $z\le w+\sqrt{vz}$. Hence
+an upper integer is
+\[
+ w+\left\lceil
+    \frac{v+\lfloor\sqrt{v^2+4vw}\rfloor+1}{2}
+ \right\rceil .
+\]
+These steps bound the integrals even at the initial singularity.
+After the last step multiply by the respective bounds on $r$,
+round outward to the same units and finally to millionths. This gives
+the stated interval, disjoint from $e^{-1}>0.367879$.
+\end{proof}

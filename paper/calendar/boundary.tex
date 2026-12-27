@@ -1,0 +1,53 @@
+\clearpage
+\section{Fixed count-dependent boundaries}
+
+Fix $m\ge0$ and real thresholds $b_0,\ldots,b_m$. Allow time zero
+and let $C_n(b)$ be the supremum over all the preceding processes of
+\[
+ \Prb\{\exists\,t\le n:\ S_t\le m,\ A_t\ge b_{S_t}\}.
+\]
+The same supremum holds with $t=n$ by setting all subsequent
+probabilities to zero after the first hit. In particular a constant
+list $b_j=q$ gives the fixed-length event in \eqref{eq:joint} with
+$q=n\rho$.
+
+We use the reduction and limiting functions of
+Storopoli~\cite[Theorem 1 and Lemmas 2--3]{sto}. Define
+\[
+ c_j=j+\min_{j\le l\le m}(b_l-l),\qquad
+ d_j=c_{j+1}-c_j\quad(j<m),\qquad d_m=1.
+\]
+Then $d_j\ge1$ and, for $n\ge m$,
+\begin{equation}\label{eq:sandwich}
+ C_{n-m}(c)\le C_n(b)\le C_n(c).
+\end{equation}
+Indeed, $c_j\le b_j$. At a first hit of $c$ in state $j$, choose
+a minimizing $l$ and take $l-j$ certain failures. This reaches $b_l$
+and uses at most $m$ steps. If $c_0\le0$, the same completion gives
+success with probability one for $n\ge m$. Henceforth $c_0>0$.
+
+\paragraph{Two systems of equations.}
+Starting with $V_{m+1}=0$, solve backwards in $j$, on $x\ge0$,
+\begin{equation}\label{eq:V}
+ V_j(0)=1,\qquad V'_j(x)=V_{j+1}(x+d_j)-V_j(x),\qquad v_j=V_j'' .
+\end{equation}
+Prescribe $G_{m+1}=0$ and $G_m(x)=e^{-x}x^2/2$. For $j<m$ solve
+\begin{equation}\label{eq:G}
+ G_j(0)=0,\qquad
+ G'_j(x)+G_j(x)-G_{j+1}(x+d_j)=\sqrt{2v_j(x)G_j(x)}.
+\end{equation}
+
+\begin{theorem}\label{thm:loss}
+The functions in \eqref{eq:G} exist and are uniquely determined by the
+prescribed last row. With $m,b$ fixed and unrestricted conditional
+probabilities,
+\[
+ C_n(b)=V_0(c_0)-\frac{G_0(c_0)}{n}+o(n^{-1}),\qquad G_0(c_0)>0.
+\]
+\end{theorem}
+
+The all-horizon value $V_0(c_0)$, its Poisson interpretation and
+the order of the loss are due to~\cite{sto}. The coefficient addresses
+the question raised on p.~28 of that version. The result permits
+changing the policy with $n$. It assumes indicators and a fixed finite
+boundary throughout.

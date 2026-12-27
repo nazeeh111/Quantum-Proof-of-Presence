@@ -1,0 +1,53 @@
+\clearpage
+\section{Choosing the coefficient}
+
+\paragraph{Uniform initialization.}
+For large $n$, stop on either a hit or count $m+1$ and otherwise
+take $p=\min\{x,c_m/(n-m)\}$ with the same denominator throughout.
+Any step strictly shorter than the prescribed full step must either
+end play or increase the count. There are at most $m$ such steps
+before a live state. With $n-m$ full steps the total exposure added
+would reach $c_m$, sufficient from any starting state. Thus the
+strategy terminates by $n$. Each conditional loss is $O(n^{-2})$
+by~\eqref{eq:local}. Summing to termination gives
+\begin{equation}\label{eq:init}
+ 0\le\cost_{n,j}(x)\le K/n
+\end{equation}
+uniformly on the compact state space.
+
+\paragraph{Last row.}
+At $j=m$ success requires reaching distance zero without another
+failure. The exact value is $(1-x/n)_+^n$ for $n\ge1$.
+On the surviving path use the arithmetic-geometric mean inequality
+on the $n$ factors $1-p_i$, padding with ones after the hit.
+The deterministic binary decision tree suffices by the recursion.
+Equal probabilities attain the bound for $x\le n$.
+Expansion at fixed $x$ gives $G_m(x)$. Prescribing this solution
+matters. The unforced square-root equation also admits the delayed
+solutions $e^{-x}(x-t)_+^2/2$ for $t>0$.
+
+\paragraph{Earlier rows.}
+For $j<m$ the forcing $G_{j+1}(x+d_j)$ has a positive minimum on
+$[0,c_j+1]$ by backward induction. To obtain a solution one may
+replace $G_j$ under the radical by its positive part and use the
+existence theorem for continuous right sides. Linear growth prevents
+blowup. The integrating factor $e^x$ yields
+$G_j(x)\ge C(1-e^{-x})$ for a constant $C>0$.
+For two solutions, taking the difference of the square roots gives
+a linear coefficient of size $O(1+x^{-1/2})$, integrable at zero.
+Uniqueness follows. The same argument applies on any compact interval.
+
+Each solution is continuously differentiable, smooth away from zero,
+and has bounded derivative on the compact interval. The second
+derivative is bounded \emph{below} for positive arguments.
+In fact $G'_j(0)=G_{j+1}(d_j)>0$, so the possibly singular term
+involving $G'_j/\sqrt{G_j}$ on differentiating~\eqref{eq:G} is
+positive near zero. Extending the row by zero to the left preserves
+a uniform lower tangent bound with quadratic remainder.
+
+\paragraph{Balance.}
+The leading terms for a candidate loss $G/h$ in~\eqref{eq:D}
+are $\tfrac12v_j p^2-p(G'_j+G_j-G_{j+1})/h$ in addition to $G_j/h$,
+where the next row is evaluated at $x+d_j$. Equation~\eqref{eq:G}
+makes the minimum correction $-G_j/h^2$. We next justify this
+balance without assuming any asymptotic form of an optimal policy.

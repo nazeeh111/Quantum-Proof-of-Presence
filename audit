@@ -51,6 +51,8 @@ if [ "$complete" = yes ]; then
   fi
   "$PYTHON" -I -c 'import numpy, cryptography; assert numpy.__version__=="2.3.5"'
   ./scripts/paper.sh --verify
+  ./scripts/calendar_paper.sh --verify
+  ./calendar-check --full
   "$PYTHON" -I formal/check.py
   ./replay --node
   ./look-replay --node
@@ -64,6 +66,13 @@ fi
 "$PYTHON" -I scripts/verify_diagonal.py
 "$PYTHON" -I scripts/vertices.py
 "$PYTHON" scripts/budget_examples.py
+if [ "$complete" != yes ]; then
+  if command -v cc >/dev/null 2>&1; then
+    ./calendar-check
+  else
+    ./calendar-check --lower
+  fi
+fi
 ./power-check
 "$PYTHON" scripts/check_trace.py results
 "$PYTHON" -I scripts/all_certificates.py --summary-only

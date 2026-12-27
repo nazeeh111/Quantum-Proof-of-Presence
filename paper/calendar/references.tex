@@ -1,0 +1,62 @@
+\clearpage
+\section{Independent numerical checks}
+
+For the finite upper calculation, a second implementation uses
+units of $2^{-44}$ and quadratic Bernstein bounds. For the polynomial
+$f$ in Lemma~\ref{lem:grid} put $a=f(0)$, $b=f(1)$ and
+$w=(R_j-R_{j+1})/D$. Split the segment at its midpoint. On each
+half, a quadratic lies below the maximum of its three Bernstein
+coefficients since their basis polynomials are nonnegative and
+sum to one. The two interior coefficients are
+\[
+  (3a+b+w)/4,\qquad (a+3b+w)/4.
+\]
+Their average is the shared midpoint. Thus the maximum over the
+two endpoints and these two coefficients suffices. The affine argument in
+$x$ is unchanged. The resulting upper bounds in order of increasing
+$m$, rounded up to trillionths, are
+\[
+\begin{array}{ccc}
+0.049114055757 & 0.049772361161 & 0.049326799998\\
+0.049876312817 & 0.049609109204 &
+\end{array}
+\]
+and all imply the advertised ceilings.
+
+For the lower construction, let $u_j$ be the probability of a first
+hit at checkpoint $j$ and $B(a,p;r)$ a binomial mass.
+When $n>44m$, subtraction of paths already absorbed gives
+\[
+ u_j=\sum_{i=0}^{j}B(t,p;i)B(44j,1/44;j-i)
+       -\sum_{l<j}u_l B(44(j-l),1/44;j-l).
+\]
+Here the endpoint probabilities use the original sequence before
+modification at a hit. A hitting path can be extended by independent
+unused draws for this identity. The sum of the $u_j$ agrees with the
+forward calculation at every required length.
+
+\paragraph{Reproduction.}
+The accompanying command \texttt{./calendar-check -{}-full} runs the
+integer and array recursions, both exact lower checks, the coefficient
+interval and reduced tests. The inputs are the constants in this paper.
+The calculation needs Python, a C11 compiler and NumPy. The proof of
+Theorem~\ref{thm:loss} is independent of these computations.
+
+\begin{thebibliography}{9}
+\small\raggedright
+\bibitem{dlr}
+C.~Derman, G.~J. Lieberman and S.~M. Ross.
+Optimal allocations in the construction of $k$-out-of-$n$ reliability systems.
+\emph{Management Science} \textbf{21}, 241--250 (1974).
+\doi{10.1287/mnsc.21.3.241}.
+\bibitem{sto}
+J.~Storopoli.
+Sharp tail bounds for adapted sums in terms of their compensators.
+\href{https://arxiv.org/abs/2612.33035v1}{arXiv:2612.33035v1}
+(2026).
+\bibitem{kavuri}
+G.~A. Kavuri et al.
+Quantum position verification with remote untrusted devices.
+\emph{Nature} \textbf{659}, 933--939 (2026).
+\doi{10.1038/s41586-026-11247-3}.
+\end{thebibliography}

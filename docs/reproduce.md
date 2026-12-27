@@ -8,6 +8,7 @@
 | `python3 -I scripts/eth_calendar.py` | Check 320 measured ETH receipts. Add `--csv build/eth-delivery.csv` to export curves. |
 | `python3 -I scripts/eth_ledger.py` | Independently recompute ETH timing brackets, ranks, margins and the leave-one-out sensitivity. |
 | `python3 -I scripts/nist_columns.py --blind` | Check [both formerly blind 2015 files](blind-results.md). With h5py and NumPy add `--source raw/optical-2015` to regenerate the counts. |
+| `./calendar-check --full` | Recompute [fixed inspection lengths](calendar-risk.md) with a C11 compiler and NumPy. Use `./scripts/calendar_paper.sh --verify` to rebuild the bundled derivation. |
 | `./finish-check --full` | Derive [5,433 and 5,434](finish.md) by backward and forward recursions and check five tagged controls. |
 | `./mark-check` | Regenerate the [5,372-slot impossibility result](conditional-marks.md) with a C11 compiler. Add `--full` for independent propagation in Python. |
 | `./stake-check --full` | Verify the [finite charge and predictable stakes](adaptive-stakes.md) by two recursions. Use `--export build/stakes` for independent raw checks. |

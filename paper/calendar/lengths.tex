@@ -1,0 +1,56 @@
+\clearpage
+\section{Exact minimum lengths for a count rule}
+
+\begin{theorem}\label{thm:lengths}
+At $\rho=91/4000$, for $m=0,\ldots,4$ the least positive integer
+length making \eqref{eq:joint} at most $0.05$ is the corresponding
+$n_*$ in the table. The third column bounds the worst error from
+below at \emph{every} shorter length. The fourth bounds it from
+above at $n_*$.
+\end{theorem}
+
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$m$ & $n_*$ & Earlier lower bound & Upper at $n_*$\\
+\midrule
+0&131&0.050203995682&0.049246175990\\
+1&213&0.050675597445&0.049860735404\\
+2&286&0.050113121407&0.049398452544\\
+3&353&0.050596454944&0.049939926534\\
+4&418&0.050269968610&0.049667113693\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{proof}
+For the upper bounds use $D=128$, nodes $0,\ldots,10D$ and units
+$1/L=2^{-40}$. Maintain five rows and a zero row for negative
+allowance. Update all rows from the old ones by~\eqref{eq:node}.
+In integer units the candidate numerator for $\ell=i-j$ is
+\[
+ 4((D-\ell)F_j+\ell B_j)+e_j .
+\]
+Maximize, divide by $4D$, round up and cap at $L$. All integer
+numerators with the rounding increment are below $2^{50}$.
+At each stated length interpolate at $x=n_*\rho$ using rational
+arithmetic and round upward to trillionths. The grid reaches
+beyond $418\rho$.
+
+For the lower bounds use independent trials of probability $\rho$
+if $n\le44m$. Otherwise take $t=n-44m$ trials of probability
+$p=(n\rho-m)/t$ followed by $m$ blocks of 44 at probability $1/44$.
+Here $p=\rho+m/(1000t)$ lies in $(0,1)$.
+Inspect after $t+44j$ steps for $j=0,\ldots,m$. At the first
+checkpoint with at most $j$ failures append $m-j$ certain failures
+and fill the remaining slots with zeros. This is feasible and
+$A_n=n\rho$ on every path. At a first hit the count is exactly $j$.
+
+Start with the binomial masses for $t,p$ through index $m$.
+Remove and accumulate the mass at zero. At each subsequent checkpoint
+convolve the survivors with the binomial masses for $44,1/44$,
+discard counts above $m$ and remove and accumulate entry $j$.
+Use exact rational arithmetic. Minimize over all $1\le n<n_*$ and
+round downward to trillionths. For each row the minimum occurs at
+$n_*-1$. No monotonicity in $n$ was used.
+\end{proof}
