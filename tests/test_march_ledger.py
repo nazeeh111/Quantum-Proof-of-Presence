@@ -1,4 +1,4 @@
-"""Use one closed release and independent synthetic clocks for the other contracts."""
+"""Check the released receipt clocks and use synthetic cases at the boundaries."""
 
 import copy
 import gzip
@@ -34,6 +34,23 @@ class Analysis(unittest.TestCase):
             r["comparisons"]["completed vs paper_stop"]["empirical_rank_gain_ns"],
             [25950998334, 33522735255],
         )
+
+    def test_native_release(self):
+        r = m.audit(m.NATIVE)
+        self.assertEqual(r["rank"], 137)
+        self.assertEqual(r["misses"], [46, 52, 89])
+        self.assertEqual(r["unknown"], r["misses"])
+        self.assertFalse(r["qualified"])
+        self.assertEqual(r["risk_upper_ppt"], 39883666362)
+        self.assertEqual(
+            r["methods"][m.ADAPT]["seconds"][390], [390, 137, 140, 851609, 1000000]
+        )
+        comp = r["comparisons"]["range_adapt vs paper_stop"]
+        self.assertEqual(comp["certain_leads"], 137)
+        self.assertEqual(comp["certain_before_reference_release"], 137)
+        self.assertEqual(comp["empirical_rank_lead_over_floor_ns"], 42762302401)
+        self.assertEqual(comp["paired_gain_lower_ns"], 49005502428)
+        self.assertEqual(comp["empirical_rank_gain_ns"], [49554034383, 87389181060])
 
     def test_interruption_identity_and_partial_arm(self):
         row = {"index": 0, "interrupted": True, "arms": {"test": {"bytes": 8}}}
