@@ -1,0 +1,297 @@
+\clearpage
+\section{Ordinary looks before a final setting bet}\label{sec:late}
+
+Monitoring before a randomized terminal threshold is already
+available from the randomized Ville inequality
+\cite[Cor.~4.1.1 and Sec.~4.3]{ramdas}. Our question concerns
+finite power after paying for the random digits with observations
+and accounting for the overlap with the monitored hits.
+The optimum in Section~\ref{sec:finish} and its all-length extension
+allow only one early decision. We now keep the very same scalar
+score and terminal bet but permit ordinary decisions in the six
+seconds preceding the bet. This improves the sufficient
+\emph{whole-second deadline}. Some of the decision times inside
+that deadline are fractional.
+
+\begin{theorem}\label{thm:late}
+Under the independent law $P$, one attempt at $2^{-64}$ and total
+conditional standard robustness at most $480$, either of the
+following calendars achieves the target by slot $35\,750\,000$,
+or 143 nominal seconds. The two lower bounds on gain are over the
+\emph{same} rank test at that slot when earlier decisions are disabled.
+\begin{center}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+Block slots & Ordinary looks & Added probability & Success lower bound\\
+\midrule
+25,000 & 61  & 0.000969601 & 0.977328091\\
+12,500 & 121 & 0.001039223 & 0.977397713\\
+\bottomrule
+\end{tabular}
+\end{center}
+The chance of missing both the 143 s deadline and the authorized
+continuation at 240 s is below $2^{-18}$.
+\end{theorem}
+
+The ten final pairs cost ten slots, even at this resolution.
+The first ordinary look is at $34\,249\,990$ and the last at
+$35\,749\,990$. Stop on the first ordinary crossing of the charged
+gate $g=69.819562211836544$ nats. On survival, commit to the
+ten-pair rule with $\rho=2^{-22}$ before reading any of its digits.
+On a miss, continue with the actual paid score and test once more
+at $60\,000\,000$. There is no new allowance. The tables are
+predictable and the decisions are stopping times for the original proof. At the decision
+to reserve the digits their conditional distribution is still uniform.
+The same argument on interleaved events counts costs before every
+possible stop. An ordinary crossing can only remove a path from the
+joint failure event of the coupled one-look construction.
+
+This calendar saves 68,981 slots relative to the optimum with one
+early look and any fixed suffix length. It leaves the optimal
+unrestricted stopping policy open. Together with the converse for
+$\mathcal C$, the difference in required integer deadlines is at
+least 23 seconds in this model. All statements here concern acquisition.
+The computational demands of these additional looks matter separately.
+
+\clearpage
+\subsection{Accounting for the overlap of the two kinds of success}
+
+Extend the stream independently past a decision for analysis. Let
+$S$ be the first ordinary score in nats, and $Y_i$ the sum of the
+next $i$ block scores, with $Y_0=0$. Set $m=60$ or $120$,
+$Y=Y_m$, $M=\max_{0\le i\le m}Y_i$, $D=M-Y$.
+The ordinary event is $g-S\le M$. Conditional on the ordinary tape,
+the one-look terminal bet has success probability at most
+$\min(1,e^{S+Y-g})$, by its unit mean and the downward rounding.
+This is an \emph{upper} bound on an overlap, so it can be combined
+with the implemented lower bound $0.976358489784$ on the
+terminal success probability from the rank calculation at
+$35\,749\,990$ ordinary observations. With an auxiliary independent
+$E$ exponential of mean one, the \emph{additional} success is at least
+\begin{equation}\label{eq:extra}
+  \Prb\{Y+E<g-S\le M\}.
+\end{equation}
+The variable $E$ is used only in this integral. The verifier does
+not draw it. In particular the argument does not count a shared hit
+twice or require independence of the two decisions.
+
+\paragraph{Joint moments.}
+For $W_j=(-Y_j)_+$ let $a_j=\E W_j$,
+$b_j=\E(1-e^{-W_j})$, $c_j=\E W_j^2$, and let $\mu$
+be one block's mean. Use the bivariate Spitzer identity
+\cite{spitzer,pinelismax}. Writing $M_i$ and $D_i$ for the analogous
+maximum and drawdown through block $i$, it gives
+\[
+ \sum_{i\ge0}z^i\E e^{sM_i+tD_i}
+ =\exp\left\{\sum_{j\ge1}\frac{z^j}{j}
+       \E e^{s(Y_j)_++tW_j}\right\}.
+\]
+For clarity, consider labelled increments in general position.
+Rotate each cycle of a permutation so the walk on it stays below its
+chord, then order the cycles by decreasing slope. There is one such
+rotation, starting at the maximum of the centered partial sums on
+the cycle. The faces of the least concave majorant recover the cycles
+\cite{majorant}. Thus this is a bijection from permutations in
+cycles to linear orders. The maximum and the final drawdown are
+the sums of positive and negative face lengths in the vertical
+direction. A cycle of size $j$ contributes its expectation and a
+factor $1/j$, with division by the factorial of the number of
+cycles of each size. Summing gives the formal series above. Independent
+bounded continuous perturbations tending to zero give the
+finite-coefficient identity for ties.
+
+\clearpage
+Let $d_i=\E D_i$, $f_i=\E e^{-D_i}$ and
+$v_i=\E(D_i-E)_+$. Initialize $d_0=v_0=0$, $f_0=1$.
+Differentiating in $t$ at zero, or differentiating the generating
+function in $z$ at $s=0,t=-1$, gives
+\begin{align*}
+ d_i &=\sum_{j=1}^i a_j/j,&
+ f_i &=i^{-1}\sum_{j=1}^i(1-b_j)f_{i-j},&
+ v_i&=d_i+f_i-1,\\
+ L&=\E D^2=\sum_{j=1}^m(c_j+a_jd_{m-j})/j .
+\end{align*}
+For the mixed moment the derivative in $s$ at zero has a multiplier
+independent of $t$, since $(Y_j)_+ W_j=0$. Thus
+\[
+ J=\E[M(D-E)_+]=\sum_{j=1}^m(\mu+a_j/j)v_{m-j}.
+\]
+Finally, integrating over $E$ gives
+$\E[(D-E)_+^2]=L-2v_m$. In particular substituting the product
+of marginal means for $J$ would change the calculation.
+
+\paragraph{A lower line for the prefix.}
+Use the finite-frequency enclosure for $S$, with mean $u$,
+standard deviation $\sigma$, displacement $2w=0.004$ nats per end
+and CDF error $\epsilon=9\cdot10^{-6}$ per end. Define $r=1.84$ and
+\[
+ \ell(x)=A-B'x=
+ \frac{0.0732}{\sigma}
+ \left(1+r\left(r+\frac{g-u-x}{\sigma}\right)\right).
+\]
+Here $B'$ is a density slope, unrelated to the resource allowance.
+For $-6\le x\le8$, even after displacement, the standardized
+arguments of the prefix lie in $[-2.99,-0.84]$. On this interval
+the density of the corrected normal approximation is at least
+$(1-|\gamma|/3)\phi$, since $\gamma<0$ and $z^3-3z\le2$.
+On $[-3,-1]$ use the Gaussian tangent at $-r$, scaled down to
+height $0.0732$ wherever the line is positive. On $[-1,-0.84]$
+the lower bound at $-1$ exceeds the largest line value. These
+inequalities concern the smooth approximation. There is no
+assumption of a density for the discrete prefix.
+
+\clearpage
+Intersect the interval in \eqref{eq:extra} with $[-6,8]$.
+When nonempty, its endpoints $a,b$ satisfy $a\ge Y$ and $b\ge0$.
+Trim $2w$ at each end before applying the density bound. Since
+$\ell$ is affine, for length at least $4w$ the lost integral is
+$4w(A-B'(a+b)/2)$. For shorter intervals use probability zero as
+the lower bound. Either way the loss is at most
+$4w A+2wB'(-Y)_+$. Taking one-sided limits covers strict endpoints
+at atoms. The constant cost $4wA+2\epsilon$ is needed only when
+$E<D$, of probability $1-f_m$. The second term costs at most
+$2wB'a_m$ in expectation.
+
+Extending the resulting integral past $8$ can only lower it.
+The left extension below $-6$ costs at most
+\[
+ \Delta=(\ell(-6)+B'/2)e^{-10.8},
+\]
+because its length is bounded by $(-6-Y)_+$ and
+$u', (u')^2\le e^{1.8u'}$ for $u'\ge0$, with
+$\E e^{-1.8Y}\le1$. Integrating the line from $M-(D-E)_+$
+to $M$ now gives the lower bound on gain
+\begin{equation}\label{eq:latebound}
+ (A-B')v_m+B'(L/2-J)
+ -(4w A+2\epsilon)(1-f_m)-2wB'a_m-\Delta .
+\end{equation}
+
+\subsection{Finite error on the suffix moments}
+
+For $Z=-Y_j$ consider $h(y)$ equal to $y$, $1-e^{-y}$, $y^2$
+or $y-1+e^{-y}$ for $y\ge0$, and zero otherwise. Periodize $e^{-y}h(y)$ with
+period $T=8\pi$. Multiply by $e^Z$ and take expectations.
+For $s_k=1+ik/4$ and ordinary one-slot log increment $X$, the result
+for $j$ blocks of $l$ slots is
+\[
+ \frac1T\sum_{k\in\mathbb Z} c(s_k)
+    \big(\E e^{-s_k X}\big)^{jl},\qquad
+ c(s)=\frac1{s^2},\quad\frac1{s(s+1)},\quad\frac2{s^3},\quad\frac1{s^2(s+1)},
+\]
+respectively. The series is absolutely convergent. Both
+$\E e^{-X}$ and $\E e^{-1.8X}$ are at most one by direct interval
+evaluation. Cutting after $|k|=4096$ costs at most $4/(\pi\,4096)$
+for each of the first two transforms. The last two cost at most
+$16/(\pi\,4096^2)$ and $8/(\pi\,4096^2)$ by the inverse cube tail.
+
+\clearpage
+\paragraph{Periodization in both directions.}
+Besides $\E h(Z)$, the periodized integral contains the nonnegative
+terms $e^{-qT}\E h(Z+qT)$ for all nonzero integral $q$.
+For $q>0$ these are at most $(27q)^2 e^{-25q}$, using
+$25<T<26$ and $\E Z_+^i\le1$ for $i=1,2$. For $q=-p<0$
+they are at most $e^{-20p}$ by the $1.8$ tilt, even when a
+large positive excursion passes several periods. The two geometric
+tails together cost below $10^{-7}$ per moment.
+
+\paragraph{Preserving a difference.}
+Use the fourth transform for $h_j=a_j-b_j$. Treating the first
+two moment errors as independent would weaken the guarantee.
+Indeed, at fixed $h_j$ we have
+\[
+ v_i=\sum_{j=1}^i(h_j+b_j)/j+f_i(b)-1,\qquad
+ \frac{\partial v_i}{\partial b_j}=\frac{1-f_{i-j}}{j}\ge0 .
+\]
+This follows by differentiating the generating function for $f$.
+The recursion keeps $0\le f_i\le1$ throughout $0\le b_j\le1$,
+including combinations that need not be realizable. Thus for the
+lower bound on $v_i$ we use the lower endpoints of both $h$ and
+$b$ and round the resulting $f_i$ downward. For the separate lower
+bound on $f_i$ we use the upper endpoints of $b$. Elsewhere retain
+the direct bounds on $a_j$.
+
+\paragraph{Integer evaluation.}
+Use fixed-point unit $10^{-30}$ throughout the complex sums.
+The degree-32 real exponential on $[-0.2,0.2]$ costs at most
+three units including Horner floors. A weighted starting value costs
+at most four. Advance each of 24 tilted phases by a complex
+multiplication for each frequency. The one-step phase error is
+at most 509 units by Section~\ref{sec:passage}. The sum of true
+tilted moduli is at most one, and each complex floor costs less than
+two units. Thus the summed error grows by at most 600 units per
+frequency, including products of errors. It stays below
+$10^7-3$ units. A product of $n$ such values costs at most
+$10^7n-3$ units by induction since $(10^7n)^2<10^{30}$ for
+$n\le1\,500\,000$. Each rational coefficient has modulus at most
+two. Direct integer floors of the real products, summation and
+all preceding errors cost less than $10^{-10}$ before division by
+$T$. The moment recursions then use outward multiples of $10^{-12}$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Interval & $f_m$ lower & $v_m$ lower & $L$ lower & $J$ upper &
+CDF and tail cost upper\\
+\midrule
+100 ms & .760162 & .119231 & .354739 & .381041 & .000029681\\
+50 ms  & .736865 & .129980 & .386687 & .425958 & .000032504\\
+\bottomrule
+\end{tabular}
+\end{center}
+The displayed values are rounded out for inspection.
+The computation in \texttt{scripts/late\_grid.py} uses the
+unabridged intervals in \eqref{eq:latebound} and rechecks the
+separate terminal-only certificate. No empirical observations enter
+this computation.
+
+\clearpage
+\subsection{Delivery of the two calendars}
+
+To compare receipt rather than acquisition we use the identical
+illustrative profile, event transport budget and single-attempt
+services of the preceding delivery calculations. Each candidate
+has 136 packets of 250,000 observations, then one of 249,990.
+The next 60 or 120 packets have 25,000 or 12,500 observations.
+The final rank takes ten. A crossing on any ordinary look ends
+the stream before the next packet. Every such delivery path
+is bounded by the full path through the rank, since the service
+times are nonnegative. The same extra 100 ms bound covers total
+additional cost across the two stages, including extra notification,
+pricing and finalization. It must hold on the whole successful path.
+A later restart cannot redeem an expired deadline.
+
+Applying the event bound of Section~\ref{sec:lawlink} with path
+budget $3\cdot10^{-8}$ and then deducting $0.00005$ per service
+gives the following lower probabilities for receiving a verified
+crossing by the listed upper deadlines.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Grid & Changed law & With service & Cold (s) & Warm (s)\\
+\midrule
+100 ms & .977302308 & .977252308 & 148.222711 & 143.277711\\
+ 50 ms & .977371969 & .977321969 & 148.218836 & 143.273836\\
+\bottomrule
+\end{tabular}
+\end{center}
+Rounding times up, the reference with one-second looks and the
+same averaged score cannot meet the target before 150.026995
+and 145.126995 s. Thus both calendars save over 1.80 s of cold
+start and 1.84 s of warm start at this quantile. The 100 ms
+calendar has probability margin just $2.308\cdot10^{-6}$.
+Against the stopped reconstruction with the fixed printed
+coefficient the respective lower leads exceed 72.80 and 72.84 s.
+These are differences of marginal quantiles. For the 50 ms
+calendar, deferring the checker until all required observations
+arrive increases the computed cold ceiling to 156.022 s. The
+strict comparison is then uncertified. This calculation neither
+measures service on hardware nor implies a slowdown for every
+deferred implementation.
+
+For completeness the nominal joint miss can be bounded before
+rounding to bits. The continuation calculation gives a natural
+log upper bound below $-12.72$. The exponential series through
+order 36 at $12.72$ exceeds $10^6/3$. Transporting the resulting
+$3\cdot10^{-6}$ miss bound gives at most $3.3\cdot10^{-6}<2^{-18}$
+under the changed law, prior to any service exceptions.

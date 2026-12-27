@@ -1,0 +1,111 @@
+\clearpage
+\subsection{Pacing the recording at its reported rate}\label{sec:native}
+
+For the second experiment impose $100$ kHz, the nominal rate in
+the source description. Preserve the ten files, synthetic challenge
+split, copied return, order, loss rule, calibration and all 480
+units of conditional standard robustness. Both arms have the same
+survey and a new nominal period of $10$ microseconds. Their operation
+window is $600$ seconds after calibration. This changes the physical
+protocol relative to the $250$ kHz comparison. It cannot recover
+individual experimental time tags or calendar gaps.
+
+The registered period gives an origin error of $298\,500$ ps for the
+tuned prefix and $371\,000$ ps for the reference prefix. The checker
+returns axial bounds $[76.951,157.736]$ m and conservative radius
+$96.761$ m in both cases. The first and last possible operation
+times for each entire prefix, in picoseconds relative to the test
+epoch, are
+\[
+ [1\,383\,790,\ 297\,499\,992\,250\,260],\quad
+ [1\,311\,290,\ 369\,999\,992\,322\,760].
+\]
+These enclosures are consequences of the example gates. The timing
+study does not measure the gates.
+
+\paragraph{Service.}
+Compare the tuned adaptive average and the stopped reconstruction.
+Both read five million preceding calibration slots, refit, register,
+stream, check and publish. Each fresh pair runs concurrently.
+Order alternates. The operator gates each read at $2.5$ seconds per
+complete packet plus $27$ ms of imposed link delay. The two services
+respectively score $29.75$ and $37$ million slots. Their last packet
+release times are $347.527$ and $420.027$ seconds. Compilation can overlap calibration. Processing can overlap
+later releases. Time runs through receipt
+by the controller. The average made no subsequent change of score
+on this tape.
+
+\paragraph{Registered decision.}
+Require all 140 pairs, with the average by $390$ s and the reference
+in $[419.95,600]$ s after clock expansion. This would imply at least
+$29.95$ s of paired lead at the target level, with error bounded by
+$(3909/4000)^{140}\le0.039883666362$. There were 137 qualifying
+pairs. This test \emph{failed}. Of the 70 pairs starting each worker
+first, 68 and 69 respectively qualified. At indices 46 and 89 two
+partial streams remained. At 52 there were two candidates without
+delivery. None of these three groups received credit. All other
+pairs returned checked crossings. There were no observed statistical
+timeouts.
+
+\clearpage
+\subsubsection*{Empirical times with the three interruptions}
+
+Include every assignment in rank 137. Unknown times range from
+zero through infinity, so the lower endpoint uses the 134th lower
+bound among the 137 complete pairs. The upper endpoint uses the
+largest upper bound among them. The median column describes
+monotone times on complete pairs only.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method & Median (s) & Empirical rank 137 (s)\\
+\midrule
+Tuned average&351.202&$[366.290095232,377.194697599]$\\
+Stopped&423.239&$[426.748731982,453.679276292]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The rank difference lies in $[49.554034383,87.389181060]$ seconds.
+The smallest lower bound within a complete pair was
+$49.005502428$ seconds. Waive the imposed link delay and give the
+reference free computation. Its last packet still cannot arrive
+before $419.957$ s with the clock allowance. All 137 candidate upper
+times precede this floor, by at least $42.762302401$ s.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Time (s)&Tuned&Stopped&Tuned band&Stopped band\\
+\midrule
+350&36--43&0--3&$[.105906,.522101]$&$[0,.148391]$\\
+360&131--134&0--3&$[.776928,.998077]$&$[0,.148391]$\\
+390&137--140&0--3&$[.851609,1]$&$[0,.148391]$\\
+430&137--140&135--138&$[.851609,1]$&$[.817645,1]$\\
+450&137--140&136--139&$[.851609,1]$&$[.833602,1]$\\
+600&137--140&137--140&$[.851609,1]$&$[.851609,1]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The counts run from certain through possible. The bands use the
+secondary analysis of Section~\ref{sec:secondarytime}. The observed
+fraction $137/140$ exceeds the target but does not establish the
+required conditional probability.
+
+\paragraph{Costs.}
+On complete pairs mean monotone elapsed times were $352.044$
+and $423.589$ s. Of these, $41.796$ and $41.627$ s were waiting
+during calibration, and $274.215$ and $341.367$ s were waiting
+during testing. Compilation took $2.642$ and $2.637$ s including
+$0.874$ and $0.733$ s overlapping calibration, already included.
+Separately checking local inputs and generating the index took
+$12.278$ s, about $0.088$ s per pair if shared over all 140.
+Preparing equipment, downloading data and acquiring
+fresh optical outcomes are outside the measured requests.
+
+\paragraph{Third comparison.}
+The third design requires both the tuned and the locked averages
+by $160$ s and the stopped reference within $[167.98,300]$ s.
+It permits at most three joint misses at a single inspection of 396
+concurrent groups. At this revision the calendar is still open.
+We report its error allocation without inspecting timing outcomes.

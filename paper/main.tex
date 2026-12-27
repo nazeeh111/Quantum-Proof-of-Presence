@@ -39,29 +39,32 @@
 entanglement allowance\par}
 \end{center}
 \begin{abstract}
-A Bell position test can stop early even when an adversary may spend
-its entire standard robustness allowance in a prefix. We prove a
-stopping rule that charges the full allowance at every look. A quantum
-example shows that prorating can violate the false-acceptance target
-by a factor exceeding $59\,000$. We characterize the measured
-symmetric diagonal of a tripartite nonsignaling box and enumerate
-its 180 vertices. For fixed agreement scores, averaging the replies
-minimizes the two-sided penalty. At risk $2^{-64}$ under an explicit
-honest law, a fixed average attains $97.725\%$ success by 144.40 s
-of acquisition with 20 ms looks and requires 145 s with whole-second
-looks. Two preannounced looks suffice by 144.80 s, whereas one
-cannot. Adaptive procedures with a common disagreement score,
-two-sided local calibration and the same debit fall short through
-165 s. The deadlines shift by $b$ under specified feedback laws
-allowing $b\le75$ interrupted seconds. Even with arbitrary
-predictable placement by slot, the finer grid reduces the uniform
-deadline by at least 0.16 s.
-Independent checkers reconstruct stopped prefixes. We correct a
-printed factor and reproduce all 335 published decisions, with
-$224/232$ and $102/103$ passes. Paired simulations project bounded
-delivery times of 196.7 and 237.4 s for retuned average and constant
-rules. More frequent looks gave inconsistent delivery gains on a
-shared host. A physical speedup remains unverified.
+A streaming Bell position test must retain the adversary's entire
+entanglement allowance at an early stop. We prove a risk bound for
+adaptive calibration, scoring, stopping and registered retries under
+a pathwise bound on conditional standard robustness. A quantum
+example exceeds the intended risk by a factor above $59\,000$ if
+the allowance is prorated. We characterize the measured symmetric
+diagonal of a tripartite nonsignaling box and minimize a two-sided
+penalty for fixed agreement scores. At risk $2^{-64}$ and allowance
+480, an averaged score with one terminal bet on fresh settings
+attains $97.725\%$ success in 143.275924 nominal seconds under an
+explicit honest law. We prove the first qualifying slot over all
+fixed suffix lengths without earlier decisions. Monitoring the six
+seconds preceding the bet lowers the sufficient deadline to 143
+seconds. Every calibrated common-disagreement rule
+in our comparison class falls short through 165 seconds. Holding
+every increment fixed in a separate contrast moves the acquisition
+quantile from 215 to 173 seconds by tightening the penalty.
+We reproduce all 335 published endpoint decisions, including
+$102/103$ bounded passes. On one signed two-party recording,
+on-demand conversion lowered the time to the same checked
+certificate by over one third at the target quantile. Comparison
+with the stopped reference was inconclusive. In a separate simulation
+using fixed replay costs, a completed score gives at least $25.446$
+seconds of paired lead under the reference law, even under adverse
+pairing. The paired target fails under drift and stress. A physical
+position speedup remains unverified.
 \end{abstract}
 
 \section{The comparison}
@@ -90,12 +93,47 @@ Prediction-based ratios already handle devices with memory
 and early stopping are already present in Eq.~(17) and supplement V.F
 of \cite{kavuri}. Our contribution is a specialization of robustness
 duality \cite{vidal,regula} to this procedure, including a coupling bound, an exact description of
-the measured symmetric distributions and a prefix accounting rule. We also give finite acquisition bounds against adaptive classes of scores. We make no priority claim for adaptive Bell testing.
+the measured symmetric distributions and a prefix accounting rule. We also give finite acquisition bounds against adaptive classes of scores. The journal supplement already gives a finite-sample sufficient bound,
+reply averaging and setting-wise pricing \cite[Sec.~S5]{nature}.
+A different multi-prover game trades mismatch against its score
+\cite[Thm.~16]{kon}. A separate planar
+security proof \cite{plane} concerns a different protocol. Here we
+use the physical reduction of \cite{kavuri} and bound the spatial
+projection of its causal region.
 
+\clearpage
+\setcounter{tocdepth}{1}
+\begingroup
+\small
+\makeatletter
+\renewcommand*\l@section[2]{%
+  \addvspace{2pt}%
+  \@dottedtocline{1}{0pt}{2.3em}{#1}{#2}}
+\makeatother
+\tableofcontents
+\endgroup
+\clearpage
 \input{theory}
 \input{budget}
 \input{experiment}
 \input{evaluation}
+\input{conditional}
+\input{thresholds}
+\input{pairing}
+\input{setting}
+\input{rank}
+\input{late}
+\input{archives}
+\input{arrival}
+\input{advancement}
+\input{measurement}
+\input{queues}
+\input{blind}
+\input{eth}
+\input{timed_results}
+\input{pairs}
+\input{native_rate}
+\input{transfer}
 \clearpage
 \input{references}
 \end{document}

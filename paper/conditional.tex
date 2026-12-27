@@ -1,0 +1,101 @@
+\clearpage
+\section{Two extensions of the probability argument}\label{sec:extensions}
+
+\subsection{A smaller charge when sensitivities change}
+
+Keep the conditional standard robustness $R_i$ and filtration of
+Theorem~\ref{thm:stop}. Use predictable $m_i\ge1$ bounding every
+observable value of $G_i$. Define $u_i(x)=\min(m_i,1+c_i x)$ and
+\begin{equation}\label{eq:water}
+ D_t(B)=\max_{\substack{x_i\ge0\\\sum_{i\le t}x_i\le B}}
+                  \sum_{i\le t}\log u_i(x_i).
+\end{equation}
+Evaluate the maximum for the tables actually chosen through the
+current look. No recorded estimate of $R_i$ is needed.
+
+\begin{proposition}
+Equation~\eqref{eq:stop} holds with $D_t(B)$ in place of $BC_t$.
+This is the smallest debit dominating the log product of these
+one-step bounds for every feasible allocation on that prefix.
+The calibrated-class converses also hold with this debit.
+\end{proposition}
+
+\begin{proof}
+The conditional mean is bounded by both $m_i$ and $1+c_iR_i$.
+Thus $\prod_{i\le t}G_i/u_i(R_i)$ is a nonnegative supermartingale.
+On the joint event at a look the true allocation is feasible, so this
+product reaches $1/\alpha$. The maximum can be recomputed at every
+look. Attainment follows from compactness. The upper bound $BC_t$
+follows from $\log(1+x)\le x$. For the converse at deadline $n$, the
+comparison law of \eqref{eq:signedset} gives a mean bound $u_i(B/n)$.
+This allocation is feasible for every $t\le n$. The same argument
+therefore bounds the comparison-law crossing probability by $\alpha$.
+\end{proof}
+
+This optimum concerns the majorants, without requiring simultaneous
+physical attainability. For positive slopes the classical capped
+water-filling solution \cite[Eqs.~54--56]{water} has
+$x_i=\min((m_i-1)/c_i,(w-1/c_i)_+)$ with price $\lambda=1/w$.
+Assign zero to zero slopes. Sweep the breakpoints $1/c_i,m_i/c_i$.
+Use zero price at full saturation and the largest slope at zero budget.
+For a separate rational check require feasibility,
+$\lambda\ge0$, $\lambda(B-\sum_i x_i)=0$, $U_i=1+c_ix_i\le m_i$ and
+\[
+ x_i>0\ \Longrightarrow\ \lambda U_i\le c_i,\qquad
+ U_i<m_i\ \Longrightarrow\ c_i\le\lambda U_i .
+\]
+Considering $y\le x_i$ and $y\ge x_i$ gives
+$u_i(y)\le U_i(1+\lambda(y-x_i))\le U_i e^{\lambda(y-x_i)}$.
+Multiplying proves optimality. This use of a worst-case denominator
+is related to composite sequential tests \cite{spertus}. Here the
+nuisance coordinates are the resource allocations along one history.
+
+\clearpage
+\subsection{What is robust to a change in the honest law?}\label{sec:lawlink}
+
+The preceding extension leaves calibration, loss and allocation of
+risk over attempts unchanged. It saves only $8.98\cdot10^{-6}$ nats
+at 36.1 million identical slots of the fixed average. A single initial
+slot with the printed agreement table and average extension increases
+the saving to 12.416 nats, outside the registered calendar. The
+calculation in \texttt{prefix\_cost.py} uses the first 64 odd terms
+and the tail bound of Section~\ref{sec:lean}. A Lean module checks
+the supporting conditions, the product argument on a finite tree
+and uniform comparison. All timings retain the original peak charge.
+
+\paragraph{Conditional divergence.}
+Write $P$ for the reference law and $Q$ for an alternative in this
+subsection. Keep the decision kernels fixed at each history. Include
+all auxiliary information and all calibration, and extend stopped
+branches by common neutral draws. Suppose $q_i\ll p_i$ for the
+conditional observation kernels and, on every path, require
+\[
+ d_i=\sum_{x:p_i(x)>0}\frac{(q_i(x)-p_i(x))^2}{p_i(x)},\qquad
+ \sum_i d_i\le e<1 .
+\]
+Terms with $q_i(x)=0<p_i(x)$ are included. For the likelihood product
+$L_t=\prod_{i\le t}q_i(X_i)/p_i(X_i)$ both $L_t$ and
+$L_t^2/\prod_{i\le t}(1+d_i)$ are mean-one martingales under $P$,
+by successive conditioning. This is the order-two version of adaptive
+likelihood-power accounting \cite[Thm.~3.1]{feldman}. Since
+$\prod_i(1+d_i)\le \exp(e)\le1/(1-e)$, Cauchy--Schwarz with
+the centered indicator of any event $A$, $p=P(A)$, gives
+\begin{equation}\label{eq:transport}
+ |Q(A)-p|^2\le p(1-p)e/(1-e).
+\end{equation}
+If $p\le a$, an upper bound is $a+\sqrt{a(1-a)e/(1-e)}$ capped
+at one. For $b>a$ the ratio $(b-p)^2/[p(1-p)]$ decreases on
+$0<p<b$. Take complements for lower bounds and limits at endpoints.
+
+For the numerical transfer use $e=3\cdot10^{-8}$. Exact rational
+arithmetic on the 32 masses gives a one-slot cost below
+$1.30\cdot10^{-16}$ for each of row renormalization, binary64 masses
+with the last cell filled by the remainder, and the sparse sampler of
+Section~\ref{sec:timed}. For 150 million calibration slots of the
+second type and 60 million test slots of the third the cost is below
+$2.727\cdot10^{-8}$. Treating the calibration histogram as a function
+of its underlying draws suffices. Common conditional draws of $U$
+cancel. The program \texttt{law\_link.py} uses upward integer square
+roots. These statements concern ideal probability kernels. They do
+not validate a generator or a laboratory. Security does not require
+this honest-law hypothesis.

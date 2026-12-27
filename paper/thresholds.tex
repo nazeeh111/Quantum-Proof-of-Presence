@@ -1,0 +1,115 @@
+\clearpage
+\section{Holding every increment fixed}\label{sec:holding}
+
+At the same nominal 250 kHz, use one-second looks and the law $P$
+of Section~\ref{sec:power}. The reference mixes the displayed
+agreement table towards one at strength $583/1000$, rounds to
+$10^{-10}$ with ties upward and uses $k_*$ in \eqref{eq:k}. This
+fixes a reference prediction and does not reconstruct the unavailable
+daily fits. A second agreement table, also with $k_*$, is
+\[
+ 10^{10}F =
+ \begin{pmatrix}
+ 10000074844&9218722255&9304673655&10454231449\\
+ 10000061907&9815822521&8764552713&10511223710\\
+ 10000054863&8850497068&9801306692&10582659280\\
+ 9999808386&10184047772&10198556557&8451885558
+ \end{pmatrix}.
+\]
+A barrier search targeted expected log gain over 170 s less 2.003
+standard deviations and the full resource charge. Only the resulting
+integers matter. Replacing $L_{\rm pt}$ by $L_{\rm ns}$ changes
+the slope from 0.11785856015 to 0.07240913940. All 32 log increments
+remain identical. The gates in nats are
+\[
+ b=100.933528427836544,\qquad a=79.117806467836544 .
+\]
+
+\begin{theorem}\label{thm:five}
+At level $2^{-64}$ and total allowance 480, the first whole second
+$t$ attaining probability $0.97725$ is as follows. The bounds include
+the change of law in Section~\ref{sec:lawlink}. The second and third
+columns bound cumulative acceptance.
+\begin{center}
+\normalfont
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Fixed procedure & Upper at $t-1$ & Lower at $t$ & $t$ (s)\\
+\midrule
+Reference, mandatory endpoint & 0 & 0.994443240 &240\\
+Reference, stopped             &0.977093360&0.978752156&216\\
+New $F$, setting-wise bound   &0.975742843&0.977422547&215\\
+Same $F$, coupling bound       &0.976958956&0.978571309&173\\
+Fixed average of Theorem~\ref{thm:refined}
+                               &0.977064456&0.977411037&145\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+The 42 s contrast isolates the lower mean in the resource charge.
+The further 28 s to the average includes a different agreement table.
+Together with Theorem~\ref{thm:refined}, the coupling row places the
+earliest whole-second target in $\mathcal C$ between 166 and 173 s.
+These are acquisition quantiles for fixed plans. We do not infer
+that every tape saves 42 s, that the witnesses are optimal, or that
+data-dependent calibration preserves these particular probabilities.
+
+\clearpage
+\subsection{Verification of Theorem~\ref{thm:five}}
+
+\begin{proof}
+For the last row apply Theorem~\ref{thm:passage} and
+\eqref{eq:transport}. For the first row use the terminal
+Berry--Esseen calculation of Section~\ref{sec:power}, clipping the
+positive standardized margin at three. Before transport this gives
+0.994456101. For the three intermediate rows use the better of the
+terminal event and the last two looks as in Proposition~\ref{prop:pairs}.
+For the earlier deadline use the last-hit argument of
+Section~\ref{sec:passage}, reserving $q$ final seconds and using
+$R_1^{q+1}$ for the early term. Bounds under $P$ are
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Procedure & $q$ & Hit by $t-1$ at most & Last look at least & Last pair at least\\
+\midrule
+Reference   &35&0.977067433&0.978418761&0.978777120\\
+Setting-wise&34&0.975716181&0.977016204&0.977448263\\
+Coupled     &30&0.976932955&0.978170106&0.978596377\\
+\bottomrule
+\end{tabular}
+\end{center}
+At 215 s the setting-wise terminal probability alone is at most
+0.977076575 by the lower CDF at $b-10^{-15}$. Even after transport
+this is at most 0.977102497. Counting a previous hit is consequential.
+
+For clarity we detail the sharper negative-suffix bounds used here.
+For $j\le10$ bound $\Prb(d_j>0)$ by the smaller of $R_1^j$ and the
+Berry--Esseen bound on $\Prb(Y_j\le0)$. For $j\le8$, put $n=250\,000j$,
+$Y=Y_j$, $W=(-Y)_+$ and $\varphi(v)=\E e^{ivX}$. In the periodic
+triangle series use $K=600$ positive odd frequencies, now also with
+an extra factor $Y$. Compute
+\[
+ \E[Y e^{ivY}]= n\varphi(v)^{n-1}\E[Xe^{ivX}].
+\]
+Each omitted numerator $\E[Y(1-\cos(rY/4))]$ is at least $-2\E W$.
+Thus subtract $\E W/(2K-1)$ inside the $16/\pi$ multiplier to
+lower-bound $\E[Y T(Y)]$. Since $2W^2=Y^2-Y|Y|$, taking $A=12.5$ gives
+\[
+ \E W^2\le \tfrac12\{\E Y^2-\E[Y T(Y)]\}
+       +e^{-A}(A/e+4/e^2)\E e^{-Y}.
+\]
+Only the negative tail can increase the bound. There the deficit
+is at most $W(W-A)_+$, controlled by the maxima of $u e^{-u}$ and
+$u^2e^{-u}$ for $u\ge0$. Take the smaller of this and the previous
+exponential bound.
+
+At scale $10^{30}$ divide the phase by 128 before the degree-32
+Taylor calculation. As $|X|<1$, both transforms have modulus at most
+one before taking powers. Allow 1,032 units per leaf as in
+Section~\ref{sec:passage}. For $n\le2\,000\,000$ the errors
+$1032n$ and $1032n^2$ units fit within $10^{-18}$ and $10^{-12}$
+respectively in real units. The program \texttt{matched\_power.py}
+rounds outward including the sign of the mixed sum, checks the
+frequency covers and applies \eqref{eq:transport}.
+\end{proof}

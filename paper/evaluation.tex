@@ -1,3 +1,15 @@
+\paragraph{External registration.}
+An optional witness interface authenticates each registration,
+reservation and closure under an externally pinned Ed25519 key \cite{eddsa}.
+A challenge issued after the last closure binds a signed statement
+of the current head to the relying party's request. The checker
+independently reconstructs every completed prefix. A signed timeout
+or abandonment carries no positive claim. Freshness applies to the
+response \cite{freshness}. It cannot date the acquisition. Key custody, challenge management,
+instrument truth and a complete nonrollback register are external
+assumptions. Only a synthetic control has been exercised.
+
+\clearpage
 \section{Evidence from the published experiment}\label{sec:data}
 
 \subsection{A threshold audit}
@@ -36,6 +48,17 @@ The cited \href{https://doi.org/10.18434/mds2-4322}{NIST dataset
 10.18434/mds2-4322} did not resolve here. We could not independently
 recover trial order, per-instance fits, detector flags or timestamps.
 This audit reproduces aggregate decisions only.
+
+\paragraph{Endpoint precision.}
+Reading the workbook score cells as exact decimal fractions gives
+the same 335 labels. The largest observed conversion error to
+binary64 is below $1.5\cdot10^{-14}$ bits. For scores with any
+simultaneous errors bounded by $e$ bits, the sharp minimum and
+maximum pass counts use thresholds $64+e$ and $64-e$. At the
+target sample fraction, the 227th largest basic score falls short
+by 4.520666 bits. The 101st largest bounded score clears the gate
+by 25.636071 bits. These margins refer to the recorded endpoints
+alone. They cannot bound errors in generating the scores.
 
 \clearpage
 \subsection{An endpoint implication and its limits}
@@ -244,7 +267,7 @@ No numerical optimality of the witnesses is assumed.
 \input{joint}
 \input{formal}
 \clearpage
-\section{Scope of the evidence}
+\section{Scope of the initial evaluation}
 
 \paragraph{Translation to a shared cost model.}
 Suppose the two procedures inspect at whole seconds and incur the
@@ -278,27 +301,20 @@ position-test recording with all raw slots, surveyed uncertainty
 bounds and an independent live completion clock. Consequently a
 physical reduction in time at equal honest success remains unverified.
 
-\paragraph{Endpoint precision.}
-Reading the workbook score cells as exact decimal fractions gives
-the same 335 labels. The largest observed conversion error to
-binary64 is below $1.5\cdot10^{-14}$ bits. For scores with any
-simultaneous errors bounded by $e$ bits, the sharp minimum and
-maximum pass counts use thresholds $64+e$ and $64-e$. At the
-target sample fraction, the 227th largest basic score falls short
-by 4.520666 bits. The 101st largest bounded score clears the gate
-by 25.636071 bits. These margins refer to the recorded endpoints
-alone. They cannot bound errors in generating the scores.
-
-\paragraph{External registration.}
-An optional witness interface authenticates each registration,
-reservation and closure under an externally pinned Ed25519 key \cite{eddsa}.
-A challenge issued after the last closure binds a signed statement
-of the current head to the relying party's request. The checker
-independently reconstructs every completed prefix. A signed timeout
-or abandonment carries no positive claim. Freshness applies to the
-response \cite{freshness}. It cannot date the acquisition. Key custody, challenge management,
-instrument truth and a complete nonrollback register are external
-assumptions. Only a synthetic control has been exercised.
+\paragraph{Additional machine checks.}
+The complete inventory comprises 158 theorem reports across
+19 local modules. It also covers the finite paired-hit event,
+observable-history monitoring inequalities, the payment for a
+higher peak in an ordered example, and the setting-only
+step with three reserved pairs in Section~\ref{sec:finish}.
+For that step it checks the
+affordable number of winning ranks, their mass given successive
+quarter splits, and both directions of dyadic log rounding. After
+the grouped score, each branch immediately records its own cost
+in a neutral transition before any hit or continuation. This
+preserves the earlier peak and debit. Identifying the physical
+spending and establishing the split probabilities remain external
+obligations, as does the discrete CDF proof.
 
 \paragraph{Reproduction.}
 Run \texttt{./replay} for a dependency-free prefix replay and standalone
@@ -306,10 +322,14 @@ check. Run \texttt{./look-replay} for all four calendars on the two-party
 transfer. The \texttt{honest-check} program monitors paired honest
 jobs. Use \texttt{./power-check} for the finite-model bounds and
 \texttt{./audit} to analyze aggregates and stored traces.
-Use \texttt{./audit --full} to regenerate the development, evaluation and
+Use \texttt{./replay -{}-settings} to exercise the three-pair
+decision on a control and \texttt{./signed-check} for the
+signed archive workload. Use \texttt{./clock-check} to reconstruct
+the receipt curves and compare all seven timing families.
+Use \texttt{./audit -{}-full} to regenerate the development, evaluation and
 replication streams, independently check all simulated certificates
 and replay the paced decisions without delays. The extended
-\texttt{./audit --all-checks} adds the formal and time-tag audits
+\texttt{./audit -{}-all-checks} adds the formal and time-tag audits
 and recompiles the distributed sources.
 Controls include altered budgets, input order, truncation, clock gaps,
 timing mutations and overflow. The public summaries exclude the original

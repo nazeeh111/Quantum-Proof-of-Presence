@@ -1,0 +1,292 @@
+\clearpage
+\section{What the additional archives can establish}\label{sec:archives}
+
+\paragraph{Position data.}
+The journal workbook and supplement \cite{nature} leave an
+ambiguity even at one-minute resolution. Let $d$ index the tenth
+detector-clean file and suppose the final incomplete group is kept.
+For $M$ files and width $w$, Protocol~2 gives
+$\lceil(M-d)/w\rceil$ groups. Both $d=10$ and $d=11$ fit the
+observations below. The inclusion of reversed-arm totals does not
+settle the ambiguity.
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Day in 2024 & Files & Width 2 & Width 4 & Last width-4 group\\
+\midrule
+20 September & 474 & 232 & 116 & 4 or 3\\
+7 October    & 420 & 205 & 103 & 2 or 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+The project retains 19 September for development and reserves the
+other days in order for a possible raw replay. Attempts to retrieve
+the cited archive did not produce those files here. No conclusion
+about their existence or release status follows. None of the following
+records supplies a second independently timed reply to a split
+challenge.
+
+\paragraph{Event-ready spin records.}
+We used the first Delft experiment \cite{delft1} to implement the
+reader and fixed its extension before processing the later
+experiment \cite{delft2}. Published outcomes were known. The records
+begin after a broad detector trigger. The heralding filter uses
+central detections, validity markers and post-excitation checks,
+without accessing settings or spin outcomes. Its physical independence
+of the settings remains a premise. The two detector periods in the
+later record contributed 56 and 244 heralds. For settings $x,y$
+and same-channel flag $j$, the target bit parity is $x(y\oplus j)$.
+Compute the signed CHSH sum per flag, weighting by the herald counts.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Record & Trigger rows & Heralds & Wins & CHSH & Peak bits\\
+\midrule
+First & 4,746 & 245 & 196 & 2.42250 & 1.11954\\
+Second & 3,918 & 300 & 237 & 2.34643 & 2.58241\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column is the running maximum of a particular log likelihood
+ratio, unrelated to a reported fixed-sample significance level.
+For the ideal CHSH comparison below, even a perfect run would give
+at most 45.715 and 55.978 bits, respectively. This diagnostic retains
+every herald but cannot recover missed attempts.
+
+\clearpage
+\paragraph{A necessary ideal sample size.}
+Take independent symbols with uniform inputs, fair orientations
+conditional on win or loss, and win probability $p=(2+\sqrt 2)/4$
+for every input. Compare to the symmetric local law with win probability
+$p_0=3/4$ (mix over the losing setting and output relabeling).
+At horizon $n$, on $j$ wins the likelihood ratio is
+\[
+   ((2+\sqrt2)/3)^j(2-\sqrt2)^{n-j}.
+\]
+The other conditional probabilities cancel. Append the unused symbols
+after any early hit. The optimal level-$\alpha$ test for these two
+simple laws accepts the largest ratios first, since any exchange
+of null mass from a lower to a higher ratio increases power.
+Let $B_p$ have distribution $\operatorname{Bin}(n,p)$. Choose $c$
+with $\Prb(B_{p_0}>c)\le\alpha\le\Prb(B_{p_0}\ge c)$.
+The optimal power is
+\[
+ \Prb(B_p>c)+\Prb(B_p=c)
+       \frac{\alpha-\Prb(B_{p_0}>c)}{\Prb(B_{p_0}=c)} .
+\]
+At $\alpha=2^{-64}$ it is below $10^{-8}$ and $1.415\cdot10^{-7}$
+for 245 and 300 symbols. At 1,865 and 1,866 symbols the respective
+values round to 0.97711911 and 0.97734781. Power cannot fall with
+the horizon since an extra symbol may be ignored. Thus 1,866 is
+the first possible horizon in this comparison. The computation
+in \texttt{delft.py} brackets $\sqrt2$ by adjacent multiples of
+$10^{-15}$ and uses exact tail sums and monotonicity. This result
+does not apply to arbitrary Bell symbols or the position law.
+
+\paragraph{Optical controls.}
+We credit the National Institute of Standards and Technology and
+Shalm et al.~\cite{shalm} for the 18 September 2015 records.
+We selected the 03:31 run for format and source-failure checks.
+The log reports a loss of laser mode locking. Two columns of
+28,526,907 and 28,526,894 settings were accompanied by only 363
+click words each, all zero. Nine of the second station's settings
+were invalid. An early synchronization fault precludes recovery
+of a complete stream.
+
+For the later 03:43 run the frozen reader rejected a nonzero
+counter epoch in a derived click export. We retained the rejection
+and separately subtracted a common $2\,213\,760\,000\,000\,000$
+ticks. All 9,434,529 marks are accounted for. The rebased clicks
+span about 18 minutes, with seven gaps over 1.5 s in one
+pulse-per-second sequence. The export lacks silent-trial settings.
+
+We subsequently obtained the original processed HDF5 file. All
+736,902,908 bytes match the digest identified in advance. Each
+station has 107,109,596 settings and the same number of click words.
+Two settings at Alice have code 3, first at zero-based index
+76,768,317. The stations report ten and eight synchronization
+anomalies. Counting all nonzero words gives 151,849 and 161,690.
+A second reader checked both optical files in contiguous blocks,
+retaining invalid entries and partial blocks. We did not realign the
+data or infer missing settings. Equal-length columns alone cannot
+establish a complete record.
+\clearpage
+\subsection{The cost of waiting for a whole file}
+
+The signed Colorado transfer is particularly instructive because
+it includes ordered observations and two external service clocks.
+We verified 27 signatures, including two chain records, together with
+the predecessor links within each segment and the five source
+commitments. The signatures authenticate the recorded fields under
+the pinned keys. They cannot establish clock accuracy or authenticate
+the optical setup. Threshold crossings on hardware are already
+studied in \cite{latency} and in Fig.~7 of the supplement
+to \cite{curby}. That figure concerns entropy estimates on 7,434
+successful replies. The timing question here concerns checked
+position-test software under two imposed release schedules.
+
+Retain the first 15 million observations per round in order and
+account separately for all 941,285 remaining observations.
+Use round 28293 as the sole calibration. For rounds 28294--28297
+keep both settings $x,y$ and both outputs. Supply a synthetic bit
+$u$, put $v=u\oplus y$ and copy the remote output to both reply
+locations. The original device cannot attest that second return.
+All earlier stops on this transfer were known before timing.
+
+Start five services concurrently. Each fits its policy, commits its
+plan and streams the requested prefix to an independent checker.
+In the continuous condition release packet $j$ no earlier than
+$j+0.027$ s after the individual registration acknowledgment.
+In the file condition release all 60 packets of each round together
+at 687.341, 1,468.007, 2,307.934 and 3,207.330 s after the common
+request. These are the signed randomness release offsets from the
+first test request. Preparation overlaps this second schedule.
+We do not know when each original byte first became available.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Calibrated service & Packets & Continuous (s) & Whole files (s)\\
+\midrule
+Corrected endpoint &240&245.720&3,215.396\\
+Stopped reference &31&34.639&693.958\\
+Tuned common score with coupling &26&32.170&691.545\\
+Tuned average &23&27.305&690.723\\
+Locked initial average &23&29.222&691.107\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Elapsed time ends at checked receipt. Offline archive preparation
+cost 63.247 and 70.233 s separately. Every pair of corresponding
+certificates matched byte for byte. The last four rows all stop in
+file one. Their differences in data availability vanish in the
+file condition. Using the earlier signed Bell result at 635.305 s
+instead would preserve this tie. The remaining differences include
+scheduling, transfer and checking. One path cannot identify an
+honest 97.725th percentile.
+
+\clearpage
+\subsection{Separated recordings and file availability}
+
+A reservation made before retrieving the binaries assigned round
+1000 to calibration and rounds 15000, 22000, 23000 and 26000 to a
+second diagnostic, in that order. The earlier experiment and public
+round metadata were known. The analysis was frozen before accessing
+these five files. We checked the file identities, retained 15 million
+observations from each and separately accounted for the remaining
+1,053,453. We used the same score policies and two-party substitution.
+Every alternative retained the full allowance of 480. Independent
+Python and JavaScript readers checked the packed and projected records.
+
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rule & Packets & Trials consumed & Last round\\
+\midrule
+Corrected endpoint &240&60,000,000&26000\\
+Stopped reference &20&5,000,000&15000\\
+Tuned common score &17&4,250,000&15000\\
+Tuned average &15&3,750,000&15000\\
+Locked initial average &15&3,750,000&15000\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+In a separate provenance calculation we checked the two previously
+pinned chain records and 26 signed pulses. Each group includes
+a request, a queued job, a Bell result, a precommitment and a
+randomness release. The first version of the provenance reader
+rejected round 26000 because it expected a queue entry immediately
+before the Bell result. The signed predecessor at index 53225
+is an instrument status message. The corrected reader requires
+the entire sequence $53224,53225,53226$, consecutive signed links
+and strictly increasing times. It checks the request identifiers
+and verifies the commitments against the same five binaries. No
+results or score choices changed. No continuity is assumed between
+the five groups.
+
+\paragraph{Why the file clock matters.}
+For a stop at packet $j$, let $s(j)=\lceil j/60\rceil$ and let
+$R_i$ be the release time of test file $i$. Under whole-file
+release the data first become available at $R_{s(j)}$. In this
+example a 25\% reduction in prefix length relative to the stopped
+reference changes the data time by exactly zero. Both policies
+require the first test file released 418.494 seconds after its
+request. Locking the initial average gives the same stop as
+adaptation. The last release was 41,314,196.977 seconds after the
+first test request. This is a consequence of selecting widely
+separated archival rounds. It gives no estimate of the duration
+of a continuous experiment. We measured no new delivery times
+on this trajectory.
+
+\clearpage
+\subsection{A chronological NIST replay with a partial final packet}
+
+The data deposit associated with Bierhorst et al.~\cite{bierhorst2018}
+contains 14 Bell recordings from 7--8 March 2017. We credit the
+National Institute of Standards and Technology. These are earlier
+two-party measurements. The new calculations below do not
+test the source study's randomness protocol.
+
+\paragraph{Data and interpretation.}
+Before accessing the binaries we assigned 7 March to parser development
+and the first five million trials of 8 March to calibration. The public
+sizes and training counts were known. The 14 original files total
+1,435,610,248 bytes. All match their published SHA-256 sidecars.
+Each row has four little-endian 16-bit words. The settings use codes
+1 and 2. A nonzero mask denotes a detection in at least one of
+fourteen intervals. All 179,451,281 records pass the range checks.
+The first four file lengths and the combined length of the
+ten later files match the five sizes implicit in Table~S4 of
+\cite{bierhorst2018} after restoring training. The calibration
+histogram reproduces every cell of Table~S2. Only one of $4!\cdot2^4$
+permutations and binary complements after thresholding agrees.
+
+\paragraph{Procedure.}
+We froze the code, source digests and fitted plans before reading
+the held-out measurements. The adaptive prior weights sum to
+15,000,003 after rounding. They depend only on the five million
+calibration observations. Keep the ordinary 60-million horizon
+for computing utilities and the full resource charge. Set the
+planned available length to 55,110,210. All five procedures use
+the same test tape. The ten files are read in order without a reset
+at boundaries. There are 220 full packets and a final packet
+of 110,210 trials. Unplanned truncation is a different outcome.
+The independent readers reconstruct the scores and the permitted
+looks, including that final look.
+
+\begin{center}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Rule & Packets & Trials used & Last run & Excess bits\\
+\midrule
+Corrected endpoint &221&55,110,210&9&41.225\\
+Stopped reference &148&37,000,000&6&0.007\\
+Tuned common score &140&35,000,000&6&0.088\\
+Tuned average &119&29,750,000&5&0.934\\
+Locked average &119&29,750,000&5&0.934\\
+\bottomrule
+\end{tabular}
+\end{center}
+Run numbers start at zero. Excess is the lower log score less
+the full debit and the rejection threshold, converted to bits.
+All five crossed. Both adaptive menus kept their initial choices.
+
+\paragraph{Scope of the 19.59\% reduction.}
+Relative to the stopped reference, the average needs 7,250,000
+fewer trials. The last file needed changes from run 6 to run 5.
+At the source's nominal 100 kHz the test counts correspond to
+370 and 297.5 seconds, plus 50 seconds for fresh calibration on
+each path. No measured delivery time follows. In particular the
+file labels do not fix the gaps. The 250 kHz geometry in the
+replay plans remains illustrative.
+
+\paragraph{Independent reconstruction.}
+We simulate $U$, set $V=U\oplus Y$ and copy the remote response.
+A separate decoder checks every original $X,Y$, local result and both
+remote copies. Flipping both $U$ and $V$ preserves all those checks.
+A subsequent independent generator reproduced every $U$ from the
+registered seed and rejected such flips in the first, interior and final
+packets. These checks verify the transformation. They cannot establish
+challenge independence, physical location or gate times.

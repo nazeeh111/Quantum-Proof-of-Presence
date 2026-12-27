@@ -1,0 +1,305 @@
+\clearpage
+\section{One early look using the last settings}\label{sec:finish}
+
+How much can be gained without changing the ordinary score or
+asking for more randomness? Keep the fixed average of
+Theorem~\ref{thm:refined}, $P$, $B=480$, $\alpha=2^{-64}$,
+one attempt, the original geometry and a 60 million slot window.
+Choose a deterministic early look at slot $N$. Set aside its last
+$b$ slots in advance. Use the usual score on the first $n=N-b$
+slots, with no earlier looks. In the $b$ reserved slots, keep the
+records but use only the settings $(X,Y)$. One may multiply by
+any function of these $b$ pairs with conditional mean at most
+one and values at least $\rho=1/8$. Choose this function before
+the first of the $b$ pairs. It may depend on the ordinary prefix.
+No other randomness can be used to select a winning rank after
+that commitment. Hitting the charged gate is necessary. The look
+may be followed by a continuation through 240 s.
+
+\begin{theorem}\label{thm:finish}
+For each $b\in\{0,1,2,3\}$ the first possible $N$ with power at least 0.97725
+in this class under $P$ is as follows. The upper column holds at
+\emph{every} shorter deadline, even with exact logs. The lower
+column holds for a directed integer implementation at $N$.
+\begin{center}
+\small\normalfont
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$b$ & First $N$ & Acquisition (s) & Earlier upper & At $N$ lower\\
+\midrule
+0 & 36,232,677 & 144.930708 & 0.977249989265 & 0.977250001717\\
+1 & 35,995,319 & 143.981276 & 0.977249998048 & 0.977250010522\\
+2 & 35,893,774 & 143.575096 & 0.977249990313 & 0.977250002787\\
+3 & 35,859,714 & 143.438856 & 0.977249996213 & 0.977250008683\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $b=3$ the probability of missing both this look and the final
+look at 240 s is below $2^{-27}$ for the stated continuation.
+\end{theorem}
+
+These differences concern acquisition at 250 kHz. They predict no
+specific processing delay. The 372,963 slots saved in the last row
+amount to 1.491852 s. The 143.50 s implementation below has more
+probability margin than the exact transition. Calibration on
+unseen data, physical rate fluctuations and checker latency can
+matter more than the last few slots. No earlier empirical comparison
+used this design.
+
+The multiplier is an application of stochastic rounding
+\cite[Sec.~2]{xu} and randomized Markov testing \cite{ramdas}.
+The finite number of favorable leaves is also related to the
+finite-play gambling problem \cite{yao}. We claim neither a new
+randomization principle nor optimality for unrestricted Bell tests.
+
+\clearpage
+\subsection{The early test and continuation}
+
+Write $Q=10^{15}$, $S$ for the ordinary prefix in lower log ticks,
+and $g=69\,819\,562\,211\,836\,544$ for the full charged threshold
+in ticks. Set $M=4^b$. Before the reserved slots, choose the
+largest $j=1,\ldots,M$ such that
+\[
+ w_j=\rho+(1-\rho)M/j,\qquad S+\ell(w_j)\geq g.
+\]
+Use $j=0$ if the set is empty. Here $\ell(v)$ rounds $Q\log v$
+down after range reduction. For $v>1$ write $v=2^a u$ with
+$1<u\leq2$. Use $a\lfloor Q\log 2\rfloor+\lfloor Q\log u\rfloor$.
+Use zero at one and negate the corresponding upper bound for the
+reciprocal when $v<1$. For $b=3$ the first threshold for $S$ is
+$65\,791\,980\,865\,774\,128$ ticks.
+
+The reserved digits $X+2Y$ taken most significant first give a rank
+$R=0,\ldots,M-1$. If $j=0$, multiply by one. Otherwise use $w_j$
+on $R<j$ and $\rho$ on every other rank. These have conditional
+mean one since $j w_j+(M-j)\rho=M$. Starting below the gate, the
+ideal hit is equivalent to
+\[
+ e^{(S-g)/Q}\ \geq\ \frac{u}{1-\rho+\rho u},\qquad u=(R+1)/M
+\]
+before rounding. The displayed threshold is superuniform. Equivalently,
+we stochastically round one onto $\{\rho,w_j\}$.
+
+\paragraph{Validity and converse at the last step.}
+Freshness conditional on the entire pretrial state makes the rank
+uniform at commitment. For every leading digit string, average
+the payoff over the remaining strings. Consecutive ratios of
+these averages are predictable tables of the next setting pair
+alone. Each has mean one and coefficient zero at that history.
+The product telescopes. Round its log once, with no intermediate
+look. For a subfair rule, adding its slack uniformly to the leaves
+gives a dominating fair rule. A zero parent in a nonnegative tree
+can use ratio one thereafter. Thus the setting rules fit
+$\mathcal G$ of Section~\ref{sec:power} and the charged risk proof.
+Use the full 480 units at both looks regardless of the resource
+spent in the last slots.
+
+If $j$ ranks succeed below the gate, each needs a factor of at
+least $\exp((g-S)/Q)$. Each remaining rank costs at least $\rho$.
+Their sum is at most $M$. Thus the \emph{ideal} rule maximizes
+the hit count. Directed ticks can lose a rank at the boundary.
+A rule may also improve the losing payout by avoiding
+overshoot \cite{fischer}. The count argument does not order the
+two-look powers.
+
+\paragraph{A tick at the boundary.}
+Take all replies zero. In row order the setting counts are
+$93$, $29\,022\,937$, $604\,495$ and $6\,232\,186$.
+This is a possible prefix under $P$. Then
+$S=65\,791\,980\,865\,774\,127$, one tick below the implemented
+first threshold. Flooring the whole log of $449/8$ would admit one
+rank. Rounding its two parts separately admits none. This is why
+we enclose the ideal upper and the implemented lower probabilities
+separately.
+
+\paragraph{Continuation controls.}
+A different, manufactured prefix has $S=69\,129\,534\,841\,466\,154$,
+so 29 ranks can win. Rank 63 costs $2\,079\,441\,541\,679\,838$
+ticks. Two full-length suffixes end at $g$ and $g-1$ respectively.
+Retaining that loss is necessary to reproduce the timeout. These
+controls measure no success probability.
+
+\clearpage
+\subsection{From rank to probability}
+
+Under $P$ the fresh rank is independent of $S$. The achieved
+probability at the early look is exactly
+\begin{equation}\label{eq:settingcdf}
+   1-\frac1M\sum_{j=1}^M
+        \Prb\{S\leq g-\ell(w_j)-1\}.
+\end{equation}
+The minus one matters at equality. For an upper bound replace
+$\ell$ by the corresponding upper ticks. Each ordinary increment
+loses at most one tick. The slope times $Q$ is the exact integer
+$53\,037\,797\,200\,000$, and the uncharged gate loses less than
+64 ticks. To include exact logs throughout we therefore subtract
+a further $36\,500\,000+64$ ticks from every CDF cut in the converse.
+
+\paragraph{Continuation.}
+After a loss retain its actual lower log ticks. Resume the original
+score and use the same gate on the last slot. On a hypothetical
+continuation let $X$ be an ordinary increment in nats after rounding.
+Missing both looks implies that the sum over all $60\,000\,000-3$
+ordinary slots is below $(g-\ell(\rho))/Q$. Under $P$, exponential
+Markov and $\log u\leq u-1$ bound the log miss probability by
+\[
+ \frac{g-\ell(\rho)}{2Q}
+ +59\,999\,997\big(\E e^{-X/2}-1\big)
+ \ \leq\ -19.307106 < -27\log 2 .
+\]
+Use the finite alphabet and 40 Taylor terms with geometric tail,
+as in Section~\ref{sec:feedback}. This bounds the joint miss event.
+It is not a bound conditional on a particular losing history.
+No restart or extra error allocation is used.
+
+\paragraph{Sensitivity at 143.50 s.}
+Even the coarser Lemma~\ref{lem:finite} gives a success lower bound
+0.977411342991 for three pairs. With two pairs the upper bound
+is 0.977042775227 for the rounded ordinary prefix. Reducing the
+reserve to $1/128$ makes two pairs sufficient, with lower bound
+0.977283115777. The reserve changes the cost of a loss.
+
+Separately, allow a function of the original triples $(X,U,V)$.
+This extends the table domain beyond $\mathcal G$. For two reserved
+slots use five bits, for example $X,Y,U$ from the first and $X,Y$
+from the second. The triple transformation is bijective. The same
+conditional mean calculation over the fresh bits gives, with
+$\rho=1/8$ and $M=32$, a lower bound of 0.977257561483. Four
+bits cannot suffice since they give only 16 equally likely ranks.
+This assertion presumes the extra bit is fresh, with the payoff
+fixed before its revelation.
+\clearpage
+\subsection{Resolving adjacent slots}\label{sec:precise}
+
+We give an explicit CDF certificate for all intermediate prefix
+lengths. Use $n_0=34\,749\,997\leq n\leq n_1=36\,500\,000$,
+$\mu=\E X$, $s^2=n\operatorname{Var}X$ and $A=(X-\mu)/s$.
+Direct rational checks give $9\leq s\leq10$, $n\mu>80$.
+In this subsection $z$ denotes a real standardized cut or a complex
+series argument as indicated. Set
+\[
+ D_n(z)=e^{-z^2/2}(\E e^{zA})^n
+       =\sum_{j\geq0} d_j(n)z^j,\qquad
+ H_n(x)=\Phi(x)-\phi(x)\sum_{j=3}^{39}d_j(n)\operatorname{He}_{j-1}(x),
+\]
+where $\operatorname{He}_0=1,\ \operatorname{He}_1=x$ and
+$\operatorname{He}_{j+1}=x\operatorname{He}_j-j\operatorname{He}_{j-1}$.
+The first three coefficients are $1,0,0$. The signed density of
+$H_n$ has transform
+$e^{-t^2/2}\sum_{j=0}^{39}d_j(n)(it)^j$, by integration by parts.
+
+\begin{lemma}\label{lem:precise}
+Use $w=10^{-9}$ nats, $\epsilon=10^{-13}$ and
+$x_\pm=(a\pm 2w-n\mu)/s$. For all the cuts $a$ in nats used in
+Theorem~\ref{thm:finish},
+\[
+ H_n(x_-)-\epsilon\ \leq\ \Prb\{S/Q\leq a\}\
+ \leq\ H_n(x_+)+\epsilon .
+\]
+The allowance includes evaluation errors. The exact functions
+$H_n(x_\pm)$ decrease as $n$ increases throughout this interval.
+\end{lemma}
+
+\begin{proof}
+First work on $|z|=20$. In $\E e^{zA}-1$ subtract $z^2/(2n)$.
+The magnitude of the remaining terms times $n$ is at most
+\[
+ L=\frac{n_0(20/9)^3\E|X-\mu|^3}{6(1-h/4)},\qquad
+ h=20\max|X-\mu|/9 < 1.
+\]
+This uses the geometric ratio for terms starting at order three
+and the decrease of $n/s^3$. With $u=(200+L)/n_0<1$,
+the logarithmic series gives
+$\log|D_n(z)|\leq L+n_0 u^2/(2(1-u))<18$.
+Here $|\E e^{zA}-1|\le (200+L)/n$. Cauchy's estimate now gives
+$|d_j(n)|\leq C/20^j$ with $C=(11/4)^{18}$.
+
+\paragraph{Fourier integral.}
+Use the proof of Lemma~\ref{lem:finite} with 24 uniforms on
+$[-w/24,w/24]$ and the signed density above. Divide the following
+bounds by $\pi$ after summation. On $0\leq t\leq14$ the omitted
+series contributes at most
+\[
+ \frac{C}{20^{40}(1-14/20)}
+          \int_0^\infty e^{-t^2/2}t^{39}\dt t
+   =\frac{C\,2^{19}19!}{20^{40}(1-14/20)} .
+\]
+For $t\geq14$ bound the absolute polynomial by $40C(t/14)^{39}$.
+Using $\log(t/14)\leq(t^2-196)/392$ bounds the contribution of
+the Gaussian polynomial by $40C e^{-98}/(196-39)$.
+
+For the true law use $\omega=t/s$. Up to $\omega=8$ the
+small arc estimate of Lemma~\ref{lem:finite} applies since
+$8(\max X-\min X)\leq3$. Integrating $e^{-t^2/5}/t$ from 14
+gives an upper bound $e^{-39}/78$.
+
+\clearpage
+Put $\Omega=96\cdot10^9$.
+On $[8,\Omega]$ we verify $38\,704$ consecutive intervals
+$[l,r]$ by integer comparisons. For each there are two atoms
+of probabilities $p_i,p_j$, gap $v=|X_i-X_j|$ and integer $k$
+such that
+\[
+ 2\pi k + d\leq lv\leq rv\leq 2\pi(k+1)-d,\qquad
+ n_0 p_i p_j d^2\geq210 .
+\]
+Use $d$ equal to the next multiple of $1/Q$ strictly above
+$\sqrt{210/(n_0 p_i p_j)}$. Enclose $2\pi Q$ between
+$6\,283\,185\,307\,179\,586$ and its successor. For increasing
+gap, try the first six eligible pairs, then all if necessary.
+At each integer left end take the admissible interval reaching
+farthest to the right among those tried, rounding its right end
+down. The proof checks positive progress and complete coverage.
+The squared characteristic function identity then gives a bound
+$e^{-42}$ on the modulus of the transform of the sum. This part
+of the integral is at most $26e^{-42}$.
+Above $\Omega$ the smoothing factor gives
+$(24/(\Omega w))^{24}/24=4^{-24}/24$. Together these estimates
+give a smoothed CDF error less than $10^{-14}$.
+
+\paragraph{Removing the smoothing and comparing lengths.}
+Write $m_j=\E(X-\mu)^j/j!$, and let $l_j$ be the coefficient
+of $z^j$ in $\log\E e^{z(X-\mu)}$. Differentiating the series yields
+\[
+ l_j=m_j-\frac1j\sum_{k=1}^{j-1}k l_k m_{j-k},\qquad
+ d_j=\frac1j\sum_{k=3}^j k\frac{n l_k}{s^k} d_{j-k}.
+\]
+Let $B_j$ use the second recursion with $n|l_k|/s^k$ replaced
+by $n_0|l_k|/9^k$ and $B_0=1$. Each monomial in $d_j$ has
+a nonpositive power of $n$ of magnitude at most $j/2$.
+Thus $|d_j|\leq B_j$ and
+$|\partial_{\log n} d_j|\leq jB_j/2$. For $|x|\leq3$
+bound $|\operatorname{He}_j(x)|$ by $M_j$ using $M_0=1,M_1=3$,
+$M_{j+1}=3M_j+jM_{j-1}$. Direct sums over $3\leq j\leq39$ give
+\[
+ \sum B_j M_j<0.048,\quad
+ \sum (j/2) B_j M_{j-1}<0.021,\quad \sum B_j M_{j-1}<1 .
+\]
+Hence $H_n'(x)>0.95\phi(x)$ and the smoothing can be removed
+using the two shifts. The cuts are positive and $x_\pm$ stay
+in $[-3,0]$, checked at both ends of the size range for each row.
+At fixed shifted cut $a'$ one has
+$\partial_{\log n} x=-(n\mu+a')/(2s)<-4$.
+The moving-argument derivative dominates the coefficient derivative
+in absolute value. Thus the envelopes decrease. The discrete
+probabilities themselves need not be monotone.
+
+\paragraph{Evaluation.}
+Round the argument within $10^{-16}$ using an integer square root
+and each $d_j$ within $10^{-70}$ by taking the square root of its
+rational square with the correct sign. The coefficient error times
+$\sum M_j$ is below $10^{-25}$. Use the Taylor polynomial for
+$e^{-y}$ through degree 43 at $y=x^2/2$, also integrating it for
+$\Phi$. The pointwise error is below $4.5^{44}/44!<10^{-24}$.
+Use Machin's identity to enclose $1/\sqrt{2\pi}$ to $10^{-20}$
+and round the result within $10^{-16}$. The derivative bound
+$|H_n'|\leq1.048\phi$ makes the total error below $\epsilon$.
+\end{proof}
+
+\paragraph{Completion of Theorem~\ref{thm:finish}.}
+Use the lower CDF envelope at the preceding slot with the loosened
+cuts and the upper envelope at the stated slot with the implemented
+cuts in \eqref{eq:settingcdf}. For deadlines through 139 s use
+Theorem~\ref{thm:refined}. Monotonicity of the envelopes covers
+every intervening slot. The rational calculation is in
+\texttt{scripts/scalar\_cdf.py}.

@@ -1,0 +1,309 @@
+\clearpage
+\section{An archive with no common setting order}\label{sec:queued}
+
+\subsection{What the measurements supply}
+
+The authors of a public circuit archive \cite{rigetti} report four
+jobs on Rigetti Aspen-M-3. One file per basis pair contains
+$100\,000$ pairs of bits. Even experiments with settings fixed for
+short blocks require care before treating all shots as freshly
+randomized trials \cite{tan}. Here the files give no observed
+interleaving of the four jobs.
+
+\paragraph{An ambiguity visible before reading the individual rows.}
+The source table labels settings by columns. Their totals would be
+$129\,185$, $77\,015$, $61\,096$ and $132\,704$, with $228\,036$
+CHSH wins. The associated notebook gives setting-specific
+probabilities matching the \emph{rows} instead. We fixed this
+interpretation before opening the files. It gives $321\,455$ wins
+in $400\,000$ shots, or $0.8036375$. All sixteen frequencies match
+the files. The notebook has an unexecuted submission cell, separate
+literal result references and a spelling difference in its export
+filenames. The agreement establishes numerical consistency.
+Provider provenance and physical shot order remain unverified.
+
+\paragraph{Reservation.}
+Before opening the files we set aside the first $10\,000$ rows
+of each for development and the rest as four consecutive batches
+of $22\,500$ per setting. The reported aggregate table was public.
+The comparison was frozen before opening the batches. No score
+fitting used any row. Use all four batches and preserve file order
+within each list $r=x+2y$. Exclude the development rows throughout.
+
+\paragraph{Question.}
+Suppose an independent uniform scheduler chooses one list at
+each step. Take the next unused pair $(A,B)$ in that list.
+Score a win when $A\oplus B=XY$. For the program produce a
+hypothetical split $Y=U\oplus V$ using $X,U,V$ and copy $B$
+into the two reply fields. A request for an exhausted list fails.
+Conditional on the list counts, all interleavings of those prefixes
+are equally likely, as in the ordered-packet shuffle of \cite{bayer}.
+
+There is no permutation of outcomes within lists. No assumption of
+independence or exchangeability of the recorded outcomes is required.
+All probabilities in this calculation refer to the scheduler alone.
+They cannot establish that the missing choices were made in the
+laboratory or estimate the success rate on future quantum shots.
+
+\clearpage
+\subsection{One score and two charges}\label{sec:queuegates}
+
+Give weight 1 to a win and $3/4$ to a loss. Each deterministic
+assignment wins one or three of four settings. Thus the comparison
+means for the averaged score range from $13/16$ to $15/16$.
+The constant disagreement weight $k_*=7/8$ agrees with the
+average on every split reply. Normalization gives factors $16/15$,
+$4/5$ and $14/15$ on a win, loss or disagreement. Even off the
+lists the full 32-entry increment vectors are identical.
+
+The setting-wise minimum is $3/4$. Coupling the two hypothetical
+local outcomes as in Section~\ref{sec:bounds} cannot improve that
+floor here. Choose fair individual marginals, coupled as equal when
+$y=0$ and unequal when $y=1$. Choose the common end bit to lose
+both settings in each case. This is a witness in the relaxation.
+The averaged structure allows the use of $13/16$. At one start
+with $B=480$ and $\alpha=2^{-64}$ use the common survey and
+time envelope. Schedule $60\,000$ slots with 500-slot looks.
+The two gates in ticks are
+\[
+ \begin{aligned}
+ a&=64(693147180559946)+480(133333333333334),\\
+ b&=64(693147180559946)+480(200000000000000).
+ \end{aligned}
+\]
+A third rule checks $b$ only at the endpoint.
+
+\begin{proposition}\label{prop:queue}
+Conditional on the ordered lists under the uniform scheduler, the
+$97.725\%$ acquisition quantiles and paired lead intervals are as
+follows, in slots. On one common schedule the four lead intervals
+hold together with both tests accepting with probability at least
+$0.999997903$.
+\end{proposition}
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Rows per setting & Average & Setting-wise & Difference & Paired lead\\
+\midrule
+10,001--32,500 &12,000&15,500&3,500&$[1500,5500]$\\
+32,501--55,000 &12,500&15,500&3,000&$[1500,4500]$\\
+55,001--77,500 &14,000&19,000&5,000&$[1500,7000]$\\
+77,501--100,000 &13,000&16,500&3,500&$[1000,5500]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The endpoint quantile is $60\,000$ for each batch. The two constant
+rules yield exactly zero difference at every prefix. Only a change
+in the charge using the average gives the stopped comparison in
+the table. The registered calculation put the last setting-wise
+quantile in $[16\,000,16\,500]$ and gave joint coverage
+$0.999803632$. The sharper coverage and resolution of that interval
+are post-evaluation calculations. Neither changed a decision rule.
+
+\clearpage
+\subsection{A simultaneous count event}
+
+\begin{proof}[Proof of Proposition~\ref{prop:queue}]
+Write $C_r(t)$ for counts on a full hypothetical setting tape,
+including slots after any first hit. Use the event
+\[
+ \mathcal G=\bigcap_{\substack{r\in\{0,1,2,3\}\\ t=500,1000,\ldots,60000}}
+     \{|4C_r(t)-t|\le\lfloor\sqrt{96t}\rfloor\}.
+\]
+All final counts then lie between $14\,400$ and $15\,600$, so
+no queue can run out even between looks.
+
+For one centered Bernoulli draw $Z$ or its negative, $|Z|\le 1$
+and $k!\ge2\cdot3^{k-2}$ for $k\ge2$. The exponential series gives
+$\log\E e^{\lambda Z}\le\lambda^2\E Z^2/[2(1-\lambda/3)]$
+for $0\le\lambda<3$. Apply this to the independent choices at
+each setting. Use deviation $x=\sqrt{6t}$ and parameter
+$\lambda=x/(3t/16+x/3)$. Each of the eight tails per look is
+bounded by
+\[
+ \exp\!\left(-3\big/\left(\frac{3}{16}+\frac{x}{3t}\right)\right).
+\]
+Increase $x$ only in this denominator to $\lfloor x\rfloor+1$,
+use the Taylor sum through degree 59 for the positive exponential
+in the reciprocal and round the eight-tail sum up in parts per
+billion per look. The registered total is $196\,368\cdot10^{-9}$.
+
+A sharper calculation follows a \emph{single} queue. Starting at a
+unit atom at count zero, convolve its surviving mass with the
+binomial $(500,1/4)$ law, discarding counts outside the band each time.
+Round the exact packet law and every retained probability downward at
+scale $D=2^{80}$. The integer convolution uses fields of width
+168 bits, since no coefficient exceeds $D^2$. No carry crosses
+a field boundary. The positive transition contracts total variation.
+Thus the error per step is at most the packet mass lost in rounding
+plus the number of retained cells divided by $D$.
+
+The probability of leaving the band at any look is in
+$[524078550,524078551]\cdot10^{-15}$. A union over the four queues
+gives the stated probability for a shared schedule. The same event
+covers every batch on this schedule. Even a union over four
+different schedules gives at least $0.999991614$. No independence
+between counts of distinct settings is used in these unions.
+
+\clearpage
+\paragraph{Individual looks.}
+Write $W_r(j)$ for cumulative wins in the first $j$ rows of list $r$.
+On $\mathcal G$, with $I_t$ the admissible count interval, for
+any price $p$ the number of wins $L_t$ satisfies
+\[
+ L_t=\sum_r W_r(C_r(t))
+ \le pt+\sum_r\max_{j\in I_t}\{W_r(j)-pj\}.
+\]
+Use $\sum_r C_r(t)=t$ and substitute the actual counts. Replacing
+maxima by minima gives the lower bound. Round inwards to integers.
+The program searches prices in thousandths from zero to one.
+Each recorded price suffices on its own.
+
+The score at $t$ in ticks is $t\ell+(w-\ell)L_t$ with
+$w=64538521137571$ and $\ell=-223143551314210$. Thus a hit at
+gate $c$ at this look is equivalent to
+\[
+ L_t\ge \left\lceil\frac{c-t\ell}{w-\ell}\right\rceil .
+\]
+At an ambiguous look split the four counts into two pairs.
+The total $s$ of the first pair is binomial $(t,1/2)$. Conditional
+on $s$ the first counts in the respective pairs are independent
+binomials of sizes $s$ and $t-s$, each at probability $1/2$
+\cite{kolaczyk}. Keeping the four counts inside their bands at this
+look, tabulate the conditional masses by wins in each pair and sum
+the products meeting the threshold.
+
+At scale $V=10^{27}$ compute the central binomial mass from the
+preceding center at size $j-1$ by multiplying by $j/(2\lceil j/2\rceil)$.
+Then propagate to the left with ratios $k/(j-k+1)$ and reflect.
+Floor in each step. The ratios are at most one and only odd central
+updates incur error. The error per cell is at most $(t+1)/V$.
+The triple product costs at most $3(t+1)/V$ by telescoping.
+Multiply by the number of possible triples before rounding out.
+A second calculation using the other split, exact central
+coefficients, 108 fractional bits and sorted conditional tails
+agrees at all 34 ambiguous tests across the four batches.
+
+The maximum of the single-look lower bounds is a lower bound on
+cumulative acceptance. Sum the upper bounds and add the probability
+of any band departure through that time for an upper bound. Use
+only the final look and final exception for the mandatory endpoint.
+Inverting these bounds gives the registered quantile intervals.
+
+\paragraph{Paired hit.}
+Suppose the first low hit is at $u$. At $s=u-500$ the
+score was strictly below $a$. For any later look $v\ge u$, the
+increment from $s$ to $v$ must exceed $b-a$ to reach $b$. Bound
+its win count by
+\[
+ p(v-s)+\sum_r \max_{\substack{i\in I_s,\,j\in I_v\\i\le j}}
+ \{W_r(j)-W_r(i)-p(j-i)\}.
+\]
+Use $p=0.78,0.80,0.82$ and the trivial length cap. Check each
+possible $u$ and every $v$ from it until the first feasible high
+hit. The minimum feasible delay and the first forced high hit
+minus the earliest possible low hit give the paired bounds. This
+argument on $\mathcal G$ needs no extra probability allowance.
+
+\clearpage
+\paragraph{Resolution of the last deadline.}
+The fourth batch left a 500-slot interval for the upper gate.
+Let $A$ denote hitting the score threshold at slot $15\,500$,
+and $B$ at $16\,000$. The required numbers of wins are
+$12\,511$ and $12\,899$ respectively. For first hit $R$,
+\[
+ \Prb(A\cup B)\le\Prb(R\le16\,000)
+ \le\Prb(A\cup B)+\Prb(R\le15\,000).
+\]
+A queue cannot be exhausted through these looks. The last term
+is at most $0.000351900$ from the original bounds.
+
+Again group settings in pairs. Conditional on pair-one totals
+$s,t$ in the first $15\,500$ slots and the next 500, respectively,
+let $i,j$ count visits to the first list of that pair in the two
+periods. They are independent binomials of sizes $s,t$ with
+probability one half. The two contributions to cumulative wins
+at the respective endpoints are
+\[
+ W_0(i)+W_1(s-i),\qquad W_0(i+j)+W_1(s+t-i-j).
+\]
+The second pair uses sizes $15\,500-s,500-t$. The two pairs are
+conditionally independent. Store their bivariate mass functions.
+For each value of the first pair's contributions, the second pair's
+entries causing two failures form a lower rectangle. Its cumulative
+mass and the corresponding two strips give all four cells by
+subtraction. Weight by the independent binomial laws of $s,t$.
+
+Generate central and side masses as above, rounding down at
+$2^{48}$, then down at $2^{31}$. Store products in units of
+$2^{-62}$. All rectangle sums and differences partition the
+\emph{same} nonnegative approximate array exactly. Every resulting
+cell therefore underestimates the corresponding true mass.
+For products at scale $r^2$ with $r=2^{31}$ use
+\[
+ \left\lfloor\frac{(Ar+B)(Cr+D)}{r^2}\right\rfloor
+ =AC+\left\lfloor\frac{AD+BC+\lfloor BD/r\rfloor}{r}\right\rfloor .
+\]
+Here $A,C\le r$ and $B,D<r$. Every intermediate fits in an
+unsigned 64-bit integer, since the middle sum is below $2r^2$
+and every mass sum is at most $r^2$. Complementary cells give
+an upper bound including the omitted mass.
+
+In the first split the mass of $A\setminus B$ alone exceeds
+$0.012755$. The two-look bounds give
+\[
+ 0.965396\le\Prb(R\le16\,000)\le0.965749.
+\]
+At $16\,500$ the original lower bound is $0.999999611$.
+This proves the remaining entry. These are conditional
+calculations with no simulated timing in the probability law.
+\end{proof}
+
+\clearpage
+\subsection{Timing the grouped input}\label{sec:groupservice}
+
+The analytical scheduler gives a distribution over interleavings.
+For a separate desktop measurement, select requests in calendar
+order and use a deterministic setting generator. Reuse of these
+lists is deliberate. A measured request is a software transaction.
+It cannot be counted as a new quantum recording.
+
+At each of $2\,048$ warm indices use batch $1+(i\bmod4)$, starting
+at $i=0$. Run six serial services in a fixed hash order differing
+by index. Use both stopped procedures and the endpoint, each with
+immediate access to stored data and separately with a paced release.
+Each block of 500 hypothetical settings uses the low three bits of
+500 bytes of SHAKE256 on the registered series, index and block.
+Use the same sequence across arms. The file order and responses
+remain fixed. The worker already holds the four lists and is trusted
+to respect the reads.
+
+Start the warm clock before the per-service directory and plan.
+Include registration, marking the attempt, generating challenges
+and packing the requested rows, writing the trace and certificate,
+independent verification from the raw prefix and local readback.
+The stored clock includes no injected wait. For the paced clock
+release block $k$ no earlier than $27+2k$ ms after registration,
+$k\ge1$. Wait only for the unelapsed part. The conversion starts
+after release. The startup to read and prepare the four lists is
+measured separately. Eight additional requests use fresh processes
+with the input load, interpreter startup and parent receipt through
+exit included. Caches are uncontrolled. There is no fit cost here.
+
+Measure all timeouts and keep interrupted requests as unknown.
+Use the clock enclosures and observable indicators of
+Section~\ref{sec:timed}. At each service use the grid in ms
+starting with 10 and iterating $t\gets\lceil9t/8\rceil$ up to and
+including the first value beyond $10\,000$. There are 58 deadlines.
+For lower tests use $z=2/5$, for upper tests $z=9/5$, each
+with $\gamma=1/13920$. Hence at least 2,028 certain or at most
+1,968 possible acceptances, respectively, suffice. A union over
+the 696 tests gives 95\% simultaneous coverage. Report a strict
+advantage only if both quantiles have upper bounds and the
+candidate's upper endpoint is at most the reference's strict lower
+endpoint. The warm sample rank is 2,002. The cold results are
+descriptive. The combined coverage of this family and the earlier
+three is at least 80\% without independence.

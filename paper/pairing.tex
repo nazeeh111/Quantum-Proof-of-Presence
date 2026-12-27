@@ -1,0 +1,341 @@
+\clearpage
+\section{Lead on the same tape}\label{sec:lead}
+
+A difference between two quantiles need not be a saving that occurs
+on most paired inputs. Use the same sequence of one-second scores
+in both common-score procedures of Theorem~\ref{thm:five}.
+Let $T,R$ be the first hits of $a,b$ respectively, setting missing
+times to infinity at the horizon $n=240$. A tape may be continued
+for the calculation after an observed hit. Always $T\le R$. Both
+can occur at the first look, for instance if all slots there give
+the largest increment.
+
+\begin{theorem}\label{thm:paired}
+Under $P$, or under any change of law in Section~\ref{sec:lawlink},
+the largest integer $k$ satisfying
+\[
+ \Prb\{R\le n,\ T+k\le R\}\ge0.97725
+\]
+is 25. If the event instead credits every reference timeout for
+which the coupled procedure crosses, the largest $k$ is 26.
+\end{theorem}
+
+Here are outward bounds for the original integer increments with
+the law perturbation included in the final two columns. The last
+column alone permits a reference timeout. Such a timeout gives
+no finite pair of receipt times.
+
+\begin{center}
+\small
+\begin{tabular}{@{}crrr@{}}
+\toprule
+$k$ (s)& Both under $P$ & Both after transfer & Credit after transfer\\
+\midrule
+25 & $[.986121741,.986121852]$&$[.986101478,.986142115]$&$[.986768339,.986808003]$\\
+26 & $[.977223969,.977224130]$&$[.977198128,.977249971]$&$[.977864875,.977915973]$\\
+27 & $[.964421808,.964422032]$&$[.964389724,.964454116]$&$[.965056390,.965120199]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Reduction.}
+Put $d=k-1$ and $V=\Prb(R\le n,\ R\le T+d)$. The two probabilities
+are respectively $1-\Prb(R>n)-V$ and $1-\Prb(T>n)-V$.
+For $d=25$ we obtain
+\[
+ 10^9 V\in[22\,109\,407,22\,109\,560],\qquad
+ 10^9\Prb(R>240)\in[666\,463,666\,471]
+\]
+under $P$. Thus the upper probability for both crossing and a
+26 s lead is $0.977224130$. The upward adjustment
+in \eqref{eq:transport} is $0.000025841$, leaving only 29 parts
+per billion below the target. Lean also checks this last implication directly. In parts per
+billion let $p\le10^9-22109407-666463$ and let $r$ be the
+perturbed probability in the same units. The premise
+$99999997(r-p)^2\le3p(10^9-p)$ implies $r+29\le977250000$
+by using the nonnegative squares $(r-p-25841)^2$ and
+$(p-977224130)^2$. The proof needs the late first hits,
+the discrete threshold convention and numerical errors together.
+The event concerns a paired input. The earlier class converse allows
+a different policy at every history and addresses a different
+question.
+
+\clearpage
+\subsection{A finite cut and an absorbing recurrence}
+
+\begin{proof}[Proof of Theorem~\ref{thm:paired}]
+Work under $P$ before applying \eqref{eq:transport}. Add to each
+independent packet score a fresh sum of 32 independent uniforms on
+$[-w/32,w/32]$, $w=10^{-8}$ nats. This is a proof device.
+The cumulative perturbation is at most $\epsilon=nw$ at every
+original look. Use the \emph{same} perturbed path at both barriers.
+Let $T',R'$ denote its first hits at $l,h$.
+
+For a lower bound on $V$ set $l=a-\epsilon$, $h=b+\epsilon$.
+Then $R'\le n$ and $R'\le T'+d$ imply $R\le R'\le n$ and
+$T\ge T'$. For an upper bound take $l=a+\epsilon$, $h=b-\epsilon$.
+Now on the original event $R'\le R\le n$ and $T'\ge T$.
+These inclusions include exact ties. Each marginal survival
+probability is increasing in its own barrier.
+
+Write $K_I$ for convolution with the noisy packet law followed by
+restriction to $I$. Initially take $A_0$ to be a unit point mass
+at zero. Use $m=n-d$ and
+\[
+ A_j=K_{(-\infty,l)} A_{j-1},\quad
+ B_m=K_{[l,h)}\left(\frac{1}{m}\sum_{i=0}^{m-1} A_i\right),\quad
+ H=K_{(-\infty,h)} .
+\]
+For a positive measure write $|\cdot|$ for its mass. Then
+\begin{equation}\label{eq:lag}
+ \Prb(R'\le n,\ R'\le T'+d)=1-\left|H^d(A_m+mB_m)\right|.
+\end{equation}
+Indeed, if $T'\le m$, the complement requires survival below $h$
+at the first lower hit and for $d$ further looks. A direct jump
+over both barriers contributes nothing to this complement.
+The measure $mB_m$ contains precisely the retained first hits.
+For $T'>m$, every upper hit through $n$ would be close enough
+to the lower one. The complement then requires survival for the
+final $d$ looks starting from $A_m$. The future increments from
+either starting point have the same independent law. The cases are
+disjoint. This gives \eqref{eq:lag} by linearity. The marginal
+survival probabilities are $|A_n|$ and $|H^n A_0|$.
+
+For the computation replace $-\infty$ in the intervals by $-32$.
+Let $Y$ denote one noisy packet. Directed exponential bounds on
+the 17 distinct increments give $\E e^{-Y}\le1$ and
+$\E e^Y\le e$, using $\log x\le x-1$ before powering. Hence the
+probability of a visit below $-32$ is at most $e^{-32}$ by the
+maximal inequality. This controls truncation on the entire path.
+
+\clearpage
+\paragraph{Fourier tail.}
+Recursive Fourier calculations for discrete barriers have a long
+history \cite{feng,fang}. Here the underlying slot law is finite
+and the comparison requires explicit error bounds. Periodize the new
+packet density with period $P_0=192$. As both positions belong to
+$[-32,101]$, every extra image requires a packet of absolute size
+at least 59. Its total spurious mass over the integration interval
+is at most $2e^{-58}$ by the exponential bounds. Image intervals
+are disjoint. At $\nu_j=2\pi j/P_0$ the multipliers are
+\[
+ A(j)=\left(\sum_r p_r e^{-i\nu_j x_r}\right)^{250\,000}
+   \operatorname{sinc}^{32}(\nu_j w/32),\qquad
+ \operatorname{sinc}(x)=\sin(x)/x
+\]
+with value one for sinc at zero. Keep $|j|\le640$. For $J=10^{12}$,
+integration of the inverse power gives
+\[
+ \sum_{|j|>J}|A(j)|\le
+ \frac{2J}{31}\left(\frac{32P_0}{2\pi wJ}\right)^{32}.
+\]
+For $640< j\le J$, expand the squared modulus of the one-slot
+transform and apply $1-v\le e^{-v}$ to get
+\[
+ |A(j)|\le \exp\left(-250\,000\sum_{r<s}p_rp_s
+         [1-\cos(\nu_j(x_r-x_s))]\right).
+\]
+The kernel bounds the magnitude of this exponent below by 62 on
+17,324 consecutive integer intervals. To check an interval $[c,d]$,
+put $D=10^{15}|x_r-x_s|$, $U_0=10^{15}P_0$, $r_0=cD\bmod U_0$.
+A lower bound in turns for the distance to the nearest integer is
+\[
+ \max\{0,\min(r_0,U_0-r_0-(d-c)D)\}/U_0 .
+\]
+Use 6.282 radians per turn as a lower multiplier and round down
+to $10^{-4}$ radians. Since $1-\cos$ increases on $[0,\pi]$, the
+Taylor polynomial through degree eight at the resulting argument
+gives a lower bound. Bisect an unresolved interval and require
+complete coverage. The total omitted sum, using $2Je^{-62}$ for the
+intermediate frequencies, is below $10^{-14}$. This also bounds
+the $L^1$ error of density truncation over one period. Absolute
+summability justifies inversion.
+
+\paragraph{Restricted propagation.}
+If $c_j=\int e^{-i\nu_j x}\,\dt\mu(x)$, form $d_j=c_j A(j)$.
+A restricted polynomial has density
+$\mathbf1_I(y)P_0^{-1}\sum_{|j|\le640} d_j e^{i\nu_jy}$.
+For $|r|\le640$ its exact retained moments are
+\[
+ c'_r=\sum_{|j|\le640} h_{r-j}d_j,\qquad
+ h_s=P_0^{-1}\int_I e^{-i\nu_s y}\,\dt y .
+\]
+Restriction need not preserve the band. The next convolution damps
+the omitted modes.
+
+\clearpage
+\paragraph{Propagation of error.}
+For the $D_0=1\,281$ retained modes use scale $Q_0=10^{21}$.
+The following details specify the allowances in \texttt{lag\_kernel.py}.
+
+\begin{enumerate}
+\item Work first at $V_0=10^{30}$. Use 24 terms for each arctangent
+in Machin's identity to enclose $\pi$ between adjacent units.
+Reduce a turn to $[-1/2,1/2]$ and divide the angle by eight.
+The degree-32 Horner argument in Section~\ref{sec:passage}
+costs fewer than 100 units after three squarings and the
+$\pi$ displacement. Allow 128 units per leaf for averaging and
+powering. The product of errors in each multiplication costs
+less than one further unit since $(128\cdot250\,000)^2<V_0$.
+\item Use $1-\nu_j^2w^2/(6\cdot32)$ for the noise multiplier.
+The fourth-order error is at most $(\nu_j w)^4/24$ by symmetry
+and bounded support, and $|\nu_j|<21$ on the retained band.
+For $h_s$, divide the difference of endpoint phases by $2\pi i s$,
+using relative length for $s=0$. Including the final coordinate
+floors, both types of coefficient have complex error at most $2/Q_0$.
+\item Check that the input coefficients and the rounded $d_j$
+have modulus at most two. Compute the moment convolution exactly
+on the integers before flooring. The output moments differ from
+those of the represented restricted polynomial by at most
+$(4D_0+2)/Q_0$. A further floor at an averaging step still gives
+at most $5D_0/Q_0$. This is a local error relative to that
+polynomial, separate from its distance to the true measure.
+\item The local error in $L^1$ relative to the exact transition
+on the represented input is at most
+\[
+ D_0(5D_0+8)/Q_0+2(10^{-14}+2e^{-58})<s=4\cdot10^{-14}.
+\]
+Indeed the first term bounds the sum of the errors in the
+$d_j$. The second allows total variation norm two. The exact
+restricted convolution contracts this norm on signed measures.
+Each target measure has mass at most one, so induction using
+the accumulated errors also verifies the bound of two.
+\item The errors for $A_m$ and $B_m$ are bounded by $ms$ and
+$(m+1)s$. Normalize $A_m+mB_m$ by $m+1$, propagate $d$ steps,
+then restore the scale. The error including the final moment
+costs less than $(m+1)(m+1+d+2)s$. Including spatial truncation,
+$3\cdot10^{-9}$ suffices for each probability here.
+\end{enumerate}
+Round out to integer parts per billion before transport.
+The resulting bounds and monotonicity in $k$ prove both claims.
+\end{proof}
+
+\clearpage
+\subsection{What the two time comparisons would require from a service}
+\label{sec:pairedservice}
+
+The computation in \texttt{paired\_lead.py} multiplies polynomials
+of shifted nonnegative integer coefficients. Both arguments are
+shifted by $5Q_0$. Each coefficient of their product is at most
+$1\,281(9Q_0)^2<10^{48}$. Thus 48 decimal digits per field give
+no carry between fields. Each required middle coefficient includes
+every entry of the shorter vector. Subtract the cross terms and
+the constant offset using the corresponding moving sum. Decimal
+multiplication is exact on these integers with rounding traps.
+Three real products compute the complex product. Independent tests
+use direct signed summation. Lean checks the order of hits, the
+smoothing inclusions, the split at $m$ and both timeout conventions.
+The numerical kernel is outside the formal proof.
+
+\paragraph{Differences of quantiles.}
+Let $l(t),u(t)$ be the earliest and latest receipt bounds of
+Section~\ref{sec:service} at block $t$. A probability of envelope
+failure $e$ adds $e$ to each earlier upper probability and subtracts
+$e$ from each later lower probability in Theorem~\ref{thm:five}.
+All five brackets hold through $156\,639$ parts per billion.
+At the illustrative $50\,000$ parts per billion the 42 s contrast
+becomes $[41.836,42.164]$ s cold and $[41.881,42.119]$ s warm by
+subtracting opposite endpoints. The recurrence permits strict
+separation up to a constant checker cost of $1\,236\,335\,245\,319$
+ps cold and $1\,236\,595\,360\,926$ ps warm per block. At 1.25 s
+both probability tests still hold but the clock intervals overlap.
+
+\paragraph{Lead on one paired request.}
+Use a common request origin and a valid envelope under the joint
+workload. Require both crossings by 240 s of acquisition. A receipt
+may follow. On good executions the coupled receipt lead is at least
+$\min_{1\le t\le n-k}[l(t+k)-u(t)]$ if $R-T\ge k$. For a smaller
+lag it is at most
+$\max_{1\le t\le n}[u(\min(n,t+k-1))-l(t)]$.
+These inequalities use monotonicity of the two bounds.
+Debit $2e$ for possible service failures by a union bound.
+No independence from the observations is needed.
+
+At the same illustrative failure allowance the largest receipt
+lead attained with probability at least $0.97725$ lies in
+$[24.836,26.164]$ s cold and $[24.881,26.119]$ s warm. The
+lower end uses $k=25$ and the upper end uses $k=27$.
+Using the $k=26$ upper bound after the law change would
+require at most 14 parts per billion per service. These are
+conditional projections. A service exception cannot cover failure
+of a physical security assumption.
+
+\clearpage
+\subsection{All integer leads in one reverse pass}\label{sec:reverse}
+
+Equation~\eqref{eq:lag} gives the full lead distribution without
+propagating a separate forward process for every lag. At each cut
+retain $C_m=(A_m+mB_m)/(m+1)$. Use $I=[-32,h)$ and let $g_j(x)$
+be the probability starting in $I$ of staying there for $j$ more
+packets, zero off $I$. For packet density $f$,
+\[
+ g_0=\mathbf1_I,\qquad
+ g_{j+1}(x)=\mathbf1_I(x)\int_I f(y-x)g_j(y)\,\dt y .
+\]
+The measure $g_j(x)\,\dt x/P_0$ starts with the restriction
+coefficients of $I$. Its update is restricted convolution with the
+\emph{reflected} packet law. Thus conjugate the multipliers and
+retain the same barriers. For $d>0$, let $c_j,r_j$ be the Fourier
+coefficients of $C_m$ and $g_{d-1}(x)\,\dt x/P_0$ respectively.
+One connecting packet gives the finite approximation
+\[
+ |H^d C_m|\ \simeq\ \sum_{|j|\le640} c_j A(j)\overline{r_j}.
+\]
+At $d=0$ use the mass. To compute upper-barrier survival alone
+replace $C_m$ by the unit atom at zero. The program
+\texttt{lead\_curve.py} uses $O(n)$ such transitions for all
+$n$ integer leads.
+
+The exact reverse step contracts the supremum norm. For $g_j$ itself
+the $P_0$ multiplier cancels the Fourier normalization. The same
+tail sums, local errors and spatial bound as above apply, now
+uniformly on $I$. Hence the supremum error after $d-1$ steps is at
+most $(d-1)s$. The normalized measures have norm at most two.
+For the connecting step, the two moment errors of $5D_0/Q_0$ and
+the multiplier error of $2/Q_0$ cost at most $D_0(20D_0+8)/Q_0$.
+Add four times the Fourier and spatial tails to obtain less than $2s$.
+The reverse error against the represented forward measure costs at most
+$(d-1)s(1+(m+1)s)\le ds$. The forward error against exact survival
+costs at most $(m+1)s$. With $m+d=n$, rescaling costs less than
+$(n+1)(n+8)s$ including those terms. The same $3\cdot10^{-9}$
+allowance suffices after lower truncation. The three critical rows
+also have the forward-only check of Theorem~\ref{thm:paired}.
+
+For the upper barrier there is also a direct survival calculation
+at all 240 looks, using only forward convolution. Across both
+perturbations the largest absolute difference before rounding is
+below $6.41\cdot10^{-19}$. At looks 3, 80 and 81 this changes
+one endpoint by one part per billion under directed rounding.
+The intervals intersect. The program checks the original forward
+values separately, then intersects the bounds implied by nesting
+and uses $\Prb(R\le n,\ R\ge T+n)=0$.
+
+\clearpage
+\subsection{A paired question with a different answer}
+
+\begin{figure}[ht]
+\centering
+\input{lead_plots}
+\caption{Two views under $P$. The dotted line is the $97.725\%$
+target. Panel A shows the two first-hit distribution functions.
+Panel B uses their joint law on one input, charging a timeout by
+either procedure as a failure. Values between ticks use the value
+at the preceding integer. All decisions use the numerical intervals.}
+\label{fig:twoviews}
+\end{figure}
+
+The two marginal quantiles are $215-173=42$ s apart.
+For a lead that large on a common input the joint probability
+under $P$ is only in $[.321340248,.321341035]$.
+Allowing the change of law gives $[.321259362,.321421921]$.
+The two times are highly dependent. The additional amount of
+evidence required at the second gate is fixed, even for a
+history reaching the first gate late. The time to accumulate
+that evidence depends on the overshoot and the remaining tape.
+
+With the law allowance the largest integer leads certified at
+probabilities $0.50,0.95,0.97725,0.99$ are respectively
+$38,27,25,24$ s. Crediting a slower timeout changes only the
+third of these four answers. The finite order, perturbation
+inclusions, split at $m$ and timeout identities have also been
+checked in Lean. The probability integration remains outside Lean.

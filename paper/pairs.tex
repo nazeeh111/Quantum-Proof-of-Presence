@@ -1,0 +1,226 @@
+\clearpage
+\section{Three comparisons on one known recording}\label{sec:comparisons}
+
+In all three comparisons we timed fresh processes on the March
+recording of Section~\ref{sec:marchreceipt}. The prior and the
+observations determining the stops were known. Each new datum is a
+group of independently checked deliveries on a shared machine. The
+outcome is conditional on the chosen tape, release calendar and
+the preceding operating histories. Nothing here estimates the law
+of a new optical input.
+
+\paragraph{A common criterion.}
+A service must supply the required checked certificate by a stated
+deadline. The reference uses valid stopping. Require its receipt in
+a specified later interval, so both a marginal deadline and a paired
+lead follow from a single event. Count an interruption, an unqualified
+time or a timeout against the entire group. Only complete, independently
+verified returns count. Record timing before dispatch and through
+controller receipt after exit, including calibration, refitting,
+registration and publication. Do not inspect time outcomes before
+the registered looks. Preserve every enrollment on recovery.
+
+Write $p_i$ for the probability of failure of this joint event
+given all earlier requests. Let $S$ be the observed failures in
+$n$ enrollments. The null relevant to a positive conclusion at
+that look is that $\sum_i p_i\ge q=n(1-\eta)$ on the encountered
+history. An unconditional error bound must control
+\[
+  \Prb\bigl(S\le k,\ \textstyle\sum_{i=1}^n p_i\ge q\bigr).
+\]
+We cannot instead condition on the realized vector of $p_i$.
+If the procedure stops at another look, one may either complete
+the underlying path arbitrarily or count an unreached look as
+incapable of a positive conclusion.
+
+\begin{proposition}\label{prop:delivery}
+For the joint event above the following upper bound allows arbitrary
+dependencies on previous requests.
+\[
+ H_k(q)=e^{-q}\sum_{j=0}^k(k+1-j)\frac{q^j}{j!}.
+\]
+When $k=0$ and $0\le q<n$, the smaller $(1-q/n)^n$ suffices.
+\end{proposition}
+
+\begin{proof}
+For $k=0$, multiply each success indicator by the inverse of its
+conditional probability. Set the multiplier to zero when this
+probability vanishes. The product has expectation at most one.
+On the all-success event, outside a null set, the arithmetic-geometric
+mean inequality bounds the product of the original probabilities
+by $(1-q/n)^n$ whenever the conditional failure sum reaches $q$.
+
+\clearpage
+For the general bound put $H_{-1}=0$ and $H_j(0)=j+1$ for $j\ge0$.
+An elementary differentiation of the finite sum gives
+\[
+ H_j'=H_{j-1}-H_j,\qquad H_j''(x)=e^{-x}x^j/j!\quad(x\ge0).
+\]
+Thus $H_j$ is convex, and $H_{j-1}\le H_j$ pointwise. If the
+unpaid failure mass is $r\ge0$ and a new failure has conditional
+probability $p$, set $z=\min(r,p)$ and $x=r-z$. The expected
+next potential when $j$ misses are still allowed satisfies
+\begin{align*}
+ (1-p)H_j(x)+pH_{j-1}(x)
+ &\le (1-z)H_j(x)+zH_{j-1}(x)\\
+ &=H_j(x)+zH_j'(x)\le H_j(r).
+\end{align*}
+Use zero after the allowance is exhausted by an excess miss.
+Start at $H_k(q)$ and subtract the predictable failure probability
+from the remaining mass at every step, clipping at zero. On the
+event of interest the terminal potential is at least one. Iterated
+conditioning proves the claim. In particular there is no assumption
+that background load changes independently of the previous results.
+\end{proof}
+
+\paragraph{What the criterion implies.}
+For candidate deadline $a$ and reference interval $[b,c]$, with
+$a<b$, a qualifying request certifies a lead of at least $b-a$.
+The same indicator is bounded by each marginal deadline indicator,
+by their conjunction, and by the indicator of such a paired lead
+with both services succeeding. Furthermore a reference return
+strictly before $b$ contradicts the event. The statements concern the
+equal-weight mixture of encountered conditional laws. They do not
+require that every one of these laws separately attain the target.
+
+\paragraph{Precision.}
+For the three looks with $k=0,1,2$ respectively, and the separate
+three-service comparison with $k=3$, the following error ceilings result.
+\begin{center}
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$n$ & $k$ & $q$ & Upper bound\\
+\midrule
+180&0&4.095&0.016655746283\\
+280&1&6.370&0.014330772718\\
+348&2&7.917&0.018287928031\\
+396&3&9.009&0.028625756934\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use the degree-64 positive series for the exponential denominator
+in the first three rows and degree 71 in the fourth. A separate
+reader used degree 90 and integer ceilings throughout.
+
+The Lean development gives an independent finite-tree derivation.
+Put $P_j(x)=e^xH_j(x)$. For $j=0,\ldots,3$ factor the update
+as $[(1-z)P_j(x)+zP_{j-1}(x)]e^z\le P_j(x+z)$.
+Replace $e^z$ by its degree-four Taylor polynomial plus $z^5/100$,
+an upper bound on $[0,1]$. The right side minus the resulting
+left side has nonnegative coefficients. For the four final quotients
+use the degree-13 lower sum at $q/16$ raised to the sixteenth power.
+For the separate all-success test of 140 pairs the kernel uses
+the observable-history inequality with positive tilt $10^{-12}$,
+at the same upper ceiling $0.039883666362$ as the arithmetic-geometric
+mean bound. Adding all five ceilings gives $0.117783870328$.
+Thus a success chosen across the three experiments would have no
+simultaneous $95\%$ guarantee from this argument.
+The computations assume the stated conditional laws. They do not
+validate a clock or a recorded outcome.
+
+\clearpage
+\subsection{A completed score on a paced input}\label{sec:timedpair}
+
+We timed the completed version of the stopped reference in
+Section~\ref{sec:advance}. Both services refit from five million
+calibration slots on every request. They run concurrently on a shared
+arm64 computer. Alternate the launch order. The original files
+and an authenticated packet index are local prerequisites.
+The input schedule imposes 250 kHz, with each read gated by the
+release of its whole packet. The completed score needs $29\,499\,402$
+observations and is charged for $29\,500\,000$, saving no release
+time from its final 598 unscored slots. The reference needs
+$37\,000\,000$. The two last releases are at 138 and 168 seconds,
+including calibration. Both arms keep the same geometry, allowance
+480 and risk $2^{-64}$ for separate deployments.
+
+Require the completed receipt by 160 s and the stopped reference
+in $[167.98,300]$ s, after expanding both clock intervals as in
+Section~\ref{sec:marchreceipt}. Close at the first qualifying look
+in the first three rows above or on first finding at least three
+failures at a look. The error sum is at most $0.049274447032$.
+There were two misses at 180 groups and three at 280. The study
+therefore \emph{failed} its registered test and closed for futility.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Receipt & Delivered & Median cost (s) & Empirical rank 274 (s)\\
+\midrule
+Completed &279&140.220&$[145.057620895,149.645142918]$\\
+Stopped &279&170.286&$[175.596141252,178.580356150]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The median uses completed monotone times. The empirical target
+includes every assignment with unknown time in $[0,\infty]$.
+The rank difference is between $25.950998334$ and $33.522735255$ s.
+There were 278 certain paired improvements, one ambiguous comparison
+and one interruption. In 278 assignments the candidate upper time
+even beat $167.9822$ s, the earliest admissible reference release
+after allowing 1 ms and 100 ppm. Under the bounded release clock
+the empirical rank lead over this ideal floor is at least
+$18.337057082$ s, independently of reference computation cost.
+
+\paragraph{All three misses.}
+In group 29 the two clocks diverged by about 1,035 s on each arm.
+In group 31 neither service delivered. The pending certificates
+later passed offline inspection, with no timing credit. In group
+270 publication at 141.722 s preceded controller receipt at
+164.169 s on the monotone clock. A publication-only endpoint
+would have concealed this last failure. There were no observed statistical timeouts. There were 139 qualifying groups of the 140 starting
+the candidate first, and 138 of the other 140.
+
+\clearpage
+\subsection{Sensitivity of the measured curves}\label{sec:secondarytime}
+
+This analysis was defined after observing the paired result and
+some interruptions. It supplies a retrospective sensitivity
+calculation, with no change to a registered decision. At any time
+use the two observable indicators of certain and possible receipt.
+Each is adapted to the recorded history. Under the clock premises
+their conditional expectations bracket that of true timely receipt.
+For either indicator $X_i$ with conditional mean $\mu_i$, let
+$S=\sum_iX_i$ and $\bar\mu=n^{-1}\sum_i\mu_i$.
+For $r>0$ the product of $r^{X_i}/(1+(r-1)\mu_i)$ has expectation
+one. Thus, except with probability at most $\delta$,
+\[
+ [1+(r-1)\bar\mu]^n \ge \delta\, r^S
+\]
+by Markov's inequality and the arithmetic-geometric mean inequality.
+Use $r=3,16$ for certain indicators and $r=1/3,1/16$ for possible
+ones. Invert with exact integers and round out in millionths.
+Include every integer second from zero through 300 or 600,
+each service, and every permissible look. For this fixed list
+the union bound gives simultaneous coverage at least $0.95$ with
+\[
+ \delta^{-1}=80(3\cdot2\cdot301+2\cdot601+3\cdot301)=312\,880 .
+\]
+This coverage statement assumes fixed rules. It cannot validate
+selection of an analysis using earlier results.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Time (s) & Completed & Stopped & Completed band & Stopped band\\
+\midrule
+140&109--117&0--1&$[.232959,.594067]$&$[0,.057177]$\\
+150&274--276&0--1&$[.900363,1]$&$[0,.057177]$\\
+160&277--279&0--1&$[.923027,1]$&$[0,.057177]$\\
+170&278--280&104--107&$[.932876,1]$&$[.218720,.557815]$\\
+180&278--280&274--276&$[.932876,1]$&$[.900363,1]$\\
+300&278--280&278--280&$[.932876,1]$&$[.932876,1]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two count columns run from certain through possible, among
+all 280 groups. The monotone means on 279 complete pairs were
+140.775 and 170.885 s. Test holds averaged 83.620 and 132.529 s,
+and all remaining streaming gaps through publication, after removing
+direct reads, decodes, fitting, registration, startup and holds,
+averaged 26.577 and 6.832 s. The reference build occupied 2.629 s
+including 0.918 s concurrent with calibration. No build interval
+is added twice. Neither the active tape nor every service cost
+is interchangeable across experiments.

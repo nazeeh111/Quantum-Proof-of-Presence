@@ -1,0 +1,52 @@
+\clearpage
+\section{Integrity of two further optical recordings}\label{sec:blind}
+
+We eventually obtained two additional files from the NIST
+archive of Shalm et al.~\cite{shalm}. They are labelled blind in
+the source and were assigned in advance to integrity checks. Both
+original byte lengths, 2,600,519,664 and 1,314,108,156, refer to
+processed HDF5 recordings. We checked every station column against
+the registered digests, preserving order. The 17:04 run was on
+18 September 2015 and the 03:12 run on 19 September. This analysis
+does not form trial pairs.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+File & Site & Settings & Code 3 & Sync entries & First index & Clicks\\
+\midrule
+17:04 & Alice &356,464,574 &2&28,711&15,545&513,702\\
+17:04 & Bob   &356,464,574 &0&28,711&15,545&531,943\\
+03:12 & Alice &182,837,253 &0&18&4,730,999&223,323\\
+03:12 & Bob   &182,837,253 &0&1&97,366,267&264,752\\
+\bottomrule
+\end{tabular}
+\end{center}
+First index means the minimum reported synchronization index,
+counting from zero. Clicks count nonzero words. Each row has as
+many click words as settings. Counts of sync entries can include
+repeated indices, and equal counts across stations do not establish
+alignment. The first invalid setting in the 17:04 Alice column has
+index 138,611,763. In the 03:12 Alice column the final 14,837,253
+click words are all zero. Neither observation identifies a physical
+cause.
+
+\paragraph{A retained parser failure.}
+The second implementation initially rejected unsigned 64-bit
+synchronization indices. All four station columns use this type,
+whereas the earlier two files used signed indices. The original
+reader accepted both. A separate mode of the second reader now
+checks the unsigned inputs, preserving the raw ordering and the
+indices of invalid settings. The two readers agree on the totals,
+the four detection masks and every full and partial six-million-row
+block. The last blocks contain 2,464,574 and 2,837,253 rows. We
+retained the failure in the record of the analysis.
+
+Together the files contribute 539,301,827 inspected positions at
+each station. Neither met the recorded requirement for a complete
+unambiguous stream. Dropping troublesome rows or selecting a more
+favorable alignment after observing outcomes would require a new
+argument. We did not score either recording, or count these
+failures as statistical timeouts.

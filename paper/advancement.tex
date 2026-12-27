@@ -1,0 +1,394 @@
+\clearpage
+\section{Completing the score without changing the predictor}\label{sec:advance}
+
+We now ask for a comparison that holds on each possible ordered
+input, including disagreements. This is a subsequent mathematical
+analysis. It leaves the earlier calibration and timing experiments
+intact. General results on domination of e-variables and on
+predictable products appear in \cite{larsson,clericoseq}.
+Nonsignaling identities have also been used to change Bell
+expressions \cite{knilltiming,renou}. Here we require a common upper
+normalization, a lower mean for pricing the full robustness budget
+and an explicit advance in slots. Overshoot correction
+\cite{fischer} addresses a related sequential question by a different
+construction.
+
+\subsection{A complete class on the symmetric diagonal}
+
+Use the notation of Theorem~\ref{thm:diag}. For a table $T$ let
+$L_T,U_T$ be the minimum and maximum deterministic means.
+A \emph{cover} at $U$ means that every one of its 16 cells belongs
+to some deterministic assignment with mean $U$.
+Order tables by pointwise comparison of \emph{all} agreement
+and disagreement entries. Fix $U>0$ throughout.
+
+\begin{theorem}\label{thm:complete}
+Among nonnegative symmetric scores with tripartite nonsignaling
+mean bounded above by $U$, the maximal scores are precisely
+\[
+   F=T,\qquad H_{xya}=\bar T_{xya}+(-1)^x d_y
+\]
+with nonnegative entries, $U_T\le U$ and a cover at $U$.
+Every admissible score admits such a majorant. Its extrema are
+$L_T,U$, and its lower extremum is at least the original one.
+\end{theorem}
+\begin{proof}
+Negate the tables in \eqref{eq:dual}. Finite linear programming
+duality gives $T\ge F$ with $U_T\le U$ and
+$\sum_x\max_a(H_{xya}-\bar T_{xya})\le0$ at each $y$. Choose
+\[
+  \max_a(H_{0ya}-\bar T_{0ya})
+  \ \le\ d_y\ \le\
+  \min_a(\bar T_{1ya}-H_{1ya}).
+\]
+The shifted average dominates the old disagreement entries.
+The disagreement probability at fixed $y$ is independent of $x$,
+so each shift contributes zero in expectation. The average of the
+two single-return marginals is local by Lemma~\ref{lem:local}.
+The extrema are therefore $L_T,U_T$, attained by assignments with
+equal replies. The original minimum is at most $L_F\le L_T$.
+
+Process the cells of $T$ in a fixed order. Add to each cell $4U$
+minus the largest current sum of an assignment using it. Keep $d_y$
+fixed and recompute the averages. No sum exceeds $4U$, no entry
+decreases, and each processed cell is covered permanently. This
+proves existence in one pass. Conversely, complete any putative
+symmetric dominator of a covered table in the same way. No covered
+cell can increase, so the agreement table is unchanged. The two
+opposite signs of each shift force equality on disagreements as well.
+\end{proof}
+
+\clearpage
+\subsection{An explicit transform and a strictness certificate}
+
+For the corrected constant rule in \eqref{eq:k}, put
+$m_{xy}=\min_a\bar F_{xya}$ and start from $T=F$. At each $y$ set
+\[
+     d_y=\tfrac12(m_{1y}-m_{0y}).
+\]
+The least new disagreement entry at either $x$ is now
+$(m_{0y}+m_{1y})/2$, at least the old common value. For an averaged
+rule use zero shifts. Apply the cover pass at $U=U_F$. Thus the
+executable comparison requires no optimization solver. The slope
+$1-L_T/U$ can only decrease relative to a valid lower price based
+on the old minimum or a lower bound on it. In particular, the
+new lower price applies to both older constant rules considered
+here. It would be unsafe to keep the old increments and assume
+that the new slope applies to them.
+
+\paragraph{Geometric form.}
+Mix covering assignments with positive weights. The resulting
+binary marginal has full support. Its maximizing face cannot
+require a positivity equality. At most one oriented CHSH sum is
+tight. Two distinct nonopposite orientations share two signs and
+their sum would be strictly less than four at full support.
+By the binary facet description \cite{pironiopoly}, the completed
+functional on the affine hull is constant or has the form
+$U+\lambda(S-2)$ with one CHSH sum $S$ and $\lambda>0$.
+Indeed its normal belongs to the cone of active facet normals
+modulo affine identities. Its lower extremum is $U-4\lambda$.
+In the latter case the four unnormalized contrasts
+\[
+      T_{xy00}-T_{xy10}-T_{xy01}+T_{xy11}
+\]
+have common magnitude $16\lambda$ with odd sign parity. This
+magnitude is also the range of the four-cell sums over deterministic
+assignments. This identity provides a separate way to check the
+debit.
+
+\paragraph{Increasing ordered entries.}
+For a nonconstant table mix the eight maximizing assignments
+uniformly. For each setting the two winning cells have mass
+$3/8$ each and the losing cells $1/8$ each. Put probability
+$1/16$ on each of the four ordered mismatches and subtract
+$1/16$ from each binary cell to form the agreeing probabilities.
+A single-return marginal is unchanged, the disagreement probability
+is constant and the off-diagonal extension in Theorem~\ref{thm:diag}
+applies. Thus increasing even asymmetric entries by nonnegative
+amounts summing to $h$ raises the upper mean by at least $h/64$.
+The minimum conditional atom $1/16$ is best possible here. In any
+maximizer, the eight losing cells of the averaged marginal have
+total mass one over settings. Each contains at least twice the
+smallest ordered atom. In the constant case use the uniform law.
+
+\clearpage
+\subsection{An earlier look with the same acceptance guarantee}
+
+For the executable comparison use positive factors, lower log
+ticks and upper slope ticks. A second state maintains the original
+predictor. Its own prior, complete earlier packets, scores and
+running maximum fix the next candidate. Do not feed the gains from
+the improved table back to this choice.
+
+\begin{theorem}\label{thm:advance}
+Suppose each predictable candidate is replaced by a table with
+weakly larger lower log ticks on every symbol and no larger upper
+slope ticks. Keep the original predictor and the full allowance $B$.
+At the start of a packet of $m$ slots let $G$ be the accumulated
+gain in log ticks, $C,C'$ the old and new peak slope ticks including
+the candidate just chosen, and $r$ its largest original log tick.
+Define
+\[
+ d=\begin{cases}
+ \min\{m-1,\lfloor(G+B(C-C'))/r\rfloor\},&r>0,\\
+ m-1,&r\le0 .
+ \end{cases}
+\]
+Check the new paid score after $m-d$ slots and at $m$ if distinct.
+On every common tape on which the original crosses at this packet
+end, the transformed test crosses by the earlier look or has
+already crossed. Its false acceptance probability obeys
+Theorem~\ref{thm:stop}.
+\end{theorem}
+
+\begin{proof}
+The difference between the new paid sum at the first look and the
+old one at the packet end is at least $G+B(C-C')-dr$. This is
+nonnegative by construction. If needed the last $d$ slots are
+read with exactly the same candidate before updating the
+original predictor. Each candidate and each look is predictable,
+including in the final partial packet. Only the transformed
+process can issue a certificate. All earlier assumptions on losses,
+settings, timing, attempt accounting and numerical rounding remain
+in force. Extend stopped paths on the same immutable acquisition
+for comparison only. Taking expectations of the pointwise inclusion
+orders the acceptance probabilities under every such common law.
+\end{proof}
+
+Changing the selection rule can spoil the comparison. Use the fixed
+reference and its $X$-swapped copy, resolving ties toward the first.
+A prior consisting of one observation of symbol 10 yields a tie
+under the original utilities. Recomputing with completed tables
+selects the second. In a single block of 250,000 copies of symbol
+30 the first passes while the second fails. Both constructed
+histories are finite controls. No frequency is inferred.
+A premature end, a failed checker or a restart cannot grant an
+additional uncharged look. If the earlier decision alters device
+inputs, the common-tape inclusion does not order the resulting
+experiments.
+
+\clearpage
+\subsection{Sharp uniform advances and observed ordered prefixes}
+
+A uniform lower bound uses the least candidate slope reduction
+times $B$ divided by the largest positive old log tick, rounded down
+and limited by the shortest packet minus one. Indeed the difference
+of the maxima dominates the minimum difference. For the fixed
+analytical reference with 250,000-slot packets, this gives 614
+slots under the setting-wise price and 234 under the coupling
+price. To verify sharpness, use agreement cell numbers
+$4(x+2y)+a+2b$ and place the following runs of cells $1,2,7$ in
+order in the first packet.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Price & Cell 1 & Cell 2 & Cell 7 & $d$ & New margin at $m-d-1$\\
+\midrule
+Setting-wise & 86 & 105,564 & 144,350 & 614 & $-13\,475\,214\,927\,997$\\
+Coupling & 172 & 105,641 & 144,187 & 234 & $-14\,029\,543\,983\,352$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The old rule crosses at the end. The completed margin is below
+zero through the indicated slot, checked also at the earlier run
+boundaries since each segment is linear. A throughput of 250 kHz
+would assign 2.456 ms to 614 slots. A whole-packet release may
+erase that difference entirely.
+
+\paragraph{Known recordings.}
+We retained all prior policies on the two-party tapes in
+Section~\ref{sec:archives}. The original results preceded this
+secondary design. Original order, one attempt, $2^{-64}$, $B=480$,
+and the plan's original geometry are preserved within a comparison.
+The first five rows below also illustrate the limited information
+available from unordered counts. All fifteen new decisions crossed.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Tape & Original rule & Old slots & New, full packets & New, ordered\\
+\midrule
+March & Endpoint &55,110,210&29,500,000&29,499,402\\
+& Stopped &37,000,000&29,500,000&29,499,402\\
+& Tuned common &35,000,000&33,250,000&33,249,778\\
+& Adaptive average &29,750,000&29,750,000&29,750,000\\
+& Locked average &29,750,000&29,750,000&29,750,000\\
+\midrule
+Colorado & Endpoint &60,000,000&5,750,000&5,749,408\\
+& Stopped &7,750,000&5,750,000&5,749,408\\
+& Tuned common &6,500,000&6,000,000&5,999,790\\
+& Adaptive or locked average &5,750,000&5,750,000&5,750,000\\
+\midrule
+Separated & Endpoint &60,000,000&3,750,000&3,749,434\\
+Colorado & Stopped &5,000,000&3,750,000&3,749,434\\
+& Tuned common &4,250,000&3,750,000&3,749,792\\
+& Adaptive or locked average &3,750,000&3,750,000&3,750,000\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{How much comes from the score?}
+
+The stopped reference already has early looks. On March,
+7,500,000 saved slots come from changed factors and charging at
+the original packet ends. Only 598 come from the extra look.
+The latter numbers on the Colorado recordings are 592 and 566.
+No averaged policy gained a slot. Earlier inspection alone does
+not explain the large differences.
+
+The recorded histograms can independently bound the first hit.
+For the head of a packet, sum the largest available log ticks up
+to the required multiplicities to obtain the greatest possible head
+score. Taking the smallest gives the least. If the head fails,
+the full packet, the updated predictor and hence all subsequent
+choices are independent of the within-packet order. Thus the
+first possible head or full-packet hit and the first unavoidable
+hit are sharp bounds over all such orderings. For the March
+stopped comparison these bounds are $25\,999\,402$ and
+$29\,500\,000$. The other two stopped ranges are
+$[2\,999\,408,5\,750\,000]$ and $[1\,749\,434,3\,750\,000]$.
+A raw prefix is still required to verify the observed times.
+The repeated response in these replays conceals disagreements.
+
+\subsection{A projected lead on one honest input}
+
+We now return to the fixed analytical plans and law of
+Section~\ref{sec:lawlink}. No fitted recording or measured service
+time enters this argument. In nats let $S_j$ be the original
+cumulative lower log at packet $j$, $G_j$ the new cumulative gain
+and $T_x$ the first packet with $S_j\ge x$ through $N=240$, or
+infinity. Write
+\[
+ b=98.784923939836544,\qquad a=66.457479047836544 .
+\]
+These barriers include the old and new prices and the rounded
+threshold. The original hit is $R=T_b$. If $A$ is the packet
+containing the first new crossing, $A\le T_a\le R$ since the
+gain is nonnegative. $T_a$ is only a comparison walk. Its old
+increments do not license the reduced charge.
+
+Under the nominal law the one-look lower bound at 147 packets
+for $S_{147}+G_{147}\ge a$ is 0.978740286. It becomes 0.978715301
+after \eqref{eq:transport}. For the original rule the nominal
+probabilities are enclosed by
+\[
+\begin{aligned}
+ \Prb(R\le215)&\in[.976714324,.976714602],\\
+ \Prb(R\le216)&\in[.979412112,.979412362].
+\end{aligned}
+\]
+These straddle the target even
+after the model and service allowances. A difference in marginal
+deadlines need not occur on each path. To study that question
+we retain the original hit in the paired event.
+
+\clearpage
+\begin{theorem}\label{thm:credit}
+Under the same model uncertainty the event $R\le240,\ R-A\ge44$
+has probability at least $0.977639261$. With the service assumptions
+below, a cold receipt lead of at least $43.733497$ s with both
+crossings has probability at least $0.977539261$.
+\end{theorem}
+
+\begin{proof}
+First use the nominal law. The recurrence \eqref{eq:lag} gives
+the following bounds for $R\le240,\ R-T_a\ge k$.
+\begin{center}
+\small
+\begin{tabular}{@{}crr@{}}
+\toprule
+$k$ & Lower & Upper\\
+\midrule
+42 & .984207580 & .984208474\\
+43 & .977217773 & .977218985\\
+44 & .967963085 & .967964679\\
+\bottomrule
+\end{tabular}
+\end{center}
+This comparison alone is too weak. Put $h=0.72$ and
+$\tau=T_{a-h}$. The shifted event $R\le240,\ R-\tau\ge44$
+has probability at least $0.978042981$. If this event holds
+but $R-A<44$, then
+\[
+ \tau<A\le T_a\le R\le A+43,\quad
+ a-h\le S_\tau<a,\quad G_\tau<h .
+\]
+For one slot let $s,g$ denote the old log and the gain.
+The 32-term sum of $\exp(.202s-11.8g)$ against the nominal masses
+is at most $0.999999999511271$ by outward exponential bounds.
+Consequently $\exp(.202S_j-11.8G_j)$ is a nonnegative
+supermartingale for this honest law. The necessary shortfall
+at $\tau$ has probability at most
+$\exp(-.202(a-h)+11.8h)\le .008371094$.
+
+Append independent nominal packets if necessary. On the fresh walk
+after $\tau$ let $F,J$ be first hits of $h,b-a$ through 240 fresh
+packets. On the lost event the remaining distance to $b$ exceeds
+$b-a$ and that to $a$ is at most $h$. Hence
+\[
+     J\le R-\tau\le T_a-\tau+43\le F+43 .
+\]
+Using \eqref{eq:lag} at these smaller barriers bounds
+$\Prb(J\le240,\ J-F\le43)$ by $0.045170277$. Only the necessary
+shortfall up to $\tau$ enters the conditioning. We do not condition
+on a future upper hit. The lost probability is at most the product,
+rounded up to $0.000378125$. Subtraction leaves $0.977664856$.
+Apply \eqref{eq:transport} once to the original finite-tape event
+after eliminating the auxiliary continuation. This yields the
+first bound. The service calculation below gives the second.
+\end{proof}
+
+\clearpage
+\subsection{Numerical safeguards and elapsed projection}
+
+For the two-barrier walks we use the restricted Fourier
+propagation and reversed check in Section~\ref{sec:lead}. The
+period is 192 nats, the lower spatial cutoff is $-32$, and
+640 positive modes are retained. Each packet's smoothing support
+has radius $10^{-7}$. Move each comparison barrier in the adverse
+direction by 240 such radii. For this law the check through
+frequency $90\,000\,000\,000$ covers the integers beyond mode
+640 in 2,298 intervals. The discarded coefficient sum is at most
+$214\cdot10^{-18}$. The fixed-point scale is $10^{21}$. The
+largest forward--reverse survival discrepancy is at most
+$682\cdot10^{-21}$. A separate calculation propagates directly
+197 steps to the cut and 43 further steps at the upper barrier.
+All error charges including a three-part-per-billion pad enter
+the quoted bounds. The executable check rejects any unbounded
+frequency interval or excess error. These parameters are law
+specific.
+
+\paragraph{Ablation.}
+Bounding the fresh event by the union of $F>5$ and $J\le48$
+would charge $0.053946331+0.099760906$ in place of $0.045170277$.
+The corresponding delivered lower bound is only $0.976630185$.
+Preserving the dependence of the two future hits is material to
+the guarantee.
+
+\paragraph{Receipt.}
+Use the release and queue envelopes of
+Section~\ref{sec:pairedservice}. For the reference use the
+earliest start, last necessary slot and minimum transport. For
+the new service delay both fragments to the whole-packet release.
+At each stage charge two fixed costs and the full per-packet
+work, even when the first fragment suffices. Propagate separate
+serial production and checking queues. Add closing cost and a
+further 100 ms. With the stated gate, offset and drift allowances,
+subtract the latest new receipt for $j$ from the earliest reference
+arrival for $j+44$ over $1\le j\le196$. The minima are
+$43.7334972202$ s cold and $43.7784972202$ s warm.
+Two service exceptions of probability at most $0.00005$ each
+reduce the guarantee to $0.977539261$ by a union bound.
+Neither service independence nor empirical clock parameters are
+needed. These are conditional projections on an illustrative
+profile. They make no prediction about performance of a fitted
+rule on a particular host.
+
+At marginal target $0.97725$ the same example gives an upper
+cold deadline of 152.294 s versus a reference lower limit of
+221.026 s. The corresponding warm values are 147.349 s and
+216.126 s. These are separate quantiles, unlike the joint
+lead of Theorem~\ref{thm:credit}.

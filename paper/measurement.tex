@@ -1,0 +1,202 @@
+\clearpage
+\section{Measuring checked receipt}\label{sec:timed}
+
+\subsection{Independent packed validation}
+
+For high-volume input we leave the producer and its stopping
+decisions unchanged. The reference checker counts the translated
+buffer separately for each symbol. The alternative counts legal
+bytes in one pass in a small C11 kernel and invokes the reference
+mathematical checker on a private projection. Both processes read
+the recorded bytes. No record supplied by the producer alone can
+replace the separate check.
+
+\begin{proposition}
+For a pinned packed plan and stable byte, trace and certificate files,
+the two checkers accept the same evidence, conditional on correct
+execution and the stated trust in commitments. In particular this
+equivalence covers both valid timeouts and valid first crossings.
+\end{proposition}
+
+\begin{proof}
+For a legal byte $b$ the low three bits give $x+2u+4v$.
+The value of $u\oplus v$ is one exactly when $b\bmod8$ is
+$2,3,4$ or 5. The quotient by eight supplies the three responses.
+The kernel therefore counts the same 32 cells on every legal
+input. Bytes above 63 fail. The block cap of 15 million fits the
+unsigned 32-bit counters. Per block the wrapper checks the length,
+SHA-256 and histogram of precisely that prefix, verifies canonical
+encoding and updates the original hash chain.
+
+After verifying original bindings, change only the packed origin to
+binned replay in a private copy, null the per-block raw hashes and
+recompute the associated commitments. All remaining fields, including
+unexpected fields, pass to the strict reference schema. For these
+origins the only differences in validation are the raw and binding
+checks just performed. Induction on the frames gives the same
+predictable selection, directed tick sum, peak charge, prefix,
+termination and region enclosure. The original fields have already
+been checked. Only the original certificate is returned.
+\end{proof}
+
+Thus in fault-free execution on complete service requests there is
+no trade in honest statistical acceptance or risk for faster counting,
+even on dependent inputs. Wall-time failure and receipt still require
+measurement. Compilation and local binary integrity join the trusted
+computing base. This accelerator addresses the packed format only.
+In particular it cannot discard the tag checks on time-resolved input.
+
+\clearpage
+\subsection{Three prospective timing comparisons}
+
+These follow-ups use one shared arm64 host, fresh processes, one
+registered attempt per alternative and the bounded plan at
+$2^{-64}$. They do not combine the certificates of the alternatives.
+We fix the input order and acquisition assumptions across arms of
+a comparison. The protocols and analysis code precede their new
+enrollments. Pilot data, the one-path results and earlier studies
+were known. Separate campaigns can overlap. CPU contention,
+scheduling, load and caches can change during a run.
+
+\paragraph{Calibrated simulation.}
+Pair five services on each of 144 new streams. Generate a 150 million
+slot calibration histogram and 240 chronological packets of
+250,000 packed slots. The source is synthetic. Draw three uniform
+settings per slot and use an independent $1/512$ candidate mask for
+nonzero responses. A binomial count followed by a uniform subset
+implements independent marks under ideal draws. For each setting
+round each cumulative conditional probability through the seven
+nonzero codes to the nearest multiple of $2^{-62}$, with ties to even.
+The rounded numerators are at most $2^{53}$. On a candidate draw
+a uniform 53-bit mark and use these numerators as cut points.
+The zero mass is the complement. This is the sparse law of
+Section~\ref{sec:lawlink}.
+
+\paragraph{Fixed-plan simulation.}
+Compare the four stopped policies of Theorem~\ref{thm:five}. They
+require no new calibration sample. Draw a uniform 12-bit word. Its
+low three bits are the settings and its upper nine bits all zero
+identify a candidate. Let $D=500\,000\cdot10^{10}$. Use the integer
+agreement table for $P$. Equal replies get conditional numerator
+$499\,999$ times the cell entry and each mismatch gets $10^{10}/4$.
+Use the seven nonzero cumulative numerators multiplied by 512,
+all at most $D$, with a uniform integer below $D$ at candidates.
+This realizes $P$ exactly under ideal discrete draws. It does not
+convert the pseudorandom generator into physical challenges.
+
+\paragraph{Stored recording.}
+Use the identical 60 million-slot Colorado workload at its corrected
+endpoint for both implementations. The same calibrated plan and
+same response must be returned. No packet delays are imposed on
+this prepositioned recording. Run one service at a time, reversing
+a seeded order in the next pair. Follow closure by 32 pairs using
+the actual short stopped prefix, four pairs with all responses zero
+and eight cold endpoint pairs. A cold service includes archive
+authentication, conversion, storage and a fresh build where needed.
+These additional checks are descriptive. Repetition yields more
+service observations on the one path.
+
+\clearpage
+\subsection{Clocks and simultaneous uncertainty}
+
+For a paced request start the clock before the first launch. Each
+arm uses a dedicated local socket. The arm loads its code, receives
+its summary or plan pin, fits its menu or prepares its fixed table,
+writes its plan and spends its attempt. Let $o$ be its elapsed time
+to registration acknowledgment. The controller honors a request for
+packet $j$ only at or after $o+j+0.027$ seconds. The verifier
+selects the score before requesting that packet. An isolated
+concurrent checker reads the spooled prefix. The fixed study uses
+the one-pass kernel. The calibrated study uses the reference checker.
+
+Let $a$ be the eligibility time of the final packet, $r$ its
+request arrival, $s$ the start of the send, $b$ the last byte read,
+$p$ publication and $t$ caller receipt after the required comparisons.
+An exact wall-time partition is
+\[
+ t=o+(a-o)+(r-a)_++[s-\max(a,r)]+(b-s)+(p-b)+(t-p).
+\]
+Earlier work can overlap the wait or delay $r$. Do not add its CPU
+cost a second time. The packet generator and retrospective audit are
+outside the clock. The stored-input clock includes process exit,
+whereas the paced clock reports it separately. For both, enclose the
+range of monotone and UTC elapsed readings with an additional 1 ms
+plus 100 ppm of the larger reading on each side. Interpretation as
+an enclosure requires a clock premise. It cannot validate picosecond
+spacetime constraints.
+
+\paragraph{Monitoring.}
+Use Section~\ref{sec:campaign} with $q=3909/4000$. Count certain
+receipt only if the upper time bound meets the deadline. Possible
+receipt uses the lower bound. A verified timeout has infinite
+acceptance time and retains its measured cost. On an interrupted
+enrollment allow every time in $[0,\infty]$ for all arms and never
+replace the index. Corruption or an unresolved service error prevents
+a favorable report.
+
+Each test uses the exact inequality
+\[
+ \gamma z^{n-s}\ \ge\ [q+z(1-q)]^n
+\]
+with $s$ ones. For $z<1$ it supports a strict lower probability
+claim and for $z>1$ a strict upper claim, at error $\gamma$.
+Normalize each observable indicator by using its own conditional
+mean in the denominator of the product. The certain and possible
+indicators bracket true delivery pointwise and therefore bracket
+its conditional mean. The history need not reveal past true times.
+The product proof covers averages conditional on earlier resolved
+enrollments, including random histories. Ville's inequality covers
+all the specified inspections. It requires neither independence
+between arms nor stationarity across requests. Each family below
+uses total error 0.05. Their joint coverage is at least 0.85 by a
+union bound. None of these levels is a security parameter.
+
+\clearpage
+\subsection{Prespecified contrasts and decision times}
+
+\paragraph{Calibrated study.}
+The lower indicator requires certain delivery of the tuned
+average by 190 s and both reconstructed references, stopped and
+mandatory endpoint, by 360 s. The upper indicator allows either
+reference possibly delivered by 195 s. Use $(z,\gamma)=(1/50,.044)$
+and $(10,.006)$ respectively, once at $n=144$. Both gates would
+give a strict lead over 5 s against both references. All 144 joint
+successes and at least 14 requests with neither reference possibly
+early are necessary. The locked average and tuned common score
+remain descriptive.
+
+\paragraph{Fixed study.}
+One lower indicator requires the average by 168 s and the stopped
+reference by 300 s. A second requires the coupled plan by 194 s
+and the identical score with setting-wise charge by 300 s.
+The upper indicator allows either comparator by 200 s.
+Use $(4/25,.021)$ twice for the lower tests and $(5,.008)$ for the
+upper. Inspect after 208, 240, 272 and 304 enrollments. Stop on the
+first joint qualification or at the cap. Each supported comparison
+needs its own lower test and the shared upper test at closure.
+The respective margins exceed 32 and 6 s. This design cannot
+test a 29-parts-per-billion effect experimentally.
+
+\paragraph{Stored-input study.}
+Use the following deadlines, in seconds,
+\[
+ 4,6,8,10,12,16,20,25,32,40,50,64,80,100,125 .
+\]
+At each deadline use a lower indicator for certain receipt of the
+candidate by that time and the reference by 360 s, and an upper one
+for possible receipt of the reference by that time. Use $(1/5,.002)$
+and $(5/2,.001)$, respectively. Let $A$ be the smallest qualifying
+lower deadline and $B$ the largest qualifying upper deadline.
+Separately count complete pairs in which the candidate upper time
+is at most four fifths of the positive reference lower time and
+reference receipt is certain by 360 s. Use $(1/4,.005)$ with
+$q=1/2$ for this last indicator. Its conclusion concerns frequency.
+
+Inspect after 352 pairs, then every 32 pairs through 672.
+Stop at the first inspection with both endpoints, $4B\ge5A$
+and the majority test passing, or at the maximum. Qualification
+implies a candidate target time at most $A$ and a reference target
+time in $(B,360]$ s, a reduction of at least one fifth under the
+conditional mixture. A failure to clear a gate is inconclusive.
+The empirical rank is $\lceil nq\rceil$ and is reported separately
+from these statistical statements.

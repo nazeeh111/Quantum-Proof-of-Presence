@@ -1,0 +1,361 @@
+\clearpage
+\subsection{Optimizing the number of reserved pairs}\label{sec:allpairs}
+
+Reserving an additional pair multiplies the number of ranks by
+four but costs an ordinary measurement. We can optimize this trade
+over \emph{all} deterministic suffix lengths with no enumeration of
+large rank sets. Keep the ordinary score, law and gate of
+Theorem~\ref{thm:finish}. The length $b\geq0$ and the sole early
+look $N=n+b$ are chosen before data collection. Use exactly $n$
+ordinary slots and one subfair multiplier on the last $b$ setting
+pairs, with no earlier stops. Every rank must retain at least
+$\rho$. A later continuation is permitted.
+
+\begin{theorem}\label{thm:allpairs}
+Under $P$, the first total slot count attaining power $0.97725$
+and all suffix lengths attaining it are given below. The power
+lower bounds use the directed implementation. The constraint
+$\rho=0$ allows every nonnegative payoff.
+\begin{center}
+\normalfont\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+Minimum $\rho$ & First $N$ & Seconds & $b$ & Actual floor & Lower bound\\
+\midrule
+$1/8$ & $35\,845\,897$ & 143.383588 &10& $1/8$ &0.977250000626\\
+$0$   & $35\,818\,981$ & 143.275924 &10& $2^{-22}$ &0.977250004860\\
+$0$   & $35\,818\,981$ & 143.275924 &11& $2^{-22}$ &0.977250002892\\
+\bottomrule
+\end{tabular}
+\end{center}
+Keeping the realized loss when resuming through slot $60\,000\,000$,
+the joint miss probabilities are below $2^{-27}$ for the first row
+and $2^{-18}$ for the other two.
+\end{theorem}
+
+The first row saves 55.268 ms beyond the three-pair design. The
+second saves 1.654784 s relative to the ordinary single look.
+These are acquisition margins. Waiting to receive or verify a
+boundary packet can erase a margin. The result does not optimize
+over ordinary tables, interim stops, random suffix lengths, or
+additional information such as a separate challenge share.
+
+\paragraph{A finite converse.}
+Let $N_*$ be the first count in the relevant column. Entries below
+are upper bounds on power for each group with the stated maximum
+ordinary length $n$. They allow ideal logs and any terminal
+allocation subject to the floor. A group that includes an attaining
+$b$ is tested only through $N_*-1$ for that $b$.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{$\rho=1/8$}&\multicolumn{2}{c}{$\rho=0$}\\
+$b$ & $n$ cap & Power upper & $n$ cap & Power upper\\
+\midrule
+$0$--$8$ & $N_*$    &0.977249951618& $N_*$    &0.977249953169\\
+$9$      & $N_*-9$  &0.977249978957& $N_*-9$  &0.977249983157\\
+$10$     & $N_*-11$ &0.977249989616& $N_*-11$ &0.977249994448\\
+$11$     & $N_*-11$ &0.977249999156& $N_*-12$ &0.977249991442\\
+$\geq12$ & $N_*-12$ &0.977249989679& $N_*-12$ &0.977249994722\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\clearpage
+\subsection{Reducing large sums to a one-dimensional integral}
+
+\begin{proof}[Proof of Theorem~\ref{thm:allpairs}]
+The resource comparison for ordinary prefixes of length at most
+$139\cdot250\,000$ applies even with a longer suffix. Use the
+comparison law of Theorem~\ref{thm:refined} through that many
+ordinary slots. Append unused ordinary observations if necessary.
+Draw the suffix under its common uniform setting law independently.
+Given the prefix, its expected multiplier is at most one. The
+comparison probability of a hit is therefore at most $\alpha$
+by the same compensated-wealth argument. Only the independent
+setting suffix has likelihood ratio one. The ordinary observations,
+including the unused padding, give the full $139$-second likelihood
+ratio in \eqref{eq:np}, so we obtain the same exclusion. In the
+degenerate case $n=0$ use the uncharged gate and the same expectation
+bound. We may now take $n_0\leq n\leq n_1$ as in
+Section~\ref{sec:precise}.
+
+Write $M=4^b$, $t(u)=\log(\rho+(1-\rho)/u)$, $0<u\leq1$.
+The rank argument in \eqref{eq:settingcdf} uses the right sum on
+$u=j/M$. For the converse use the class floor, and for the
+construction use the actual floor in the theorem. Set, in nats,
+\[
+ a_-=\frac{g-n_1-64}{Q}-2w,\qquad
+ a_+=\frac{g+64}{Q}+2w,\qquad
+ h(u)=H_n\big((a-t(u)-n\mu)/s\big).
+\]
+Here $a=a_-$ gives a lower envelope for failure, $a=a_+$ an
+upper envelope. Both require the error in Lemma~\ref{lem:precise}.
+The envelopes apply to a strict cut by taking left limits in
+that lemma. The converse grants all ordinary and gate rounding
+slack. In the construction write a winning price as $v=2^k y$
+with $1\le y\le2$ and $k\le22$. For $y$ use the lower ticks
+\[
+ \ell_0(y)=\left\lfloor 2Q\sum_{l=0}^{19}
+ \frac{1}{2l+1}\left(\frac{y-1}{y+1}\right)^{2l+1}\right\rfloor,
+ \qquad \ell(v)=k\ell_0(2)+\ell_0(y).
+\]
+The series tail is at most $2(1/3)^{41}/(41(1-1/9))<10^{-19}$.
+The total loss is below 64 ticks. Each summand increases with
+$y$, and $\ell_0(2)=693147180559945$ agrees with the earlier
+lower tick for $\log 2$. Since $\ell_0(1)=0$, the function is
+nondecreasing across dyadic boundaries as well.
+Thus binary search can select the last affordable rank before
+reading any reserved digit. For the negative log on a loss,
+use the negative of the reserve exponent times the original upper
+tick for $\log 2$. The continuation proof of
+Section~\ref{sec:finish} uses $60\,000\,000-b$ ordinary slots and
+this loss, giving the stated joint bounds.
+
+To see the role of the setting count, fix a prefix needing a
+factor $c>1$. Subtract the floor and divide the remaining capital
+by $c-\rho$. This gives initial fortune $f=(1-\rho)/(c-\rho)$.
+The fair, undiscounted case of Yao's finite bold-play recursion
+\cite[Eq.~(3) and Thm.~1]{yao} has hit probability
+$\lfloor 2^k f\rfloor/2^k$ after $k$ plays. Indeed the first
+play leads to $0,2f$ or to $2f-1,1$, with equal probabilities,
+giving the formula by induction. At $k=2b$ the count is exactly
+the ideal one here. Ramdas and Manole also use a discrete uniform
+rank obtained from ordering information \cite{ramdas}.
+In this application each additional pair costs one ordinary slot.
+
+For $b\leq8$, every uniform partition embeds into $4^8$ equal
+ranks by repetition. For $b\geq12$ the integral on $[0,1]$ is
+a lower bound for the right sum of the true increasing failure
+probability. It is enough to use this integral and the four
+grids $b=8,9,10,11$.
+
+\clearpage
+\paragraph{Uniform extension and quadrature.}
+On $0\le t\le25$, the standardized cuts are in $[-5,-1.6]$
+by checking the endpoints. Repeat the Hermite majorization in
+Section~\ref{sec:precise} with $5$ in place of $3$. The three
+sums there are below $0.21,0.07,0.04$, respectively. The signed
+CDF is positive on the cut range since integration of $\phi$
+over the preceding $1/8$ unit gives $\Phi(x)>\phi(x)/16$.
+The shifted smooth bounds still decrease with $n$ and increase
+with $u$. The Fourier error is unchanged because the smoothing
+estimate is uniform in the cut. Hence it suffices to evaluate
+each converse at its stated cap on $n$. We can drop $t>25$
+from a converse integral since failure is nonnegative.
+
+For global bounds put $L_0=2/5$, $L_1=1/3$ and
+$L_j=(j-1)L_{j-2}$. These bound the Gaussian Fourier integrals
+$(2\pi)^{-1}\int_{\mathbb R}|v|^j e^{-v^2/2}\dt v$.
+Set $B_1=B_2=0$. Differentiating the Gaussian expansion gives
+\[
+ |H_n^{(k)}|\leq D_k=\sum_{j=0}^{39}B_j L_{j+k-1}\quad(k\geq1),
+ \qquad
+ |H_n|\leq 1+\sum_{j=3}^{39}B_j L_{j-1}<2 .
+\]
+In particular $D_1<1$, $D_2<0.34$ and $D_{32}/9^{32}<10^{-14}$.
+Extend $h$ constantly below the rank fraction giving $t=25$.
+No grid point in use lies there. Replacing the integral of this
+extension or the truncated integral by the analytic integral of
+the original $h$ costs at most $4e^{-25}$ since
+$\Prb(t(U)>25)\leq e^{-25}$ for uniform $U$ on $[0,1]$.
+
+For finite grids put $v=2^{-14}$ when $b=8$, $v=2^{-16}$
+otherwise. This is a grid point. Above $v$, $|t'|\leq1/u$,
+$|t''|\leq(1+\rho)/u^2$ and $H_n'<0.14$ on the relevant
+range. Hence $|h''|\leq1/(40u^2)$. With $I=\int_0^1 h(u)\dt u$
+using the constant extension, the right sum $R_M$ satisfies
+\[
+ \left|R_M-I-\frac{h(1)}{2M}\right|
+ \leq\frac{h(v)}{2M}+\frac{1}{320M^2v}.
+\]
+Indeed the excess over the integral on $[0,v]$ is between zero and
+$h(v)/M$. On $[v,1]$ the excess over the trapezoid sum is
+$(h(1)-h(v))/(2M)$. The trapezoid error on a cell $[l,r]$ is the
+integral of $h''(u)(u-l)(r-u)/2$, up to sign. Integrate its absolute
+bound on $[v,1]$ to obtain the second term.
+
+\clearpage
+\paragraph{Computing the integral.}
+For $T=t(U)$ the survival function is
+\[
+ \Prb(T>t)=\frac{1-\rho}{e^t-\rho}
+          =(1-\rho)\sum_{\ell\geq1}\rho^{\ell-1} e^{-\ell t},
+ \qquad t\geq0.
+\]
+This is the exponential--geometric distribution of Adamidis and
+Loukas \cite{adamidis}, with rate one and success probability
+$1-\rho$ in the convention of \cite[Sec.~5]{fatima}.
+In this display $\rho$ is the floor in use. For $\rho=0$ only the
+first term survives. The mixture avoids summing up to $4^{11}$
+logarithms. With $x=(a-n\mu)/s$ Taylor expansion of
+$H_n(x-T/s)$ gives the analytic integral to within $10^{-14}$ as
+\[
+ H_n(x)+\sum_{k=1}^{31}
+ \frac{(-1)^k H_n^{(k)}(x)}{s^k}
+ \left((1-\rho)\sum_{\ell\geq1}\frac{\rho^{\ell-1}}{\ell^k}\right).
+\]
+The Lagrange remainder after integration is bounded by
+$D_{32}\E[T^{32}]/(32!s^{32})\leq D_{32}/9^{32}$.
+Since $\sum_{k=1}^{31}D_k/9^k<0.05$, truncating the mixture
+after 18 terms adds less than $10^{-15}$. For $k\geq1$,
+\[
+ H_n^{(k)}(x)=(-1)^{k-1}\phi(x)
+       \sum_{j=0}^{39} d_j(n)\operatorname{He}_{j+k-1}(x).
+\]
+
+\paragraph{Reproducible precision.}
+The checker rounds $1/s$ and then each standardized argument down
+to multiples of $10^{-20}$. For the integral the substitution
+in the expectation costs at most $42\cdot10^{-20}D_1$ since
+$\E T\leq1$ and $|a-n\mu|<40$. At $v$ the log enclosure adds at
+most $20/Q$ before standardizing. For the remaining evaluations
+$|x|\leq4$. Use the 80-term series in $x^2/2$ for the Gaussian
+and its primitive. The exponential error is below $8^{80}/80!$.
+The Gaussian prefactor has error below $10^{-20}$.
+The coefficient errors contribute at most
+$32\sum_{j=0}^{72}L_j/10^{70}<10^{-14}$. The sums multiplying
+the Gaussian prefactor are bounded by the correction estimates
+above after multiplication by $\phi$. At $|x|\leq4$ we have
+$\phi(x)>10^{-4}$. These estimates give numerical error below
+$10^{-12}$. We charge $7\cdot10^{-11}$ in each direction for
+all uniform errors including the discarded tail, and charge the
+finite-grid terms separately. The rational inequalities in
+\texttt{scripts/rank\_budget.py} give both tables.
+\end{proof}
+
+\paragraph{Consequences for the adaptive classes.}
+At exactly 144 s, setting aside just one pair with the $1/8$
+floor gives a lower bound of $0.977277154439$ by
+\eqref{eq:settingcdf} and Lemma~\ref{lem:finite}.
+As the successive setting multipliers belong to $\mathcal G$,
+Theorem~\ref{thm:refined} now places its earliest whole-second
+target between 140 and 144 s, inclusive. Class $\mathcal C$
+requires at least 166 s on that grid. The resulting separation
+is at least 22 s. With arbitrary slot times the ten-pair
+construction gives a gap strictly greater than $165-143.275924
+=21.724076$ s. The unrestricted optimum in $\mathcal G$ remains
+open.
+
+\paragraph{A check on interpretation.}
+On the Colorado transfer of Section~\ref{sec:archives}, the ordinary
+prefix of the ten-pair $1/8$ procedure already met the gate.
+The observed rank was $906\,474$ and all $1\,048\,576$ ranks
+qualified. The transfer therefore exercises the extended verifier
+without showing a benefit of randomization on that path.
+
+\clearpage
+\subsection{A delivery guarantee with room for a changed law}
+\label{sec:rankservice}
+
+The adjacent-slot results are sensitive to the input law.
+For a comparison less sensitive to the displayed decimals, allow
+the conditional changes of Section~\ref{sec:lawlink}, with
+$e=3\cdot10^{-8}$. The acquisition optimum within the one-look
+class now has the following enclosures for every allowed changed
+law. Earlier upper bounds are uniform over suffix lengths.
+The constructions on the right use ten reserved pairs.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Class floor & Through (s) & Power upper & By (s) & Power lower\\
+\midrule
+$0$   &143.260&0.977225376&143.300&0.977300573\\
+$1/8$ &143.370&0.977232803&143.400&0.977276272\\
+\bottomrule
+\end{tabular}
+\end{center}
+Indeed the continuous rank integral gives a failure lower bound
+regardless of $b$. At each left endpoint allow all the slots as
+ordinary observations and still grant the continuous terminal
+bet. Use the decreasing envelope at that ordinary length.
+For shorter ordinary lengths through 139 s, the padded comparison
+gives the transported upper bound $0.977217618$. At the two
+right endpoints use the actual ten-pair grid, with $2^{-22}$
+or $1/8$ on a loss. Apply \eqref{eq:transport} to each entire
+event. Conditional independence of the rank from earlier data
+is used for computing power under $P$. Only the event transport
+is used to bound changed-law power. Physical freshness for null
+validity is still required.
+
+\paragraph{Separating two failure budgets.}
+Allow a further exception probability $\delta=0.00005$ per service
+as in Section~\ref{sec:service}, now coupling to the changed law.
+This is a bound on the whole job, including calibration, startup,
+acquisition, registration, communication, queueing, publication and
+the two clocks. There is no extra allowance per packet. Compare to
+the ordinary averaged score with valid stops at whole seconds.
+For this reference the changed-law upper bound at 144 s is
+$0.977064456$, and the lower bound at 145 s is $0.977411037$.
+Adding $\delta$ to the former and subtracting it from the latter
+retains the strict exclusion and the lower target guarantee.
+The probabilities in the last column include both deductions.
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Pairs & Loss factor & First look (s) & Lower under $P$ & After both\\
+\midrule
+10 & $2^{-22}$ &143.300&0.977326357&0.977250573\\
+10 & $1/8$ &143.400&0.977302069&0.977226272\\
+10 & $1/8$ &143.420&0.977365379&0.977289617\\
+\bottomrule
+\end{tabular}
+\end{center}
+The middle row is inconclusive after allowing the service exceptions.
+A strictly positive time margin alone cannot repair that failure.
+
+\clearpage
+\paragraph{Checking before the last packet.}
+Both implementations can consume a sequence of packets without
+knowing the next packet. In the setting version an independent
+process reads the registered plan, a growing private raw file and
+a growing trace. A one-byte notification following each pair of
+flushes signals only availability. The checker derives the packet
+length from its own position and plan. Before reading the digits it
+builds the cutoff one bit at a time and checks both adjacent prices
+when defined. It recomputes all counts, raw digests, log scores and
+the commitment. At the first eligible end it requires notification
+EOF, exact raw and trace extents and the candidate certificate.
+Only then can a successful return authorize publication. We assume
+stable append-only inputs and trusted local custody throughout.
+After reservation, a failure leaves the attempt spent.
+
+For the first look, partition the $N-10$ ordinary slots into
+consecutive packets of at most $250\,000$, filling each before the
+next. The ten final slots are a separate packet. Let $n_i$ be
+the cumulative lengths, $m_i=n_i-n_{i-1}$. Use the recurrence of
+Section~\ref{sec:service} with $a_{n_i}$ as arrival bound and the
+producer and checker caps evaluated at $m_i$.
+All transport and any delay to demand must fit the declared
+envelope. An extra total $D$ of work for the rank computation,
+notification or final checks raises the completion bound by at
+most $D$. Indeed $\max$ is nonexpansive in the maximum norm, so
+adding any delay raises every downstream bound by at most its
+size. We add $D=100$ ms in the illustrative profile.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+First look & Cold cap (s) & Warm cap (s) & Cold margin (s)\\
+\midrule
+143.300 s &148.538208&143.593208&1.488788\\
+143.400 s &148.645958&143.700958&inconclusive\\
+143.420 s &148.667508&143.722508&1.359488\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+All clock numbers here are projections. The caps concern delivery
+when the first look succeeds on a good execution. Only the first
+and last rows support target quantile bounds. For instance, at
+143.300 s, the reference cold quantile lies in
+$[150.026995,150.190499]$ s, so the individual unrounded bounds
+give the stated margin. Loading the checker only after the producer
+finishes and then checking every packet in series would instead
+give a cold cap of 156.117709 s. It would establish no lead.
+Run \texttt{./delivery-check -{}-settings} for the exact picosecond
+inverse and the maximum per-job exception probabilities.

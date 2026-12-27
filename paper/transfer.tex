@@ -1,0 +1,306 @@
+\clearpage
+\section{Fresh calibration and uncertain service costs}\label{sec:transfer}
+
+Can the saving in released packets pay for the time after the last
+release? We study this question by combining simulated inputs with a
+fixed empirical distribution of delays. The distribution is a
+\emph{scenario}. We do not assume it estimates the service law on a
+new machine, or that service time is independent of the input.
+
+\paragraph{Design.}
+For each of the reference, drift and stress laws take the first
+bounded job of each of $2\,048$ independent simulated days. The
+previous comparisons were known. We fixed the sample, policies,
+time model and first comparison before generating these histories.
+The earlier tuning grid and fitted policy remain unchanged. Each job
+starts with ten detector-clean calibration minutes. Waiting for
+skipped minutes costs time. Every scored minute counts, including
+detector errors. The test allows 60 million observations in 240 s,
+one attempt at $2^{-64}$ and allowance 480 throughout. All arms use
+the same settings law, loss convention, geometry and input on a day.
+
+The six alternatives are the reconstructed endpoint and its stopped
+version, the pointwise completion of that stopped score from
+Section~\ref{sec:advance}, the tuned common-disagreement rule with
+coupling charge, the tuned adaptive average and the average locked
+at its initial choice. The repeated choices see only prior counts.
+For completion, choose the fragment lengths from the prior state,
+then draw the withheld tail counts conditional on the simulated
+one-second totals. Given totals $n_j$ in a packet of $M$ positions,
+a last fragment of $d$ positions has conditional count law
+\[
+ \Prb\{T_j=t_j\ \forall j\mid (n_j)\}
+  =\binom Md^{-1}\prod_j\binom{n_j}{t_j},
+ \qquad \sum_jt_j=d.
+\]
+This disintegration uses exchangeability within a second under the
+generator. Reveal the head first and apply the previously chosen
+factor throughout the packet. Even a head crossing pays the
+\emph{whole} packet release. A real histogram alone would not reveal
+the order. For the raw controls independently permute each fragment
+and generate an independent share of the parity setting at every slot.
+
+\paragraph{Primary comparison.}
+Use the reference law and cold setup. The candidate is the
+completion. Require both services to return checked crossings and
+compare against the stopped reconstruction at its earliest release,
+allowing the latter free processing. A positive lower bound on the
+paired lead at $\eta=3909/4000$ is required under every coupling
+with the specified empirical costs. A time difference between two
+marginal quantiles would not imply this statement.
+
+\clearpage
+\subsection{What is charged}
+
+The cold offset is 30 seconds of readiness overlapping 5 seconds
+of link setup, then the actual simulated calibration span. The ready
+case uses a provisioned summary. We also show an accounting share
+of one thirty-second of the cold offset. Each final packet pays
+25 ms of serialization and 27 ms of propagation. The additional
+25 ms relative to the earlier 27 ms \emph{total} is deliberate.
+Earlier packet transport is assumed hidden by later exposure.
+For $k$ scored slots the scheduled arrival in seconds is
+\[
+ t=\mathrm{offset}+\lceil k/250\,000\rceil+0.052 .
+\]
+Use bounds $l(t),u(t)$ obtained by subtracting or adding
+$0.001+10^{-4}t$, rounded outwards in nanoseconds. This uncertainty
+is separate from the geometry and response gates.
+
+Use the 280 closed pair assignments in Section~\ref{sec:timedpair}.
+For each service take the nonnegative excess of its upper receipt
+time over its scheduled release (138 s or 168 s, respectively).
+One interrupted request has infinite cost on both arms, even when
+finite costs are suppressed. Give each assignment mass $1/280$.
+These residuals include any launch, fitting, computation, local
+communication and checking time extending past the final release.
+Do not add those components again. The services were timed with
+five million calibration slots on a different input. Transferring
+these residuals to another calibration length is an assumption.
+The tuned and locked methods also borrow the completed service's
+costs. Both reconstructed references use the stopped residuals.
+
+For an absolute projected receipt use $X=u(t)$ and add the
+assigned delay $D$. For an earlier candidate $a$ compared with the
+stopped rule $r$, use
+\begin{equation}\label{eq:pairedprojected}
+ X=u(t_a)-l(t_r).
+\end{equation}
+Use $X=+\infty$ if either statistical crossing is missing. Here
+$D$ is the candidate delay and requires a delivered group.
+Thus $X+D\le -d$ gives a paired lead of at least $d$ in this model.
+For a standalone lower bound on the reference release use
+$l(t_r)$ alone. All these comparisons keep the timeouts in the
+denominator. Infinite values stand for nonacceptance. No difference
+of two infinite times is taken.
+
+The following calculation considers the most adverse dependence
+for each quantity separately. A single coupling need not realize
+different extrema, even at two different times on the same curve.
+
+\clearpage
+\subsection{Worst quantile over all pairings}
+
+For a variable $X$ with distribution function $F$ and left quantiles
+$Q_p$, let the delay law place equal mass on sorted values
+$d_1\le\cdots\le d_m$, including repetitions and positive infinity.
+This is a discrete form of the marginal sum problem
+\cite{mak,zhang}. At finite $z$ the smallest possible probability
+of a receipt by $z$ equals
+\begin{equation}\label{eq:cuts}
+ \max\left(0,\ \max_{k:\,d_k<\infty}
+       \left[F(z-d_k)-(m-k)/m\right]\right).
+\end{equation}
+Indeed the event $X\le z-d_k$ must overlap the first $k$ delay
+indices by at least that mass. To show attainability, disaggregate
+the delay atoms by index. The mass which can miss at index $k$
+comes from $X>z-d_k$ for finite $d_k$, and from the entire space for
+an infinite delay. These eligible sets are nested and increasing.
+Allocate up to $1/m$ previously unused eligible mass to each index
+in turn, splitting atoms as needed. The cumulative unfilled portion
+after $k$ is the larger of its previous value and $k/m$ minus the
+mass of the current eligible set. Fill remaining capacity arbitrarily.
+This proves~\eqref{eq:cuts}, including ties.
+
+Inverting~\eqref{eq:cuts} gives
+\begin{equation}\label{eq:lagquant}
+ \sup_{\pi} Q_\eta(X+D)
+ =\min_{0\le j\le\lfloor m(1-\eta)\rfloor}
+   \{Q_{\eta+j/m}(X)+d_{m-j}\}.
+\end{equation}
+For any smaller finite threshold the minimizing coupling at that
+threshold violates the requested coverage. This argument needs
+only pointwise attainment. At $m=280$ use $j=0,\ldots,6$.
+
+\paragraph{Uncertainty.}
+For each of three laws and three offsets, use six absolute variables,
+one stopped floor and four paired differences. Cover both sides of
+all seven quantiles for each of these 99 variables with error
+$1/27\,720$ per side. For $B\sim\mathrm{Bin}(2048,p)$ use lower
+rank $l$ and upper rank $h$ satisfying
+$\Prb(B<l),\Prb(B\ge h)\le1/27\,720$.
+At the population quantile at least $p$ of the mass is at or below
+it and at most $p$ strictly below. Hence the bounds apply also with
+atoms. The upper endpoint beyond the final order is infinite.
+Componentwise monotonicity in~\eqref{eq:lagquant} permits using
+these bounds at every fixed multiplier on the finite delays.
+Only Monte Carlo sampling is covered by this simultaneous $95\%$
+statement. The empirical delay law and its transfer are fixed.
+
+\clearpage
+\subsection{Does the completed score pay for the service?}
+
+The predeclared primary comparison succeeds in the reference
+simulation. At the recorded scale the empirical worst paired lead
+is $28.590896823$ seconds. Its simultaneous limits are
+\[
+ [25.446983203,\ 30.589896823]\ {\rm s}.
+\]
+This is the negative of the time difference in
+\eqref{eq:pairedprojected} after adding delay, with the endpoints
+exchanged. Every admissible pairing meets the lower guarantee on
+the coverage event. Independence of delays and days would give a
+larger empirical estimate, $39.749319753$ s. The coverage does not
+apply to uncertainty about the choice of the delay distribution.
+
+\paragraph{An integer witness.}
+Use $\mathrm{lcm}(2048,280)=71\,680$ units, assigning 35 to each day
+and 256 to each delay. To minimize timely mass, process the smallest
+remaining $X$ first. If the largest remaining delay forces a miss,
+use that delay. Otherwise use the smallest delay. The former match
+can replace any two matches without reducing misses, since a later
+$X$ can use the displaced delay at least as effectively. In the
+latter case the current unit cannot miss, and saving larger delays
+cannot hurt. This also treats infinite delays. An independent
+implementation checks both marginal totals. At cutoff
+$-28\,590\,896\,824$ ns exactly $70\,015$ units are on time in
+the minimizing allocation. One nanosecond later the minimum is the
+required $70\,050$. This is a resolution of the computation.
+
+\paragraph{Where the saving occurs.}
+On the reference days, the stopped reconstruction used $181.107$
+packets on average. The completed score paid for $118.884$.
+Omitting $1\,306\,541$ slots across the final packets saves no
+release time at all. Only whole packets matter on this clock.
+The calibration took $600$ seconds on every reference day. Across
+the drift and stress days its mean duration was $600.908$ and
+$611.455$ seconds. Detector faults occurred in at least one test
+minute on 0, 17 and 143 days respectively. The test retains these
+minutes. No day used the fallback.
+
+\paragraph{Control.}
+Sixty decisions from histograms and three from ordered bytes were
+independently checked. These control identities do not establish the
+law of the other days. The sampling argument assumes the specified
+independent-day generator and its conditional ordering.
+
+\clearpage
+\subsubsection*{Crossings and absolute receipt times}
+
+The following table counts statistical crossings before service
+delay. Each denominator is $2\,048$. A missing crossing has
+infinite time to acceptance.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Method&Reference&Drift&Stress\\
+\midrule
+Endpoint&2048&1897&841\\
+Stopped&2048&1898&862\\
+Completed&2048&2047&1105\\
+Tuned common&2048&2038&1092\\
+Tuned average&2048&2047&1210\\
+Locked average&2048&2047&1207\\
+\bottomrule
+\end{tabular}
+\end{center}
+At the target there is no finite paired comparison under drift or
+stress, since both crossings are required. Under drift the completed
+method alone still has finite target time. No method attained the
+target under stress. The average score changed on $631$ stress days but the stops
+rarely differed. Against the locked rule
+there were six earlier finishes, eight later ones, $1\,196$ equal
+finite stops and 838 joint timeouts. The average never changed
+after calibration under reference or drift. Thus repeated
+adaptation cannot explain the primary gain.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Source&Method&Cold (s)&Ready (s)&Share (s)\\
+\midrule
+Reference&Endpoint&880.720&250.657&270.347\\
+&Stopped&871.248&241.185&260.875\\
+&Completed&796.531&166.468&186.158\\
+&Tuned common&824.534&194.471&214.161\\
+&Either average&795.531&165.468&185.158\\
+\addlinespace
+Drift&Completed&836.541&203.477&223.167\\
+&Tuned common&870.544&238.481&258.170\\
+&Either average&832.540&200.472&220.161\\
+\bottomrule
+\end{tabular}
+\end{center}
+Entries give finite empirical target times under the worst assignment
+for each method separately, rounded to milliseconds. The share
+allocates setup across 32 jobs. The simultaneous limits on cold
+reference-law times are $[791.530,803.533]$ s for completion and
+$[865.247,884.666]$ s for the stopped score, rounded outward.
+These numbers describe projections. The earlier measured study
+had five million calibration slots, compared with $150$ million
+here. The transfer assumes any extra processing is hidden or fits
+the service allowance.
+
+\clearpage
+\subsubsection*{Service margins}
+
+At zero finite cost retain the missing pair. The simultaneous
+lower limits on paired leads for the cold reference-law comparison
+are as follows, in seconds rounded down.
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Candidate&Zero&Recorded&Double\\
+\midrule
+Completed&41.844&25.446&12.046\\
+Tuned common&21.839&6.439&$-6.961$\\
+Either average&44.846&27.447&14.047\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only completion uses its own observed delay law. The common score
+loses the guarantee with doubled residuals. Each additional
+candidate is a separate comparison.
+
+\paragraph{Inversion.}
+Let $u_j$ be the upper rank limit on $Q_{\eta+j/m}(X)$ in
+nanoseconds. For a required lead of $L\ge1$ whole nanoseconds
+and finite delay multiplier $s\ge0$, a sufficient inequality is
+\[
+ u_j+\lceil s d_{m-j}\rceil\le -L
+\]
+for any finite row. Each such row permits all $s$ from zero through
+$(-L-u_j)/d_{m-j}$ when $u_j\le-L$ and $d_{m-j}>0$. A zero delay
+removes the restriction on $s$. Infinite rows cannot qualify.
+Take the union. For $L=1$ the resulting largest multiplier is
+$38\,847\,089\,599/13\,400\,106\,397$. Requiring a full second
+gives $37\,847\,089\,600/13\,400\,106\,397$. Both use rank $2\,045$.
+
+\paragraph{Additional missing service.}
+As a secondary analysis after evaluation let $G_s$ be the
+distribution function of the scaled delays. Suppose only that
+the service distribution function is at least
+$\max(0,G_s(t)-h/280)$ for every finite $t$, with $h$ a
+nonnegative integer at most 280. Replace the $h$ smallest costs
+by infinity. The resulting law realizes this lower envelope at
+every $t$. By quantile coupling it can only worsen any admissible
+delay, leaving the day unchanged. Use a common rank randomized inside
+atoms. This requires no independence from the day. Apply~\eqref{eq:lagquant}
+to this worst law with the same simultaneous order limits.
+For $h=1$ even doubling costs leaves $8.036067764$ s. At the
+recorded scale $h=2$ leaves $12.656683301$ s and $h=3$ loses the
+guarantee. For $h=6$, seven missing assignments already prevent
+the target regardless of processing speed. None of these scenarios
+supplies an estimate of the actual law on new hardware.

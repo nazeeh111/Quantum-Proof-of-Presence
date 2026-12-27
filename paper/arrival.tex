@@ -1,0 +1,116 @@
+\clearpage
+\section{Checked receipt on the March tape}\label{sec:marchreceipt}
+
+The five decisions in Section~\ref{sec:archives} answer a question
+about consumed slots. We next measured elapsed time on a shared
+arm64 computer, using the original ten files on local storage.
+We knew the decisions before specifying this timing study.
+The five alternatives retain their separate one-attempt plans,
+common illustrative region and window, loss conventions,
+$\alpha=2^{-64}$ and $B=480$. A deployment chooses one alternative
+before the test. Neither this experiment nor the replays below
+pool acceptance opportunities.
+
+\paragraph{Clock.}
+Each group starts five services from a common request. Each
+process loads the calibration, performs its own fit and registration,
+converts released packets, stops, and obtains a separate check
+against the raw prefix. Include publication, exit and receipt
+verification by the controller. For cold paced release, make the
+five million history slots available over 20 seconds, then charge
+one second per complete test packet. Gate the final partial packet
+by its own length. This imposes 250 kHz on data originally recorded
+at a nominal 100 kHz. In a second schedule the history is available
+immediately. A third removes all imposed waits. Within a group
+the origin, observations and release rule are shared. Caches and
+background contention are uncontrolled. The clock interval spans
+UTC and monotone elapsed readings and expands on each side by
+1 ms plus 100 parts per million of the larger reading.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Rule & Cold paced (s) & History ready (s) & Local disk (s)\\
+\midrule
+Corrected endpoint & $[247.101,247.154]$ & $[238.310,\infty]$ & $[269.820,269.878]$\\
+Stopped reference & $[177.357,177.396]$ & $[193.165,\infty]$ & $[209.623,209.669]$\\
+Tuned common & $[170.065,170.103]$ & $[186.613,\infty]$ & $[208.954,209.000]$\\
+Adaptive average & $[148.607,148.641]$ & $[138.542,\infty]$ & $[197.696,197.740]$\\
+Locked average & $[153.396,153.430]$ & $[138.336,\infty]$ & $[202.670,202.715]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Each entry encloses the \emph{empirical} 0.97725 quantile, rank
+ten of ten, with infinite time for a timeout and the full unknown
+interval for a missing pair. A shutdown in group 12 left four of
+its five receipts. We treated the whole group as unknown, without
+retry. There were 149 checked receipts and no observed statistical
+timeouts. In particular, the ready-history column cannot establish
+a finite upper quantile.
+
+\paragraph{Paired times.}
+In every cold group the adaptive average beat the stopped
+reference by at least 26.879770865 s after widening, a reduction
+of at least 15.88\% in each pair. Its lead over the earliest
+permitted release of the reference input was at least 19.341951561 s.
+Differences here use the two times of each pair, rather than separate
+quantiles. All nine complete history-ready pairs also favored the
+average. Removing the release clock gave eight leads and two losses
+with a worst loss between 4.567 and 4.587 s.
+
+\clearpage
+\subsection{Overlap, ablations and conditional inference}
+
+The following partition uses monotone seconds averaged over the
+ten cold groups. Report only the unelapsed portion of each release
+wait. The remainder includes communication between local processes,
+gaps between calls, score updates and verification through publication.
+Totals use unrounded values.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Elapsed contribution & Stopped reference & Adaptive average\\
+\midrule
+Process launch &11.725&11.960\\
+Wait for history &8.105&7.829\\
+Read and decode history &4.838&5.482\\
+Fit &2.456&3.045\\
+Register and join &0.902&1.654\\
+Wait for test observations &109.171&82.787\\
+Read and decode test &21.505&16.700\\
+Remainder &10.855&11.472\\
+Return and verify receipt &2.634&2.372\\
+\midrule
+Total &172.191&143.300\\
+\bottomrule
+\end{tabular}
+\end{center}
+The average's compiler ran for 4.467 s on average, including
+1.019 s overlapping calibration. These costs are already in the
+table. Preparing the supplied packet index separately took 18.412 s
+once from the local recordings. A serial charge for rebuilding
+would add that observation for one use or about 0.576 s per
+use in 32 replays. Neither allocation includes laboratory setup,
+download, remote communication or a second physical response.
+
+\paragraph{Which change helped?}
+The average beat the tuned common score in ten cold pairs by at
+least 17.309 s each. Against the locked average it won just four
+of ten. Both average policies chose the same score throughout
+and used the same number of trials. The recorded effect therefore
+cannot be attributed to repeated adaptation. Even a shorter
+prefix need not deliver first when computation dominates.
+
+\paragraph{A single prespecified inference.}
+Let $I_i=1$ require both checked cold receipts and a lead of at
+least five seconds over \emph{both} lower reference times, receipt
+and release. With $p_i$ its conditional probability given the past,
+including any earlier groups, the product of $I_i/p_i$ has mean
+at most one (use zero for $p_i=0$). On ten successes and
+$\sum_i p_i/10\le 1/2$ the arithmetic--geometric mean inequality
+makes this product at least $2^{10}$ almost surely. The joint
+event thus has probability at most $1/1024$. This argument allows
+correlated service times. It gives no 0.97725 population guarantee
+and does not turn repeated requests on a known tape into independent
+physical observations. All other timing contrasts here are descriptive.

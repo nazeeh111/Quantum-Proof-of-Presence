@@ -23,7 +23,9 @@ PAPERS = {
         (
             "main theory diagonal extrema budget power deadline variation passage sparse "
             "feedback delivery matched outage honest systems clocked launches startup_table joint formal experiment "
-            "evaluation results paced replication reference drift curves references"
+            "evaluation results paced replication reference drift curves "
+            "conditional thresholds pairing lead_plots setting rank late archives "
+            "measurement queues arrival advancement blind eth timed_results timed_counts pairs native_rate transfer references"
         ),
     ),
     "shared-settings": (
@@ -49,10 +51,116 @@ ISSUES = re.compile(
 )
 
 
+def timing_rows(data):
+    """Print inclusive rank enclosures in seconds, rounded away from the interior."""
+    labels = (
+        (
+            "paired",
+            "Ready history",
+            (
+                ("range_adapt", "Tuned"),
+                ("range_fixed", "Locked"),
+                ("constant_ns_tuned", "Common"),
+                ("paper_stop", "Stopped"),
+                ("paper_endpoint", "Endpoint"),
+            ),
+        ),
+        (
+            "fixed",
+            "Fixed plans",
+            (
+                ("average", "Average"),
+                ("coupled", "Coupled"),
+                ("same_score", "Setting price"),
+                ("reference", "Reference"),
+            ),
+        ),
+        (
+            "service_endpoint",
+            "Packed input",
+            (
+                ("projected", "One pass"),
+                ("reference", "Original"),
+            ),
+        ),
+        (
+            "cold",
+            "New history",
+            (
+                ("range_adapt", "Tuned"),
+                ("paper_stop", "Stopped"),
+                ("paper_endpoint", "Endpoint"),
+            ),
+        ),
+        (
+            "signed",
+            "Concurrent",
+            (
+                ("streamed", "On demand"),
+                ("staged", "Staged"),
+                ("stopped", "Stopped"),
+                ("endpoint", "Endpoint"),
+            ),
+        ),
+        (
+            "serial",
+            "Sequential",
+            (
+                ("overlap", "Overlap"),
+                ("wait", "Wait"),
+                ("reference", "Stopped"),
+            ),
+        ),
+    )
+
+    def limit(ns, upward):
+        if ns is None:
+            return r"\infty"
+        ms = (ns + 999999 * upward) // 1000000
+        return f"{ms // 1000}.{ms % 1000:03d}"
+
+    lines = []
+    for key, group, arms in labels:
+        panel = data["panels"][key]
+        require(
+            panel["arms"].keys() == {a for a, _ in arms}, "incomplete receipt table"
+        )
+        if lines:
+            lines.append(r"\addlinespace[3pt]")
+        for j, (arm, label) in enumerate(arms):
+            a = panel["arms"][arm]
+            lo, hi = a["target_acceptance_ns"]
+            count = panel["n"]
+            rank = count - (count * 91 // 4000)
+            require(
+                rank == panel["rank"]
+                and a["crossings"] + a["timeouts"] + a["unresolved"] == count,
+                "timed trial balance",
+            )
+            fields = [
+                group if not j else "",
+                label,
+                f"{rank}/{count}" if not j else "",
+                str(a["crossings"]),
+                str(a["timeouts"]),
+                str(a["unresolved"]),
+                f"$[{limit(lo, False)}, {limit(hi, True)}]$",
+            ]
+            lines.append(" & ".join(fields) + r"\\")
+    return (r"\newcommand{\timedrows}{%" + "\n" + "\n".join(lines) + "\n}\n").encode(
+        "ascii"
+    )
+
+
 def sources(name):
     directory, _, names = PAPERS[name]
     files = {n + ".tex": (directory / (n + ".tex")).read_bytes() for n in names.split()}
     require(set(files) == {p.name for p in directory.glob("*.tex")}, "source inventory")
+    if name == "bell-position":
+        observed = json.loads((ROOT / "results/measured.json").read_bytes())
+        require(
+            timing_rows(observed) == files["timed_counts.tex"], "measured timing rows"
+        )
     if name == "finite-delivery":
         risks = json.loads((ROOT / "results/calendar-risk.json").read_bytes())
         require(len(risks["least_lengths"]) == 5, "least lengths")
