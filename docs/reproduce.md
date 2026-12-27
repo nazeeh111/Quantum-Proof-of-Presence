@@ -17,6 +17,7 @@
 | `./replay` | Two offline prefix decisions with positive and negative checks |
 | `python3 -I scripts/job_demo.py` | Synthetic registered job with an abandonment, a timeout and an independently checked crossing on POSIX |
 | `./replay --node` | Require both independent checkers on the same two fresh replays and altered allowances |
+| `python3 -I scripts/march_ledger.py --study paired-delivery` | Independently audit the [280 paired requests](paired-delivery-results.md), including the failed stopping test. Add `--csv NEW_FILE` for one-second counts and simultaneous sensitivity bands. |
 | `./arrival-check` | Recompute the [measured cold leads](march-delivery.md) and independently check all 149 retained receipt timelines. |
 | `./advance-check` | Check the [614-slot sharp control](advance.md) and all 15 count-based ranges. Add `--source raw --node` for [raw replay](advance-results.md). |
 | `./delivery-check --late` | Recompute [143-second success and service bounds](late-grid.md) under the specified model. The exact calculation and example inputs are listed in [the manifest](../data/late-proof.sha256). |
