@@ -16,7 +16,7 @@ This creates synthetic time tags, an abandoned ordinal, a timeout and a crossing
 
 This self-signed demo tests data flow only. Its local observer has neither independent custody nor durable state. A real deployment must use a separate protected witness. The program sends no data to a witness service.
 
-For the original, completed and ordered-port formats together run `python3 -I scripts/witness_demo.py --variant all`. Every format uses the original event grammar and an independently pinned template. A different plan version requires a new registration before the first input. See [decoder and capture requirements](jobs.md#ordered-replies-and-earlier-fragment-checks).
+For the original, completed, ordered-port, setting-pair, one-switch and variable-stake formats together install NumPy (tested with 2.3.5) and run `python3 -I scripts/witness_demo.py --variant all`. The last three examples have a single attempt and a four-signature history. Run `python3 -I scripts/witness_demo.py --variant stake` for a 5,403-slot scored region and six further settings. Check the entire recorded prefix, including these final six tags. The signed job result distinguishes the scored and observed enclosures. A losing final wager exhausts the job. Every format uses the original event grammar and an independently pinned template. A different plan version requires a new registration before the first input. See [decoder and capture requirements](jobs.md#ordered-replies-and-earlier-fragment-checks).
 
 ## Laboratory interface
 

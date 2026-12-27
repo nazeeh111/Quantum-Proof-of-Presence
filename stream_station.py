@@ -25,20 +25,95 @@ def valid_plan(p):
         from scripts import advance
 
         advance.prepare(p)
+    elif p.get("version") in records.SETTINGS:
+        from scripts import setting
+        from scripts.ledger import require_array_decoder
+
+        setting.rules(p)
+        require_array_decoder()
+    elif p.get("version") == "bell-finish/1":
+        from scripts import finish as terminal
+
+        terminal.prepare(p)
+    elif p.get("version") == "bell-stake/1":
+        from scripts import stake_issue
+
+        stake_issue.prepare(p, records.table(p))
     else:
-        raise ValueError("use station.py for bell-xor/2")
+        raise ValueError("unrecognized format or base plan for station.py")
+
+
+def terminal_prefix(plan, p, feed, spool):
+    """Log all acquired slots, including any final pure setting digits."""
+    if p["version"] == "bell-finish/1":
+        from scripts import finish as terminal
+
+        cert, raw, trace = terminal.stream(p, feed)
+        tool = "finish_check.py"
+        args = []
+    else:
+        from scripts import stake_issue
+
+        table = records.table(p)
+        policy = stake_issue.prepare(p, table)
+        cert, raw, trace = stake_issue.stream(p, feed, policy)
+        tool = "stake_check.py"
+        args = ["--table", table]
+    tape = spool / "captured.raw"
+    path = spool / "trace.bin"
+    pending = spool / "pending"
+    for file, content in ((tape, raw), (path, trace)):
+        with file.open("xb") as f:
+            f.write(content)
+            f.flush()
+            os.fsync(f.fileno())
+    put(pending, cert)
+    cmd = [
+        sys.executable,
+        "-I",
+        Path(__file__).resolve().parent / tool,
+        plan,
+        path,
+        pending,
+        "--raw",
+        tape,
+        "--pin",
+        digest(wire(p)),
+        *args,
+    ]
+    require(
+        subprocess.run(cmd, check=False).returncode == 0, "independent terminal check"
+    )
+    return publish(spool, pending, cert)
+
+
+def publish(spool, pending, cert):
+    require(pending.read_bytes() == wire(cert), "certificate changed")
+    os.link(pending, spool / "certificate.json")
+    pending.unlink()
+    sync_folder(spool)
+    return cert
 
 
 def checked_prefix(plan, p, feed, spool):
     """Registration and spending are owned by the job, never by a new ledger."""
-    if p["version"] == "bell-ports/1":
+    version = p["version"]
+    if version in records.BINARY:
+        return terminal_prefix(plan, p, feed, spool)
+    if version == "bell-ports/1":
         from scripts import ports
 
-        tool, trace = "port_check.py", "choices.bin"
+        tool = "port_check.py"
+    elif version in records.SETTINGS:
+        from scripts import setting
+
+        tool = "setting_check.py"
     else:
+        require(version == "bell-advance/1", "unsupported protocol")
         from scripts import advance
 
-        tool, trace = "advance_check.py", "trace.jsonl"
+        tool = "advance_check.py"
+    trace = records.TRACES[version]
     pending = spool / "pending"
     raw = spool / "captured.raw"
     journal = spool / trace
@@ -55,7 +130,7 @@ def checked_prefix(plan, p, feed, spool):
         digest(wire(p)),
         "--follow",
     ]
-    if p["version"] == "bell-advance/1":
+    if version != "bell-ports/1":
         cmd.append("--exact-size")
     with (
         raw.open("xb") as copy,
@@ -65,6 +140,8 @@ def checked_prefix(plan, p, feed, spool):
         try:
             if p["version"] == "bell-ports/1":
                 cert = ports.consume(p, feed, copy, log, child.stdin)
+            elif version in records.SETTINGS:
+                cert = setting.consume(p, feed, log, copy, child.stdin)
             else:
                 cert = advance.consume(p, feed, log, copy, child.stdin)
             put(pending, cert)
@@ -74,11 +151,7 @@ def checked_prefix(plan, p, feed, spool):
             if child.poll() is None:
                 child.terminate()
                 child.wait()
-    require(pending.read_bytes() == wire(cert), "certificate changed")
-    os.link(pending, spool / "certificate.json")
-    pending.unlink()
-    sync_folder(spool)
-    return cert
+    return publish(spool, pending, cert)
 
 
 def template(source, starts, duration):

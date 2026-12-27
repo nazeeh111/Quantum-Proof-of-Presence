@@ -25,3 +25,12 @@ def persistent_path(value):
         "ledger file and parent",
     )
     return dest
+
+
+def require_array_decoder():
+    """Ensure a tagged reader can run before a single attempt is reserved."""
+    try:
+        import numpy
+    except ImportError as exc:
+        raise ValueError("install NumPy before reserving this tagged plan") from exc
+    require(callable(numpy.frombuffer), "missing NumPy buffer reader")

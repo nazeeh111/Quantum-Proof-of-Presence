@@ -1,4 +1,4 @@
-"""Manufactured three-attempt job with a disposable signing key held in memory.
+"""Manufactured supervised job with a disposable signing key held in memory.
 
 This control is not a registry. It trusts its own synthetic controller.
 The checker runs separately. No signing key is read, persisted or exported.
@@ -74,9 +74,12 @@ class Control:
 
 def exercise(variant="original"):
     ctrl = Control()
+    count = 1 if variant in job_demo.SINGLE else 3
+    if count == 1:
+        ctrl.order = (*ctrl.order[:3], ("checkpoint", 1))
     base = job_demo.demonstrate(ctrl.observe, variant)
     challenge = secrets.token_hex(32)
-    ctrl.observe("checkpoint", 3, ctrl.head, challenge)
+    ctrl.observe("checkpoint", count, ctrl.head, challenge)
     journal = base / "witness.jsonl"
     with journal.open("xb") as f:
         f.writelines(ctrl.lines)
@@ -99,17 +102,17 @@ def exercise(variant="original"):
     ]
     result = json.loads(subprocess.check_output(command))
     if (
-        result["checked_signatures"] != 8
+        result["checked_signatures"] != 2 * count + 2
         or result["decision"] != "CROSSING"
         or result["conditional_claim"] != result["registered_claim"]
         or result["physical_premises"] != "unverified"
-        or result["history"]["spent"] != 3
+        or result["history"]["spent"] != count
     ):
         raise ValueError("unexpected witness result")
     with (base / "witness-result.json").open("xb") as f:
         f.write(encode(result))
     print(
-        "Checked eight signatures and all three ordinals. Physical facts remain unverified."
+        f"Verified {2 * count + 2} signatures across the full history. Physical facts remain unverified."
     )
     print("Synthetic public key", ctrl.key.hex())
     print("Synthetic challenge", challenge)
@@ -122,12 +125,14 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     ap.add_argument(
         "--variant",
-        choices=("original", "advance", "ordered", "all"),
+        choices=("original", "advance", "ordered", *job_demo.SINGLE, "all"),
         default="original",
     )
     args = ap.parse_args()
     for variant in (
-        ("original", "advance", "ordered") if args.variant == "all" else (args.variant,)
+        ("original", "advance", "ordered", *job_demo.SINGLE)
+        if args.variant == "all"
+        else (args.variant,)
     ):
         print("Testing", variant, flush=True)
         exercise(variant)

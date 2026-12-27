@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check a supervised bell-ports/1 or bell-advance/1 job without issuer code."""
+"""Verify a supervised exact-prefix job without importing the issuer."""
 
 import argparse
 import json
@@ -10,23 +10,69 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import check_job as base
 from check_job import canonical, directory, load, opening, require, sequence, sha
 
+SETTINGS = ("bell-xy/1", "bell-xy/2", "bell-xy/3")
+BINARY = ("bell-finish/1", "bell-stake/1")
+TRACES = {
+    "bell-advance/1": "trace.jsonl",
+    "bell-ports/1": "choices.bin",
+    **dict.fromkeys(SETTINGS, "trace.jsonl"),
+    **dict.fromkeys(BINARY, "trace.bin"),
+}
+
+
+def table(p):
+    """Resolve only a bundled action table. Both readers verify its bound digest."""
+    kind = p["tariff"]
+    require(kind in ("joint", "peak"), "unknown tariff")
+    return Path(__file__).resolve().parent / "results" / f"stake-{kind}.bin.gz"
+
 
 def plans(job):
-    """Validate each policy independently plus the original job time envelopes."""
+    """Validate each policy separately before checking the common job envelope."""
     require(type(job) is dict and type(job.get("template")) is dict, "template")
     p = job["template"]
-    if p.get("version") == "bell-ports/1":
+    v = p.get("version")
+    require(v in TRACES, "unsupported job format")
+    neutral = p.copy()
+    if v in (*SETTINGS, *BINARY):
+        require(
+            p["evidence"] == "timed-lab" and p["attempt"] == p["slots"] == 1,
+            "one tagged attempt only",
+        )
+    if v == "bell-ports/1":
         import port_check
 
         port_check.policy(p)
-    else:
+    elif v == "bell-advance/1":
         import advance_check
 
         advance_check.parse(p)
-    # Only the schedule, gates and common job fields pass through the
-    # original verifier. It never sees an ordered table as a diagonal one.
-    neutral = dict(
-        p,
+    elif v in SETTINGS:
+        import setting_check
+
+        setting_check.parse(p)
+        for k in (
+            "early_slots",
+            "pairs",
+            "reserve_bits",
+            "first_grid_slot",
+            "grid_slots",
+        ):
+            neutral.pop(k, None)
+        neutral["schedule"] = "endpoint"
+    elif v == "bell-finish/1":
+        import finish_check
+
+        finish_check.schedule(p)
+        del neutral["terminal"]
+    else:
+        import stake_check
+
+        stake_check.read_plan(p, table(p))
+        del neutral["tariff"], neutral["action_sha256"]
+    # Only checked common fields go to the envelope validator. These
+    # placeholders are never used to compute the score or the registration.
+    neutral.update(
         version="bell-xor/2",
         extension="range",
         candidates=[[10**10] * 16 for _ in p["candidates"]],
@@ -42,10 +88,9 @@ def registration(path, pin):
 
 
 def reason(cert):
-    """The two exact-prefix formats reject EOF rather than score a short packet."""
+    """A short read aborts these exact-prefix protocols."""
     require(
-        cert["plan"]["version"] in ("bell-ports/1", "bell-advance/1")
-        and cert["status"] in ("CROSSING", "TIMEOUT"),
+        cert["plan"]["version"] in TRACES and cert["status"] in ("CROSSING", "TIMEOUT"),
         "unknown certificate",
     )
     return "threshold" if cert["status"] == "CROSSING" else "scheduled-end"
@@ -58,9 +103,58 @@ def verify_prefix(p, plan, trace, certificate, source, arrays, local):
         import port_check
 
         return port_check.verify(plan, trace, certificate, source, pin, exact=local)
+    if p["version"] in SETTINGS:
+        import setting_check
+
+        return setting_check.verify(plan, trace, certificate, source, pin, exact=local)
+    if p["version"] == "bell-finish/1":
+        import finish_check
+
+        return finish_check.verify(plan, trace, certificate, source, pin)
+    if p["version"] == "bell-stake/1":
+        import stake_check
+
+        return stake_check.verify(plan, trace, certificate, table(p), source, pin)
+    require(p["version"] == "bell-advance/1", "unrecognized prefix")
     import advance_check
 
     return advance_check.verify(plan, trace, certificate, source, pin, exact=local)
+
+
+def scored_spans(p, cert):
+    """Describe the support of a verified decision in zero-based half-open ranges."""
+    n = cert["consumed"]
+    if p["version"] in BINARY:
+        left = cert["bell_slots"]
+        right = n
+        require(left + cert["setting_slots"] == n, "terminal extent")
+        observed = cert["observed_enclosure"]
+    else:
+        stop = p["early_slots"]
+        start = stop - p.get("pairs", 3)
+        require(n <= start or n >= stop, "torn reserved settings")
+        # In v3 a grid crossing can stop at or before the first setting
+        # digit. Recovery after a draw resumes ordinary scoring at stop.
+        left, right = (n, n) if n <= start else (start, stop)
+        observed = cert["enclosure"]
+    require(0 < left <= right <= n, "scored extent")
+    ranges = []
+    for lo, hi in ((0, left), (right, n)):
+        if lo == hi:
+            continue
+        region = base.check.enclosure(p["geometry"], hi)
+        # Keep all drift accumulated since the original epoch even in a
+        # second scoring period. Shift only the first possible send.
+        region["window_ps"][0] += lo * region["slot_stride_ps"]
+        region["slot_count"] = hi - lo
+        ranges.append({"first": lo, "past_last": hi, "enclosure": region})
+    return {
+        "bell_slots": n - (right - left),
+        "setting_slots": right - left,
+        "setting_range": [left, right] if left != right else None,
+        "scored_spans": ranges,
+        "observed_enclosure": observed,
+    }
 
 
 def closure(path, stamp, limit):
@@ -131,9 +225,7 @@ def examine(job, series, pin, root, count, raw=None, *, replay=False, arrays=Fal
         if replay and status != "ABORT":
             folder = path / "stream"
             require(folder.is_dir() and not folder.is_symlink(), "attempt stream")
-            trace = folder / (
-                "choices.bin" if p["version"] == "bell-ports/1" else "trace.jsonl"
-            )
+            trace = folder / TRACES[p["version"]]
             require(
                 trace.is_file() and not trace.is_symlink(), "missing or linked trace"
             )
@@ -160,15 +252,18 @@ def examine(job, series, pin, root, count, raw=None, *, replay=False, arrays=Fal
                 and c["risk_denominator"] == len(series) * (1 << 64),
                 "attempt certificate",
             )
-            detail.update(
-                consumed=c["consumed"],
-                **(
-                    {"binding_sha256": c["binding_sha256"]}
-                    if p["version"] == "bell-ports/1"
-                    else {"chain_sha256": c["chain_sha256"]}
-                ),
-                enclosure=c["enclosure"],
+            binding = (
+                "binding_sha256"
+                if p["version"] in (*BINARY, "bell-ports/1")
+                else "chain_sha256"
             )
+            detail.update(consumed=c["consumed"], enclosure=c["enclosure"])
+            detail[binding] = c[binding]
+            if p["version"] in (*BINARY, *SETTINGS):
+                spans = scored_spans(p, c)
+                detail.update(spans)
+                if len(spans["scored_spans"]) == 1:
+                    detail["enclosure"] = spans["scored_spans"][0]["enclosure"]
         outcomes.append(detail)
     return previous, outcomes, hit
 

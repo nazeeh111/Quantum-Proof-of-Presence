@@ -72,18 +72,32 @@ The job checker recomputes every plan, ordinal, link, certificate, risk denomina
 
 ## Ordered replies and earlier fragment checks
 
-Use the same externally protected registration process, event grammar and [witness](witness.md) for all three formats. Use the controller and audit reader matching the pinned template.
+Use the same externally protected registration process, event grammar and [witness](witness.md) for all supported formats. Use the controller and audit reader matching the pinned template.
 
 | Plan version | Register, reserve, collect and abandon | Replay every admission |
 |---|---|---|
 | Original Bell-XOR/2 | [station.py](../station.py) | [check_job.py](../check_job.py) |
 | [Completed score](advance.md) or [ordered ports](ports.md) | [stream_station.py](../stream_station.py) | [check_stream_job.py](../check_stream_job.py) |
+| [Reserved setting pairs](setting-finish.md), [one switch](finish.md) or [variable stakes](adaptive-stakes.md) | [stream_station.py](../stream_station.py) | [check_stream_job.py](../check_stream_job.py) |
 
-For the two extended formats substitute these filenames in the commands above. Use the standard decoder and omit both optional acceleration flags. The original controller and reader remain byte-identical to the files in the [decoder study](decoder-results.md). The extended reader checks the exact new score and version, then applies the original job spacing checks to the common geometry and schedule. Each registration fixes one version and menu for all attempts. It already allocates the ordinal before arming, so collection does not need a second ledger.
+For the extended formats substitute these filenames in the commands above. Use the standard decoder and omit both optional acceleration flags. The original controller and reader remain byte-identical to the files in the [decoder study](decoder-results.md). The extended reader checks the exact new score and version, then applies the original job spacing checks to the common geometry and schedule. Each registration fixes one version and menu for all attempts. It already allocates the ordinal before arming, so collection does not need a second ledger.
 
 For `bell-advance/1` the producer emits the original fragment journal in `trace.jsonl`. For `bell-ports/1` it records one byte per selected factor in `choices.bin`. Both mirror every consumed byte into `captured.raw`. Early EOF on either exact-prefix format aborts without another look. The independent online check reads the exact spool. A subsequent audit with separately retained originals checks the consumed prefix and permits additional unscored data in those original files. The decision journal cannot continue past the stop. Keep both job readers together. The extended verifier needs `check.py` plus `advance_check.py` for these versions, and `port_check.py` for ordered plans. None imports the issuer.
 
-Run `python3 -I scripts/witness_demo.py --variant all` in the signed environment to create three independent synthetic histories. They each allocate four attempts. Abandoning the first and timing out on the second still leave the third at risk at most 2⁻⁶⁶ with all 480 units charged through its own stop. The fourth is unavailable after a crossing. The demo tests the earlier fragment at slot 1,386 versus 2,000 for the other illustrated schedules on deliberately manufactured tags. There is no physical or comparative power claim from those patterns.
+### Single-attempt policies
+
+Use the same commands with the independently registered template, one start time, `attempt=1`, `slots=1` and `timed-lab` input. These schedules have one allocation at 2⁻⁶⁴ with 480 units of total conditional standard robustness. The reader rejects an increased attempt count, even when the station could fit another attempt inside the window. A read failure, deadline, timeout or abandonment consumes the allocation. A new job cannot silently inherit it.
+
+* For `bell-xy/1`, `bell-xy/2` and `bell-xy/3`, the [setting reader](../setting_check.py) checks the calendar and the original trace in `trace.jsonl`. The controller signals each complete packet. An independent recording can extend past the stop. Install NumPy on both hosts before registration. The tested version is 2.3.5. The timed checker requires the array decoder on all three versions. A missing decoder on the acquisition side prevents reservation.
+* For `bell-finish/1` and `bell-stake/1`, the station consumes one tag per action, then writes `trace.bin` and the exact consumed `captured.raw` in the attempt's stream directory. A separate process checks both before publication. Provide the **exact** independently retained prefix as `attempt-01.raw`, ending at the last consumed tag. The [one-switch reader](../finish_check.py) and [adaptive reader](../stake_check.py) reject even one additional byte. For a longer source recording supply an authenticated prefix extraction and retain both it and the original for custody.
+* A stake plan binds the uncompressed action table. Install the released `results/stake-*.bin.gz` files next to the code on both systems. The registered tariff selects a specific filename. Each reader checks the table digest. A new table requires separate review and registration.
+* Results for these policies give `bell_slots`, `setting_slots`, `scored_spans`, `setting_range` and `observed_enclosure`. Index pairs are zero-based, inclusive at the left and exclusive at the right. A grid stop before the draw has no setting range. After an unsuccessful reserved draw, recovery can create a second Bell segment. The two segments exclude the reserved observations. In each segment `[a,b)` we use the uncertainty for the **entire prefix through b**, add `a × period_ps` to the lower time bound and retain the upper bound. This preserves drift from the original epoch. The outer `enclosure` can cover the gap. Only the union of scored spans supports the conditional operation claim. The entire observation must fit the window.
+
+The implementation validates a recorded choice from preceding inputs. Separate laboratory controls must enforce that the fresh settings really were unavailable when the decision was made. They must also record trigger and response deadlines outside this process.
+
+### Signed examples
+
+Run `python3 -I scripts/witness_demo.py --variant all` in the signed environment to create six independent synthetic histories. The original, advance and ordered examples each allocate four attempts. Abandonment on the first and a timeout on the second leave the third at risk at most 2⁻⁶⁶ with all 480 units charged through its stop. A crossing makes the fourth unavailable. The settings, finish and stake examples each reserve and close one attempt. Each of those checks four signatures including a checkpoint. All inputs are manufactured. No physical position, timing or comparative power claim follows.
 
 ## Optional single-pass decoder
 

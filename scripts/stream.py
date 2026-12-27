@@ -11,13 +11,15 @@ sys.path.insert(0, str(ROOT))
 from qpv import core, lab
 from qpv.__main__ import allocate, binned
 from qpv.parallel import joined
-from scripts.ledger import persistent_path
+from scripts.ledger import persistent_path, require_array_decoder
 
 
 def basic(plan, src, home, ledger, arrays):
     core.validate(plan)
     kind = plan["evidence"]
     core.require(not arrays or kind == "timed-lab", "array decoding requires timed-lab")
+    if arrays:
+        require_array_decoder()
     home.mkdir(mode=0o700, parents=True)
     spec = home / "plan"
     spec.write_bytes(core.wire(plan))
@@ -66,6 +68,9 @@ def run(spec, src, home, ledger, pin, *, table=None, arrays=False):
         from scripts.advance import run as issue
     elif version in ("bell-xy/1", "bell-xy/2", "bell-xy/3"):
         from scripts.setting import run as issue
+
+        if plan["evidence"] != "packed-replay":
+            require_array_decoder()
     else:
         raise ValueError("unrecognized plan version")
     return issue(spec, os.fspath(src), home, db, pin)

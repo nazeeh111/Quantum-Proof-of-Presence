@@ -27,7 +27,7 @@ Pass `-` for standard input. This command validates the external SHA-256, reserv
 | Plan version | Independent reader | Extra input |
 |---|---|---|
 | `bell-xor/2` | [check.py](../check.py) | Optional `--arrays` for tagged input |
-| `bell-xy/1`, `/2`, `/3` | [setting_check.py](../setting_check.py) | Registered setting policy |
+| `bell-xy/1`, `/2`, `/3` | [setting_check.py](../setting_check.py) | Registered setting policy. Timed input requires NumPy |
 | `bell-advance/1` | [advance_check.py](../advance_check.py) | [Within-block schedule](advance.md) |
 | `bell-ports/1` | [port_check.py](../port_check.py) | [Ordered return plan](ports.md) |
 | `bell-finish/1` | [finish_check.py](../finish_check.py) | [One-switch plan](finish.md) |

@@ -13,7 +13,7 @@
 | `./stream --help` | [Stream a registered plan](laboratory.md#stream-one-registered-attempt) with an independent pin, one attempt register and a separate checker. |
 | `./port-check` | Ordered return ports, 32 orientation witnesses, two synthetic decisions and finite deadline bounds. Add `--march FILE` for the [recorded control](ports.md). |
 | `./advance-power-check --full` | Paired delivery bounds under stated law and service assumptions, including the failed ablation |
-| `python3 -I scripts/witness_demo.py --variant all` | Externally checked synthetic attempt histories for all three laboratory formats, using disposable keys |
+| `python3 -I scripts/witness_demo.py --variant all` | Six externally checked synthetic histories including setting and variable-stake policies, using disposable keys, NumPy and cryptography |
 | `./replay` | Two offline prefix decisions with positive and negative checks |
 | `python3 -I scripts/job_demo.py` | Synthetic registered job with an abandonment, a timeout and an independently checked crossing on POSIX |
 | `./replay --node` | Require both independent checkers on the same two fresh replays and altered allowances |
