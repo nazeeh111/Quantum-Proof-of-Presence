@@ -18,7 +18,7 @@ Use `python3 -I formal/check.py --inventory` for the lightweight offline source 
 
 The driver imports the toolchain's [LeanChecker](https://github.com/leanprover/lean4/blob/v4.36.0/src/LeanChecker.lean) and calls its `replayFromImports` entry point. It checks that the object resolves to the expected local build path and requires a successful process and an explicit completion line for each module. This avoids enumerating every object in mathlib for each target. It has the same trust boundary as default LeanChecker replay. Imported dependencies are trusted.
 
-The default run and `./audit --all-checks` always perform all sixteen local kernel replays. On a host prone to interruptions you can instead run the following command again after a process ends.
+The default run and `./audit --all-checks` always perform all seventeen local kernel replays. On a host prone to interruptions you can instead run the following command again after a process ends.
 
 ~~~sh
 python3 -I formal/check.py --resume myproof
@@ -113,4 +113,10 @@ The [reply-width argument](../docs/vector-width.md) adds conditional checks of t
 
 The resource sum can depend on previous digits. In [Audit.final_settings](Audit.lean), the first mathematical transition applies the rounded score to the full history with zero slope. Each child immediately records its own nonnegative cost on a deterministic neutral transition. Only then can a hit or an adaptive continuation occur. This is an accounting identity at the two boundaries. It leaves the earlier peak and debit intact, adds each branch's actual supplied cost and permits different costs even at the same rank.
 
-The inventory checker independently reconstructs the 64 thresholds and the negative ticks from rational series. Physical conditional uniformity, the identification of the supplied branch costs with actual entanglement, the mapping of records to digits, the executable implementation, the finite CDF bounds and the hardware measurements are outside the kernel. The [current receipt](../results/formal.json) covers 115 theorem reports across sixteen local modules including the downstream application.
+The inventory checker independently reconstructs the 64 thresholds and the negative ticks from rational series. Physical conditional uniformity, the identification of the supplied branch costs with actual entanglement, the mapping of records to digits, the executable implementation, the finite CDF bounds and the hardware measurements are outside the kernel. The [current receipt](../results/formal.json) covers 123 theorem reports across seventeen local modules including the downstream application.
+
+## Earlier crossing and a final choice of settings
+
+[BellSwitch](BellSwitch.lean) proves a deterministic comparison of integer evidence paths, including a separate peak adjustment and a by-deadline implication. It also bounds the honest probability recursion when a service can switch to a final settings tree. The two-point expectation is monotone, translation by a constant is exact and perturbing the success probability costs at most its absolute change for a payoff in [0,1]. The terminal approximation is charged once. The [audit](check.py) matches seven integer bounds, the target and the stake to the [numerical receipt](../results/finish.json).
+
+The gap theorem is conditional on those computed bounds. The kernel does not rerun the finite CDF calculation. Use `./finish-check --full` to recompute the bounds. This is an honest-power calculation under the stated law. The stop and the use of the settings still require the separate evidence and resource proofs.

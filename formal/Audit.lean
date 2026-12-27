@@ -3,6 +3,7 @@ module
 public import BellStop
 public import PrefixCost
 public import PairedHit
+public import BellSwitch
 public import Monitor
 public import TaskPower
 public import Setting
@@ -386,3 +387,11 @@ theorem grouped_counts :
 #print axioms Audit.attainable
 
 end Audit
+#print axioms BellSwitch.advance
+#print axioms BellSwitch.peak
+#print axioms BellSwitch.by_deadline
+#print axioms BellSwitch.translate
+#print axioms BellSwitch.perturb
+#print axioms BellSwitch.upper
+#print axioms BellSwitch.lower
+#print axioms BellSwitch.gaps

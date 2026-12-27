@@ -101,6 +101,40 @@
       "Quot.sound",
       "propext"
     ],
+    "BellSwitch.advance": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BellSwitch.by_deadline": [],
+    "BellSwitch.gaps": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BellSwitch.lower": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BellSwitch.peak": [
+      "propext"
+    ],
+    "BellSwitch.perturb": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BellSwitch.translate": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "BellSwitch.upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Cone.Gates.project": [
       "Classical.choice",
       "Quot.sound",
@@ -585,6 +619,7 @@
     "BellStop",
     "PrefixCost",
     "PairedHit",
+    "BellSwitch",
     "Monitor",
     "TaskPower",
     "LogTicks",
@@ -600,9 +635,10 @@
   ],
   "sha256": {
     "check.py": "c5ac707e0a9cfac29dcbdbe42d36beb344ddf3ba96a8e2dd1b8199e04a3a5424",
-    "formal/Audit.lean": "bdc52c0983cfe5b2a2db9fb9b2c0daa076e749810884eea3ce62ddf5eb693232",
+    "formal/Audit.lean": "b8f098d43c8464079fc91d1ea863e8cb42e8d410176a01484ac44db437066f13",
     "formal/BellBox.lean": "f3b8c099588ba0bbb33d6a042721f17d883d114a9d2390dbaee96fe403fc2dab",
     "formal/BellStop.lean": "4691411219899de7648477381dea3eef3d5fb87043329a937ac41c7f61ab99fe",
+    "formal/BellSwitch.lean": "b3e800f0c77298dedf5c9c21907b03f284e7a08bdaee1790f1994349dcf137bb",
     "formal/Clock.lean": "3f0090c718628866d347dfb62c19f642f082de38e1dec09fa8b04b174b355111",
     "formal/Cone.lean": "fb3be5989c23384580fa71a70b04cc6077bb48ad57578b3ef4cb181a483bb94c",
     "formal/Deployed.lean": "76f84c87b24360a9297ec3149a6484fcbe0c68a0485408c182641317428d5c23",
@@ -616,9 +652,9 @@
     "formal/Setting.lean": "b0daa4a17870405cd6ea3df358a0ebdee75bd330fc25fd15312eafc208789233",
     "formal/TaskPower.lean": "1a74d86c94d029d701c97961828c35e2aa2dbe9b3f9abfba62f26c4e085fe9c6",
     "formal/TickLedger.lean": "cb1a4bac5031f491438d09edcd9d439a4932e9c85fad1d47c286d62b940ccc93",
-    "formal/check.py": "36203ecd9f92d760110b7a5ec8197c3a76010188c6112f778c47ec211dccb11f",
+    "formal/check.py": "2b7cb8ff9c82f035f0381b08396e0fa5454037f2893e02054578ecb4f300d89e",
     "formal/lake-manifest.json": "9ca83bf7c7bcb077e24c5a2b8f937e4700a0aa19098b0f35729a592359afba77",
-    "formal/lakefile.toml": "ed7b420ce95104d646530f6ff34944eeae95cdb333430990a08e4f737393f2b6",
+    "formal/lakefile.toml": "8aca0306aff2252e98a3078619f598b78e73be39706c0a7755a4a8b3dfea90c0",
     "formal/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
     "math/deadline-1s.plan": "d04b09f502f42735abdb71ac408a480c17c56f820a01354b15d25c71036d740a",
     "math/deadline-20ms.plan": "9abc87b93fbfe514df2fc63c39ea50218a1635c131c97b597a2e0216d2a06ba0",
@@ -628,7 +664,9 @@
     "math/matched-coupled.plan": "f5171fafc97a59f681d007574f2f282996115be09dc389c0e9c8e5a3dad3dae6",
     "math/matched-same_score.plan": "4fba32aba750b6936a7dd1ad3be1fd553da455fac0b85080c5850eeecc5e1bdf",
     "results/deadline.json": "305b2e45f8236ce42c96042b6a6c581c1a81c10b87dc6b144b5ec29884e078ac",
-    "results/setting-finish.json": "83cc864a1f8453992ec5db5c6341eb4b3626c0caaffb554b5cac61500ca80ae6"
+    "results/finish.json": "f6c7c0de16b30d649773e0a1093e9e9d1096fa23bc80668baf6828e9a06dd8fe",
+    "results/setting-finish.json": "83cc864a1f8453992ec5db5c6341eb4b3626c0caaffb554b5cac61500ca80ae6",
+    "scripts/finish_math.py": "fd3d9e739f29bb742a80cd8134a8e446f20975a29f2f966a0d15673ea8aff2b2"
   },
   "toolchain": "leanprover/lean4:v4.36.0"
 }

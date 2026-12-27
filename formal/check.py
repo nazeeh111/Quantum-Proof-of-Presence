@@ -22,6 +22,7 @@ MODULES = (
     "BellStop",
     "PrefixCost",
     "PairedHit",
+    "BellSwitch",
     "Monitor",
     "TaskPower",
     "LogTicks",
@@ -42,6 +43,14 @@ PLANS = {
 }
 FOUNDATIONS = {"propext", "Classical.choice", "Quot.sound"}
 REQUIRED = {
+    "BellSwitch.advance",
+    "BellSwitch.peak",
+    "BellSwitch.by_deadline",
+    "BellSwitch.translate",
+    "BellSwitch.perturb",
+    "BellSwitch.upper",
+    "BellSwitch.lower",
+    "BellSwitch.gaps",
     "Setting.winning_mass",
     "Setting.rounded_rank",
     "Audit.grouped",
@@ -299,6 +308,50 @@ def match_table():
     )
 
 
+def match_switch():
+    """Match the seven outer bounds and their exact integer scale, before replay."""
+    report = json.loads((ROOT.parent / "results/finish.json").read_bytes())
+    lemma = (ROOT / "BellSwitch.lean").read_text().split("theorem gaps {", 1)[1]
+    labels = (
+        "any_upper",
+        "any_witness",
+        "short_prefix_upper",
+        "one_upper",
+        "two_upper",
+        "ordinary_upper",
+        "two_witness",
+    )
+    specifications = [
+        (5432, True, None),
+        (5433, False, None),
+        (5430, True, None),
+        (5433, True, 1),
+        (5433, True, 2),
+        (5433, True, 0),
+        (5434, False, 2),
+    ]
+    if report["target_picounits"] != 977250000000 or report["stake"] != [191, 1250]:
+        raise ValueError("different switching target")
+    for i, (key, spec) in enumerate(zip(labels, specifications, strict=True)):
+        row = report[key]
+        num = str(row["picounits"])
+        letter = chr(ord("a") + i)
+        expected = (
+            f"(h{letter} : "
+            + (f"{letter} ≤ {num}" if spec[1] else f"{num} ≤ {letter}")
+            + ")"
+        )
+        if (
+            expected not in lemma
+            or (row["slots"], row["upper"], row["fixed_suffix"]) != spec
+        ):
+            raise ValueError("switching endpoints differ")
+    print(
+        "Matched seven switching claims to the conditional Lean gap calculation",
+        flush=True,
+    )
+
+
 def manifest():
     names = [*MODULES, "Audit"]
     files = [
@@ -313,6 +366,8 @@ def manifest():
         "math/matched-coupled.plan",
         "results/deadline.json",
         "results/setting-finish.json",
+        "results/finish.json",
+        "scripts/finish_math.py",
         *("math/" + name + ".plan" for name in PLANS),
     ]
     versions = json.loads((ROOT / "lake-manifest.json").read_bytes())["packages"]
@@ -483,6 +538,7 @@ def main():
     if args.resume is not None and args.inventory:
         parser.error("offline inventory cannot use replay progress")
     match_table()
+    match_switch()
     identity = manifest()
     if args.inventory:
         inventory(identity, json.loads(RECEIPT.read_bytes()))
