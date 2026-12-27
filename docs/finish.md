@@ -1,5 +1,7 @@
 # An exact deadline for one predictable switch
 
+This page treats the linear charge 480c. The [finite-horizon extension](adaptive-stakes.md) gives the corresponding sharp deadlines for a smaller valid charge and verifies two policies with predictable stakes. Both extensions keep the entire resource allowance.
+
 ## Scope
 
 Use the ideal routing example and [prefix inequality](../paper/ports/model.tex) of the [ordered-port study](ordered-ports.md). Calibration may precede the attempt, with no information about future inputs. One independent honest win W has probability p=(2+√2)/4. The same symbol law holds conditional on the complete past, with three fresh independent verifier bits (X,U,V) in each slot. Put Y=U xor V. Use A xor D = XY as the win predicate with D the first response at Y=0 and the second at Y=1. The branch order is important. The first part uses one fixed c in [0,2/3] with factors 1+c/2 for a win and 1−3c/2 for a loss, at one-attempt level 2⁻⁶⁴ and full total standard robustness 480. A zero factor cannot reach a subsequent positive threshold. Inspection is free in this mathematical model and may follow every complete observation.

@@ -15,6 +15,7 @@ from qpv.__main__ import allocate
 from qpv.core import UNIT, digest, require, wire
 from scripts import ports
 from scripts.advance import receive
+from scripts.ledger import persistent_path
 
 VERSION = "bell-finish/1"
 RATES = 1_528_000_000
@@ -158,18 +159,24 @@ def stream(p, source):
 
 
 def run(plan, raw, home, ledger, pin):
+    return issue(plan, raw, home, ledger, pin, prepare, stream, "finish_check.py")
+
+
+def issue(plan, raw, home, ledger, pin, validate, consume, checker, extra=()):
+    """Spend before acquisition, check a private candidate, then publish once."""
     with Path(plan).open("rb") as f:
         data = f.read(65537)
     p = core.parse(data)
     require(digest(data) == pin, "plan pin")
-    prepare(p)
+    ledger = persistent_path(ledger)
+    validate(p)
     home.mkdir(parents=True, mode=0o700)
     spec = home / "plan"
     spec.write_bytes(data)
     allocate(ledger, p)
     what = os.dup(sys.stdin.fileno()) if str(raw) == "-" else raw
     with open(what, "rb", buffering=0) as f:
-        cert, record, actions = stream(p, f)
+        cert, record, actions = consume(p, f)
     tape = home / "prefix.bin"
     trace = home / "trace.bin"
     pending = home / "candidate"
@@ -180,7 +187,7 @@ def run(plan, raw, home, ledger, pin):
         [
             sys.executable,
             "-I",
-            ROOT / "finish_check.py",
+            ROOT / checker,
             spec,
             trace,
             pending,
@@ -188,6 +195,7 @@ def run(plan, raw, home, ledger, pin):
             pin,
             "--raw",
             tape,
+            *extra,
         ],
         check=True,
     )

@@ -14,6 +14,27 @@ The calibration menu may be arbitrary if precommitted. Never relabel the simulat
 
 A single attempt uses `slots=1, attempt=1`. For retries register a power of two K in [1,64], pay 2^-64/K for attempts 1 through K, and keep the same job identifier and K. Allocate before obtaining any new test outcomes. Starting an abandoned, corrupt or timed-out stream spends a slot. Never reset on a crash. The CLI reserves attempts by SQLite immediate transaction before opening the acquisition input. Do not arm physical triggers before reservation. A local database guards against accidental repeats only. With always-running input, reserve externally first. A fleet-wide risk statement needs a fleet-wide allocation.
 
+## Stream one registered attempt
+
+For new runs use a single entry point across the supported plan versions. Start with an externally registered canonical plan. Use a new output directory and the same persistent, access-controlled registry across attempts.
+
+```sh
+./stream PLAN INPUT NEW_OUTPUT --pin "$REGISTERED_SHA256" --ledger raw/attempts.sqlite
+```
+
+Pass `-` for standard input. This command validates the external SHA-256, reserves before reading the acquisition input, and only publishes a certificate after an independent checker returns successfully. A checked `TIMEOUT` is a negative decision. Require a crossing explicitly in the independent check. Preserve the source outside the process for the audit. Restrict file permissions, paths and parent directories to the operator.
+
+| Plan version | Independent reader | Extra input |
+|---|---|---|
+| `bell-xor/2` | [check.py](../check.py) | Optional `--arrays` for tagged input |
+| `bell-xy/1`, `/2`, `/3` | [setting_check.py](../setting_check.py) | Registered setting policy |
+| `bell-advance/1` | [advance_check.py](../advance_check.py) | [Within-block schedule](advance.md) |
+| `bell-ports/1` | [port_check.py](../port_check.py) | [Ordered return plan](ports.md) |
+| `bell-finish/1` | [finish_check.py](../finish_check.py) | [One-switch plan](finish.md) |
+| `bell-stake/1` | [stake_check.py](../stake_check.py) | [Compressed action table](adaptive-stakes.md) supplied to both programs with `--table FILE` |
+
+The client rejects SQLite special names such as `:memory:`, URI spellings and final symbolic links. Some earlier experiment drivers, including `python3 -m qpv`, `scripts/setting.py`, `scripts/advance.py` and `scripts/ports.py`, predate this guard. Running those directly with a transient database could allocate the same attempt twice across processes. Keep these frozen drivers for historical reproduction. A persistent local file alone cannot prevent a rollback, choosing another database or a second issuer. Enforce allocation, the risk budget and completion in the external register.
+
 ## Canonical JSON and stream formats
 
 Use one ASCII line per JSON record, sorted object keys, no spaces, a single LF and integer numbers. See [the simulation fixture](../data/demo.plan). Version bell-xor/2 adds expected_slots and a fixed reason for stopping. Re-enroll before using new software. Earlier v1 demo plans are deliberately incompatible. `CROSSING` means threshold at an authorized look. `TIMEOUT` includes exhausting the planned prefix without crossing and unplanned EOF. Malformed, inconsistent or empty streams abort. Discard output from unsuccessful commands. Impose a physical read deadline in the instrument supervisor. Log and charge a stalled or missing stream as a failure. Only a predeclared short tail can contribute a terminal look with neutral padding. Never drop holes within an instance.

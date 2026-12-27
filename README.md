@@ -12,6 +12,8 @@ Stream a Bell position test, stop at the first authorized crossing and verify th
 
 Python 3.10+ is enough. The command writes two new traces and certificates under `build/verify-*`, checks both independently, and confirms that replacing the entanglement allowance with zero is rejected. Run `./replay --node` with Node 18+ to require a second independent checker as well.
 
+For a registered input, use `./stream PLAN INPUT NEW_OUTPUT --pin SHA256 --ledger REGISTRY`. The [laboratory guide](docs/laboratory.md#stream-one-registered-attempt) explains the independent pin, persistent register, clock requirements and per-format checkers. Use a separate authenticated acquisition log for physical evidence.
+
 [![Simulation of a bounded Bell test. The net score increases from 63.306 bits to 64.426 at block 122, crossing the 64-bit gate.](output/first-crossing.svg)](output/inspector.html)
 
 **Try it without installing anything.** Save [the single HTML file](output/inspector.html) and open it locally. Select **Simulated run**, step back one block and toggle **Show before debit**. Inspect the counts, change a copy of the evidence or verify your own files. The [inspector guide](docs/inspector.md) includes the plan pins and file limits.
@@ -49,6 +51,8 @@ python3 -I check.py data/curby.plan "$run/transfer/trace.jsonl" \
 **Unequal return channels.** The [ordered-port paper](output/pdf/ordered-ports.pdf) and [worked examples](docs/ordered-ports.md) characterize all maximal ordered scores for the binary relaxation. With fixed 99% and 41% transmission and an ideal Bell pair, an ordered test reaches at least 97.831% by 100,000 slots. A low-mismatch control defeats even the ordered method. These are changed acquisition models. The [checker](docs/ports.md) reproduces the 29.5 million whole-packet result on the earlier March recording, where copying a reply eliminates any advantage from its order.
 
 **When to switch to the last settings.** In the ideal routed-return example, [one predictable switch](docs/finish.md) meets the honest target in 5,433 slots. A mandatory fixed switch first succeeds at 5,434. The best constant win score with ordinary stopping needs 5,459. These comparisons use the same 480-unit budget. They do not price control latency. Run `./finish-check --full` to recompute the bounds in both directions.
+
+**When changing the stake helps.** With the same peak charge, a [four-stake rule](docs/adaptive-stakes.md) reaches the target by **5,431** slots. Bounding the cost of the full 480 units at each finite horizon gives sharp constant-stake deadlines of 5,439 with ordinary stopping and 5,412 with a predictable switch. An eleven-stake rule reaches **5,409** in the latter model. This last improvement buys only 12 microseconds at 250 kHz before controller costs. Both adaptive witnesses time out on the March transfer. Run `./stake-check --full` for the constructive and converse calculations.
 
 **Original NIST Bell trials.** The [2017 holdout](docs/march2017-results.md) crossed in 29.75 million trials with reply averaging versus 37 million with the stopped reference, using one fewer file. The [second Colorado sequence](docs/reserved-results.md) used 3.75 versus 5 million trials, both in the same file. On both tapes the adaptive rule kept its first score and tied the locked control. These are two-party recordings with one copied return. Neither supplies the [missing 2024 position trials](docs/nist-2024.md).
 

@@ -1,0 +1,28 @@
+#!/bin/sh
+# Causal examples, evidence transfer and offline deadline checks.
+set -eu
+cd "$(dirname "$0")"
+py=${PYTHON:-python3}
+case "${1-}" in
+  --help|-h)
+    printf '%s\n' 'Usage: ./stake-check [--full] [--march MARCH_SLOTS] [--export NEW_DIRECTORY]' \
+      'Use --full to regenerate the integer bounds, the actions and the independent forward calculation.'
+    exit 0 ;;
+  --full)
+    shift
+    "$py" -I scripts/stake_bounds.py
+    "$py" -I scripts/stake_math.py
+    "$py" -I scripts/stake_forward.py ;;
+esac
+case "$#:$*" in
+  0:) ;;
+  2:--march\ *|2:--export\ *) ;;
+  4:--march\ *|4:--export\ *)
+    if [ "$1" = "$3" ] || { [ "$3" != --march ] && [ "$3" != --export ]; }; then
+      echo 'Use ./stake-check --help' >&2
+      exit 2
+    fi ;;
+  *) echo 'Use ./stake-check --help' >&2; exit 2 ;;
+esac
+"$py" -I scripts/stake_demo.py "$@"
+"$py" -m unittest discover -s tests -p 'test_stakes.py'

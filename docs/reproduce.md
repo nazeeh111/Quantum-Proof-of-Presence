@@ -7,6 +7,8 @@
 | `python3 -I scripts/eth_ledger.py` | Independently recompute ETH timing brackets, ranks, margins and the leave-one-out sensitivity. |
 | `python3 -I scripts/nist_columns.py --blind` | Check [both formerly blind 2015 files](blind-results.md). With h5py and NumPy add `--source raw/optical-2015` to regenerate the counts. |
 | `./finish-check --full` | Derive [5,433 and 5,434](finish.md) by backward and forward recursions and check five tagged controls. |
+| `./stake-check --full` | Verify the [finite charge and predictable stakes](adaptive-stakes.md) by two recursions. Use `--export build/stakes` for independent raw checks. |
+| `./stream --help` | [Stream a registered plan](laboratory.md#stream-one-registered-attempt) with an independent pin, one attempt register and a separate checker. |
 | `./port-check` | Ordered return ports, 32 orientation witnesses, two synthetic decisions and finite deadline bounds. Add `--march FILE` for the [recorded control](ports.md). |
 | `./advance-power-check --full` | Paired delivery bounds under stated law and service assumptions, including the failed ablation |
 | `python3 -I scripts/witness_demo.py --variant all` | Externally checked synthetic attempt histories for all three laboratory formats, using disposable keys |

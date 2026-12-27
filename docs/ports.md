@@ -28,7 +28,7 @@ The March control uses all 32 entries of the [completed](pointwise.md) stopped r
 Use the [laboratory timing and gating requirements](laboratory.md), with the original geometry, trust statement and [attempt controls](jobs.md). Use a fresh ordered plan and a registry covering all attempts. A local database only detects repeats in its own history.
 
 ~~~sh
-python3 -I scripts/ports.py PLAN INPUT NEW_OUTPUT --pin PIN --ledger LEDGER
+./stream PLAN INPUT NEW_OUTPUT --pin PIN --ledger LEDGER
 python3 -I port_check.py NEW_OUTPUT/plan NEW_OUTPUT/choices.bin NEW_OUTPUT/certificate.json \
   --raw NEW_OUTPUT/prefix.bin --pin PIN --require-crossing
 ~~~
