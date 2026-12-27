@@ -97,3 +97,15 @@ The [long-run receipt](../results/tagged-control.json) binds the generated tape 
 A causal replay requires that a decoder receive no future observation before its release. If the recording contract also prohibits application reads beyond that boundary, specify a separate unbuffered gate. A buffered file object's logical position can agree with the consumed prefix while the operating system file descriptor has advanced into the next block. The [startup measurement](readiness-design.md) records a descriptor position after every unbuffered read on a regular file. Filesystem caching remains outside that test. For live streams place the gate at the trusted logger and record sequence numbers or offsets at the instrument boundary. A failed gate invalidates the attempt.
 
 Distinguish a decoder handoff, checker acceptance, local publication and receipt by a remote client. A pipe flush does not acknowledge a frame. The startup experiment brackets the local rename after the checker has exited successfully. A real end-to-end service guarantee would also need authenticated handoff to the relying party, with delay and failure accounting appropriate to that application.
+
+## Test a live input pipe with recorded bytes
+
+A reader that silently waits for end of file cannot return a live stopping decision. The [pipe control](../scripts/stream_replay.py) regenerates the signed Colorado transfer, compares the complete workload with its published commitments and supplies exactly the first 34,249,990 slots of it through standard input. **The writer remains open until the verifier exits.** The chosen late-grid plan crosses at its first eligible look. We require the published prefix to match every supplied byte and launch a separate check with the precise extent. The writer supplies no further bytes. This is an offline control whose crossing on this tape is already known.
+
+~~~sh
+python3 -I scripts/stream_replay.py --source raw
+~~~
+
+Use the `curby/` and `beacon/` sources described in the [signed recording guide](beacon.md), NumPy 2.3.5 and cryptography. If the complete 60-million-slot transfer has already been regenerated, `--packed FILE` verifies the full tape digest without rechecking the source signatures. Add `--export NEW_DIRECTORY` to retain the private prefix. The default removes temporary files. The plan SHA-256 is `1a1dc7fc5d5519d00f86b7c10961227a9af19851b30f5971a4a39420bb16818b`, the certificate SHA-256 is `5289c6d17a80bd363dcf86108fffe7e26f907ffb16f374bd58a1a5d311b6c84a`. This result uses the full 480 units, two-party observations with a copied reply and synthetic verifier shares. It provides no authenticated three-site timing.
+
+On base `bell-xor/2` streams, a nonempty record-aligned premature EOF produces an independently checked negative result. Even a favorable partial frame cannot cross. An empty source or a torn time tag aborts. Other plans that require an exact packet still abort on a short read. All of these consume the reservation. Run `python3 -m unittest discover -s tests -p test_stream.py` for the smaller pipe controls.

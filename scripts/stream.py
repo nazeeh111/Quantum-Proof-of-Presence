@@ -15,8 +15,6 @@ from scripts.ledger import persistent_path
 
 
 def basic(plan, src, home, ledger, arrays):
-    from scripts.advance import receive
-
     core.validate(plan)
     kind = plan["evidence"]
     core.require(not arrays or kind == "timed-lab", "array decoding requires timed-lab")
@@ -26,14 +24,12 @@ def basic(plan, src, home, ledger, arrays):
     allocate(ledger, plan)
 
     def decode(stream):
-        class Reader:
-            def read(self, size):
-                return receive(stream, size)
-
+        # Base decoders accumulate partial reads and treat record-aligned
+        # early EOF as a negative result. A torn tag must still abort.
         if kind == "timed-lab":
-            return lab.timed_frames(Reader(), plan, arrays)
+            return lab.timed_frames(stream, plan, arrays)
         if kind in ("packed-replay", "laboratory"):
-            return core.packed_frames(Reader(), plan)
+            return core.packed_frames(stream, plan)
         return binned(stream)
 
     source = os.dup(sys.stdin.fileno()) if str(src) == "-" else src
@@ -72,7 +68,7 @@ def run(spec, src, home, ledger, pin, *, table=None, arrays=False):
         from scripts.setting import run as issue
     else:
         raise ValueError("unrecognized plan version")
-    return issue(spec, src, home, db, pin)
+    return issue(spec, os.fspath(src), home, db, pin)
 
 
 def main():

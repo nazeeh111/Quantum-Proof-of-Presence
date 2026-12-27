@@ -9,6 +9,7 @@
 | `./finish-check --full` | Derive [5,433 and 5,434](finish.md) by backward and forward recursions and check five tagged controls. |
 | `./mark-check` | Regenerate the [5,372-slot impossibility result](conditional-marks.md) with a C11 compiler. Add `--full` for independent propagation in Python. |
 | `./stake-check --full` | Verify the [finite charge and predictable stakes](adaptive-stakes.md) by two recursions. Use `--export build/stakes` for independent raw checks. |
+| `python3 -I scripts/stream_replay.py --source raw` | [Checked return with standard input still open](laboratory.md#test-a-live-input-pipe-with-recorded-bytes), using the signed Colorado transfer. |
 | `./stream --help` | [Stream a registered plan](laboratory.md#stream-one-registered-attempt) with an independent pin, one attempt register and a separate checker. |
 | `./port-check` | Ordered return ports, 32 orientation witnesses, two synthetic decisions and finite deadline bounds. Add `--march FILE` for the [recorded control](ports.md). |
 | `./advance-power-check --full` | Paired delivery bounds under stated law and service assumptions, including the failed ablation |
