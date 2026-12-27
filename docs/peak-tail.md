@@ -1,6 +1,6 @@
 # The earliest qualifying deadline is between 5,407 and 5,431 slots
 
-**Honest power is at most 0.977225574771 by slot 5,406.** The [four-stake rule](adaptive-stakes.md) attains 0.97725 by 5,431. The 24-slot difference represents 96 microseconds at 250 kHz with no computation or communication costs. The precise optimum is unknown. The [paper](../output/pdf/ordered-ports.pdf) describes the routing model. The proof of the new bound follows below.
+**Honest power is at most 0.977225574771 by slot 5,406.** The [four-stake rule](adaptive-stakes.md) attains 0.97725 by 5,431. The 24-slot difference represents 96 microseconds at 250 kHz with no computation or communication costs. The precise optimum is unknown. The [paper](../output/pdf/ordered-ports.pdf) gives the proof and numerical specification.
 
 This argument concerns the honest probability of a crossing in the [ordered routing example](ordered-ports.md). Keep the peak charge, the entire 480-unit allowance and the [same predictable class](conditional-marks.md). Arbitrary earlier calibration and private coins convey no information about a fresh honest symbol. The lower [finite-horizon charge](adaptive-stakes.md) is outside this statement.
 
@@ -151,6 +151,8 @@ The independent propagation reproduced all 4,121,373 terminal entries. The table
 | 5,405 | 0.977084021679 |
 | 5,406 | 0.977225574550 |
 | 5,407 | 0.977366451379 |
+
+The [Lean derivation](../formal/PeakPayment.lean) checks the two conditional means, the pathwise suffix argument, the interval payment and the exclusion **given** the numerical lower mass and the envelope. It does not establish either an experimental resource premise or the output of the numerical kernels. The [review notes](referee.md#retaining-the-peak-during-a-comparison) describe the order of the conditional bounds.
 
 ## What this changes
 

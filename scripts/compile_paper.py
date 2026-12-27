@@ -39,7 +39,7 @@ PAPERS = {
     "ordered-ports": (
         Path("paper/ports"),
         1798243200,
-        "main model projection maximal radius loss channel ordered fixed all switch grid marks implementation references",
+        "main model projection maximal radius loss channel ordered fixed all switch grid marks suffix implementation references",
     ),
 }
 ISSUES = re.compile(
@@ -70,6 +70,18 @@ def sources(name):
                 f"&0.{row['lower_ppt']:012d}&0.{row['grid_upper_ppt']:012d}" + r"\\"
             )
             require(line.encode("ascii") in files["delivery.tex"], "calendar examples")
+    if name == "ordered-ports":
+        statement = json.loads((ROOT / "results/peak-tail.json").read_bytes())
+        for row in statement["bounds"]:
+            cells = [
+                str(row["slots"]),
+                f"0.{row['overlap_ppt_down']:012d}",
+                f"0.{row['upper_ppt']:012d}",
+            ]
+            require(
+                ("&".join(cells) + r"\\").encode("ascii") in files["suffix.tex"],
+                "peak-tail table",
+            )
     if name == "shared-settings":
         data = json.loads(Path("data/shared-bases.json").read_bytes())
         rows = "".join(

@@ -1,0 +1,283 @@
+\clearpage
+\section{Keeping the peak at the split}\label{sec:suffix}
+
+The preceding comparison permits a different worst peak for
+different numbers of hidden marks. We can instead retain the peak
+observed at a fixed split and still allow \emph{arbitrary subsequent
+increases}. The key is that under the honest law the mean of a
+calibrated factor grows more slowly than its bound on a sure win.
+This buys a long suffix with no further mark count.
+
+\begin{theorem}\label{thm:tail}
+In the class of Theorem~\ref{thm:marks} the probability of a
+witness by trial $5\,406$ is at most $0.977225574771$. Consequently the
+earliest qualifying horizon lies in $[5\,407,5\,431]$. This result
+is for the peak gate \eqref{eq:gate}. It does not exclude the
+smaller finite-horizon debit in Theorem~\ref{thm:moving}.
+\end{theorem}
+
+\begin{proof}
+Use the rational win probability $p$ of Section~\ref{sec:checks}
+and put $\kappa=4p-3$, $M(t)=1+\kappa(t-1)$. Write $P_z$ as in
+Section~\ref{sec:all}. Nonnegativity and the two calibration bounds
+give, for a factor of slope $c$,
+\[
+ \E_{P_1}F\le t_c:=\min\{1+c/2,4/3\},\qquad
+ \E_{P_p}F\le M(t_c).
+\]
+Indeed $\E_{P_{3/4}}F\le1$ gives the second cap on $P_1$.
+For the honest mean use $P_p=(1-\kappa)P_{3/4}+\kappa P_1$.
+
+Write $n=k+d$, $d=2316$. Continue after a first witnessing
+prefix with factors one of slope zero and with the original
+symbol draws. Let $W,W'$ be the products in the prefix of length
+$k$ and the remaining suffix. Write $T$ for the maximum of the
+$t_c$ in the prefix, including 1. Write $T_i$ for the updated
+maximum immediately after selecting the $i$th factor in the
+suffix and before observing its symbol. Put $T_*=T_d$.
+Even if the witness was in the prefix, acceptance $A$ requires
+\[
+  WW' \ge \alpha^{-1}\exp(960(T_*-1)).
+\]
+Clipping the peak only weakens this necessary condition.
+The identity $960=2\bb$ uses the full allowance in natural units.
+
+\clearpage
+\paragraph{Conditional comparison.}
+Hold the observed prefix fixed. For $S\ge1$ construct a suffix
+measure $L$ from the successive kernels
+\[
+ \theta P_{3/4}+(1-\theta)P_p/S,\qquad 0\le\theta\le1 .
+\]
+The choice can depend on preceding wins and hidden coins.
+These kernels are subprobabilities. The remaining labels and
+procedure randomization use their original conditional kernels.
+This is a comparison device with no physical interpretation.
+
+Let $a=\max(1,M(T)/S)$. Conditional on the enlarged history the
+mass of the next factor is at most
+\[
+ \max(1,M(T_i)/S)\le a\exp\{\kappa(T_i-T)\}.
+\]
+Divide each factor by this predictable upper bound. The integral
+of the product is at most one by iteration. In every realization,
+$\kappa\sum_i(T_i-T)\le d\kappa(T_*-T)\le960(T_*-T)$.
+This is the step that limits the usable length of the suffix.
+On $A$ the corrected product is therefore at least
+$e^{960(T-1)}/(\alpha W a^d)$, giving
+\begin{equation}\label{eq:paidtail}
+ L(A)\le \alpha W e^{-960(T-1)} a^d .
+\end{equation}
+When $W=0$ the event is empty. No conditioning on $T_*$ is used.
+
+\paragraph{One price over an interval.}
+Set $m=605$ and $H(t)=e^{960(t-1)}/t^m$. On $[1,4/3]$ the
+function $H$ increases and $H/M^d$ decreases. Indeed the latter
+logarithmic derivative $960-m/t-d\kappa/M(t)$ is increasing and
+still negative at $4/3$. For $l\le T\le r$ in this interval use
+\[
+ S=\frac{M(r)}{1+(960-m/l)(r-l)/d}.
+\]
+We verify $S\ge1$ in every cell. Since the logarithmic derivative
+of $H$ increases,
+\[
+ (M(r)/S)^d\le e^{(960-m/l)(r-l)}\le H(r)/H(l).
+\]
+For $M(T)\le S$ use $H(T)\ge H(l)$. Otherwise use
+$H(T)S^d/M(T)^d\ge H(r)S^d/M(r)^d\ge H(l)$. In either case
+\eqref{eq:paidtail} implies $H(l)L(A)\le\alpha W/T^m$.
+
+\clearpage
+\paragraph{Averaging the prefixes.}
+Choose $m$ hidden positions uniformly in the first $k$ steps,
+use $P_1$ there and $P_{3/4}$ elsewhere. Under this prefix law
+$Q$,
+\[
+ \E_Q[W/T^m]\le1.
+\]
+For each fixed set of marks, divide just their factors by their
+successive $t_c$. Iterate the mean bounds and use $T^m$ as a
+pathwise upper bound on the product of these divisors.
+
+Let $a_j,b_j$ be the loss-count probabilities for the honest and
+marked prefix, respectively. They are binomial with parameters
+$(k,1-p)$ and $(k-m,1/4)$. Given $j$ in common support both
+visible histories have the same law. All loss locations are
+uniform by permutation symmetry. The conditional kernels of
+the labels and of the procedure agree. The set of marks remains
+unobserved by the procedure.
+
+For a fixed price $S$ let $V_h(x)$ be the supremum, over the
+comparison policies above, of the overlap of $P_p^h$ with
+$xS^h L$. Use only the win history to define the comparison
+and lift through the common kernels. This preserves the overlap
+and makes the same bound available on each prefix.
+Fix $s=31/5000$ and put $w_j=sb_j/(\alpha a_j)$. For a
+particular measure $L$ with overlap $C$ at $x=w_jH(l)/S^d$, the
+conditional honest probability of $A$ is at most
+\[
+ 1-C+w_j H(l)L(A)\le 1-C+(s b_j/a_j)W/T^m .
+\]
+This is weak duality for hypothesis testing
+\cite[Eq.~(3.4)]{cvit}. The last term is uniform in $L$.
+We can now replace $C$ by its supremum $V_d(x)$. Take any
+certified lower bound $C_j$ valid over all peak intervals for
+this count. Use zero outside the common support. After averaging,
+the last term costs at most $s\E_Q[W/T^m]\le s$. Thus for the
+original honest law including its irrational win probability,
+\begin{equation}\label{eq:tailbound}
+ \Prb(A)\le1+s-\sum_j a_j C_j+n\,2^{-64}.
+\end{equation}
+The procedure can still use all observed labels and adapt to
+its complete permitted history.
+
+\clearpage
+\paragraph{Calculation of overlap.}
+The same mixture argument as in Section~\ref{sec:marks} gives
+a nondecreasing concave $V_h$ with $V_0(x)=\min(1,x)$.
+For a chosen $\theta$ take separate continuations after a win
+and a loss. For
+\[
+  u=1+\theta(3S/(4p)-1),\qquad
+  v=1+\theta(S/(4(1-p))-1)
+\]
+this gives
+\[
+  V_{h+1}(x)\ge p V_h(xu)+(1-p)V_h(xv).
+\]
+Holding at $\theta=0$ copies the old value. On the first interval,
+$1\le T\le1.006$, take $S=M(T)$ and hold throughout.
+The bound is $\min\{1,w_jH(1.006)/M(1.006)^d\}$.
+For $T\ge1.15$ choose only $P_{3/4}$, so no $a^d$ is needed
+in \eqref{eq:paidtail}. Compare $P_p^d$ with
+$w_j H(1.15)P_{3/4}^d$ by binomial summation.
+
+For the remaining range use the following grid in units of
+$10^{-5}$ above one, shortening the last step of each segment
+to land on its right endpoint.
+\begin{center}
+\small
+\begin{tabular}{@{}rrr@{\qquad}rrr@{\qquad}rrr@{}}
+\toprule
+Start & End & Step & Start & End & Step & Start & End & Step\\
+\midrule
+600&2400&100&6200&7400&15&10500&11700&30\\
+2400&5000&95&7400&9500&10&11700&13000&60\\
+5000&6200&40&9500&10500&15&13000&15000&150\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Independently for each of the 509 cells, use 8,097 knots
+$(89/88)^{-i}$, $0\le i\le8096$, and $\theta=j/9$ for
+$0\le j\le9$. Interpolate linearly in $x$ between adjacent
+values, use zero below the grid and the value at unity above.
+Floor terminal values, both masses on each interpolation segment
+and each update to multiples of $2^{-31}$. Concavity and
+monotonicity preserve a lower bound. When applying the final row,
+round the abscissas upward at scale $2^{384}$.
+Lower binomial masses are sufficient before forming the ratios
+because the perspective $aV_h(xb/a)$ is nondecreasing in each
+mass by its overlap interpretation.
+
+\clearpage
+\paragraph{Directed arithmetic and the last slot.}
+Use a $2^{-384}$ unit for lower binomial masses and for
+powers of the price denominators taken as reciprocals.
+For the positive exponential at $y=960(l-1)$ use
+\[
+ e^y\ge \left(\sum_{i=0}^{17}
+              \frac{(y/256)^i}{i!}\right)^{256}.
+\]
+All products in this lower calculation round downward.
+The integer convolution sums for an action never exceed
+$2^{62}$. The conditional lower overlap is minimized over
+the intervals separately at every prefix count. In
+\eqref{eq:tailbound} form the sum before rounding the final
+probability upward. The following entries use identical choices
+of $m,d,s$, interval mesh and comparison actions.
+
+\begin{center}
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$n$ & Lower common mass & Upper probability\\
+\midrule
+5400&0.029832973192&0.976367026808\\
+5404&0.029258115084&0.976941884916\\
+5405&0.029115978081&0.977084021919\\
+5406&0.028974425229&0.977225574771\\
+5407&0.028833548368&0.977366451632\\
+\bottomrule
+\end{tabular}
+\end{center}
+The displayed common masses are rounded down separately.
+The bound at 5,406 misses the target by more than
+$2.44\cdot10^{-5}$. Earlier deadlines are included by padding.
+The upper end follows from Theorem~\ref{thm:moving}.
+The bound at 5,407 cannot decide that horizon.
+\end{proof}
+
+\paragraph{Separate verification.}
+For each proposed pair of integer weights $b,c$ at relative
+knots $R^i,R^{i+1}$, $R=89/88$, a second reader checks the
+required honest and comparison masses
+\[
+ (b+c)2^{-31},\qquad R^i(b+Rc)2^{-31}.
+\]
+They cannot exceed $p,pu$ on the win branch or $1-p,(1-p)v$
+on the loss branch. To see why this suffices, split each branch
+between two continuation policies. Their required comparison
+masses specify their mixing weights after normalization. The honest
+weights reserve two disjoint fractions of the honest measure.
+Ignore the excess in both measures. The pointwise minimum of sums
+dominates the sum of the individual minima. This argument checks
+the proposed splits independently of the interpolation algorithm.
+
+\clearpage
+\subsection{Checks and interpretation}
+
+The second calculation uses all 4,581 actions and traverses the
+grid in the opposite direction. It takes its maximum before
+division and evaluates every knot even when the old probability
+there is zero. It independently computes binomial terms by integer
+recurrence from zero losses and uses only loss counts 240 to 775
+in the prefix and 120 to 740 in the upper exterior calculation.
+Both omissions reduce the credited common mass. That reader
+rounds the prices upward at scale $2^{180}$ and uses a degree-25
+lower series at $y/128$ with seven squarings. It prices the
+resulting bounds in units of $2^{-336}$ before the final sum.
+Use \texttt{./peak-check -{}-full} to reproduce both calculations.
+
+The accompanying Lean development checks the two conditional
+means, the pathwise compensation on a finite adaptive tree,
+the interval inequality at the specified parameters, a finite
+overlap inequality and the final exclusion given the lower mass.
+The computed lower mass itself requires the numerical verification.
+Neither numerical route observes physical adversary resources.
+
+\paragraph{Relation to existing optimization.}
+Conditional similarity recursions appear in minimax sequential
+testing \cite[Theorem~7 and Corollary~3]{fauss}. There is also
+a direct shortfall formulation. On the binary win sequence alone
+let $Y$ denote a bit and set
+\[
+ X_0=x,\qquad X_{i+1}=X_i
+ \left(1+\theta_i\left[\frac{SP_{3/4}(Y)}{P_p(Y)}-1\right]\right).
+\]
+The common mass is $\E_{P_p}\min(1,X_h)$. Thus $1-V_h(x)$
+is the minimum expected positive shortfall at one with the extra
+constraint $0\le\theta_i\le1$. A hidden random choice can always
+be averaged using its conditional weights given previous bits
+under the comparison. See \cite[Sec.~2]{favero} for the
+binomial recursion. At $S=1$ Jensen's inequality and holding
+give exactly $\min(1,x)$, a useful control.
+
+A fixed horizon and conditional continuation also arise in
+\cite[Sec.~6]{sensitive} and \cite{koning}. We use these ideas
+for a gate whose price depends on the \emph{largest} slope
+chosen along a path. The step $d\kappa\le960$, the marked
+prefix bound and the common price over an interval address that
+dependence. We make no claim of an optimal comparison policy.
+The width of the remaining deadline interval is 24 trials,
+or 96 microseconds of ideal exposure at 250 kHz. The bound gives
+no ordering of implementations on a physical clock.

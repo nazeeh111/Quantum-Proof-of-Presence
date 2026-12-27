@@ -18,7 +18,7 @@ Use `python3 -I formal/check.py --inventory` for the lightweight offline source 
 
 The driver imports the toolchain's [LeanChecker](https://github.com/leanprover/lean4/blob/v4.36.0/src/LeanChecker.lean) and calls its `replayFromImports` entry point. It checks that the object resolves to the expected local build path and requires a successful process and an explicit completion line for each module. This avoids enumerating every object in mathlib for each target. It has the same trust boundary as default LeanChecker replay. Imported dependencies are trusted.
 
-The default run and `./audit --all-checks` always perform all seventeen local kernel replays. On a host prone to interruptions you can instead run the following command again after a process ends.
+The default run and `./audit --all-checks` always perform all nineteen local kernel replays. On a host prone to interruptions you can instead run the following command again after a process ends.
 
 ~~~sh
 python3 -I formal/check.py --resume myproof
@@ -44,6 +44,10 @@ This option trusts only a named local progress directory under `formal/.lake` in
 | [PairedHit](PairedHit.lean) | Ordering two crossings on one tape, shifting both barriers, splitting at the finite horizon, distinguishing two timeout rules and checking the 26-second decomposition and deriving its 29 ppb margin from the nominal floors and a moment bound. |
 | [Monitor](Monitor.lean) | An observable timing test for adaptive conditional probabilities, stopped inspections, incomplete clocks and a simultaneous family of deadlines. |
 | [TaskPower](TaskPower.lean) | Local clipping, two affine bounds, honest power on a finite tree under two debit conventions, uniform spending with caps, price inequalities and the 1,614-task exclusion. |
+| [Setting](Setting.lean) | Payoffs, conditional rank masses and rounded log bounds when three setting pairs finish an attempt. |
+| [BellSwitch](BellSwitch.lean) | Comparisons of integer evidence paths and bounds on honest power for a switch to the reserved settings. |
+| [DeliveryRisk](DeliveryRisk.lean) | Conditional error bounds for the three March service experiments, including interruptions and a sum over looks. |
+| [PeakPayment](PeakPayment.lean) | Paying for an increase of the peak after a split and bounding the honest crossing probability given a numerical overlap. |
 | [Audit](Audit.lean) | Applications at the intended types, gates with one and 64 starts, a one-tick rejection, a positive hit and an example where the terminal slope cannot pay for earlier spending. |
 
 ### The probability statement
@@ -113,10 +117,20 @@ The [reply-width argument](../docs/vector-width.md) adds conditional checks of t
 
 The resource sum can depend on previous digits. In [Audit.final_settings](Audit.lean), the first mathematical transition applies the rounded score to the full history with zero slope. Each child immediately records its own nonnegative cost on a deterministic neutral transition. Only then can a hit or an adaptive continuation occur. This is an accounting identity at the two boundaries. It leaves the earlier peak and debit intact, adds each branch's actual supplied cost and permits different costs even at the same rank.
 
-The inventory checker independently reconstructs the 64 thresholds and the negative ticks from rational series. Physical conditional uniformity, the identification of the supplied branch costs with actual entanglement, the mapping of records to digits, the executable implementation, the finite CDF bounds and the hardware measurements are outside the kernel. The [current receipt](../results/formal.json) covers 123 theorem reports across seventeen local modules including the downstream application.
+The inventory checker independently reconstructs the 64 thresholds and the negative ticks from rational series. Physical conditional uniformity, the identification of the supplied branch costs with actual entanglement, the mapping of records to digits, the executable implementation, the finite CDF bounds and the hardware measurements are outside the kernel. The [current receipt](../results/formal.json) covers 158 theorem reports across nineteen local modules including the downstream application.
 
 ## Earlier crossing and a final choice of settings
 
 [BellSwitch](BellSwitch.lean) proves a deterministic comparison of integer evidence paths, including a separate peak adjustment and a by-deadline implication. It also bounds the honest probability recursion when a service can switch to a final settings tree. The two-point expectation is monotone, translation by a constant is exact and perturbing the success probability costs at most its absolute change for a payoff in [0,1]. The terminal approximation is charged once. The [audit](check.py) matches seven integer bounds, the target and the stake to the [numerical receipt](../results/finish.json).
 
 The gap theorem is conditional on those computed bounds. The kernel does not rerun the finite CDF calculation. Use `./finish-check --full` to recompute the bounds. This is an honest-power calculation under the stated law. The stop and the use of the settings still require the separate evidence and resource proofs.
+
+## Repeated requests on the same recording
+
+[DeliveryRisk](DeliveryRisk.lean) checks 19 statements about the chance of a mistaken service conclusion. At each request a failure may depend on the entire past. The proof follows how many failures are still allowed and how much of the hypothesized conditional failure probability remains. It covers up to three misses. The [three looks](../docs/paired-delivery-design.md) together cost at most 0.049274447032. For the [140 pairs](../docs/native-rate-design.md) a positive tilt of one trillionth in the observable-history test gives 0.039883666362. For the [396 triples](../docs/triple-design.md) the bound is 0.028625756934. Their sum is 0.117783870328. Choosing the most successful of the studies would not yield a 95% guarantee.
+
+The tree assumes the conditional laws and the identification of certain deliveries. It cannot tell whether a physical clock was accurate or an interruption recorded. This error budget concerns elapsed time. The position test has its own false acceptance bound.
+
+## Charging for a later peak
+
+[PeakPayment](PeakPayment.lean) checks 16 statements for the [ordered routing model](../docs/peak-tail.md). The suffix argument bounds future earnings even when a factor raises a peak already attained on the prefix. The application uses 605 marked positions and 2,316 remaining slots. For a 5,406-slot test, the final exclusion is conditional on the stated envelope and a common mass of at least 0.028974425229. The numerical propagation of that mass is separate. Run `./peak-check --full` to repeat it with both implementations. This model assumes a particular honest input law and a class of predictable factors.

@@ -155,6 +155,101 @@
       "Quot.sound",
       "propext"
     ],
+    "DeliveryRisk.all_comparisons": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeliveryRisk.cap_bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeliveryRisk.comparison": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeliveryRisk.cover": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeliveryRisk.envelope": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeliveryRisk.interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeliveryRisk.local_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeliveryRisk.native_upper": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeliveryRisk.native_wrong": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeliveryRisk.nonneg": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeliveryRisk.ordered": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeliveryRisk.pair_180": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeliveryRisk.pair_280": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeliveryRisk.pair_348": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeliveryRisk.polynomial": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeliveryRisk.risk": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeliveryRisk.substep": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeliveryRisk.three_looks": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "DeliveryRisk.triple_396": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
     "Design.Example.first_look": [
       "Classical.choice",
       "Quot.sound",
@@ -321,6 +416,86 @@
       "propext"
     ],
     "PairedHit.transported": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PeakPayment.bound": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PeakPayment.constants": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PeakPayment.exclusion": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PeakPayment.instance_payment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PeakPayment.interpolated": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PeakPayment.interval": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PeakPayment.mixture": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PeakPayment.move": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PeakPayment.on_win": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PeakPayment.overlap": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PeakPayment.payment": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PeakPayment.power_move": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PeakPayment.price_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PeakPayment.rate_one": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PeakPayment.step_price": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "PeakPayment.suffix": [
       "Classical.choice",
       "Quot.sound",
       "propext"
@@ -620,6 +795,8 @@
     "PrefixCost",
     "PairedHit",
     "BellSwitch",
+    "DeliveryRisk",
+    "PeakPayment",
     "Monitor",
     "TaskPower",
     "LogTicks",
@@ -635,12 +812,14 @@
   ],
   "sha256": {
     "check.py": "c5ac707e0a9cfac29dcbdbe42d36beb344ddf3ba96a8e2dd1b8199e04a3a5424",
-    "formal/Audit.lean": "b8f098d43c8464079fc91d1ea863e8cb42e8d410176a01484ac44db437066f13",
+    "data/peak-transitions.txt.gz": "2037a9ed3c3f4a50c329d47d9c3a91030ce907b18bb9cb65375b098332fd7c44",
+    "formal/Audit.lean": "3f37bdd3d39172944970718fd270823c98b31bf602338f61eaf1b6f78321f929",
     "formal/BellBox.lean": "f3b8c099588ba0bbb33d6a042721f17d883d114a9d2390dbaee96fe403fc2dab",
     "formal/BellStop.lean": "4691411219899de7648477381dea3eef3d5fb87043329a937ac41c7f61ab99fe",
     "formal/BellSwitch.lean": "b3e800f0c77298dedf5c9c21907b03f284e7a08bdaee1790f1994349dcf137bb",
     "formal/Clock.lean": "3f0090c718628866d347dfb62c19f642f082de38e1dec09fa8b04b174b355111",
     "formal/Cone.lean": "fb3be5989c23384580fa71a70b04cc6077bb48ad57578b3ef4cb181a483bb94c",
+    "formal/DeliveryRisk.lean": "d7e2777a56097a648787fba7f552beccd6fe05f24ce9b8d57a7f17a8a0d72195",
     "formal/Deployed.lean": "76f84c87b24360a9297ec3149a6484fcbe0c68a0485408c182641317428d5c23",
     "formal/Design.lean": "4ab04f5c2f8cd82b755fb2c7edf71d2a2c4d83eec1868dffbe591261d3951b9d",
     "formal/FixedRegion.lean": "04ae2997629629cef902147f5c6e59b1c05630ce82e2706a58e3cf5856ed1825",
@@ -648,13 +827,14 @@
     "formal/LogTicks.lean": "ec8d24a73918b40cfeb76150f526c212edcb1fe3d0c17665f641ec1e6a8ced79",
     "formal/Monitor.lean": "09d4e6562058832199a00a88d7fa3392dea38f97ff283705ac41d6d251e19a82",
     "formal/PairedHit.lean": "e59776107b9f39c981c02cbe8cc2732c198702dbdc8666cc47528426638b42c9",
+    "formal/PeakPayment.lean": "4385a384894c07f008e58e99d83c218c2136966fdd5c2b1d1730afd397cda503",
     "formal/PrefixCost.lean": "91b7700a0e61c6b68d9b8de57706d7fff585bbe1b2ad1315648a08c43fc7ac45",
     "formal/Setting.lean": "b0daa4a17870405cd6ea3df358a0ebdee75bd330fc25fd15312eafc208789233",
     "formal/TaskPower.lean": "1a74d86c94d029d701c97961828c35e2aa2dbe9b3f9abfba62f26c4e085fe9c6",
     "formal/TickLedger.lean": "cb1a4bac5031f491438d09edcd9d439a4932e9c85fad1d47c286d62b940ccc93",
-    "formal/check.py": "2b7cb8ff9c82f035f0381b08396e0fa5454037f2893e02054578ecb4f300d89e",
+    "formal/check.py": "90e1f4787693ea992b0db07ce7752e231707a9e44dfe32d8a2d1c03c9da5f6bc",
     "formal/lake-manifest.json": "9ca83bf7c7bcb077e24c5a2b8f937e4700a0aa19098b0f35729a592359afba77",
-    "formal/lakefile.toml": "8aca0306aff2252e98a3078619f598b78e73be39706c0a7755a4a8b3dfea90c0",
+    "formal/lakefile.toml": "01b56e6dda2bc651a96599666a4aa904c149df8b2540747b6f083a4980b4867f",
     "formal/lean-toolchain": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a",
     "math/deadline-1s.plan": "d04b09f502f42735abdb71ac408a480c17c56f820a01354b15d25c71036d740a",
     "math/deadline-20ms.plan": "9abc87b93fbfe514df2fc63c39ea50218a1635c131c97b597a2e0216d2a06ba0",
@@ -663,10 +843,13 @@
     "math/looks-800ms.plan": "4e36e8fe7e0f272ed87797b8d3d57f207ea12638384344bb4491680d6b5890a2",
     "math/matched-coupled.plan": "f5171fafc97a59f681d007574f2f282996115be09dc389c0e9c8e5a3dad3dae6",
     "math/matched-same_score.plan": "4fba32aba750b6936a7dd1ad3be1fd553da455fac0b85080c5850eeecc5e1bdf",
+    "native/peak_tail.c": "508a3da514f9ca54547b7cf657e94527130a5d6fd0ae1ef22308c92846013517",
     "results/deadline.json": "305b2e45f8236ce42c96042b6a6c581c1a81c10b87dc6b144b5ec29884e078ac",
     "results/finish.json": "f6c7c0de16b30d649773e0a1093e9e9d1096fa23bc80668baf6828e9a06dd8fe",
+    "results/peak-tail.json": "59f2ae533d0b4653c5516efa62ae31a35338df9ffc5adffb433356196a651d6e",
     "results/setting-finish.json": "83cc864a1f8453992ec5db5c6341eb4b3626c0caaffb554b5cac61500ca80ae6",
-    "scripts/finish_math.py": "fd3d9e739f29bb742a80cd8134a8e446f20975a29f2f966a0d15673ea8aff2b2"
+    "scripts/finish_math.py": "fd3d9e739f29bb742a80cd8134a8e446f20975a29f2f966a0d15673ea8aff2b2",
+    "scripts/peak_tail.py": "b4f38f1e2607b6c2f5fe22a2275ac6f407ab2c891c84042c2018eecacd7f1a76"
   },
   "toolchain": "leanprover/lean4:v4.36.0"
 }

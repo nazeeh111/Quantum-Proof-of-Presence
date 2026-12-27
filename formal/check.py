@@ -23,6 +23,8 @@ MODULES = (
     "PrefixCost",
     "PairedHit",
     "BellSwitch",
+    "DeliveryRisk",
+    "PeakPayment",
     "Monitor",
     "TaskPower",
     "LogTicks",
@@ -43,6 +45,41 @@ PLANS = {
 }
 FOUNDATIONS = {"propext", "Classical.choice", "Quot.sound"}
 REQUIRED = {
+    "PeakPayment.on_win",
+    "PeakPayment.interpolated",
+    "PeakPayment.rate_one",
+    "PeakPayment.price_one",
+    "PeakPayment.step_price",
+    "PeakPayment.mixture",
+    "PeakPayment.bound",
+    "PeakPayment.suffix",
+    "PeakPayment.power_move",
+    "PeakPayment.move",
+    "PeakPayment.interval",
+    "PeakPayment.payment",
+    "PeakPayment.constants",
+    "PeakPayment.instance_payment",
+    "PeakPayment.overlap",
+    "PeakPayment.exclusion",
+    "DeliveryRisk.cap_bound",
+    "DeliveryRisk.nonneg",
+    "DeliveryRisk.ordered",
+    "DeliveryRisk.polynomial",
+    "DeliveryRisk.local_step",
+    "DeliveryRisk.comparison",
+    "DeliveryRisk.interval",
+    "DeliveryRisk.envelope",
+    "DeliveryRisk.risk",
+    "DeliveryRisk.cover",
+    "DeliveryRisk.substep",
+    "DeliveryRisk.pair_180",
+    "DeliveryRisk.pair_280",
+    "DeliveryRisk.pair_348",
+    "DeliveryRisk.triple_396",
+    "DeliveryRisk.three_looks",
+    "DeliveryRisk.native_wrong",
+    "DeliveryRisk.native_upper",
+    "DeliveryRisk.all_comparisons",
     "BellSwitch.advance",
     "BellSwitch.peak",
     "BellSwitch.by_deadline",
@@ -367,6 +404,10 @@ def manifest():
         "results/deadline.json",
         "results/setting-finish.json",
         "results/finish.json",
+        "results/peak-tail.json",
+        "data/peak-transitions.txt.gz",
+        "scripts/peak_tail.py",
+        "native/peak_tail.c",
         "scripts/finish_math.py",
         *("math/" + name + ".plan" for name in PLANS),
     ]
@@ -539,6 +580,18 @@ def main():
         parser.error("offline inventory cannot use replay progress")
     match_table()
     match_switch()
+    witness = json.loads((ROOT.parent / "results/peak-tail.json").read_bytes())
+    point = next(x for x in witness["bounds"] if x["slots"] == 5406)
+    source = (ROOT / "PeakPayment.lean").read_text()
+    if (
+        witness["p"] != [7872640474760583457, 9223372036854775808]
+        or witness["factor"] != [31, 5000]
+        or (witness["marks"], witness["tail"], witness["charge"]) != (605, 2316, "peak")
+        or f"(mass : {point['overlap_ppt_down']}/10^12 ≤ v)" not in source
+        or point["upper_ppt"] >= 977250000000
+    ):
+        raise ValueError("different power claim")
+    print("Matched peak-tail assumptions and the conditional mass bound.", flush=True)
     identity = manifest()
     if args.inventory:
         inventory(identity, json.loads(RECEIPT.read_bytes()))
