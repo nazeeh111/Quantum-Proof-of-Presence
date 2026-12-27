@@ -157,7 +157,7 @@ $$
  P(\mathcal C)\le P(K<2200)+P(K>k)+L[2^{-64}\Gamma_m-Q(K>k)].
 $$
 
-The first term is at most $2^{2200}(1-p/2)^n$. Directed rational arithmetic on the tails leaves the result strictly below 0.97725 including the coupling charge. The bound covers all calibrated scores above, with any predictable changes and stopping times. It is narrower in scope than all physically secure tests. It leaves open whether changing stakes can improve upon the best fixed win factor.
+The first term is at most $2^{2200}(1-p/2)^n$. Directed rational arithmetic on the tails leaves the result strictly below 0.97725 including the coupling charge. The bound covers all calibrated scores above, with any predictable changes and stopping times. It is narrower in scope than all physically secure tests. The [subsequent switch result](finish.md) improves on the best fixed win factor by a terminal bet on fresh settings. It leaves the fully predictable class unresolved between 5,341 and 5,433.
 
 ## What was checked
 

@@ -1,0 +1,18 @@
+#!/bin/sh
+# The default uses released bounds and independently checks five synthetic receipts.
+set -eu
+cd "$(dirname "$0")"
+py=${PYTHON:-python3}
+if [ "${1-}" = "--full" ]; then
+    shift
+    "$py" -I scripts/finish_math.py
+    "$py" -I scripts/finish_forward.py
+fi
+case "${1-}" in
+  -h|--help) echo "Usage: ./finish-check [--full] [--export NEW_DIRECTORY]"; exit 0 ;;
+  --export) [ "$#" -eq 2 ] || exit 2 ;;
+  "") [ "$#" -eq 0 ] || exit 2 ;;
+  *) echo "Use ./finish-check --help" >&2; exit 2 ;;
+esac
+"$py" -I scripts/finish_demo.py "$@"
+"$py" -m unittest discover -s tests -p test_finish.py
