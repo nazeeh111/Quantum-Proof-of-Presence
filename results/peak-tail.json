@@ -1,0 +1,55 @@
+{
+  "actions_per_interval": 9,
+  "bounds": [
+    {
+      "overlap_ppt_down": 29832973192,
+      "prefix_sha256": "146460fa2cc2364b42ebd511b9e015a111356d0c8c55eba0a459f1e702be823d",
+      "slots": 5400,
+      "upper_ppt": 976367026808
+    },
+    {
+      "overlap_ppt_down": 29258115084,
+      "prefix_sha256": "6116a01d3d58524028cc8ac4cd057e661cb74a334318068af3be863295aa84f0",
+      "slots": 5404,
+      "upper_ppt": 976941884916
+    },
+    {
+      "overlap_ppt_down": 29115978081,
+      "prefix_sha256": "8cd810458b14293984c62fb2b47a98ee639643587255623cd741a61b9f76b37b",
+      "slots": 5405,
+      "upper_ppt": 977084021919
+    },
+    {
+      "overlap_ppt_down": 28974425229,
+      "prefix_sha256": "ff5abca9b7b7edfbae0ef8e97537e582549406853b42e91fedd3832ac0dd3e75",
+      "slots": 5406,
+      "upper_ppt": 977225574771
+    },
+    {
+      "overlap_ppt_down": 28833548368,
+      "prefix_sha256": "eb246b150114bbe2a0d0364e819279920161bc8b6c6ee50f1e5e524bf1d5d598",
+      "slots": 5407,
+      "upper_ppt": 977366451632
+    }
+  ],
+  "charge": "peak",
+  "factor": [
+    31,
+    5000
+  ],
+  "grid": [
+    89,
+    88
+  ],
+  "input_sha256": "5ad0f6136d4480efc8a5b821e01dcb1538d1db9322556f41cc844d6cec2a596c",
+  "intervals": 509,
+  "marks": 605,
+  "p": [
+    7872640474760583457,
+    9223372036854775808
+  ],
+  "rows_sha256": "37e5822d2558673a7d13b1f6808b06d6479bff1294be22e86ea092abbc220b71",
+  "scale": 2147483648,
+  "tail": 2316,
+  "width": 8096
+}

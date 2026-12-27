@@ -1,6 +1,6 @@
 # An upper bound for general predictable scores
 
-At 5,372 slots, honest success is at most **0.977148044806** for the entire predictable class with the peak charge below. This excludes every earlier deadline by padding. The [four-stake construction](adaptive-stakes.md) attains the 0.97725 target by 5,431. The earliest qualifying horizon therefore lies in **[5,373, 5,431]**, inclusive. We do not know the exact optimum.
+At 5,372 slots, honest success is at most **0.977148044806** for the entire predictable class with the peak charge below. This excludes every earlier deadline by padding. The [four-stake construction](adaptive-stakes.md) attains the 0.97725 target by 5,431. This argument places the deadline in [5,373, 5,431]. A [stronger comparison](peak-tail.md) narrows it to **[5,407, 5,431]**. The exact optimum remains unknown.
 
 ## Question
 

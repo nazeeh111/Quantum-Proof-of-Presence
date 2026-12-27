@@ -10,6 +10,7 @@
 | `python3 -I scripts/nist_columns.py --blind` | Check [both formerly blind 2015 files](blind-results.md). With h5py and NumPy add `--source raw/optical-2015` to regenerate the counts. |
 | `./calendar-check --full` | Recompute [fixed inspection lengths](calendar-risk.md) with a C11 compiler and NumPy. Use `./scripts/calendar_paper.sh --verify` to rebuild the bundled derivation. |
 | `./finish-check --full` | Derive [5,433 and 5,434](finish.md) by backward and forward recursions and check five tagged controls. |
+| `./peak-check` | Regenerate the [5,406-slot limit](peak-tail.md) with a C11 compiler. Add `--full` for a separate implementation, or use `--weights` for the fast standard-library check of 4,581 actions. |
 | `./mark-check` | Regenerate the [5,372-slot impossibility result](conditional-marks.md) with a C11 compiler. Add `--full` for independent propagation in Python. |
 | `./stake-check --full` | Verify the [finite charge and predictable stakes](adaptive-stakes.md) by two recursions. Use `--export build/stakes` for independent raw checks. |
 | `python3 -I scripts/stream_replay.py --source raw` | [Checked return with standard input still open](laboratory.md#test-a-live-input-pipe-with-recorded-bytes), using the signed Colorado transfer. |

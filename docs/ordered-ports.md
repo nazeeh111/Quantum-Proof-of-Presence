@@ -5,7 +5,7 @@ An ordered test can certify some inputs on which every **exchange-symmetric** sc
 | Ideal law and analysis | Finding at target 97.725% |
 |---|---|
 | One return chosen by the setting | 5,459 slots suffice and are necessary for the family of fixed CHSH win factors with arbitrary valid stopping. The stated stake reaches at least 97.7335232691%. Looking only at that endpoint gives at most 97.6120662587%. |
-| Same law, arbitrary predictable calibrated factors | With the peak charge [5,372 slots are insufficient](conditional-marks.md). A [four-stake policy](adaptive-stakes.md) reaches the target by 5,431. The optimum remains open. |
+| Same law, arbitrary predictable calibrated factors | With the peak charge [5,406 slots are insufficient](peak-tail.md). A [four-stake policy](adaptive-stakes.md) reaches the target by 5,431. The optimum remains open. |
 | Fixed 99% and 41% return efficiencies | At least 97.8310604067% by 100,000 slots, or 0.4 nominal seconds. Both ports receive the same intended answer. |
 | One mismatch per million in a nearly local example | Even ordered factors cannot reach the target over 60 million slots with the full 480 allowance. |
 
@@ -157,7 +157,7 @@ $$
  P(\mathcal C)\le P(K<2200)+P(K>k)+L[2^{-64}\Gamma_m-Q(K>k)].
 $$
 
-The first term is at most $2^{2200}(1-p/2)^n$. Directed rational arithmetic on the tails leaves the result strictly below 0.97725 including the coupling charge. The bound covers all calibrated scores above, with any predictable changes and stopping times. It is narrower in scope than all physically secure tests. The [subsequent switch result](finish.md) improves on the best fixed win factor by a terminal bet on fresh settings. With adaptive stakes and [conditional comparisons](conditional-marks.md), the interval for the original peak charge narrows to 5,373 through 5,431.
+The first term is at most $2^{2200}(1-p/2)^n$. Directed rational arithmetic on the tails leaves the result strictly below 0.97725 including the coupling charge. The bound covers all calibrated scores above, with any predictable changes and stopping times. It is narrower in scope than all physically secure tests. The [subsequent switch result](finish.md) improves on the best fixed win factor by a terminal bet on fresh settings. With adaptive stakes and [conditional comparisons](conditional-marks.md), the interval for the original peak charge narrows to 5,373 through 5,431. [Keeping the peak observed at a fixed split](peak-tail.md) further narrows it to 5,407 through 5,431.
 
 ## What was checked
 

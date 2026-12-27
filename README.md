@@ -70,6 +70,8 @@ For a laboratory with a protected register, the optional [witness checker](docs/
 
 The [campaign monitor](docs/honest.md) checks whether paired recordings support earlier delivery at the same 97.725% target under drift and repeated inspection. It includes failed jobs and treats uncertain clock intervals conservatively. Run `./honest-check --demo` for a manufactured control. Even 103 perfect observations would fall short of the 131 needed for a single prespecified one-sided 5% perfect-prefix test. Allowing two misses at one fixed inspection requires at least [286 requests](docs/calendar-risk.md) under feedback. This performance calculation is separate from position security.
 
+**How much room remains in the ideal routing model?** With the full peak charge, the [earliest qualifying horizon](docs/peak-tail.md) lies between 5,407 and 5,431 slots for predictable calibrated factors. The 24-slot gap corresponds to 96 microseconds at 250 kHz before controller costs. Use `./peak-check --full` to check the upper bound on honest power two ways.
+
 ## Papers
 
 | Manuscript | Scope | Bundle |

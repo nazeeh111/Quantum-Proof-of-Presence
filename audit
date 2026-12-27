@@ -53,6 +53,7 @@ if [ "$complete" = yes ]; then
   ./scripts/paper.sh --verify
   ./scripts/calendar_paper.sh --verify
   ./calendar-check --full
+  ./peak-check --full
   "$PYTHON" -I formal/check.py
   ./replay --node
   ./look-replay --node
@@ -67,6 +68,7 @@ fi
 "$PYTHON" -I scripts/vertices.py
 "$PYTHON" scripts/budget_examples.py
 if [ "$complete" != yes ]; then
+  ./peak-check --weights
   if command -v cc >/dev/null 2>&1; then
     ./calendar-check
   else
