@@ -170,6 +170,9 @@ def render():
     observations = [
         result_row(clocks.PAIR, "Completed · 250 kHz", [clocks.PART]),
         result_row(clocks.NATIVE, "Tuned · 100 kHz", [clocks.ADAPT]),
+        result_row(
+            clocks.TRIPLE, "Tuned / locked · 250 kHz", [clocks.ADAPT, clocks.LOCK]
+        ),
     ]
     text = (ROOT / "study/service-delay.html").read_text(encoding="utf8")
     for token, body in [("FIGURE", chart), ("OBSERVATIONS", "\n".join(observations))]:

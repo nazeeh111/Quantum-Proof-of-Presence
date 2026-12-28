@@ -238,6 +238,22 @@ for (const [panel, record] of Object.entries(DATA.panels)) {
             );
         }
       }
+      if (panel === "triples") {
+        assert.equal(record.n, 396);
+        assert.equal(record.rank, 387);
+        assert.equal(record.march.misses, 4);
+        assert.equal(record.march.qualified, false);
+        assert.equal(pair.unknown, 3);
+        if (r[1] === "paper_stop") {
+          assert.equal(pair.certain_leads, 393);
+          assert.match(el("evidence").textContent, /393 comparisons/);
+        } else {
+          assert.deepEqual(
+            [pair.certain_leads, pair.certain_losses, pair.overlap],
+            [94, 185, 114],
+          );
+        }
+      }
       if (panel === "paired-delivery") {
         assert.match(el("evidence").textContent, /278 comparisons/);
         assert.match(el("evidence").textContent, /18\.337 s/);

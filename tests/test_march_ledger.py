@@ -35,6 +35,50 @@ class Analysis(unittest.TestCase):
             [25950998334, 33522735255],
         )
 
+    def test_three_service_release(self):
+        report = m.audit(m.TRIPLE)
+        self.assertEqual(report["enrolled"], 396)
+        self.assertEqual(report["misses"], [6, 95, 158, 266])
+        self.assertEqual(report["unknown"], [6, 95, 266])
+        self.assertFalse(report["qualified"])
+        self.assertEqual(report["risk_upper_ppt"], 28625756934)
+        self.assertEqual(report["rank"], 387)
+        for name in (m.ADAPT, m.LOCK):
+            arm = report["methods"][name]
+            self.assertEqual(arm["seconds"][160], [160, 392, 395, 937922, 1000000])
+            comp = report["comparisons"][name + " vs " + m.REF]
+            self.assertEqual(comp["certain_leads"], 393)
+            self.assertEqual(comp["certain_before_reference_release"], 393)
+        pair = report["comparisons"]["range_adapt vs range_fixed"]
+        self.assertEqual(
+            [
+                pair[k]
+                for k in ("certain_leads", "certain_losses", "overlap", "unknown")
+            ],
+            [94, 185, 114, 3],
+        )
+        self.assertEqual(pair["empirical_rank_gain_ns"], [-1153044236, 17410889])
+
+    def test_joint_miss_counts_through_receipt(self):
+        with gzip.open(m.OUT / "triples.json.gz") as f:
+            book = json.load(f)
+        row = book["records"][158]
+        self.assertFalse(row["interrupted"])
+        for key in (m.ADAPT, m.LOCK):
+            arm = row["arms"][key]
+            self.assertLess(arm["published"], 156 * m.NS)
+            self.assertGreater(
+                min(arm["receipt_ns"], arm["utc_elapsed_ns"]), 161 * m.NS
+            )
+        final = m.inputs(
+            "data/triple-interruption-266.json",
+            "7d18a6196c59d7398b6f8b6dc9a5d83f0a1e6a9de3fca0e297956c186e533410",
+        )
+        m.check_incident(book, m.TRIPLE, final)
+        book["records"][266]["arms"].pop(m.ADAPT)
+        with self.assertRaisesRegex(ValueError, "interrupted assignment"):
+            m.check_incident(book, m.TRIPLE, final)
+
     def test_native_release(self):
         r = m.audit(m.NATIVE)
         self.assertEqual(r["rank"], 137)

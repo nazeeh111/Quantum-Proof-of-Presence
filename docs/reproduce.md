@@ -5,8 +5,9 @@
 | `./transfer-check` | Recheck all [6,144 fresh simulated days](service-transfer.md) using their saved stopping records. Add `--full` for complete regeneration with Python 3.12 and NumPy 2.3.5. |
 | `python3 -I scripts/delay_figure.py --check` | Rebuild the [static delay chart](../output/service-delay.html) from the simulation and archived service clocks. |
 | `./transfer-check --delay-stress` | Invert the same paired target under 21 service delay assumptions. `--budget 1000000000` instead reports cost multipliers for a one-second lead. |
+| `python3 -I scripts/march_ledger.py --all` | Rebuild all three March clock comparisons, including the [396-group test](triple-results.md). Add `--csv seconds.csv` for the one-second uncertainty bands. |
 | `python3 -I scripts/march_ledger.py --study native-rate` | Verify all [140 assignments at 100 kHz](native-rate-results.md), including three interruptions. |
-| `./clock-check` | Check the [17 measured panels](checking-times.md) and the [offline explorer](../output/delivery.html). Add `--csv steps.csv` to export the empirical acceptance steps. |
+| `./clock-check` | Check the [18 measured panels](checking-times.md) and the [offline explorer](../output/delivery.html). Add `--csv steps.csv` to export the empirical acceptance steps. |
 | `python3 -I scripts/receipt_clocks.py --sensitivity` | Independently recompute the 44,971 steps directly from the receipt clocks, including the [clock discrepancy diagnostic](checking-times.md). |
 | `./eth-check` | Check all 100 ETH replay decisions and both Bell statistics. The [guide](eth-results.md) gives the private original-data check. |
 | `python3 -I scripts/eth_calendar.py` | Check 320 measured ETH receipts. Add `--csv build/eth-delivery.csv` to export curves. |

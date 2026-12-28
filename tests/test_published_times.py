@@ -93,6 +93,46 @@ class QuantitativeTables(unittest.TestCase):
                 self.assertLessEqual(bound, lead)
                 self.assertLess(lead - bound, 1_000_000)
 
+    def test_three_way_measurements(self):
+        data = read("triples.json")
+        with gzip.open(ROOT / "results/triples.json.gz") as f:
+            groups = json.load(f)["records"]
+        complete = [row["arms"] for row in groups if not row["interrupted"]]
+        self.assertEqual(sum(len(row["arms"]) for row in groups), 1183)
+        self.assertEqual(len(complete), 393)
+        records = table_rows(
+            "triples.tex", "Method & Median (s) & Empirical rank 387 (s)"
+        )
+        order = ("range_adapt", "range_fixed", "paper_stop")
+        for k, row in zip(order, records, strict=True):
+            deliveries = [r[k]["receipt_ns"] for r in complete]
+            x, y = data["arms"][k]["target_ns"]
+            self.assertEqual(
+                row,
+                [
+                    METHODS[k],
+                    f"{Decimal(statistics.median(deliveries)) / NS:.3f}",
+                    f"$[{Decimal(x) / NS:.9f},{Decimal(y) / NS:.9f}]$",
+                ],
+            )
+        rows = table_rows("triples.tex", "Second&Tuned&Locked&Stopped&Tuned band")
+        self.assertEqual(len(rows), 8)
+        for t, *cols in rows:
+            for arm, value in zip(order, cols[:3], strict=True):
+                step = next(
+                    r
+                    for r in reversed(data["arms"][arm]["empirical_cdf"])
+                    if r[0] <= int(t) * NS
+                )
+                self.assertEqual(value, f"{step[1]}--{step[2]}")
+        sums = [sum(row[k]["receipt_ns"] for row in complete) for k in order]
+        total = table_rows("triples.tex", "Mean elapsed seconds&Tuned&Locked&Stopped")[
+            -1
+        ]
+        self.assertEqual(
+            total, ["Full request", *[f"{Decimal(v) / NS / 393:.3f}" for v in sums]]
+        )
+
     def test_100khz_rank_charges_every_interruption(self):
         rows = table_rows(
             "native_rate.tex", "Method & Median (s) & Empirical rank 137 (s)"

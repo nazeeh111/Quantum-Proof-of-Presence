@@ -226,6 +226,7 @@ def payload(body, curves, law):
     for name in (
         "paired-delivery",
         "native-rate",
+        "triples",
     ):
         panels[name], curves[name] = march_panel(name)
     return {

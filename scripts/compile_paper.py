@@ -25,7 +25,7 @@ PAPERS = {
             "feedback delivery matched outage honest systems clocked launches startup_table joint formal experiment "
             "evaluation results paced replication reference drift curves "
             "conditional thresholds pairing lead_plots setting rank late archives "
-            "measurement queues arrival advancement blind eth timed_results timed_counts pairs native_rate transfer references"
+            "measurement queues arrival advancement blind eth timed_results timed_counts pairs native_rate triples transfer references"
         ),
     ),
     "shared-settings": (

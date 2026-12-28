@@ -1,0 +1,161 @@
+\clearpage
+\subsection{The adaptive and locked scores on the same request}\label{sec:triples}
+
+Both averages beat the stopped reference on all 393 complete
+requests. The primary test nevertheless \emph{failed}. It required
+393 joint successes among 396 assignments. We observed 392.
+
+\paragraph{Design.}
+Use the same ten files on the shared arm64 host. Run a fresh
+interpreter, counter build, reader, register and independent
+verification for each of three concurrent services. The clock starts
+before launch and includes the common dispatch barrier, conversion,
+fit on five million preceding slots, checking, publication, exit and
+receipt. The local input files and authenticated index are already
+present. Cycle through the six orders 66 times. No pair of groups
+overlaps. Background load and filesystem caches are uncontrolled.
+These measurements include local communication. No remote link
+delay is added.
+
+The same two-party transfer, survey, loss convention, $240$ s test
+window, risk $2^{-64}$ and full allowance $480$ apply to each
+alternative deployment. The reference may stop early. Impose
+$250$ kHz on whole-packet reads. Including calibration, the last
+permitted reads start no earlier than $139$ s for both averages
+and $168$ s for the reference. Locking the average after calibration
+is an ablation. It made the same choices as the adaptive rule on
+this tape. No inference about switching benefit follows from a lead
+over the reference.
+
+\paragraph{Decision.}
+At the single inspection require at most three failures of the
+joint event. Both averages must deliver by $160$ s and the reference
+in $[167.98,300]$ s. Expand the two clocks as before. At most three
+misses jointly with cumulative conditional failure mass at least
+$9.009$ has probability at most $0.028625756934$ by
+Proposition~\ref{prop:delivery}. This ceiling cannot be attached
+to four misses. Even at the independent boundary the probability
+of four or fewer failures is
+\[
+ \sum_{j=0}^{4}\binom{396}{j}
+ \left(\frac{91}{4000}\right)^j
+ \left(\frac{3909}{4000}\right)^{396-j}
+ =0.052748576277\ldots >0.05.
+\]
+The target concerns the quantile of the equal-weight mixture of
+encountered conditional laws. Averaging the individual quantiles
+would change the claim. One arbitrarily slow request could make
+that average arbitrarily large while 395 joint events hold.
+
+\clearpage
+\subsubsection*{All four failures}
+
+At assignment 6 there were no receipts. Assignments 95 and 266
+retained receipts for both averages and an incomplete reference.
+All three assignments count as unknown on every service. Of 1,183
+surviving receipts, 1,179 belong to complete groups. No group was
+replaced. The fourth failure was the complete group at index 158.
+Both average certificates were published before 156 seconds but
+reached the controller after 161 seconds. Even before expanding
+the clocks, both were late.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Service&Published (s)&Received (s)&Widened receipt interval (s)\\
+\midrule
+Tuned&155.223&161.679&$[161.661493994,161.696381922]$\\
+Locked&155.377&161.657&$[161.639917506,161.677929077]$\\
+Stopped&169.966&172.892&$[172.873402478,172.910588230]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two time columns use the monotone clock. The last packet
+for each average was decoded near $151.11$ s. Publication to
+receipt took another $6.455$ and $6.281$ s respectively. We cannot
+assign a specific cause to this interval. Counting publication as
+the outcome would have hidden the miss.
+
+\paragraph{Full empirical comparison.}
+With unknowns in $[0,\infty]$, rank 387 uses the 384th lower
+endpoint and the 387th upper endpoint among the 393 complete
+groups. The median uses complete monotone durations.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method & Median (s) & Empirical rank 387 (s)\\
+\midrule
+Tuned average&141.241&$[145.578539151,146.217418180]$\\
+Locked average&141.013&$[145.064373944,145.595950040]$\\
+Stopped&169.880&$[178.011335240,179.063751485]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Against the stopped reference, differences of marginal ranks are
+$[31.793917060,33.485212334]$ s for the tuned method and
+$[32.415385200,33.999377541]$ s for the locked one. Within
+complete groups the smallest lower bounds on paired lead are
+$11.177020556$ and $11.195473401$ s, both at 158. The tuned
+service led the locked one 94 times, followed it 185 times and
+had overlapping intervals 114 times. Three comparisons remain
+unknown. The difference of the two average rank times, locked
+minus tuned, lies in $[-1.153044236,0.017410889]$ seconds.
+
+\clearpage
+\subsubsection*{Time course and overlapping work}
+
+The empirical intervals count every assignment. The rightmost
+column gives the secondary band of Section~\ref{sec:secondarytime}
+for the tuned service. At 160 seconds the band is identical for
+both averages. The clocks do not identify the conditional success
+probability of a new experiment.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Second&Tuned&Locked&Stopped&Tuned band\\
+\midrule
+140&18--24&28--34&0--3&$[.009073,.140756]$\\
+145&375--379&383--386&0--3&$[.870604,.992338]$\\
+150&391--394&391--394&0--3&$[.932813,1]$\\
+160&392--395&392--395&0--3&$[.937922,1]$\\
+168&393--396&393--396&0--3&$[.944981,1]$\\
+170&393--396&393--396&210--219&$[.944981,1]$\\
+180&393--396&393--396&389--392&$[.944981,1]$\\
+200&393--396&393--396&393--396&$[.944981,1]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In permutation order using the alphabet (stopped, tuned, locked),
+counts meeting the joint criterion were $65,66,64,66,66,65$
+out of 66 each. There were no observed statistical timeouts.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Mean elapsed seconds&Tuned&Locked&Stopped\\
+\midrule
+Launch through first request&5.158&5.106&5.135\\
+Calibration waits&13.078&13.219&13.178\\
+Calibration reads and decoding&1.882&1.810&1.901\\
+Fit and registration&1.877&1.938&1.958\\
+Test waits&106.034&105.942&132.435\\
+Test reads and decoding&6.604&6.651&8.253\\
+Other work through publication&5.507&5.183&6.102\\
+Publication to receipt&1.518&1.523&1.534\\
+Full request&141.658&141.371&170.496\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are disjoint intervals on the 393 complete groups with
+individual rounding. Compilation averaged $2.642,2.625,2.594$ s,
+intersecting calibration for $1.246,1.276,1.243$ s, already
+included. Verifying inputs and preparing the index separately took
+$10.490$ s, about $0.0265$ s per group across 396. Such cost sharing
+does not measure the effect of a provisioned service. Replacing the
+two-party recording by a physical position experiment requires
+new data and new clocks.

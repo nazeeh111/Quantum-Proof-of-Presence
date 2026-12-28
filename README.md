@@ -43,6 +43,7 @@ python3 -I check.py data/curby.plan "$run/transfer/trace.jsonl" \
 | [Sequential service](docs/serial-results.md) | Overlapping authentication and calibration saved at least 100 ms in 1,096/1,152 assignments. Against the stopped reference it did so in 709/1,152. | Both majorities passed. Neither paired 97.725% criterion passed. Six groups were interrupted. |
 | [NIST at 100 kHz](docs/native-rate-results.md) | The tuned average delivered at least 49.005 s earlier on all 137 completed pairs. The empirical 97.725% time fell by 49.554–87.390 s across all 140 assignments. | Three interruptions failed the all-success test. The score stayed fixed after calibration. |
 | [NIST at 250 kHz](docs/paired-delivery-results.md) | 278/280 definite paired leads for the completed score. The empirical target fell by 25.95–33.53 s. | Known tape paced at 250 kHz. The larger study missed its registered confidence criterion. |
+| [Three concurrent services](docs/triple-results.md) | Both averages beat the stopped reference by at least 11.177 s in every one of 393 complete groups. At the empirical target the tuned average saved 31.793–33.486 s. | Only 392 of 396 groups met all deadlines. The test required 393. No benefit from repeated tuning was established. |
 | [ETH superconducting circuit](docs/eth-results.md) | On 20 held-out suffixes the forecast saved 4,000–9,000 observations each. Its warm empirical target time fell by at least 31.19%. | The gain reversed with on-demand history or unrestricted disk access. The target rank here is the maximum of 20. |
 | [Fresh calibration](docs/measured-results.md) | 511 complete simulated groups and 33 unknown out of 544. | No finite upper time for the empirical 97.725% target. |
 | [Fresh simulated inputs](docs/service-transfer.md) | Under the reference law, a completed score led the stopped release by at least 25.446 s at the target, allowing arbitrary pairing with assigned costs. | Conditional projection. The paired target failed under drift and stress. |
@@ -88,7 +89,7 @@ The [campaign monitor](docs/honest.md) checks whether paired recordings support 
 | Command | What it checks |
 |---|---|
 | `./replay --node` | Both standalone readers on two crossings and a rejected change |
-| `./clock-check` | All 17 measured panels and the [offline delivery report](docs/checking-times.md) |
+| `./clock-check` | All 18 measured panels and the [offline delivery report](docs/checking-times.md) |
 | `python3 -I scripts/receipt_clocks.py --sensitivity` | Independent reaggregation of 44,971 empirical timing steps |
 | `./advance-check` | The [614-slot guarantee](docs/advance.md), its one-slot boundary and 15 historical ranges |
 | `./transfer-check` | The [6,144 simulated days](docs/service-transfer.md), assigned delay distributions and 270 worst-case timing comparisons |
