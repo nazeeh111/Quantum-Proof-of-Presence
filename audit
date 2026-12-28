@@ -6,6 +6,12 @@ PYTHON=${PYTHON:-python3}
 export PYTHON
 resume=""
 complete=no
+for option in "$@"; do
+  if [ "$option" = --compact ] && [ "$1" != --compact ]; then
+    echo "Use --compact as the first mode, on its own." >&2
+    exit 2
+  fi
+done
 if [ "${1:-}" = --all-checks ]; then
   complete=yes
   shift
@@ -17,8 +23,14 @@ if [ "${1:-}" = --all-checks ]; then
   esac
 fi
 case "${1:-}" in
+  --compact)
+    shift
+    exec "$PYTHON" -IBSu scripts/compact_audit.py "$@"
+    ;;
   -h|--help)
     printf '%s\n' 'Usage: ./audit [--all-checks] [--full | --resume RUN_NAME] [--workers N] [--source DIR] [--fetch]' \
+      '       ./audit --compact [--node] [--workbook FILE]' \
+      'Compact mode rechecks public releases offline with standard-library Python. It retains the two small demo certificates and traces.' \
       'The default checks saved results. --full regenerates all outcomes. --resume is for interrupted offline audits.' \
       '--all-checks uses --full unless --resume is given. It also checks Lean, TeX, Node, tag studies and all timed synthetic raw prefixes.' \
       'Run ./audit --status RUN_NAME to revalidate a saved run. No live attempts may be restarted.'

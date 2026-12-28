@@ -14,6 +14,8 @@ Stream a Bell position test, stop at the first authorized crossing and independe
 
 Python 3.10+ is enough. The command writes two new traces and certificates under `build/verify-*`, checks both independently, and confirms that replacing the entanglement allowance with zero is rejected. Run `./replay --node` with Node 18+ to require a second independent checker as well.
 
+**To check the broader evidence with little disk space**, run [`./audit --compact`](docs/reproduce.md#compact-offline-audit) on a POSIX host. It checks the two replays, example region, five March decisions, all 49,000 receipt steps and 270 projected timing comparisons. It needs no downloads. A passing audit includes the three failed March deadline tests.
+
 For a registered input, use `./stream PLAN INPUT NEW_OUTPUT --pin SHA256 --ledger REGISTRY`. The [laboratory guide](docs/laboratory.md#stream-one-registered-attempt) explains the independent pin, persistent register, clock requirements and per-format checkers. Use a separate authenticated acquisition log for physical evidence.
 
 [![Simulation of a bounded Bell test. The net score increases from 63.306 bits to 64.426 at block 122, crossing the 64-bit gate.](output/first-crossing.svg)](output/inspector.html)
@@ -88,6 +90,7 @@ The [campaign monitor](docs/honest.md) checks whether paired recordings support 
 
 | Command | What it checks |
 |---|---|
+| `./audit --compact --node` | Offline evidence audit with both certificate readers. Add `--workbook raw/fig4.xlsx` to recheck every published label. |
 | `./replay --node` | Both standalone readers on two crossings and a rejected change |
 | `./clock-check` | All 18 measured panels and the [offline delivery report](docs/checking-times.md) |
 | `python3 -I scripts/receipt_clocks.py --sensitivity` | Independent reaggregation of 44,971 empirical timing steps |

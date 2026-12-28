@@ -1,5 +1,23 @@
 # Reproduce and audit
 
+## Compact offline audit
+
+Run `./audit --compact` from the project root with standard-library Python 3.10+ on POSIX. This mode never installs a dependency or downloads data. The only retained experiment output is the small [replay](../README.md#replay-a-decision) directory printed as `Artifacts`. It used 64 KiB on the test Mac. Temporary certificates are removed on normal exit. File allocation varies by system.
+
+Add `--node` for a second independent certificate reader and tests of the explorer controls with Node 18+. With the [original Figure 4 workbook](provenance.md) already present, run
+
+```sh
+./audit --compact --node --workbook raw/fig4.xlsx
+```
+
+The optional workbook check verifies the file digest and recomputes all 335 labels using the stored decimal scores. Omitting it skips this check. The two demo crossings and [example region](region.md) use public inputs. The five [March 2017 decisions](march2017-results.md) use released packet counts. This avoids expanding the original 179 million records. It cannot verify the mapping from raw trials to counts.
+
+The [compact reader](../scripts/compact_audit.py) rebuilds the delivery explorer in memory and compares the whole file byte for byte. The [original 15 panels](checking-times.md) use independently recomputed receipt curves and the pinned summaries for the statistical decisions. For the [three March calendars](march-supplement.md), a separate reader recomputes the decisions and one-second bands. A second calculation adds a possible acceptance at each interval's lower end and a certain acceptance at its upper end. An interrupted group contributes only a possible acceptance from time zero. A checked timeout never contributes an acceptance. Both stay in the denominator. A successful audit preserves all three failed tests, including **392 qualified groups out of 396** when 393 were required.
+
+The audit also recomputes the [projections](service-transfer.md) and 270 adverse assignments from the saved simulation and service records, checks the proof inventory and compares all four LaTeX archives with their sources. To regenerate the simulated days use `./transfer-check --full`. The [extended checks](#combined-verification) include proof compilation, raw synthetic prefixes and PDF builds. Physical clocks, isolation, setting freshness, the resource bound and completeness of the job record still require independent evidence.
+
+## Commands by scope
+
 | Command | Scope |
 |---|---|
 | `./transfer-check` | Recheck all [6,144 fresh simulated days](service-transfer.md) using their saved stopping records. Add `--full` for complete regeneration with Python 3.12 and NumPy 2.3.5. |
