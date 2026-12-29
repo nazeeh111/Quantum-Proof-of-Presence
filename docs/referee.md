@@ -287,3 +287,9 @@ The reviewer distinguished quantiles of an equal-weight mixture of conditional l
 ## Checking the compact audit
 
 An independent review of packet `64c0922d50e311d8c5dded5abb7842e61a5d514f30760affc919179e2345d13b` reproduced all three failed March decisions. It also found that the first compact reader could accept an explorer with a changed conclusion or stage duration. The archived values were correct. The [revised audit](reproduce.md#compact-offline-audit) reconstructs the complete page and independently counts the receipt steps. The [controls](../tests/test_compact.py) change individual conclusions, enrollment counts, timing values and stage totals, including cases where the edited page has a consistent script digest. Each altered page must fail.
+
+## Deadlines for changing return channels
+
+An independent mathematical review of packet `1fafc400a3800771291d954b425e6266c62b6978a0ec38b9df9c9186caf7c7c4` checked the lag recursion, the positive-vector argument and the independent reader. The review reproduced the 587,500-slot bound and found that it did not survive arbitrary coupling of the two loss indicators. The original design assumes conditional independence. Changing only the declared model now fails a regression test.
+
+The [extended planner](channel.md) also searches over the larger model. The issuer enumerates the lower and upper faces of the joint loss polytope. The checker intersects triples of bounding planes. A test across the bend in the lower face reconstructs the three probabilities from each emitted law and compares both vertex sets. On the default model the new sufficient deadline is 612,500 slots. The independent stationary member still obstructs a uniform symmetric guarantee through 32,314,493 slots. These are model calculations. The coupled extension received independent arithmetic checks in software and is separate from the original AI review.

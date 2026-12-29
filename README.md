@@ -6,6 +6,14 @@ Stream a Bell position test, stop at the first authorized crossing and independe
 
 **All 335 published decisions match. A live position speedup remains unverified.** On a signed two-party recording, streaming delivered the identical checked certificate over one third sooner at the 97.725% target than staging all files first. Against the reference with early stopping, the target-time ordering was inconclusive.
 
+## Plan for a new return channel
+
+```sh
+./channel --simulate
+```
+
+The [planner](docs/channel.md) searches for a score and verifies its acquisition deadline with a separate rational checker. Try `./channel --case cutoff` and then `./channel --case cutoff --lag 2` to see how one extra slot of delay changes what can be certified. Use `--case drift` for ranges of parameters. All examples are hypothetical broadcasts. The result concerns a specified honest model and a class of calibrated scores.
+
 ## Replay a decision
 
 ```sh
