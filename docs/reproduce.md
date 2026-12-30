@@ -2,6 +2,8 @@
 
 ## Broadcasts with memory
 
+Use `./broadcast-check` for a single offline check of the broadcast results, including the [paired visibility study](visibility.md), masked pilot, clock records and independent decision replay. With NumPy 2.3.5 and a C compiler, `./broadcast-check --full` also regenerates all 42.24 billion simulated slots across both experiments. This can take hours. It never launches the measured service calendar.
+
 Run `./memory-check --replay 10000` for a [checked primary prefix](broadcast.md) without third-party dependencies. Use `./memory-check --all-prefixes --full` for all checked prefixes and a second, complete generation of every registered history. The latter needs NumPy 2.3.5 and a C compiler. It rechecks the timed archive without launching a new timed job. Use `./channel learn --demo` to audit the separate pilot transfer example and `./channel portfolio --demo` to check the five-family design.
 
 ## Compact offline audit

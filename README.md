@@ -16,6 +16,8 @@ All 320 scheduled jobs passed the predeclared service comparison on **simulated 
 
 A fresh run from the registered seeds reproduced all 576 histories, totaling 34.56 billion simulated slots. A separate Python implementation replayed **all 320 primary prefixes**. Every stopping decision and certificate matched. Run `./memory-check --all-prefixes` for those checks without storing the streams.
 
+In a separate [paired visibility study](docs/visibility.md), the original calibration timed out on all 64 low-visibility inputs. Reading the isolated outcome in the **same** pilot brought all 64 within the assigned deadline. The revised rule met both deadlines on all 64 pairs. The finite proof supplies the probability bound. Run `./broadcast-check` to verify the analytical witnesses, archive and representative replays offline.
+
 ## Choose a calibration rule
 
 | Available information | Command | What it checks |
