@@ -6,6 +6,16 @@ Stream a Bell position test, stop at the first authorized crossing and independe
 
 **All 335 published decisions match. A live position speedup remains unverified.** On a signed two-party recording, streaming delivered the identical checked certificate over one third sooner at the 97.725% target than staging all files first. Against the reference with early stopping, the target-time ordering was inconclusive.
 
+## Replay the broadcast study
+
+~~~sh
+./memory-check --replay 10000
+~~~
+
+All 320 scheduled jobs passed the predeclared service comparison on **simulated inputs**. The adaptive side used actual cold delivery times. The symmetric side received free computation and link time. The [report and failure cases](docs/broadcast.md) distinguish the empirical result from the finite probability bound.
+
+**Verification in progress.** The two archives are closed. Their joins, checksums, all recorded clocks and an exact example replay passed. Regeneration from every seed and the separate replay of each primary prefix are pending. Treat these results as provisional until those checks complete.
+
 ## Plan for a new return channel
 
 ```sh

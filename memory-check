@@ -1,0 +1,5 @@
+#!/bin/sh
+# Offline. The default path needs only the Python standard library.
+set -eu
+root=$(CDPATH='' cd -- "$(dirname -- "$0")" && pwd)
+exec "${PYTHON:-python3}" -IB "$root/scripts/broadcast_report.py" "$@"
