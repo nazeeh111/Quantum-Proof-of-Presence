@@ -642,6 +642,10 @@ class Rewind:
 
 
 def main():
+    if sys.argv[1:2] == ["contrast"]:
+        from scripts.visibility import start
+
+        return start(sys.argv[2:])
     if sys.argv[1:2] == ["portfolio"]:
         from scripts.portfolio import start
 
@@ -654,7 +658,7 @@ def main():
         prog="./channel",
         description="Design and verify a model-conditional Bell deadline. Use one value or a lower:upper interval.",
         allow_abbrev=False,
-        epilog="For several possible models, try ./channel portfolio --demo. For an ordered pilot, run ./channel learn --demo. Example: ./channel --high 0.99 --low 0.50:0.53 --visibility 0.995 --rho=-0.95:-0.85 --lag 1",
+        epilog="Compare two visibility levels with ./channel contrast. For several possible models, try ./channel portfolio --demo. For an ordered pilot, run ./channel learn --demo. Example: ./channel --high 0.99 --low 0.50:0.53 --visibility 0.995 --rho=-0.95:-0.85 --lag 1",
     )
     choices = cli.add_mutually_exclusive_group()
     choices.add_argument(
