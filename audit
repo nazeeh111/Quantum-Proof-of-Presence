@@ -31,7 +31,8 @@ case "${1:-}" in
     printf '%s\n' 'Usage: ./audit [--all-checks] [--full | --resume RUN_NAME] [--workers N] [--source DIR] [--fetch]' \
       '       ./audit --compact [--node] [--workbook FILE]' \
       'Compact mode rechecks public releases offline with standard-library Python. It retains the two small demo certificates and traces.' \
-      'The default checks saved results. --full regenerates all outcomes. --resume is for interrupted offline audits.' \
+      'The default checks saved results. --full regenerates the original studies. --resume is for interrupted offline audits.' \
+      'Use ./broadcast-check --full separately to regenerate both broadcast studies.' \
       '--all-checks uses --full unless --resume is given. It also checks Lean, TeX, Node, tag studies and all timed synthetic raw prefixes.' \
       'Run ./audit --status RUN_NAME to revalidate a saved run. No live attempts may be restarted.'
     exit 0
@@ -66,6 +67,7 @@ if [ "$complete" = yes ]; then
   ./scripts/task_paper.sh --verify
   ./scripts/port_paper.sh --verify
   ./scripts/calendar_paper.sh --verify
+  "$PYTHON" -IBS scripts/compile_paper.py broadcast-memory --verify
   "$PYTHON" -I formal/check.py
   ./replay --node
   ./look-replay --node
@@ -106,6 +108,7 @@ if [ "$complete" != yes ]; then
   fi
 fi
 ./advance-check
+./broadcast-check
 if [ "$complete" = yes ] || [ -n "$resume" ] || [ "${1:-}" = "--full" ]; then
   ./transfer-check --full
 else

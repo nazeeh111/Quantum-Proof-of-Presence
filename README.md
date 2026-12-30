@@ -8,11 +8,15 @@ Stream a Bell position test, stop at the first authorized crossing and independe
 
 ## Replay the broadcast study
 
+[Interactive timing explorer](output/broadcast.html) · [25-page paper](output/pdf/broadcast-memory.pdf) · [LaTeX bundle](output/broadcast-memory-source.zip)
+
+Open the downloaded HTML offline. Move the deadline, switch to a low-visibility channel or trace any request from 10000 through 10319. The explorer gives the exact replay command and certificate pin for each one.
+
 ~~~sh
 ./memory-check --replay 10000
 ~~~
 
-All 320 scheduled jobs passed the predeclared service comparison on **simulated inputs**. The adaptive side used actual cold delivery times. The symmetric side received free computation and link time. The [report and failure cases](docs/broadcast.md) distinguish the empirical result from the finite probability bound.
+All 320 scheduled jobs passed the predeclared service comparison on **simulated inputs**. At rank 313 of 320, the adaptive receipt took at most **20.651 s** on a measured cold software path. The symmetric test needed at least **191.429 s** for the data alone, with free computation and link time. These are separate empirical ranks. The [report and failure cases](docs/broadcast.md) distinguish the empirical result from the finite probability bound.
 
 A fresh run from the registered seeds reproduced all 576 histories, totaling 34.56 billion simulated slots. A separate Python implementation replayed **all 320 primary prefixes**. Every stopping decision and certificate matched. Run `./memory-check --all-prefixes` for those checks without storing the streams.
 
@@ -49,7 +53,7 @@ When several models are plausible, `./channel portfolio --demo` computes [one st
 
 Python 3.10+ is enough. The command writes two new traces and certificates under `build/verify-*`, checks both independently, and confirms that replacing the entanglement allowance with zero is rejected. Run `./replay --node` with Node 18+ to require a second independent checker as well.
 
-**To check the broader evidence with little disk space**, run [`./audit --compact`](docs/reproduce.md#compact-offline-audit) on a POSIX host. It checks the two replays, example region, five March decisions, all 49,000 receipt steps and 270 projected timing comparisons. It needs no downloads. A passing audit includes the three failed March deadline tests.
+**To check the broader evidence with little disk space**, run [`./audit --compact`](docs/reproduce.md#compact-offline-audit) on a POSIX host. It checks the two replays, example region, five March decisions, all 49,000 earlier receipt steps, 270 projected timing comparisons and the broadcast study. It needs no downloads. A passing audit includes the three failed March deadline tests.
 
 For a registered input, use `./stream PLAN INPUT NEW_OUTPUT --pin SHA256 --ledger REGISTRY`. The [laboratory guide](docs/laboratory.md#stream-one-registered-attempt) explains the independent pin, persistent register, clock requirements and per-format checkers. Use a separate authenticated acquisition log for physical evidence.
 
@@ -116,6 +120,7 @@ The [campaign monitor](docs/honest.md) checks whether paired recordings support 
 
 | Manuscript | Scope | Bundle |
 |---|---|---|
+| [Predicting the stronger return](output/pdf/broadcast-memory.pdf) | [Finite acquisition guarantees](docs/broadcast.md), changing losses, measured software delivery and the individual pilot query limit | [LaTeX](output/broadcast-memory-source.zip) |
 | [Stopping a Bell position test](output/pdf/bell-position.pdf) | Conditional soundness, adaptive calibration, geometry, endpoint reconstruction and measured delivery | [LaTeX](output/bell-position-source.zip) |
 | [Shared settings](output/pdf/shared-settings.pdf) | Exact [local fractions and robustness](docs/shared-robustness.md) for parallel CHSH strings | [LaTeX](output/shared-settings-source.zip) |
 | [When return labels matter](output/pdf/ordered-ports.pdf) | [Ordered scores](docs/ordered-ports.md), unequal channels and [predictable stakes](docs/adaptive-stakes.md) | [LaTeX](output/ordered-ports-source.zip) |

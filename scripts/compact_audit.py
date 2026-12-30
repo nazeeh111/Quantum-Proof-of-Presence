@@ -130,11 +130,15 @@ def main():
     print("Checking projected times for 6,144 simulated days. No live measurements.")
     run("scripts/transport_check.py")
     run("formal/check.py", "--inventory")
+    run("scripts/broadcast_audit.py")
+    run("scripts/broadcast_paper.py")
+    run("scripts/broadcast_explorer.py", "--check", *node)
     paper()
     for folder, name in (
         ("tasks", "shared-settings"),
         ("ports", "ordered-ports"),
         ("calendar", "finite-delivery"),
+        ("memory", "broadcast-memory"),
     ):
         paper(Path("paper") / folder, name)
     print("Compact audit passed. Physical premises and clock truth remain external.")

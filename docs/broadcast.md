@@ -6,6 +6,8 @@ At the empirical 97.725% target, rank 313 of 320, the adaptive upper clock reads
 
 ## Reproduce and inspect
 
+Open the downloaded [timing explorer](../output/broadcast.html) offline to compare methods, move to an exact crossing or inspect the seven disjoint timing components of a request. The [paper](../output/pdf/broadcast-memory.pdf) and [typeset source](../output/broadcast-memory-source.zip) give the conditional claims and derivations. Section 21 reports the follow-up on new pairs. Sections 22 and 23 address a different question about the minimum number of individual pilot outcomes.
+
 ~~~sh
 ./memory-check --replay 10000
 ./memory-check --case fog --at 90

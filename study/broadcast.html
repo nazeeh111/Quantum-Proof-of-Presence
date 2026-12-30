@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; style-src 'sha256-STYLEDIGEST'; script-src 'sha256-SCRIPTDIGEST'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How soon does the Bell test pass?</title>
+<style>STYLEBODY</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="imprint"><span>Bell position test</span><span>Synthetic inputs · Offline</span></div>
+    <h1>How soon does the test pass?</h1>
+    <p class="intro">Compare the same histories at any deadline. All assignments count, including timeouts.</p>
+  </header>
+  <noscript>This offline viewer needs JavaScript. Run <code>./memory-check</code> from the repository for the text report.</noscript>
+  <div class="controls">
+    <label>Study
+      <select id="mode">
+        <option value="host">Cold delivery</option>
+        <option value="slots">Simulated acquisition</option>
+        <option value="pairs">Paired pilot study</option>
+      </select>
+    </label>
+    <label><span id="caseText">Timing assumption</span><select id="case"></select></label>
+    <label id="armGroup" hidden>Comparison<select id="arm"></select></label>
+    <button type="button" id="reset">Reset view</button>
+  </div>
+  <div class="spread">
+    <article aria-label="Empirical acceptance">
+      <div class="charthead">
+        <h2 id="chartTitle">Cumulative fraction</h2>
+        <label class="zoom">Show first
+          <select id="zoom" aria-label="Plot time range">
+            <option value="5">5 s</option><option value="15">15 s</option>
+            <option value="90">90 s</option><option value="240" selected>240 s</option>
+          </select>
+        </label>
+      </div>
+      <p id="subtitle"></p>
+      <div class="readouts" aria-live="polite" aria-atomic="true">
+        <div class="first"><span class="series" id="aName"></span><strong id="aCount"></strong><span id="aPct"></span></div>
+        <div class="second"><span class="series" id="bName"></span><strong id="bCount"></strong><span id="bPct"></span></div>
+      </div>
+      <svg id="graph" role="img" aria-labelledby="graphTitle graphDesc"></svg>
+      <div class="scrub">
+        <label for="cursor">Deadline in seconds</label>
+        <input id="cursor" type="range" min="0" max="240" value="64" step="any">
+        <label class="number"><input id="seconds" inputmode="decimal" aria-label="Deadline in seconds from 0 to 240" value="64"> s</label>
+      </div>
+      <div class="jumps">
+        <button id="earlier" type="button" aria-label="Previous crossing">← Previous</button>
+        <button id="later" type="button" aria-label="Next crossing">Next →</button>
+        <button id="preset" type="button">64 s</button>
+        <button id="end" type="button">240 s cap</button>
+      </div>
+      <p class="explain" id="together"></p>
+      <table id="ranks">
+        <caption id="target"></caption>
+        <thead><tr><th scope="col">Rule</th><th scope="col">Target time</th><th scope="col">Timeouts</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <p class="fine" id="precision"></p>
+    </article>
+    <aside>
+      <div class="note">
+        <div class="eyebrow" id="noteTitle"></div>
+        <h2 id="finding"></h2>
+        <p id="reason"></p>
+        <p id="limits"></p>
+      </div>
+      <section id="request" aria-labelledby="jobHead">
+        <div class="jobhead">
+          <h2 id="jobHead">Trace a request</h2>
+          <input type="number" id="job" aria-label="Request ID" min="10000" max="10319" step="1" value="10000">
+        </div>
+        <div class="jumps">
+          <button type="button" id="ranked">Upper rank 313</button>
+          <button type="button" id="closest">Narrowest lead</button>
+          <button type="button" id="last">Slowest upper time</button>
+        </div>
+        <p id="jobText" aria-live="polite"></p>
+        <table>
+          <caption>Measured cold time in seconds</caption>
+          <tbody id="contributions"></tbody>
+          <tfoot><tr><th scope="row">Elapsed</th><td id="total"></td></tr></tfoot>
+        </table>
+        <p class="fine">The timer includes startup, decoding, calibration, checking and return. The 27 ms link allowance and acquisition overlap other work. Only residual waiting is added.</p>
+        <h3>Replay and check</h3>
+        <p class="fine">Run in the repository with Python 3.10+. The first command checks the prefix in memory. The clock readings stay as recorded.</p>
+        <pre id="quick" tabindex="0" aria-label="In-memory replay"></pre>
+        <details><summary>Export and check separately</summary>
+        <p class="fine">This saves the plan, consumed prefix and certificate in a new directory. Use an output name that does not exist.</p>
+        <pre id="command" tabindex="0" aria-label="Replay command"></pre>
+        </details>
+        <details><summary>Expected SHA-256 digests</summary><dl id="digests"></dl></details>
+      </section>
+      <section id="other" hidden>
+        <h2 id="detailHead"></h2>
+        <p id="detail"></p>
+        <h3>Check the evidence</h3>
+        <pre id="instruction" tabindex="0"></pre>
+      </section>
+    </aside>
+  </div>
+  <footer>
+    <div>
+      <h2>What the clocks mean</h2>
+      <p>Acquisition counts slots at 250 kHz, with a 50 ms pilot and 50 ms looks. Delivery includes a measured cold software run on synthetic input. An ideal release time grants the symmetric rule free computing and communication. Neither experiment measures an optical installation.</p>
+    </div>
+    <div>
+      <h2>What the comparison permits</h2>
+      <p>Each rule is a separate test with false acceptance at most 2⁻⁶⁴ under its physical and statistical premises. The entire stopped prefix keeps the allowance of 480 units of conditional standard robustness. Selecting a winner after looking at the curves has no such guarantee.</p>
+    </div>
+    <details><summary>Reproduce from the archived inputs</summary>
+      <p>Run <code>./broadcast-check</code> to check the analytical witnesses and representative prefixes. Run <code>python3 -IBS scripts/broadcast_explorer.py --check</code> to reconstruct this page and every curve. The identifiers below are SHA-256 hashes of the uncompressed inputs.</p>
+      <dl id="sources"></dl>
+    </details>
+  </footer>
+</main>
+<script>SCRIPTBODY</script>
+</body>
+</html>

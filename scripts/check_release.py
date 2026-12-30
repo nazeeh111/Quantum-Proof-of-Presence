@@ -237,4 +237,10 @@ if __name__ == "__main__":
     paper(Path("paper/tasks"), "shared-settings")
     paper(Path("paper/calendar"), "finite-delivery")
     paper(Path("paper/ports"), "ordered-ports")
+    paper(Path("paper/memory"), "broadcast-memory")
+    for args in (
+        ["scripts/broadcast_paper.py"],
+        ["scripts/broadcast_explorer.py", "--check"],
+    ):
+        subprocess.run([sys.executable, "-IBS", *args], check=True)
     references()
