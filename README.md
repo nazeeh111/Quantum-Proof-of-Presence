@@ -16,6 +16,17 @@ All 320 scheduled jobs passed the predeclared service comparison on **simulated 
 
 A fresh run from the registered seeds reproduced all 576 histories, totaling 34.56 billion simulated slots. A separate Python implementation replayed **all 320 primary prefixes**. Every stopping decision and certificate matched. Run `./memory-check --all-prefixes` for those checks without storing the streams.
 
+## Choose a calibration rule
+
+| Available information | Command | What it checks |
+|---|---|---|
+| Two possible visibility levels | [`./channel contrast`](docs/visibility-design.md) | The same pilot supports deadlines of 2.4 and 66.8 seconds under the two specified laws. |
+| Limited access to individual pilot outcomes | [`./pilot-bits`](docs/pilot-bits.md) | An exact minimum of 1,803 individual queries for D versus F at 3.2 and 120 seconds. Try other deadlines with `--normal` and `--faint`. |
+| Several credible loss models | [`./channel portfolio --demo`](docs/portfolio.md) | One risk budget and verified packet overhead across the supplied models. |
+| One ordered pilot with no channel fit | [`./channel learn --demo`](docs/pilot.md) | Fit before validation and compute a conditional deadline with a drift limit. |
+
+Each result states its own assumptions and denominator. All durations in this table refer to acquisition. The individual-query minimum does not bound arbitrary summaries or total network traffic.
+
 ## Plan for a new return channel
 
 ```sh
