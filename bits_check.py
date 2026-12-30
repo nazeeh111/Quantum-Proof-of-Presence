@@ -139,7 +139,21 @@ def selection(p, receivers, answers):
 def evidence(plan, pin, receivers, answers, test):
     tables = verify(plan, pin)
     chosen = selection(plan, receivers, answers)
-    price, cost = tables[chosen[0]]
+    return {
+        "schema": "individual-prefix/1",
+        "plan": plan,
+        "pin": pin,
+        "selection": chosen,
+        "receiver_sha256": basic.sha(receivers),
+        "answers_sha256": basic.sha(answers),
+        "indices_sha256": basic.sha(canonical(request(plan, receivers))),
+        **score_test(plan, chosen[0], tables, test),
+    }
+
+
+def score_test(plan, name, tables, test):
+    """Score a fresh post-pilot stream from a reset predictor."""
+    price, cost = tables[name]
     path = hashlib.sha256()
     count = P
     score = active = previous = 0
@@ -162,13 +176,6 @@ def evidence(plan, pin, receivers, answers, test):
             break
     ensure(test.read(1) == b"", "unexpected trailing test slots")
     return {
-        "schema": "individual-prefix/1",
-        "plan": plan,
-        "pin": pin,
-        "selection": chosen,
-        "receiver_sha256": basic.sha(receivers),
-        "answers_sha256": basic.sha(answers),
-        "indices_sha256": basic.sha(canonical(request(plan, receivers))),
         "scored_sha256": path.hexdigest(),
         "consumed": count,
         "active": active,

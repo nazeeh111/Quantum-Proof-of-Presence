@@ -28,8 +28,11 @@ In a separate [paired visibility study](docs/visibility.md), the original calibr
 |---|---|---|
 | Two possible visibility levels | [`./channel contrast`](docs/visibility-design.md) | The same pilot supports deadlines of 2.4 and 66.8 seconds under the two specified laws. |
 | Limited access to individual pilot outcomes | [`./pilot-bits`](docs/pilot-bits.md) | An exact minimum of 1,803 individual queries for D versus F at 3.2 and 120 seconds. Try other deadlines with `--normal` and `--faint`. |
+| Costly pilot reads or requests | [`./pilot-bits adaptive --price 50`](docs/adaptive-pilot.md) | Minimize expected retrieval cost for a fixed adaptive selector. Change `--price` to the overhead per group in units of one read. |
 | Several credible loss models | [`./channel portfolio --demo`](docs/portfolio.md) | One risk budget and verified packet overhead across the supplied models. |
 | One ordered pilot with no channel fit | [`./channel learn --demo`](docs/pilot.md) | Fit before validation and compute a conditional deadline with a drift limit. |
+
+With individual access, the adaptive rule averages at most **1,341.825 reads** in each of the two models while keeping the 1,803 cap. That saves 24.74% against stopping as soon as the original answer becomes inevitable. At high request overhead the best fixed schedule for this selector switches back to one batch.
 
 Each result states its own assumptions and denominator. All durations in this table refer to acquisition. The individual-query minimum does not bound arbitrary summaries or total network traffic.
 

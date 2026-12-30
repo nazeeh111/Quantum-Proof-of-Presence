@@ -4,6 +4,8 @@ Under the [two visibility laws](visibility-design.md), **1,803 individual isolat
 
 This is an exact **worst-case count of individual queries**, not an average. It is specific to two designated fixed test continuations, two models and two deadlines. An unrestricted summary computed at the station, a trained state carrying information from earlier experiments, side information that reveals visibility, different scores or changing scores during the test define other problems. For instance a station allowed to send the number of errors over the chosen 1,803 positions could encode that count in eleven bits. The theorem says nothing about minimum network bytes, quantum measurements, all position verifiers, or the transcript size of a physical implementation.
 
+For lower **average** access with the same cap, see [adaptive pilot requests](adaptive-pilot.md). Run `./pilot-bits adaptive --price 50 --simulate normal`. This selects a batch schedule for the specified overhead. The formula for honest success is unchanged.
+
 ## Try it
 
 ~~~sh

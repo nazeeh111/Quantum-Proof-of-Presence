@@ -168,7 +168,21 @@ def issue(p, pilot, answers, src, sink):
     reader.verify(p)
     require(p["query"] is not None, "no executable allocation")
     choose = select(p, pilot, answers)
-    ticks, slope = ports.table(p["parent"]["tables"][choose[0]])
+    return {
+        "schema": "individual-prefix/1",
+        "plan": p,
+        "pin": digest(wire(p)),
+        "selection": choose,
+        "receiver_sha256": digest(pilot),
+        "answers_sha256": digest(answers),
+        "indices_sha256": digest(wire(indices(p, pilot))),
+        **score_test(p, choose[0], src, sink),
+    }
+
+
+def score_test(p, name, src, sink):
+    """Score a fresh post-pilot stream from a reset predictor."""
+    ticks, slope = ports.table(p["parent"]["tables"][name])
     path = hashlib.sha256()
     seen = P
     score = active = 0
@@ -186,13 +200,6 @@ def issue(p, pilot, answers, src, sink):
         if score >= channel.HIT + 480 * slope:
             break
     return {
-        "schema": "individual-prefix/1",
-        "plan": p,
-        "pin": digest(wire(p)),
-        "selection": choose,
-        "receiver_sha256": digest(pilot),
-        "answers_sha256": digest(answers),
-        "indices_sha256": digest(wire(indices(p, pilot))),
         "scored_sha256": path.hexdigest(),
         "consumed": seen,
         "active": active,
@@ -244,8 +251,15 @@ def describe(p):
 
 
 def main():
+    if sys.argv[1:2] == ["adaptive"]:
+        from scripts import adaptive_pilot
+
+        return adaptive_pilot.main(sys.argv[2:])
     ap = argparse.ArgumentParser(
-        description=__doc__, prog="./pilot-bits", allow_abbrev=False
+        description=__doc__,
+        prog="./pilot-bits",
+        allow_abbrev=False,
+        epilog="For a certified reduction in average queries, try ./pilot-bits adaptive --help.",
     )
     ap.add_argument(
         "--normal",

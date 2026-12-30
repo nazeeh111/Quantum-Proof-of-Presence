@@ -118,6 +118,7 @@ def audit(full=False):
     run("scripts/broadcast_report.py", "--replay", "10000")
     run("scripts/channel.py", "learn", "--demo")
     run("scripts/pilot_bits.py", "--simulate", "normal")
+    run("scripts/pilot_bits.py", "adaptive", "--price", "50", "--simulate", "normal")
     if full:
         run("scripts/broadcast_report.py", "--all-prefixes", "--full", science=True)
         run(
