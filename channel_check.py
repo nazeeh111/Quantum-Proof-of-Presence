@@ -365,6 +365,10 @@ def power(w, box, axis, d, model):
 def verify(p, pin=None):
     if pin is not None:
         ensure(sha(canonical(p)) == pin, "different design pin")
+    if type(p) is dict and p.get("schema") == "ordered-pilot/1":
+        from scripts.pilot_reader import verify as check_pilot
+
+        return check_pilot(p)
     fields(
         p,
         "schema scope model geometry assumptions risk_bits budget honest_ppm policy symmetric exclusion",
@@ -481,11 +485,24 @@ def main():
     cli = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
     cli.add_argument("design", type=Path)
     cli.add_argument("--pin", help="expected digest from an independent source")
+    cli.add_argument(
+        "--pilot", type=Path, help="complete original pilot for an ordered-pilot design"
+    )
     cli.add_argument("--prefix", type=Path, help="exact consumed prefix for a decision")
     cli.add_argument("--certificate", type=Path)
     cli.add_argument("--require-crossing", action="store_true")
     opt = cli.parse_args()
     p, raw = check.single(opt.design)
+    learned = type(p) is dict and p.get("schema") == "ordered-pilot/1"
+    if opt.pilot:
+        from scripts.pilot_reader import verify as check_pilot
+
+        ensure(learned, "no learned policy")
+        with opt.pilot.open("rb") as f:
+            check_pilot(p, f)
+        print("CHECKED full chronological pilot and selection")
+    elif learned:
+        print("Compact statistics only. Add --pilot FILE to check raw selection.")
     if opt.prefix or opt.certificate or opt.require_crossing:
         ensure(
             opt.prefix and opt.certificate and opt.pin,
@@ -501,7 +518,16 @@ def main():
         print("CHECKED replay", expected["status"], expected["consumed"], "slots")
     else:
         verify(p, opt.pin)
-        if p["policy"]:
+        if learned:
+            if p["forecast"]["slots"]:
+                print(
+                    "CHECKED conditional forecast",
+                    p["forecast"]["slots"],
+                    "slots. Requires transfer. Calibration risk 1%, future miss risk 1.275%.",
+                )
+            else:
+                print("INCONCLUSIVE. No supported acquisition deadline.")
+        elif p["policy"]:
             print("CHECKED conditional 97.725% deadline", p["policy"]["slots"], "slots")
         elif p["exclusion"]:
             print(
@@ -511,7 +537,7 @@ def main():
             print(
                 "INCONCLUSIVE. This search returned no certified deadline or obstruction."
             )
-        if p["symmetric"]:
+        if not learned and p["symmetric"]:
             print(
                 "Current-symmetric calibrated products cannot guarantee the target through",
                 p["symmetric"]["through"],

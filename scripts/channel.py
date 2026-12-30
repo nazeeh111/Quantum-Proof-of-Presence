@@ -539,6 +539,10 @@ def seconds(slots):
 
 
 def why(p):
+    if p["schema"] == "ordered-pilot/1":
+        from scripts.pilot_plan import description
+
+        return description(p)
     m = p["model"]
     label = " ".join(f"{key}=" + ":".join(dict.fromkeys(m[key])) for key in KEYS)
     out = [f"{label}   lag={m['lag']}   tangent={m['tangent']}"]
@@ -638,11 +642,15 @@ class Rewind:
 
 
 def main():
+    if sys.argv[1:2] == ["learn"]:
+        from scripts.pilot_plan import start
+
+        return start(sys.argv[2:])
     cli = argparse.ArgumentParser(
         prog="./channel",
         description="Design and verify a model-conditional Bell deadline. Use one value or a lower:upper interval.",
         allow_abbrev=False,
-        epilog="Example: ./channel --high 0.99 --low 0.50:0.53 --visibility 0.995 --rho=-0.95:-0.85 --lag 1",
+        epilog="For an unknown model, run ./channel learn --help or ./channel learn --demo. Example: ./channel --high 0.99 --low 0.50:0.53 --visibility 0.995 --rho=-0.95:-0.85 --lag 1",
     )
     choices = cli.add_mutually_exclusive_group()
     choices.add_argument(
@@ -721,6 +729,10 @@ def main():
 
         p = check.single(opt.use)[0]
         reader.verify(p, opt.pin)
+        require(
+            not opt.simulate or p["schema"] == "broadcast-design/1",
+            "a learned plan has no generative model, supply --replay",
+        )
     else:
         if opt.profile:
             spec = json.loads(opt.profile.read_bytes(), object_pairs_hook=unique)

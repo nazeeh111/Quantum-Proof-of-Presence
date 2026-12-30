@@ -14,6 +14,8 @@ Stream a Bell position test, stop at the first authorized crossing and independe
 
 The [planner](docs/channel.md) searches for a score and verifies its acquisition deadline with a separate rational checker. Try `./channel --case cutoff` and then `./channel --case cutoff --lag 2` to see how one extra slot of delay changes what can be certified. Use `--case drift` for ranges of parameters. All examples are hypothetical broadcasts. The result concerns a specified honest model and a class of calibrated scores.
 
+For an unfamiliar recording run `./channel learn --demo`. The [pilot guide](docs/pilot.md) shows how to recover the lag, score and orientation without a fitted channel model. A reserved suffix bounds the forecast under a stated transfer condition. The example also checks how much deterioration would leave the deadline unsupported.
+
 ## Replay a decision
 
 ```sh

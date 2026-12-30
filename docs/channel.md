@@ -4,6 +4,8 @@ A recent disagreement can tell the verifier which return link will work better o
 
 The planner takes a point or interval for each channel parameter. It searches for a score, a memory rule and a stopping deadline, then submits them to a separate checker. It can also produce a counterexample to a uniform guarantee. It never changes the existing laboratory plan, acquires data, accesses a network or claims a measured speed.
 
+If only an ordered pilot is available, [learn from the recording](pilot.md). Try `./channel learn --demo`. The learner can decline to forecast. It also reports the change in conditions that would make the deadline unsupported.
+
 ## Start in one command
 
 Run from this checkout on a POSIX host with standard-library Python 3.10 or later.
