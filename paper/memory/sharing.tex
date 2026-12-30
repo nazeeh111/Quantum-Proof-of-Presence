@@ -1,0 +1,57 @@
+\pagetopic{Finite guarantees and changing channels}\label{sec:box}
+The disagreement probability does not depend on the hidden sign.
+Under the specified independent innovations the pilot indicators are
+independent Bernoulli. At threshold $93/400$, Hoeffding's
+inequality~\cite{hoeffding} bounds incorrect table selection by
+$0.000382860$ on the primary model and $0.000473079$ on the cutoff
+model. Add this probability to the fixed-table miss bound without
+conditioning the future on successful fitting.
+
+\begin{theorem}\label{thm:joint}
+With 50 ms looks and a 240 s cap, the predictive construction reaches
+at least $0.995015937$ by 2.55 s on the primary law and at least
+$0.991463574$ by 13.05 s on the cutoff law. On the primary law it
+accepts by 2.55 s and the specified symmetric test accepts after 48 s
+and by 240 s, jointly with probability at least $0.986062592$.
+\end{theorem}
+\begin{proof}
+For the joint claim add the four failure bounds for selection,
+directed miss, symmetric early hit and symmetric terminal miss from
+Sections~\ref{sec:KL} and~\ref{sec:matrix}. The joint probability
+guarantees two acceptances separated by at least 45.45 s.
+\end{proof}
+
+\lead{A conditional box of honest laws.}
+Before each transition the conditional persistence may be chosen from
+an interval. After it, but before fresh settings and outcomes, choose
+$h,l,V$ in their respective intervals, with every $h\ge l$.
+Let $p$ be the joint reception probability. Given these parameters and
+the sign, the indicators are independent of the fresh measurement,
+but their joint law can be any coupling
+\[
+ (P_{11},P_{10},P_{01},P_{00})=(p,h-p,l-p,1-h-l+p),\quad
+ \max(0,h+l-1)\le p\le l .
+\]
+For fixed $V$ each weighted row is affine in $(h,l,p)$ and for a
+fixed triple it is affine in $V$. Check the rectangle corners on both
+faces, the intersections of the lower bend $h+l=1$ with the edges,
+and both endpoints of $V$. Maximize separately after each sign
+transition, then mix at both extremes of persistence. One positive
+vector must work throughout. This order allows response to the new
+sign. Substituting average loss rates would be unjustified.
+
+For one-slot prediction start in state zero. Replace $\pi u$ by $u_0$
+in \eqref{eq:moment} and count the first neutral transition.
+At the primary point, \texttt{./channel} certifies 2.35 s as sufficient.
+With \texttt{-{}-coupled} it certifies 2.45 s for all couplings.
+Neither design fits a pilot. The next one keeps a neutral packet.
+
+\lead{More than one lag.}
+If the transition mean lies in $[a-w,a+w]$, the conditional mean
+of $S_iS_{i-d}$ lies within $w\sum_{j=0}^{d-1}|a|^j$ of $a^d$.
+Indeed the next mean is $a$ times the preceding mean plus a term
+bounded by $w$. This propagation remains valid with feedback.
+For a rule using the last observations in one residue class, apply
+the row argument separately in each class with these widened
+probabilities. H\"older combines the $d$ inverse moments at exponent
+$1/(md)$, without an independence assumption.

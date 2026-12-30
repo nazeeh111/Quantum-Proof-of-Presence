@@ -1,0 +1,48 @@
+\pagetopic{A single test for several channel families}\label{sec:portfolio}
+Fix a family at the start, possibly latent. On each normal slot the
+conditional box for that family must hold given the decision whether
+there is a blackout. A blackout is chosen before the fresh transition
+and emission. It forces $b=c=0$ regardless of the intended bit.
+Allow arbitrary hidden evolution during it. The normal bound resumes
+conditionally afterward. Up to the designated deadline, assume
+pathwise that at most a fraction $f$ of the $n$ post-pilot slots
+are black in at most $\nu n$ runs. Both upper limits are real, with
+integer counts. They apply to the potential full tape.
+
+\lead{Only the start of a burst is charged.}
+Let the previous state be a signed streak relative to the previous
+stronger port, with state zero after agreement. The normal
+conditional expectation of $G_i^{-1/m}u_{\rm next}/u_{\rm old}$ is
+at most $r<1$. For the channel and portfolio witnesses round the
+inverse roots up to multiples of $10^{-18}$ and use exact rational
+weighted sums, with no further entrywise rounding.
+Write $h_0=u_0/\min u-1$ and let $L$ be an upper
+bound on $\max(0,-\min_{x,y,a}\log G(x,y,a,0,0))$.
+The first erased slot resets the streak and has ratio at most
+$(1+h_0)\exp(L/m)$. Each further consecutive erased slot has ratio
+one. Dividing at each step by its predictable bound yields a
+supermartingale. The product of the divisors is at most
+\[
+ r^{n(1-f)}\big[(1+h_0)\exp(L/m)\big]^{\nu n}.
+\]
+This does not require conditioning on an entire realized schedule.
+
+\lead{Sharing one risk.}
+Run fixed rules on the same tape, spending $a_j\alpha$ on each,
+$a_j>0$ and $\sum a_j\le1$. Group identical actions on all histories.
+The first crossing wins. Theorem~\ref{thm:alpha} and addition of
+probabilities require no independence. Every rule pays its own
+full 480-unit charge. For the rule designated to cover family $j$,
+a sufficient condition for success at least $\eta$ is
+\begin{align}
+ &\frac{T_j+\lambda(a_j)+n/U}{m_j}+h_{0j}
+ + n(1-f)(r_j-1) + n\nu(h_{0j}+L_j/m_j)\nonumber\\
+ &\hspace{35mm}\le -3.7833,\qquad
+ \lambda(a)=\up{U\log(1/a)}/U .\tag{6}\label{eq:share}
+\end{align}
+Here $T_j$ contains the unsplit threshold and charge. Apply
+\eqref{eq:moment} with the product bound above and
+$\exp(-3.7833)<1-\eta$. The first rule to cross need not be the
+designated one. No inference about the identity of the true
+family follows from its index. The calculation is not valid for a
+family selected in hindsight from a realized trajectory.

@@ -1,0 +1,58 @@
+\pagetopic{Physical premise and statistical soundness}\label{sec:null}
+The verifiers sample mutually independent uniform bits $x,u,v$, fresh
+given the past and the incoming state. The isolated station $A'$ uses
+$x$ and reports $a$. The two challenges are $u,v$. Put $y=u\oplus v$.
+Each receiver applies a fixed local binary gate. Denote the two replies
+by $b,c$. A missing, late or invalid reply gives zero. A lost setting,
+torn slot or broken chronology aborts. Never condition on a future
+eligibility flag.
+
+We adopt the finite-dimensional relativistic circuit, laboratory
+isolation, timing and routing premises of \cite[Supp.\ II and V]{kavuri}.
+The null asserts that no operation occurs in any scored joint diamond
+or that its joint action is removable in the sense of their Eq.~(21).
+Removal means that shared classical randomness can coordinate two
+local input splittings, one exchange and two output maps at the
+starts and ends. Include any direct input on the same assigned arm
+in both the cut and the removal. Include the source, ancillary systems,
+pending messages and retained quantum memory at the specified cut out
+of $M_{\rm in}$, partitioned as $Q_{A'}J_A\mid J_B$.
+
+For a conditional cut state $\sigma_i$ let $R_i$ be its standard
+robustness~\cite{vidal}, the infimal $r\ge0$ for which
+$\sigma_i=(1+r)\tau-r\omega$ with both states separable across
+this cut. The conditional sequence may be random and correlated.
+Require $\sum_{i\le t} R_i\le B=480$ pathwise across scored slots
+at the claimed stop. This is the nominal $60\,000\,000$ times
+$8\cdot10^{-6}$. An expected allowance alone is insufficient.
+At every step the circuit and the conditional state are those after
+all earlier observations. Keeping only the initial state or replacing
+its robustness by an entanglement dimension would change the null.
+
+\begin{theorem}\label{thm:alpha}
+Given the above reduction, suppose the entire next nonnegative table
+$G_i$ is predictable and its mean on every separable comparison lies in
+$[1-c_i,1]$. A crossing of
+\[
+ \sum_{i\le t}\log G_i-B\max_{i\le t} c_i\ \ge\ \log(1/\alpha)
+ \tag{1}\label{eq:stop}
+\]
+together with the resource condition has null probability at most
+$\alpha$. We take $\alpha=2^{-64}$.
+\end{theorem}
+\begin{proof}
+Condition on the admissible history with private quantum information
+kept in the cut state. Linearity for the fixed circuit gives conditional
+mean at most $1+c_i R_i$. Thus $\prod_{i\le t} G_i\exp(-c_iR_i)$
+is a nonnegative supermartingale starting at one. A qualifying hit
+forces this process to reach $1/\alpha$. Apply the maximal inequality
+or stop at its first hit~\cite{safe}. The observable debit need not
+itself yield a supermartingale.
+\end{proof}
+
+Pilot observations earn factor one. Training, selection and previous
+attempts may be in the past. A retry needs a fresh conditional
+allocation even if an earlier request was abandoned. The sum of all
+allocations must fit the job risk. Each keeps its full resource premise.
+The experiments permit one attempt. The conclusion is a joint-event
+bound, never a posterior probability conditioned on a convenient cut.

@@ -1,0 +1,49 @@
+\pagetopic{A check on an unfamiliar ordering}\label{sec:blind}
+Issue a forecast only when the exponent in \eqref{eq:pilot} is at most
+$-4.363$. Let $I$ denote issuance and $F$ a fresh miss at the issued
+deadline. With the transfer premise and the same history throughout,
+\[
+ \Pr\{I,\ \Pr(F\mid\HH)>0.01275\}\le0.01,\qquad
+ \Pr(I\cap F)\le0.02275 .
+\]
+If the history includes hidden state, the inner probability is
+conditional on that state as well. For a claim conditional only on
+the observed record use its filtration and require transfer there.
+These statements do not imply $\Pr(F\mid I)\le0.02275$.
+
+\lead{Training rule.}
+There are 17 choices of lag and orientation, including one
+symmetric option. For each choose the largest active training sum
+over the eight CHSH masks. Fit the zero-mean corrections by two
+coordinate sweeps of weighted least squares with eight additional
+counts per cell, rounding residuals to units of $1/64$. Rank by a
+quadratic approximation to the inverse moment with signal discounted
+for the estimated validation variability. Freeze the selected table
+and a range-capped bet from its second moment before reading any
+validation byte. No optimality property of this ranking enters the
+proof. Alternative training procedures work if they satisfy the
+same predictability and calibration requirements.
+
+\lead{Blind example.}
+Interleave three independent copies of the cutoff channel with
+switch probability $31/32$ at each visit to a copy. Flip $a$ for
+$x=0$. A pilot of $900\,000$ observations gives $300\,000$ for training.
+Without the lane count or switching parameter the rule selects lag
+three, the opposite port and the mask with negative entries at
+$x+2y=0,2,3$. The slope is $419/10\,000$.
+Of $599\,997$ eligible validation windows, $150\,460$ are active.
+The upper excess is about $-35.97400\cdot10^{-6}$. With $\Delta=0$
+the bound gives $1\,087\,500$ fresh slots, or $4.35$ s, plus $3.60$ s
+of pilot acquisition. The largest whole allowance in millionths of
+the range of $W$ still giving a 240 s bound is 647. At 648 the method
+abstains.
+
+For this selected rule, a trigger and current emission are consecutive
+visits to the same copy. The probability of a trigger is $1/4$ and
+given one the predicted opposite port is strong with probability
+$(63\cdot31+1)/(64\cdot32)=977/1024$. Either earlier orientation
+gives the same conditional moment by exchange of both labels.
+Direct summation gives excess $-74.96119\cdot10^{-6}$ and a
+known-law bound of 525,000 test slots. Making the visits independent
+instead gives $+153.92699\cdot10^{-6}$. The transfer premise can
+fail with exactly the same marginal efficiencies.

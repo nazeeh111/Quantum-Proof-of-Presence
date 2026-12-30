@@ -1,0 +1,52 @@
+\pagetopic{Relationship to earlier work and reproducibility}\label{sec:context}
+Kavuri et al.~\cite[Supp.\ V.4, V.6 and VI]{kavuri} formulate
+an ordered score optimization before imposing symmetry and explicitly
+permit early stopping, adaptation from earlier trials and neutral
+factors. Prediction-based ratios already allow selection of a Bell
+witness from past information~\cite{pbr,pbr2}. Temporal structure
+can expose useful correlations~\cite{temporal,spee}. The result here
+is the finite separation between current symmetry and one particular
+use of lagged order for a common broadcast. It is not a priority claim
+for these general statistical techniques.
+
+\lead{Why the comparison is conditional.}
+The sources in the physical experiment had much rarer disagreements.
+Matching its apparatus to the model by fitting only averages could
+miss the ordering that drives \eqref{eq:delay}. Even for the most
+positively coupled reception indicators in the primary case,
+$\Pr(b\ne c)\ge(h-l)/2>0.205$. A procedure cannot generally
+substitute a copied receiver bit for the second measured response.
+The timing study grants its comparator release without processing,
+yet charges all measured software stages to the adaptive path.
+It has no optical acquisition, remote custody or experimental adversary.
+The three measurement scales in Section~1 must remain distinct.
+
+\lead{Computational certificate.}
+In this article $U=10^{15}$. Round the log of each normalized
+factor down and its slope charge up, in units of $1/U$. Use a
+threshold of $64\up{U\log 2}$ ticks for one rule. The portfolio adds
+$\up{U\log(1/a_j)}$ for share $a_j$. The four-way cover instead uses
+$66\up{U\log 2}$, one tick higher than the portfolio formula at $1/4$.
+Bound nonzero logarithms by truncating
+\[
+ \log x=2\sum_{k\ge0}\frac{t^{2k+1}}{2k+1},\qquad
+ t=\frac{x-1}{x+1}.
+\]
+From the first omitted degree $d$ the absolute remainder is bounded
+by $2|t|^d/[d(1-t^2)]$. For difficult ratios reduce by powers of
+two. Reject unresolved rounding. Bound inverse roots by integer
+power comparisons. In upper bounds for $\exp(-x)$ with $x>0$
+use the reciprocal of a positive Taylor lower sum for $\exp(x)$.
+Integer checks of the matrices, extrema, comparison laws and
+clock brackets determine the results. Floating-point ranking of
+candidate scores has no proof role.
+
+\lead{Reproduction.}
+The \href{https://github.com/nazeeh111/Quantum-Proof-of-Presence/tree/a566cef0b8abd3ad1535581ae125ecfb8b938317}{archived software and data}
+include the reservation, manifests, plans and clock records.
+Use \texttt{./broadcast-check} for the analytical witnesses, paired
+records and representative replays. Adding \texttt{-{}-full} also
+regenerates the simulated histories with NumPy 2.3.5 and a C compiler.
+Use \texttt{./pilot-bits} to compute the query limit and its witness.
+Ordinary verification needs Python 3.10 or later and its standard library.
+None of these commands launches a new timed service calendar.

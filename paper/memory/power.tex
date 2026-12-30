@@ -1,0 +1,58 @@
+\pagetopic{The price of stale information}\label{sec:lagproof}
+Let $P$ be the conditional next law from Section~\ref{sec:filter}.
+For its available bias bound $m_*$ set
+\[
+ q=\tfrac12[\mu+\kappa m_*-1]_+ .
+\]
+For any normalized calibrated table with lower mean $1-c$,
+$\E_P G\le 1+qc$. To see this, take a deterministic local table $T$
+with $A=-1$ and $B_1=B_2=1$. It gives CHSH value $-2$ in
+both relevant directions. Each crossed box has at most one strict
+CHSH violation. Indeed two different nonopposite odd masks share two
+entries, so their sum evaluates to at most four. The maximizing mask
+here has signs $(-1)^{xy}$. Consequently $(P+qT)/(1+q)\in\NN$
+by Lemma~\ref{lem:projection}. Apply both calibrated bounds to this
+signed decomposition. This is an observable comparison, distinct from
+the state robustness $R_i$.
+
+\begin{proposition}\label{prop:lag}
+Let the entire table and charge at slot $i$ depend only on data through
+$i-d$ and independent randomization. Suppose $nq\le B$ for the horizon
+$n$. Any crossing of \eqref{eq:stop} by that horizon has honest
+probability at most $d\alpha^{1/d}$. In the cutoff example, lag two
+gives at most $2^{-31}$.
+\end{proposition}
+\begin{proof}
+Extend table choices on the hypothetical full tape, without requiring
+a decision to be delayed. Give the initial slots prior information only,
+or take them neutral after a pilot. In each residue class modulo $d$
+the product of $G_i/(1+qc_i)$ is a nonnegative supermartingale in
+the corresponding observation filtration. At any crossing,
+$\sum_{i\le t}\log(1+qc_i)\le nq\max_{i\le t}c_i$.
+Thus the product over all classes at that prefix is at least
+$1/\alpha$. Some class must ever reach $\alpha^{-1/d}$. The maximal
+inequality and addition over classes prove the result. No independence
+of classes is used.
+\end{proof}
+
+\lead{Beyond the boundary.}
+For a finite word giving a strict violation in the stationary interior
+model, use the corresponding orientation after that word and a neutral
+factor elsewhere. Its mean log growth has positive derivative at
+zero slope. For a sufficiently small fixed positive slope, ergodicity
+of the finite-state source gives positive asymptotic log growth.
+At fixed debit and risk the crossing probability tends to one as the
+horizon increases. This argument does not give a 60-million-slot
+deadline. The finite estimates below use inverse moments instead.
+Lag describes what a table may use. Processing a whole received packet
+later does not deprive a causal score of its preceding symbol.
+
+\lead{The role of the debit.}
+Even a positive excess need not be usable. For the nominal horizon,
+$nq\le480$ whenever $\mu+\kappa m_*\le1+16\cdot10^{-6}$.
+This case still satisfies Proposition~\ref{prop:lag}. The comparison
+does not turn the state constraint into a per-slot restriction.
+For instance, a resource concentrated at the first eligible cut is
+covered by the full debit but could violate a time-prorated one.
+Conversely, at fixed $B$ the obstruction from a strictly positive
+$q$ need not persist to arbitrarily long tapes.

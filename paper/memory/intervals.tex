@@ -1,0 +1,55 @@
+\pagetopic{A finite predictive construction}\label{sec:matrix}
+Use $12\,500$ neutral pilot slots. Choose plain when at least 2,907
+disagreements occur, directed otherwise. At the first scored slot and
+after an agreement use one. Otherwise label the previous sole click
+first and use \eqref{eq:factor} with $s_{xy}=(-1)^{xy}$ and $Z=D$.
+Plain uses $c=1/80,\beta=0$. Directed uses $c=33/1000$ and
+\[
+ f=f(D,E,DE),\quad
+ 100\beta=(7,-28,6,-6,28,-7,-6,-7,-6,-7,-6).
+\]
+The symmetric comparator uses every post-pilot slot, $c=9/5000$,
+$Z=M$, $f=f(M,B_1B_2)$ and
+$1000\beta=(54,-206,31,-119,187,-107,-62,-53,-31)$.
+
+\lead{A three-state calculation.}
+With port one strong let $p_j$ be the cell law in Section~\ref{sec:law}.
+Denote the cell with ports exchanged by $\bar j$. Let $L(j)$
+equal $0,+,-$ for agreement, lone strong and lone weak click
+respectively, with distribution $\pi$. Take
+$w_j=\up{10^{18}G(j)^{-1/m}}10^{-18}$.
+For $s=\pm1$ put $a_s=(1+s\rho)/2$. Use rows
+\[
+ K_{0t}=\pi_t,\qquad
+ K_{st}=\sum_{L(j)=t}p_j\{a_s w_j+(1-a_s)w_{\bar j}\}.
+\]
+The orientation at the preceding slot is absorbed into its relative
+label. The first neutral scored slot supplies $\pi$. In the symmetric
+case use the scalar $\sum p_jw_j$ instead, with $\pi=1$.
+For a positive vector $u$ satisfying $Ku\le r u$ the inverse moment
+through $n$ matrix steps is at most $r^n(\pi u)/\min u$. Thus with
+$T$ the rounded log threshold plus the full debit and $U=10^{15}$,
+\[
+ \Pr(\text{miss})\le
+ \exp\{(T+n/U)/m+n(r-1)+(\pi u)/\min u-1\} .\tag{5}\label{eq:moment}
+\]
+A miss implies the corresponding terminal log inequality even if an
+earlier crossing would have stopped acquisition. Round entries upward
+at $10^{-18}$, iterate the rounded matrix on ones seven times rounding
+up each step, and round $\max_j(Ku)_j/u_j$ up at the same scale.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Model & Table & $m$ & Slots including pilot & Miss bound\\
+\midrule
+Cutoff & Plain &4&3,262,500&0.008063347\\
+Primary & Directed &3&637,500&0.004601203\\
+Primary & Symmetric &3&60,000,000&0.006780341\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\note{Use $n$ equal to total slots less the pilot and the initial
+neutral slot, omitting the latter subtraction for the symmetric rule.
+The first two bounds are for the designated table before charging pilot
+error.}

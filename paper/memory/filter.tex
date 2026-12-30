@@ -1,0 +1,73 @@
+\pagetopic{How much prediction is possible?}\label{sec:filter}
+In this section the observer sees only the ordered binary record
+and independent auxiliary randomness. Clock marks or hidden labels
+carrying extra information are excluded. Take the stationary
+independent-reception law and put
+\[
+ \mu=V(h+l)(t_0+t_1)/2,\quad
+ \kappa=V(h-l)|t_0-t_1|/2,\quad
+ \delta=\frac{h-l}{h+l-2hl},\quad p=|\rho|.
+\]
+If the denominator vanishes take $\delta=0$. Given the available
+history let $m$ denote the conditional mean of the next hidden sign.
+The largest crossed CHSH value is $2(\mu+\kappa|m|)$. Indeed the
+two conditional reception probabilities are
+$(h+l\pm m(h-l))/2$. The four correlators have the CHSH signs
+and nonnegative magnitudes, so the matching mask attains their
+absolute sum. The two orders interchange the two probabilities.
+
+\lead{Filter.}
+An agreement has likelihood ratio one between orientations.
+A sole click forces $z=1$, so the other observed bits give no extra
+orientation information once that click is known. Its signed likelihood
+contrast is $\delta J$. A pre-observation bias $x$ therefore becomes
+$\rho(x+\delta J)/(1+x\delta J)$ on prediction of the following sign.
+Only positive-probability histories are needed. This is a binary
+filter recursion using iterated maps as in~\cite{han}.
+
+Starting unbiased, the largest absolute one-step prediction after
+successive informative observations iterates
+$F(x)=p(x+\delta)/(1+\delta x)$. This follows by monotonicity and
+choosing the informative sign aligned with the current prediction.
+Such a finite word has positive probability in our interior examples.
+For $0<p<1$ and $\delta>0$ the limiting bias $b_*$ satisfies
+\[
+ \delta b_*^2+(1-p)b_*-p\delta=0,\qquad
+ |m|\le p^{d-1} b_* \tag{4}\label{eq:delay}
+\]
+when information stops $d$ slots back. Each further unobserved
+transition multiplies the mean by $\rho$. The limit is zero if there
+is no signal and is one at $p=1$ with positive signal.
+
+\lead{Cutoff example.}
+Here $\delta=31/32$ and $(1-\mu)/\kappa=4751/13671$. A single
+disagreement from a fair prior gives $279/512$, above threshold.
+At lag two even perfect knowledge of the older orientation gives
+only $81/256$. The observable filter also matters. At $p=7/20$
+the perfect-information bound would permit a violation, yet
+\eqref{eq:delay} excludes it. At $p=71/200$ one informative
+observation from a fair prior fails, while two aligned ones suffice.
+For the one-slot filter set $\theta=(1-\mu)/\kappa$. Substitution of
+$\theta$ into \eqref{eq:delay} gives the persistence threshold
+$p_c=\theta(1+\delta\theta)/(\theta+\delta)$. A single observation
+requires $p>p_1=\theta/\delta$.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(414,64)
+\put(7,33){\color{quiet}\rule{122.63pt}{3pt}}
+\put(129.63,33){\color{brick}\rule{111.52pt}{3pt}}
+\put(241.15,33){\color{teal}\rule{165.85pt}{3pt}}
+\put(69,49){\makebox(0,0){\small No violation}}
+\put(185,49){\makebox(0,0){\small Need history}}
+\put(325,49){\makebox(0,0){\small One click suffices}}
+\put(129.63,28){\rule{0.5pt}{13pt}}
+\put(241.15,28){\rule{0.5pt}{13pt}}
+\put(7,15){\makebox(0,0)[l]{\footnotesize $0.3465$}}
+\put(129.63,15){\makebox(0,0){\footnotesize $p_c\simeq0.35291$}}
+\put(241.15,15){\makebox(0,0){\footnotesize $p_1\simeq0.35873$}}
+\put(407,15){\makebox(0,0)[r]{\footnotesize $0.3674$}}
+\end{picture}
+\end{center}
+\noindent\note{Persistence $p$ increases to the right. Strict violation
+requires exceeding the relevant threshold. These signal boundaries
+do not themselves establish finite-time power.}

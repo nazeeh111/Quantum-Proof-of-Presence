@@ -1,0 +1,64 @@
+\pagetopic{Bounding a hit and bounding a miss}\label{sec:tilts}
+Start the matrix of Section~\ref{sec:matrix} at state zero after the
+pilot. Use $n=N-12500$ steps through slot $N$. Here round only the
+roots $W_j$ up to multiples of $10^{-18}$. Sum $K$ exactly with no
+further rounding. For a hit use $W_j=\sqrt{G(j)}$.
+If $Ku\le r u$, then
+\[
+  \sqrt{\prod_{i=1}^n G_i}\,u_{S'_n}/\max(1,r)^n
+\]
+is a nonnegative supermartingale with initial value $u_0$, where
+$S'_n$ is the relative click state. At any crossing the ideal log
+sum reaches at least $T$, including the full charge. For a miss
+use $W_j=G(j)^{-1/3}$ and \eqref{eq:moment}. Writing
+$C=u_0/\min u-1$ yields the respective bounds
+\begin{align*}
+ \Pr(\text{hit through }N)&\le\exp\{-T/2+n[r-1]_++C\},\\
+ \Pr(\text{miss by }N)&\le\exp\{(T+n/U)/3+n(r-1)+C\}.
+\end{align*}
+Each holds conditionally on the entire pilot in its specified law.
+The first bound applies at every horizon when $r\le1$.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}cllrr@{}}
+\toprule
+Row & Law, score & Event & $10^{18}r$ & Probability upper bound\\
+\midrule
+1 & H, $\mathsf D$ & miss & 999959281948380905 & 0.021183964980284\\
+2 & L, $\mathsf F$ & miss & 999998826760661135 & 0.022638946289333\\
+3 & L, $\mathsf D$ & hit & 999999981503542867 & 0.000000000000085\\
+4 & H, $\mathsf P$ & hit & 1000037896380055373 & 0.054128948554030\\
+5 & H, $\mathsf F$ & hit & 1000019910464083562 & 0.000006218290402\\
+\bottomrule
+\end{tabular}
+
+\medskip
+\begin{tabular}{@{}crrr@{}}
+\toprule
+Row & $u_0$ & $u_+$ & $u_-$\\
+\midrule
+1&999755745047714164&999551115217184138&1000274784826029346\\
+2&100000000000000000&99999195898388512&100011568913899504\\
+3&999999866210570037&1000020419062882506&999029853662969727\\
+4&1000265324250047870&1000449849842644623&1000064958669768741\\
+5&1000139385663725544&1000236137318674909&1000042796770616142\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Conditional on the parity tape the selected errors are independent
+Bernoulli with mean $e(V)$. Their law does not depend on orientation.
+Under H add the probability of a shortage and the upper tail from 341.
+Under L use the lower tail through 340. These error probabilities are
+below $0.001$ and $0.00007$. One may sum the first 16 tail masses
+exactly and bound the rest geometrically by successive mass ratios.
+For the disagreement tail use 80 terms.
+
+Adding the two pilot errors to rows 1 and 2 respectively gives both
+miss probabilities below $0.02275$. At the preceding looks these
+two fixed witness bounds exceed $0.0352$ and $0.02297$ even before
+pilot error. Calibration thus adds no packet to their first sufficient
+deadlines. This statement does not optimize over witnesses.

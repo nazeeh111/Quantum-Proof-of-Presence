@@ -1,0 +1,56 @@
+\pagetopic{How many isolated outcomes are necessary?}\label{sec:queries}
+Consider a separate decision problem under the same H and L laws.
+After a 12,500-slot neutral pilot, choose \emph{one} of
+$\mathsf D,\mathsf F$ and follow that fixed continuation. Reveal all
+pilot challenges and both receiver records. Permit at most $k$
+queries of individual isolated pilot bits, at arbitrary positions,
+with adaptive selection and independent randomization. Disallow
+other side information about visibility. The two deadlines are now
+3.2 s for H and 120 s for L, including the pilot.
+
+\begin{theorem}\label{thm:bits}
+The minimum worst-case number of individual pilot queries to
+attain honest success at least $\eta$ at both specified deadlines
+is exactly $1803$.
+\end{theorem}
+
+\lead{A more informative experiment.}
+Supply the selector with an oracle of $k$ independent errors
+at parity zero, of probabilities
+\[
+ p_H=(1-(63/64)t_0)/2=19/416,\qquad
+ p_L=(1-(15/16)t_0)/2=7/104 .
+\]
+The oracle can simulate \emph{any} allowed transcript by a rule
+independent of which law holds. Generate the latent link trajectory,
+intended bits, challenges and receiver data from their common law.
+For a new query use a fresh error. At parity one add an independent
+XOR flip of probability $(1-t_1/t_0)/2=7/24$. Indeed this multiplies
+the sign mean $Vt_0$ by $t_1/t_0$. XOR with $z$ and $xy$ to produce
+the isolated bit. Cache repeated answers. Conditional independence of
+the fresh error rolls makes the simulation valid by induction over
+adaptive requests. This is a comparison of experiments
+argument~\cite{blackwell}. Fixed-sample controlled sensing also has
+asymptotic antecedents~\cite{sensing2}. The distinction here is
+between neighboring integer budgets.
+
+\lead{Lower bound.}
+Using rows 5 and 3 of Section~\ref{sec:tilts} at the new deadlines
+bounds wrong-choice success by $A'=0.000333481646418$ and
+$B'=85\cdot10^{-15}$ respectively. The probabilities $h_*,l_*$
+of choosing $\mathsf D$ under H and L must therefore satisfy
+\[
+ h_*\ge H_*=\frac{\eta-A'}{1-A'},\qquad
+ l_*\le L_*=\frac{1-\eta}{1-B'}.
+\]
+For 1802 oracle draws let $H_j,L_j$ be the corresponding binomial
+masses. The ratios $H_j/L_j$ decrease with error count $j$. For any
+randomized test and $\lambda=H_{100}/L_{100}$, maximizing each
+signed contribution gives the likelihood-ratio
+bound~\cite{np}
+\[
+ h_*-\lambda l_* \le \sum_{j<100}(H_j-\lambda L_j).
+\]
+Direct integer comparison places $H_*-\lambda L_*$ strictly above
+this line. Thus even the oracle fails. Ignoring unused samples covers
+every smaller budget.

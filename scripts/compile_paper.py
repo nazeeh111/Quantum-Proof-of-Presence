@@ -17,6 +17,11 @@ sys.path.insert(0, str(ROOT))
 from scripts.check_release import paper, require
 
 PAPERS = {
+    "broadcast-memory": (
+        Path("paper/memory"),
+        1798588800,
+        "main security enclosure ordered law filter power comparison intervals sharing allocation tables witness pilot blind experiment host clockplot inference visibility tilts pairs queries attainment context references",
+    ),
     "bell-position": (
         Path("paper"),
         1797379200,
@@ -178,6 +183,10 @@ def sources(name):
                 f"&0.{row['lower_ppt']:012d}&0.{row['grid_upper_ppt']:012d}" + r"\\"
             )
             require(line.encode("ascii") in files["delivery.tex"], "calendar examples")
+    if name == "broadcast-memory":
+        from scripts.broadcast_paper import verify
+
+        verify()
     if name == "ordered-ports":
         statement = json.loads((ROOT / "results/peak-tail.json").read_bytes())
         for row in statement["bounds"]:

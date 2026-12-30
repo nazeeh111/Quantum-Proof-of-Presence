@@ -1,0 +1,48 @@
+\pagetopic{Measured delivery with synthetic packets}\label{sec:clock}
+The 320 primary requests were separately enrolled on a shared
+host. Each cold timer begins before preparing the request and
+dispatching a fresh process. The first input is due at 77 ms and
+each subsequent packet 50 ms later. A fixed 27 ms link allowance
+is included in those times. Data are generated on demand. An
+independent reader checks the exact consumed prefix. Local reply,
+worker exit and parsing are inside the elapsed interval. Prior code
+registration, setup of the experiment and downstream dissemination
+of raw records are outside it.
+
+\input{clockplot}
+\noindent\note{Cumulative fractions among all 320 enrollments. The green
+curve uses the upper endpoint of measured adaptive time. The orange
+curve uses the earliest ideal symmetric release at its lower clock
+endpoint. The shaded interval joins the registered 64 and 80 s
+deadlines. The symmetric software incurs no cost in this comparison.}
+
+\medskip
+Bracket monotone and wall-clock durations and widen by 1 ms plus
+100 parts per million of the larger value. Widen nominal symmetric
+packet time by the same rule. The registered criterion requires a
+checked adaptive delivery by 64 s and a symmetric crossing no earlier
+than 80 s and within the slot cap. Missing or straddling cases fail.
+Every request met both conditions. The least paired lead after
+widening was $71.342400505$ s.
+
+\begin{center}\small
+\begin{tabular}{@{}lrlr@{}}
+\toprule
+Elapsed contribution & Mean s & Elapsed contribution & Mean s\\
+\midrule
+Launch to readiness &3.638394& Other issuer work &1.251140\\
+Residual release wait &0.007026& Serialization and check &3.443841\\
+Synthetic generation &3.618585& Return and exit &1.197166\\
+Pilot interval &0.107520& \textbf{Total} &\textbf{13.263672}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent
+Pilot time includes work between the first reply and second read.
+The release wait is residual because startup and computing overlap
+acquisition. The cold marginal upper and ideal lower ranks are
+$20.650348729$ and $191.429855$ s. Their ratio $9.270054$ is
+descriptive. Dividing startup by 20 or removing it entirely, with a
+floor at last release plus link, gives projected nominal adaptive ranks
+near $15.03$ and $14.82$ s. Neither is a measured warm service.

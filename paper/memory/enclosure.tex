@@ -1,0 +1,54 @@
+\pagetopic{What the certificate encloses}\label{sec:region}
+In a common stationary frame place the two ends at axial coordinates
+$0,D$, with $D_-\le D\le D_+$. Let $s_i$ be a lower bound on challenge
+egress and $r_i$ an upper bound on accepted ingress from the slot
+origin. Write $v_0$ for the speed of light. The joint diamond is the
+intersection of the two future and two past cones. A point inside
+with distances $d_1,d_2$ satisfies
+\[
+ d_i\le a_i=\tfrac12 v_0(r_i-s_i),\qquad
+ d_1+d_2\le L=v_0\min(r_1-s_2,r_2-s_1).
+\]
+This follows by eliminating the event time from the four
+inequalities. The last condition defines a prolate spheroid. The
+following outer bounds in the station frame suffice, with $z$ axial
+position and $r_\perp$ the distance from the axis.
+\begin{align*}
+ z &\ge\max\{-a_1,D_- -a_2,(D_--L)/2\},\\
+ z &\le\min\{a_1,D_+ +a_2,(D_++L)/2\},\\
+ r_\perp&\le\min\{a_1,a_2,\tfrac12\sqrt{L^2-D_-^2}\}.
+\end{align*}
+An empty or inconsistent enclosure fails. With slot period $P$,
+origin $t_0$, absolute offset bound $e$ and fractional drift $d$, put
+$\Delta=(n-1)P$ and $q=e+d\Delta$. The union of the first $n$
+diamonds has an outer time interval with endpoints
+\begin{align*}
+ t_0-q+\max\{s_1,s_2,(s_1+s_2+D_-/v_0)/2\},\\
+ t_0+q+\Delta+\min\{r_1,r_2,(r_1+r_2-D_-/v_0)/2\}.
+\end{align*}
+The checker rounds outwards, requires separation of the isolated
+measurement from the remote events, checks slot ordering under drift,
+and requires containment in the enrolled target and window.
+
+\lead{Example.}
+Use $D\in[194.2,196]$ m, $(s_1,s_2)=(1289.5,1427.3)$ ns,
+$(r_1,r_2)=(2341.8,2209.5)$ ns and the isolated measurement
+interval $[1737.6,1875.4]$ ns. The assumed minimum separation from
+the second end is 191.3 m. Take $P=4\,\mu{\rm s}$, $e=1$ ns and
+$d=10^{-9}$. The outward millimetre box has axial limits
+$76.951$ and $157.736$ m and radius $96.761$ m. The enrolled
+cylinder spans $[76,159]$ m with radius 100 m and a 240 s window.
+For the first timed example the accepted prefix contains 375,000
+slots. The 1 ns offset allowance and 1 part per billion drift give a
+padded epoch uncertainty of 2,500 ps. Relative to its origin the
+enclosing interval is $[1\,679\,790,1\,499\,997\,954\,260]$ ps.
+This interval encloses the slot events, not the later delivery of
+the certificate.
+
+\lead{Limits.}
+The receipt binds the plan, ordered prefix, threshold, debit, region,
+time window and assumptions. Under the physical premises rejection of the null
+supports the necessity of at least one input-dependent quantum
+operation in the union. It identifies neither a person nor an exact
+slot. A transcript digest cannot validate the survey, clock history,
+random inputs, isolation, state cut or external attempt register.

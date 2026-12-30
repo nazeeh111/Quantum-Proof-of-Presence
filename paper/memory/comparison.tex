@@ -1,0 +1,58 @@
+\pagetopic{An information bound for symmetric factors}\label{sec:KL}
+In the primary model let $P_0$ be the law with a fair orientation and
+define $z_0=(-1)^{xy}A(B_1+B_2)/2-1/2$. Throughout, laws on the 32
+cells include the uniform settings. Write $X=(-1)^x$, $Y=(-1)^y$,
+$M=(B_1+B_2)/2$ and
+\[
+ f(Z_1,\dots,Z_j)=
+ (X,Y,XY,YA,XYA,XZ_1,XYZ_1,\dots,XZ_j,XYZ_j).
+\]
+Let $r$ be the weighted least-squares residual of $z_0$ on
+$(1,f(M,B_1B_2))$ under $P_0$. Form
+\[
+ Q(j)=P_0(j)\left(1-\frac{\E_{P_0}z_0}{\E_{P_0}r^2}\,r(j)\right).
+\]
+Orthogonality preserves mass and the affine identities, and gives
+$\E_Q z_0=0$. Direct rational evaluation gives strictly positive
+cells and both crossed CHSH maxima equal to two. Thus $Q\in\NN$.
+This construction needs no assertion of an optimal projection.
+
+Given any past, the unordered current-symbol law is that of $P_0$.
+Replace it by the unordered law of $Q$, then split each pair into
+orders using its \emph{honest conditional} probabilities given the past
+and unordered symbol. Preserve auxiliary randomness. The replacement
+need not itself be nonsignaling in ordered form. At this fixed past
+every current-symmetric table has its $Q$-mean. Hence the probability
+of an acceptance event $H_n$ through slot $n$ under the replacement
+is at most $\alpha$, by the supermartingale argument with no debit.
+The same conclusion covers a charged union of such tests.
+
+The conditional order kernel cancels from the likelihood ratio.
+By the chain rule and by conditional iteration of squared ratios,
+\begin{align*}
+ \kl(\Pr(H_n),\alpha)&\le nD(P_0\Vert Q)
+       &&\text{if }\Pr(H_n)\ge\alpha,\\
+ \Pr(H_n)&\le\{\alpha(1+\chi^2(P_0\Vert Q))^n\}^{1/2}.
+\end{align*}
+Here the left probability is honest, $\kl$ denotes binary relative
+entropy and the second line uses Cauchy--Schwarz.
+The arithmetic bounds are
+\[
+ D\le1.338099275\cdot10^{-6},\quad
+ \chi^2\le2.674844099\cdot10^{-6},\quad
+ \kl(\eta,\alpha)\ge43.243640451 .
+\]
+Thus $32\,000\,000$ slots are insufficient at target $\eta$.
+By slot $12\,000\,000$ the chance of any such hit is at most
+$0.002173004$. The comparison allows symmetric policies to see the
+entire ordered past, including the pilot.
+
+\lead{Reproducing the information calculation.}
+For each $j$ compute $p_j$ by summing over the fair intended bit,
+and put $P_0(j)=(p_j+p_{\bar j})/2$. Use
+$D=\sum_j P_0(j)\log(P_0(j)/Q(j))$ and
+$\chi^2=\sum_j(P_0(j)-Q(j))^2/Q(j)$. The honest unordered
+conditional law is fixed because exchanging the orientation just
+permutes the two replies. Splitting by the same conditional kernel
+in both experiments therefore leaves \emph{both} one-step
+divergences invariant. No independence of ordered symbols is needed.

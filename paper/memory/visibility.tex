@@ -1,0 +1,52 @@
+\pagetopic{When a pilot cannot see a change}\label{sec:visibility}
+The low-visibility failure in Section~\ref{sec:design} motivates a
+separate question. Fix all primary parameters except $V$. In law H
+use $63/64$ and in law L use $15/16$. Retain the same independent
+reception innovations. Choose one of three fixed continuations
+after the neutral pilot. Let $\mathsf D,\mathsf P$ denote directed
+and plain from Section~\ref{sec:matrix}. A third rule $\mathsf F$
+uses the same trigger and orientation, slope $0.00627$ and coefficients
+\[
+ 10^4\beta=(628,-2645,520,-590,2636,-619,-514,-619,-514,-619,-514).
+\]
+The target deadlines here, including the pilot, are 600,000 slots
+under H and 16,700,000 under L. A selector restricted to receiver
+records may inspect all the pilot challenges and ordered gated returns
+and use independent randomness, but cannot read the isolated outcomes.
+
+\begin{theorem}\label{thm:blinded}
+No such selector among the three rules attains success $0.515$ at
+both deadlines. The original disagreement selector succeeds under L
+with probability below $8.31\cdot10^{-7}$ even by the full cap.
+\end{theorem}
+\begin{proof}
+The joint law of all challenges and receiver records is identical
+under H and L. Let $q$ be the common chance of selecting $\mathsf D$.
+The predictor resets, and either possible orientation after the pilot
+gives the same conditional distribution of scores in relative labels.
+The bounds of Section~\ref{sec:tilts} give H success at most
+$A=0.055$ for either alternative to $\mathsf D$, and L success at
+most $B_0=10^{-13}$ for $\mathsf D$. The smaller success probability
+is at most
+\[
+ \max_{q\in[0,1]}\min\{q+(1-q)A,1-q+qB_0\}
+ =\frac{1-AB_0}{2-A-B_0}<0.515.
+\]
+For the original pilot, $1-q$ is the upper tail of
+$\operatorname{Bin}(12500,28149/131072)$ from 2,907. It is below
+$8.307\cdot10^{-7}$. Add the all-time bound for $\mathsf D$.
+\end{proof}
+
+\lead{Getting a useful signal from the same pilot.}
+Read the isolated outcome at the first 5,900 pilot positions having
+$y=0$. Count errors $a\ne (b\lor c)$. Commit to $\mathsf D$ for at
+most 340 errors and $\mathsf F$ otherwise. Use $\mathsf F$ if there
+are too few positions. No scored slot is eligible for this selection.
+The relevant probability is
+\[
+ e(V)=\Pr(a\ne(b\lor c)\mid y=0)
+ =\tfrac12\{1-Vt_0(h+l-hl)\}.
+\]
+Indeed the OR is zero at $z=0$ and equals one with probability
+$h+l-hl$ at $z=1$. The difference between the two models is now
+observable without changing the measurement.

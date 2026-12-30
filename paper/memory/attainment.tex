@@ -1,0 +1,50 @@
+\pagetopic{Attaining the boundary in a finite pilot}\label{sec:attain}
+For clarity write $H_{<t}=\sum_{j<t}H_j$ and use the same convention
+for L. The obstruction at 1802 can be read from the two constraints
+on a randomized boundary at 100 errors.
+\[
+ \frac{H_*-H_{<100}}{H_{100}}>0.96732,\qquad
+ \frac{L_*-L_{<100}}{L_{100}}<0.96087 .
+\]
+They would have to be a lower and an upper bound, respectively, on
+one probability. This numerical test uses only integer powers,
+binomial coefficients and cross multiplication.
+
+\lead{Construction completing Theorem~\ref{thm:bits}.}
+Query the first 1803 positions with $y=0$ and $b\lor c=1$.
+On the stated honest law a click implies $z=1$, so an isolated zero
+is a clean error. The count of eligible positions is binomial
+with probability $(h+l-hl)/4$. It does not depend on the hidden
+orientation. For any $k\le2700$, Hoeffding gives
+\[
+ \Pr(\text{fewer than }k)
+ \le \exp\!\left(-2\frac{[12500(h+l-hl)/4-k]^2}{12500}\right)
+ <10^{-9}.
+\]
+On shortage choose $\mathsf F$. Otherwise choose $\mathsf D$ below
+101 errors and $\mathsf F$ above. At equality choose $\mathsf D$
+when the first ten pilot $u$ bits, interpreted as a little-endian
+integer, give a value below 21. These bits are uniform independently
+of parity, eligibility and the selected error rolls. No extra
+measurement is needed.
+
+Now take $H_j,L_j$ at 1803 draws. The chosen errors are independent
+of the eligibility pattern in the model. Applying rows 1 and 2 at the
+new horizons bounds correct-choice miss by $6.155767714\cdot10^{-6}$
+and $3.785202\cdot10^{-9}$. With $a=21/1024$ the respective success
+probabilities are at least
+\begin{align*}
+ H_{<101}+aH_{101}-10^{-9}-6.155767714\cdot10^{-6}
+ &>0.97725978,\\
+ 1-L_{<101}-aL_{101}-10^{-9}-3.785202\cdot10^{-9}
+ &>0.97726734 .
+\end{align*}
+Both exceed $\eta$, completing the proof.\hfill$\square$
+
+\lead{Scope.}
+The oracle dominates the finite pilot. Equality of minimum budgets
+does not require equality of the experiments. The 1803 answers pack
+into 226 bytes before metadata. A party permitted to compute their
+error count locally could encode it in eleven bits. The theorem
+concerns individual access only. All scored outcomes are required,
+and the pilot selector never scores the data that chose the rule.

@@ -1,0 +1,65 @@
+\pagetopic{A comparison set for two ordered replies}\label{sec:ordered}
+Write capital letters $A,B_1,B_2$ for the signs $(-1)^a,(-1)^b,(-1)^c$.
+Let $(D,E)=(B_1,B_2)$ at $y=0$ and $(B_2,B_1)$ at $y=1$.
+We use the diagonal projection $\NN$ of tripartite nonsignaling laws
+at settings $(x,y,y)$ with uniform $x,y$. This relaxation contains
+the measured comparison needed in the separable-input reduction of
+\cite[Supp.\ V.2--V.4]{kavuri}. In that argument one may fix a
+favorable challenge share without changing the parity distribution.
+A bound on every resulting mean applies also to the nonnegative
+complement of a bounded table, hence gives a lower mean bound.
+
+\begin{lemma}\label{lem:projection}
+A conditional table belongs to $\NN$ exactly when the marginal of
+$A$ is independent of $y$, the joint marginal of $(B_1,B_2)$ is
+independent of $x$, and both crossed marginals $(A,D),(A,E)$ obey
+all binary CHSH inequalities.
+\end{lemma}
+\begin{proof}
+At independent end settings $(0,1)$ the two responses have a joint
+distribution independent of $x$. Draw that pair and use the conditional
+law of $A$ at $x$. The result gives a local model for $(A,D)$.
+The other setting order gives $(A,E)$, as in nonsignaling monogamy
+arguments~\cite{monogamy}. Conversely the binary CHSH criterion
+gives these two local models~\cite{fine}. Insert their joint responses
+at the two missing setting pairs in the appropriate order. At either
+missing pair the end distribution is independent of $x$. Each
+$A$--end marginal agrees with the prescribed diagonal one when the
+other end setting varies. These and the two given marginal conditions
+are all nonsignaling requirements.
+\end{proof}
+
+\lead{Checking the binary step.}
+For a fixed $x$ let $p_i(a)=\Pr(A=a,D=1\mid x,y=i)$ and
+$p(a)=\Pr(A=a\mid x)$. Coupling the two binary replies given $A$
+allows exactly the interval
+\[
+ \sum_a|p_0(a)-p_1(a)|\ \le\ \Pr(D_0\ne D_1)\
+ \le\ 1-\sum_a|p_0(a)+p_1(a)-p(a)|.
+\]
+The two intervals for $x=0,1$ must intersect. Conversely an
+intersection fixes a common joint reply law since both marginals
+are fixed. Conditioning on its pair allows both local responses.
+Expanding the cross inequalities by all signs gives the eight CHSH
+bounds, with the remaining choices implied by the marginals.
+
+For an odd sign mask $s$ with $\prod_{xy}s_{xy}=-1$ define
+$C_s(D)=\sum_{xy}s_{xy}\E(AD\mid x,y)$. Thus
+$\E[s_{xy}AD]=C_s(D)/4\in[-1/2,1/2]$ on $\NN$.
+The following normalized factors suffice for the constructions.
+\[
+ G=1+c\{s_{xy}A Z-\tfrac12+\beta^\top f\}, \qquad
+ Z=D\ \text{or}\ (B_1+B_2)/2. \tag{2}\label{eq:factor}
+\]
+For the controls defined in Section~\ref{sec:KL}, each component
+of $f$ has zero expectation by the two marginal
+identities. Require $G\ge0$ cellwise and $c\ge0$. Both choices give
+$1-c\le \E_{\NN}G\le1$, including the label-swapped versions.
+
+\lead{Class used for lower bounds.}
+Allow any predictable nonnegative table with these two mean bounds
+for some predictable $c$, using \eqref{eq:stop}. It need not be
+of form \eqref{eq:factor}. A \emph{current-symmetric} choice is
+invariant to swapping just the current replies at every fixed history.
+Equivariance under relabeling the whole history does not imply this
+restriction.

@@ -1,0 +1,53 @@
+\pagetopic{A broadcast with symmetric one-slot statistics}\label{sec:law}
+A hidden sign $S_i=+1$ designates the first receiver as stronger and
+$-1$ the second. Initially fair, it switches independently with
+probability $(1-\rho)/2$ at each transition. Conditional on the sign
+path in the fixed laws, slots draw independently. Each uses fresh
+independent uniform settings, a separate fair intended bit $z$ and a
+fresh uniform variate to generate $a$ by
+\[
+ \Pr(a\oplus z=xy\mid z,x,y)=\frac{1+Vt_y}{2},\qquad
+ (t_0,t_1)=(12/13,5/13).
+\]
+For example take a maximally entangled qubit pair with depolarizing
+visibility $V$, isolated observables $t_0 Z\pm t_1 X$ and the
+parity-selected Pauli $Z$ or $X$ at the prover. This follows from
+$\langle ZZ\rangle=\langle XX\rangle=V$ and zero cross terms.
+Both returns are $z$ times their respective indicators of reception.
+The stronger and weaker indicators have probabilities $h,l$ and are
+independent of the ideal measurement given the state. Initially we
+use fresh independent indicators. Later we allow arbitrary coupling.
+
+\begin{center}
+\begin{tabular}{@{}lccccr@{}}
+\toprule
+Law & $h$ & $l$ & $V$ & $\rho$ & $\Pr(b\ne c)$\\
+\midrule
+Primary & $63/64$ & $1173/2048$ & $63/64$ & $9/16$ & $28149/131072$\\
+Cutoff & $63/64$ & $1/2$ & $63/64$ & $9/16$ & $1/4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both receivers have the same unconditional efficiency. A single
+received one, however, favors the link that just clicked. Write
+$J=b-c\in\{-1,0,1\}$. For fixed parameters, even allowing dependence
+between the reception indicators, $\E(S_iJ_i)=(h-l)/2$.
+With fresh transitions, $\E(S_{i+1}J_i)=\rho(h-l)/2$.
+
+\lead{A diagnostic identity.}
+Consider two scores that agree on neutral trials. Upon a lone click,
+one uses the clicked port for $y=0$ next, the other uses its opposite.
+For $y=1$ reverse these choices. Given $J_i,S_{i+1}$, the difference
+of the conditional means of their raw signed products
+$(-1)^{xy}AD$ is $V(t_0-t_1)(h-l)S_{i+1}J_i/2$.
+Averaging gives
+\[
+ \boxed{\quad\frac{V\rho(h-l)^2(t_0-t_1)}{4}\quad} .\tag{3}
+\]
+The sign reverses with the persistence. Equal efficiencies, equal
+analyzer weights or zero persistence erase the effect. The primary
+value is approximately $0.01263$. Within-slot coupling can still
+change activation rates, variances and deadlines. Earlier work
+examined correlated fading in Bell experiments~\cite{turbulence}
+and channel choice under Markov dynamics~\cite{sensing}. Here
+both physical paths are always used.

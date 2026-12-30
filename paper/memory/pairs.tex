@@ -1,0 +1,54 @@
+\pagetopic{A paired follow-up on fresh histories}\label{sec:pairs}
+The previous simulations and the low-visibility failure were known
+before the two-model procedure was designed. We reserved 64 new
+synthetic pairs, fixed the pilot, deadlines, analytic witnesses and
+scoring code, then generated the assigned observations. Pair $i$
+uses one common stream with PCG64 seed words $[2026123031,i]$,
+$i=70000,\ldots,70063$. The two members use the same hidden path,
+settings, intended bit, link innovations and isolated uniform draw.
+Only the threshold converting that last draw into the isolated outcome
+changes. The words used for the isolated roll are independent of the
+other draws under the ideal model.
+
+\lead{Primary paired event.}
+Both deadlines were met in all 64 pairs. The equal-tailed 95\%
+binomial interval for this joint event, assuming independent whole
+pairs, is $[0.943990,1]$ rounded outward. This is too wide to
+demonstrate the stated power target. The proof bounds each marginal
+separately. It does not imply the same lower bound on their joint
+probability.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Law & Rule & On time & Timeouts & Rank 63 (s) & Mean (s)\\
+\midrule
+H & Isolated-bit pilot &64&0&2.30&1.6945\\
+H & Original pilot &64&0&2.30&1.6945\\
+H & Fixed $\mathsf D$ &64&0&2.30&1.6945\\
+H & Fixed $\mathsf P$ &1&0&3.50&2.9133\\
+H & Fixed $\mathsf F$ &0&0&5.40&4.9586\\
+\addlinespace
+L & Isolated-bit pilot &64&0&60.95&43.8750\\
+L & Original pilot &0&64&--&240.0000\\
+L & Fixed $\mathsf D$ &0&64&--&240.0000\\
+L & Fixed $\mathsf P$ &10&8&--&141.4383\\
+L & Fixed $\mathsf F$ &64&0&60.95&43.8750\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\note{All rows have 64 assignments. The two deadlines are 2.40 s
+and 66.80 s. Means are restricted to the 240 s cap. A dash indicates
+that the empirical target was never reached. All figures concern
+acquisition under simulation.}
+
+\medskip
+The error counts ranged from 255 to 320 for H and from 368 to 474
+for L. Original disagreements were identical in each pair. The
+older pilot chose $\mathsf D$ throughout. Full regeneration of
+7.68 billion slots with a different buffer size gave byte-identical
+records. The first two and last pair additionally passed independent
+raw-prefix checks of the choice, cumulative score and stopping point.
+These results preserve the earlier failure and do not time a new
+service.

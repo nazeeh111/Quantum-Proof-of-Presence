@@ -1,0 +1,61 @@
+\pagetopic{Optimal additional packets for five fixed bounds}\label{sec:alloc}
+For each assigned rule take its first sufficient packet in
+\eqref{eq:share} at weight one as baseline. Fix a candidate slack $k$
+in packets. At its baseline plus $k$, capped at the horizon, compute
+the least required integer weight in units of $1/Q_*$ with $Q_*=2^{24}$.
+The inequality is monotone in the weight and improves with the look
+for these witnesses. For several families using the same score take the
+largest required weight. Thus $k$ is feasible on the grid if and only
+if the sum over distinct rules is at most $Q_*$. Bisection in $k$ and
+weight suffices. This uses weighted testing and allocation ideas
+from~\cite{multi,baron}, with additive delay of sufficient packet
+deadlines as the loss.
+
+\lead{A test of uncertainty.}
+Take $f=1/20$, $\nu=4/10^6$, a neutral first packet, 12,500 slots per
+packet and arbitrary coupling at every normal slot. Use the following
+boxes with the same analyzer. A single number denotes a fixed value.
+
+\begin{center}\small
+\begin{tabular}{@{}clcccc@{}}
+\toprule
+& Family & $h$ & $l$ & $V$ & $\rho$\\
+\midrule
+1& Persistent & $63/64$ & $1173/2048$ & $63/64$ & $[9/16,1]$\\
+2& Cutoff & $63/64$ & $1/2$ & $63/64$ & $9/16$\\
+3& Low visibility & $63/64$ & $1173/2048$ & $15/16$ & $9/16$\\
+4& Reversed & $63/64$ & $1173/2048$ & $63/64$ & $[-0.9,-0.75]$\\
+5& Varying & $[.98,.995]$ & $[.54,.56]$ & $[.98,.99]$ & $[.65,.85]$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{theorem}\label{thm:allocation}
+For the five designated witnesses in Section~\ref{sec:witness}
+the smallest possible maximum extra delay in \eqref{eq:share} is
+seven packets, even for arbitrary positive real static shares.
+\end{theorem}
+\begin{center}\small
+\begin{tabular}{@{}crrrrr@{}}
+\toprule
+& Alone (s)&Equal (s)&Allocated (s)&Units spent&Minimum at $k=6$\\
+\midrule
+1&2.75&2.80&2.90&185,776&3,464\\
+2&12.20&12.55&12.55&2,691,562&3,476,648\\
+3&98.15&100.85&98.50&13,535,822&13,943,548\\
+4&1.60&1.60&1.65&230,555&1\\
+5&4.55&4.65&4.85&133,501&103,803\\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{proof}
+The allocation sums to $16\,777\,216$ and gives extra packet counts
+$(3,7,7,1,6)$. For each last-column integer $t$ check \eqref{eq:share}
+at $t/Q_*$ and failure at $(t-1)/Q_*$, taking weight zero as disabled.
+Every feasible real share must exceed the latter. The five failed
+numerators sum to $17\,527\,459>Q_*$. This excludes six.
+\end{proof}
+\noindent\note{Equal shares cost up to 54 packets. This theorem concerns the
+given bounds and assignment of witnesses. It is not a lower bound on
+actual stopping times or on the cost of every simultaneous test.}
+\input{witness}

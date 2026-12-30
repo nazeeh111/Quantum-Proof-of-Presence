@@ -1,0 +1,49 @@
+\pagetopic{When no channel model is available}\label{sec:pilot}
+An alternative procedure uses an ordered historical pilot of fixed
+size. It gives no evidence toward a fresh position test. Freeze a
+single score and bet from its first third. Keep the entire suffix for
+validation. The procedure can decline to forecast.
+
+Let $d\in\{0,\dots,8\}$ be the chosen lag. For zero lag use a
+symmetric current score. Otherwise require a sole click $d$ slots back
+and fix in training whether it or its opposite gets the first label.
+Reset at each split. The first $d$ slots are neutral. Count every
+window ending after them, including all neutral scores. Write
+\[
+ W_i=10^{-18}\up{10^{18}G_i^{-1/3}},\quad
+ g=d+1,\quad \mu_i=\E[W_i\mid\FF_{i-g}].
+\]
+Conditioning just before the window accounts for the chance of a
+trigger. The filtration is fixed for the entire statement. It may
+include hidden state. Given training, choose $\lambda>0$ with
+$\lambda\max|W-1|\le1/2$. For $n$ validation windows put
+\[
+ U_{\rm val}=\frac{4.606g-\sum_i\log(1-\lambda(W_i-1))}{n\lambda}.
+\]
+Round each log down. In a residue class modulo $g$ multiply
+$(1-\lambda(W_i-1))\exp(\lambda(\mu_i-1))$. The conditional mean
+of each factor given $\FF_{i-g}$ is at most one since $1-x\le e^{-x}$.
+Conditional H\"older bounds the expectation of the geometric mean
+of all $g$ class products by one. Markov's inequality and
+$4.606>\log 100$ give $\bar\mu_{\rm val}-1\le U_{\rm val}$ with
+probability at least $0.99$. This uses ideas from betting and lagged
+forecast comparisons~\cite{ws,choe}.
+
+\lead{Transfer is an assumption.}
+At the proposed fresh deadline $N$, assume pathwise
+$\bar\mu_{\rm test}\le\bar\mu_{\rm val}+\Delta$ on the hypothetical
+continuation. A sufficient $\Delta$ is the range of $W$ times a
+bound on total variation between the two average conditional window
+laws. In each test class the product of $W_i/\mu_i$ has conditional mean
+one given the full pilot history $\HH$. Combining as above gives, on
+the validation confidence event,
+\[
+ \Pr(\text{miss by }N\mid\HH)
+ \le \exp\left(\frac{(T+N/U)/3+(N-d)(U_{\rm val}+\Delta)}{g}\right).
+ \tag{7}\label{eq:pilot}
+\]
+Indeed a miss forces a lower bound on the product of $W_i$, while
+$\sum\log\mu_i\le\sum(\mu_i-1)$. The pilot fixes $N$ before the fresh
+test. The assumption concerns the true conditional averages, not the
+observed histogram. Arbitrary future drift cannot be learned from a
+finite pilot.

@@ -1,0 +1,46 @@
+\pagetopic{Inference, checks and limits}\label{sec:limits}
+The simulated acquisition event in Theorem~\ref{thm:joint} occurred
+on 320 of 320 primary histories, with equal-tailed 95\% binomial
+interval $[0.988538,1]$ rounded outward~\cite{cp}. Cover had the same
+count. Assuming independent whole histories, simultaneous bands for
+the 72 empirical curves follow by adding the Dvoretzky--Kiefer--Wolfowitz
+bounds~\cite{dkw}. Half-widths $\sqrt{7.967/(2n)}$ rounded up are
+$0.111573$, $0.176412$ and $0.352824$ at sizes 320, 128 and 32.
+Shared methods and within-history dependence need no independence
+assumption here. These wide bands do not establish the power theorem.
+
+\lead{Correlated host requests.}
+Write $X_i$ for failure of the joint timing criterion and $p_i$ for its
+conditional probability given all past requests. The single registered
+look allows two misses. Put $q=320(1-\eta)=7.28$. Then
+\[
+ \Pr\left\{\sum X_i\le2,\ \sum p_i\ge q\right\}
+ \le \ee^{-q}(3+2q+q^2/2)\le0.030364965.
+\]
+Indeed predictably thin each failure with an auxiliary coin to spend
+conditional means $u_i=\min(p_i,q-\sum_{j<i}u_j)$, retaining it
+with probability $u_i/p_i$ when $p_i>0$. After the look fill any
+remaining deficit with independent conditional Bernoulli draws of
+means at most one. On the event above the deficit is zero and
+the final retained count $W$ is at most two. For convex
+$f(s)=(3-s)_+$ define $V(s,r)=\E f(s+\operatorname{Pois}(r))$.
+A Bernoulli is dominated in convex order by a Poisson of equal mean,
+by the secant through zero and one on the nonnegative integers.
+Poisson addition gives expected next $V$ at most its present value
+as each mean is subtracted from $r$. Thus $\E f(W)\le V(0,q)$,
+as claimed. This concerns the average of the encountered conditional
+laws. There is no inference about an arbitrary future host.
+
+\lead{Provenance.}
+The seed labels are $[2026122917,j,i]$ in NumPy 2.3.5 PCG64,
+with $j=0,\ldots,5$ in table order and $i$ starting at 10000 per row.
+A second computation regenerated all 34.56 billion slots from the
+labels ignoring checkpoints. A third decoder reproduced all 320
+primary receipt commitments. Neither pseudorandomness nor replay is
+an assumption in the false-acceptance proof.
+
+The published endpoint workbook~\cite{nature} gives 224 of 232
+basic and 102 of 103 bounded acceptances. We reproduced those labels.
+There was no ordered 2024 two-return recording in this analysis.
+The optical channels, timing evidence and exact position claim
+would require a new or independently documented acquisition.

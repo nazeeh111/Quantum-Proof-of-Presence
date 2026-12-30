@@ -1,0 +1,56 @@
+\pagetopic{A frozen comparison on shared inputs}\label{sec:design}
+We reserved consecutive identities before final evaluation, and fixed
+a 12-method comparison on 576 simulated histories. Parameters were
+chosen to expose a difference in the mathematics. This is not a survey
+of installed channels. Each history contains 60 million complete slots,
+including a neutral pilot of 12,500. All methods see the same ordered
+data up to their own stopping times. Generating suffixes for other
+methods does not expose them to a stopped rule. Independent reference
+checks recompute the first eligible packet, plan, prefix and receipt.
+
+\lead{Ablations.}
+Delayed uses lag two. Locked always uses the fitted table in fixed
+port order. Untuned uses the plain table on a lag-one trigger.
+Directed fixes the other stake. Cover gives one quarter of the job risk
+to each of plain and directed with prediction and the two fixed orders
+of directed. It requires 66 bits per component. It differs from the
+subsequent five-family design in Section~\ref{sec:alloc}. The latter
+and Section~\ref{sec:blind} are separate follow-up analyses.
+
+\begin{center}\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& Runs & Predict & Delay & Sym. & Locked & Plain & Directed & Cover\\
+\midrule
+Primary &320&2.15&7.70&191.45&--&3.55&2.15&2.20\\
+Cutoff &128&11.10&--&--&--&11.10&17.95&11.25\\
+No memory &32&--&--&--&--&--&--&--\\
+Low visibility &32&--&--&--&--&28/32&--&28/32\\
+Outages &32&2.25&7.45&--&--&3.60&2.25&2.30\\
+Stable &32&0.95&1.05&195.55&15/32&1.75&0.95&0.25\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\note{Acquisition seconds at rank $\up{\eta n}$ including pilot and
+timeouts. Dashes mean zero acceptances. Fractions give partial counts
+below the required rank. No memory sets $\rho=0$ on the cutoff law.
+The other stresses change the primary visibility to $15/16$, lose
+every twentieth scored packet, or keep the stronger port fixed.}
+
+\medskip
+In table order the primary restricted means through 240 s are
+1.7442, 5.0156, 143.8753, 240, 2.9853, 1.7442 and 1.7812 s.
+The pilot selected directed on every primary and low-visibility run.
+It gave no improvement over fixed directed on the former and failed
+on every run of the latter. All cutoff and no-memory pilots selected
+plain.
+
+The other five controls transfer the published score construction
+with endpoint or early stopping, an optimized disagreement constant,
+and adaptive or fixed range-based scoring. All timed out. The
+reference fit uses disagreement probability $2\cdot10^{-6}$, whereas
+the primary law gives about $0.215$. This poor transfer does not
+measure the best possible calibration of these controls. The primary
+comparison instead uses a successful symmetric test with a power
+guarantee.

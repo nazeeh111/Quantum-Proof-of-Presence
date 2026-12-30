@@ -1,0 +1,132 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,top=0.95in,bottom=0.98in,left=1.02in,right=1.02in,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Predicting the stronger return in a Bell position test},
+pdfauthor={},pdfsubject={Acquisition time, adaptive scores and finite risk allocation}}
+\definecolor{ink}{RGB}{25,49,64}
+\definecolor{teal}{RGB}{0,101,91}
+\definecolor{brick}{RGB}{155,61,24}
+\definecolor{quiet}{RGB}{79,98,108}
+\definecolor{faint}{RGB}{202,213,215}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\kl}{\operatorname{kl}}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\newcommand{\pagetopic}[1]{\clearpage\section{#1}}
+\newcommand{\note}[1]{{\small\color{quiet}#1\par}}
+\newcommand{\up}[1]{\lceil #1\rceil}
+\newcommand{\dn}[1]{\lfloor #1\rfloor}
+\setlength\parindent{1.1em}
+\setlength\emergencystretch{1.25em}
+\setlength\abovedisplayskip{8pt plus 2pt}
+\setlength\belowdisplayskip{8pt plus 2pt}
+\setlength\abovedisplayshortskip{4pt plus 2pt}
+\setlength\belowdisplayshortskip{6pt plus 2pt}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Predicting the stronger return\\[3pt]
+in a Bell position test\par}
+\end{center}
+\begin{abstract}
+A prover broadcasts one measurement bit to two verifiers. The receivers
+have equal long-run efficiencies, but the more reliable link changes
+over time. We prove that a verifier keeping the order of earlier
+disagreements can exploit this memory without altering the apparatus.
+In a specified two-state model a calibrated test reaches $97.725\%$
+honest acceptance by $2.55$ seconds, including a pilot. No predictable
+product in the stated current-symmetric class reaches the same target
+by $128$ seconds. We use one attempt, false acceptance at most $2^{-64}$
+and 480 units of conditional standard robustness across the scored
+cuts. In a second model a one-slot delay suffices while two slots limit
+power to $2^{-31}$. We also certify one test for five channel families
+with predictable outages and derive a pilot-based forecast under an
+explicit transfer assumption. For a separate choice between two
+fixed scores at two specified deadlines, exactly 1803 individual
+pilot outcomes at the isolated station are necessary and sufficient,
+even allowing adaptive queries. We evaluate the constructions on
+synthetic histories and time 320 software requests. No speedup of an
+optical installation is inferred.
+\end{abstract}
+
+\section{Where the time goes}
+Suppose both ends receive a zero. Perhaps the prover sent a zero, or
+both links lost a one. But a \emph{single} click is informative about
+which link worked. If this information persists, we can use the better
+link for the more informative setting in the next \emph{score}. The prover still sends the same intended answer to both receivers.
+No present observation is discarded.
+
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity in the primary model & Predictive & Symmetric\\
+\midrule
+Acquisition guarantee, target $\eta=3909/4000$ & $\le 2.55$ s & $>128$ s\\
+Empirical acquisition, rank 313 of 320 & 2.15 s & 191.45 s\\
+Receipt versus ideal release, same rank & $\le 20.651$ s & $\ge 191.429$ s\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\note{The first row compares a construction to a class bound.
+Rows two and three use one specific symmetric construction.
+The last row charges measured local delivery on synthetic inputs to
+the predictive test and grants the comparator zero processing cost.}
+
+\medskip
+Kavuri et al.~\cite{nature,kavuri} already allow general ordered
+scores, adaptation and early stopping. Our question is quantitative.
+Can past order separate two otherwise matched tests when the
+\emph{one-slot} law is exactly symmetric? We answer it through a
+finite comparison of acquisition deadlines. A separate experiment
+asks whether the advantage can survive computational cost.
+
+\lead{Reading guide.}
+Sections~\ref{sec:null}--\ref{sec:ordered} specify the physical and
+statistical premises. Sections~\ref{sec:law}--\ref{sec:box} derive
+the memory advantage. A failure of the original pilot leads to
+the paired experiment in Section~\ref{sec:pairs} and the individual
+query bound in Theorem~\ref{thm:bits}.
+
+\input{security}
+\input{enclosure}
+\input{ordered}
+\input{law}
+\input{filter}
+\input{power}
+\input{comparison}
+\input{intervals}
+\input{sharing}
+\input{allocation}
+\input{tables}
+\input{pilot}
+\input{blind}
+\input{experiment}
+\input{host}
+\input{inference}
+\input{visibility}
+\input{tilts}
+\input{pairs}
+\input{queries}
+\input{attainment}
+\input{context}
+\input{references}
+\end{document}
