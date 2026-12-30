@@ -109,6 +109,27 @@ class Pilot(unittest.TestCase):
             q[name] = None
             self.assertRaises(ValueError, channel_check.verify, q)
 
+    def test_impossible_compact_histories(self):
+        p, _ = check.single(pilot_control.PLAN)
+        p["pilot"]["training"][-1] = [0] * 32
+        with self.assertRaisesRegex(ValueError, "lag trigger"):
+            channel_check.verify(p, core.digest(core.wire(p)))
+        # A correlation of +1 at lag one and -1 at lag two cannot coexist.
+        x = [0] * 32
+        x[8] = 100
+        rows = [x]
+        for d in range(1, 9):
+            r = [0] * 32
+            r[16 if d == 2 else 8] = 100 - d
+            rows.append(r)
+        with self.assertRaisesRegex(ValueError, "lag correlation"):
+            pilot_reader.consistency(rows, 100)
+        rows[1][8] -= 1
+        rows[1][0] += 1
+        with self.assertRaisesRegex(ValueError, "lag orbit"):
+            pilot_reader.consistency(rows, 100)
+        pilot_reader.consistency([[100] + [0] * 31] + [[0] * 32 for _ in range(8)], 100)
+
     def test_frozen_before_suffix(self):
         n = 812
         train = pilot_plan.Unusual(110).read(n // 3)

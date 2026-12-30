@@ -86,11 +86,51 @@ def nearest(a, b):
     return min(32, max(-32, base))
 
 
+def gram(sequence):
+    # Gram matrix of the zero-padded signal and its first eight shifts.
+    # These necessary conditions catch inconsistent long-lag summaries even
+    # when they do not affect which table wins.
+    a = [[F(sequence[abs(i - j)]) for j in range(9)] for i in range(9)]
+    for k in range(9):
+        pivot = a[k][k]
+        ensure(pivot >= 0, "impossible lag correlation")
+        if not pivot:
+            ensure(not any(a[k][k + 1 :]), "impossible lag correlation")
+        else:
+            for i in range(k + 1, 9):
+                for j in range(k + 1, 9):
+                    a[i][j] -= a[i][k] * a[k][j] / pivot
+
+
+def consistency(data, train):
+    """Necessary conditions only. A raw pilot is still checked separately."""
+    for row in data:
+        check.vector(row, 32, 0, train)
+    root = data[0]
+    count = sum(root[8:24])
+    signed_pairs = [count]
+    pairs = [count]
+    for row in data[1:]:
+        # Lag d drops just the last possible trigger from lag d-1.
+        total = sum(row)
+        ensure(count - total in (0, 1), "inconsistent lag trigger counts")
+        count = total
+        for j, k in enumerate(PERM):
+            ensure(row[j] + row[k] <= root[j] + root[k], "inconsistent lag orbit")
+        # In the reordered data, a click of the first port means that
+        # trigger and response have the same physical sign.
+        same, other = sum(row[8:16]), sum(row[16:24])
+        pairs.append(same + other)
+        signed_pairs.append(same - other)
+    gram(pairs)
+    gram(signed_pairs)
+
+
 def recalculate(data, total):
     """Refit with a Gram matrix. Check the declared winner including ties."""
+    consistency(data, total // 3)
     best = None
     for age, hist in enumerate(data):
-        check.vector(hist, 32, 0, total // 3)
         train = total // 3 - age
         size = total - total // 3 - age
         ensure(sum(hist) <= train and (age or sum(hist) == train), "training sizes")

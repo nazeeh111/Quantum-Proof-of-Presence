@@ -20,7 +20,7 @@ python3 -IBS channel_check.py design.json --pilot run.bin --pin DIGEST \
   --prefix decision/prefix.bin --certificate decision/certificate.json
 ~~~
 
-Replace DIGEST with the registered design SHA-256. Output names must be new. Neither command sends data. The plan contains histograms and commitments. Treat it and exported records as sensitive. No pilot copy is made for an input file. In the absence of a raw pilot the separate checker labels its review as compact only. Append `--require-crossing` to reject timeouts. An exact decision prefix has no trailing bytes.
+Replace DIGEST with the registered design SHA-256. Output names must be new. Neither command sends data. The plan contains histograms and commitments. Treat it and exported records as sensitive. No pilot copy is made for an input file. Without a raw pilot the checker tests necessary conditions on the summaries, including nested trigger counts, unordered outcome totals and positive semidefiniteness of the autocorrelation matrices of the trigger and its signed version. These tests cannot establish that a recording exists. The checker labels such a review as compact only. Append `--require-crossing` to reject timeouts. An exact decision prefix has no trailing bytes.
 
 Use the [laboratory format](laboratory.md#canonical-json-and-stream-formats). A packed byte has bits x, u, v, a, b, c from low to high, with the remaining bits zero. Every emitted slot is present, including losses mapped locally to zero. For 38-byte records add `--timed` to the producer command for each such stream. The checker obtains each format from the plan or receipt. The example gate geometry must apply to both streams. A change in settings, sampling, apparatus, timing or control policy can require new acquisition. A retrospective pilot is exploratory unless its reservation can be established.
 
@@ -91,4 +91,10 @@ $$
 
 The first complete packet where the exponent is at most $-4.363$ suffices, since $e^{-4.363}<0.01275$. The implementation uses integers, rational inequalities, an independently checked cube root and outward log bounds. No independence between overlapping windows is required. In the example, the selected rule depends on two visits to the same lane. Simultaneously swapping both physical labels leaves the scored factor unchanged. For this fixed rule both initial orientations give the same conditional moment. Fixed independent innovations therefore justify zero drift under the exact toy law. Removing persistence changes the sign of the mean excess. The transfer premise can fail even with unchanged marginal efficiencies.
 
-**Interpretation.** With at least 99% calibration confidence an issued deadline has conditional future miss risk at most 1.275%, given transfer. As a conservative consequence, the joint probability of issuing a deadline and missing it is at most 2.275% over both phases. This is not a 97.725% acceptance promise conditional on the event that the learner issued a forecast. Inconclusive pilots remain possible. In a study of the whole workflow count them explicitly. The time figures here cover acquisition. The separate timed service study uses a different frozen algorithm.
+**Interpretation.** Fix the same history throughout and write $\mathcal H$ for that history at the end of the pilot. The test deadline is then fixed conditional on $\mathcal H$. Under pathwise transfer,
+
+$$
+\Pr\{\text{issue and }\Pr(\text{miss by }N\mid\mathcal H)>0.01275\}\le 0.01 .
+$$
+
+If this history contains hidden state, the inner probability is conditional on that richer information. To read it as conditioning on recorded bytes alone, use the observable history for both conditional means and require transfer for it. As a conservative consequence, the joint probability of issuing a deadline and missing it is at most 2.275% over both phases. This is not a 97.725% acceptance promise conditional on the event that the learner issued a forecast. Inconclusive pilots remain possible. In a study of the whole workflow count them explicitly. The time figures here cover acquisition. The separate timed service study uses a different frozen algorithm.
