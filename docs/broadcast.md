@@ -25,7 +25,7 @@ python3 -IBS memory_check.py sample/plan.json sample/prefix.bin \
 
 This simulation stops at slot 375,000. The prefix digest is `a1266279c571f9300a8abb7b6162be4eb892819e35791b1029d1702bb8ee97a9`. The pin above is specific to this job. For a physical test obtain the expected plan from an authenticated external registration before replay.
 
-Run `./memory-check --full` to regenerate all 34.56 billion slots and all 320 initial states from the seed labels. This takes hours and needs NumPy 2.3.5, a C compiler and a POSIX environment. The clean regeneration ignores checkpoints and uses a different buffer size. It cannot re-create the host clock readings. Read-only analysis checks original times and their order, joins each to its exact plan, consumed bytes and receipt, and retains failed assignments.
+Run `./memory-check --all-prefixes` to repeat the independent pure-Python replay of every primary decision. All 320 matched. Add `--full` to regenerate all 34.56 billion slots and all 320 initial states from the seed labels. This takes hours and needs NumPy 2.3.5, a C compiler and a POSIX environment. The clean regeneration ignores checkpoints and uses a different buffer size. It cannot re-create the host clock readings. Read-only analysis checks original times and their order, joins each to its exact plan, consumed bytes and receipt, and retains failed assignments.
 
 ## What changed and what stayed fixed
 

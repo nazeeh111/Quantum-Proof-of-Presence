@@ -14,7 +14,7 @@ Stream a Bell position test, stop at the first authorized crossing and independe
 
 All 320 scheduled jobs passed the predeclared service comparison on **simulated inputs**. The adaptive side used actual cold delivery times. The symmetric side received free computation and link time. The [report and failure cases](docs/broadcast.md) distinguish the empirical result from the finite probability bound.
 
-A fresh run from the registered seeds reproduced all 576 histories, totaling 34.56 billion slots. The [offline checker](memory_check.py) verifies recovered certificates without the issuer. The portable Python replay of each of the 320 primary decisions is in progress.
+A fresh run from the registered seeds reproduced all 576 histories, totaling 34.56 billion simulated slots. A separate Python implementation replayed **all 320 primary prefixes**. Every stopping decision and certificate matched. Run `./memory-check --all-prefixes` for those checks without storing the streams.
 
 ## Plan for a new return channel
 

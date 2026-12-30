@@ -319,7 +319,13 @@ def report_main():
         action="store_true",
         help="all curves, paired brackets, stage sums and exact endpoints",
     )
-    parser.add_argument(
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--all-prefixes",
+        action="store_true",
+        help="regenerate and independently check all 320 primary prefixes in memory",
+    )
+    mode.add_argument(
         "--replay",
         type=int,
         metavar="ID",
@@ -339,8 +345,12 @@ def report_main():
     need(0 <= opt.at <= 240, "time outside [0,240]")
     need(not opt.export or opt.replay is not None, "export needs --replay ID")
     need(
-        not opt.json or (opt.replay is None and not opt.full),
+        not opt.json or (opt.replay is None and not opt.full and not opt.all_prefixes),
         "JSON mode is for results",
+    )
+    need(
+        not opt.all_prefixes or opt.case == "finite",
+        "the prefix register is for the finite case",
     )
     if opt.replay is not None:
         need(
@@ -370,6 +380,22 @@ def report_main():
         )
         print("Plan SHA-256", answer["pin"])
         print("Evidence and assumptions remain conditional.")
+    if opt.all_prefixes:
+        days = data[0]["finite"]
+        for i, (row, state) in enumerate(zip(days, data[-1], strict=True), 1):
+            result = broadcast_replay.replay(row, state)
+            need(
+                result["consumed"] == (row["slots"][0] or rec.LAST), "terminal mismatch"
+            )
+            if i % 20 == 0 or i == len(days):
+                print(
+                    "Replayed and independently checked",
+                    i,
+                    "of",
+                    len(days),
+                    "primary prefixes.",
+                    flush=True,
+                )
     if opt.full:
         import subprocess
 

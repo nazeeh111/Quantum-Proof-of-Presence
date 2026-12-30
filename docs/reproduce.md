@@ -1,5 +1,9 @@
 # Reproduce and audit
 
+## Broadcasts with memory
+
+Run `./memory-check --replay 10000` for a [checked primary prefix](broadcast.md) without third-party dependencies. Use `./memory-check --all-prefixes --full` for all checked prefixes and a second, complete generation of every registered history. The latter needs NumPy 2.3.5 and a C compiler. It rechecks the timed archive without launching a new timed job. Use `./channel learn --demo` to audit the separate pilot transfer example and `./channel portfolio --demo` to check the five-family design.
+
 ## Compact offline audit
 
 Run `./audit --compact` from the project root with standard-library Python 3.10+ on POSIX. This mode never installs a dependency or downloads data. The only retained experiment output is the small [replay](../README.md#replay-a-decision) directory printed as `Artifacts`. It used 64 KiB on the test Mac. Temporary certificates are removed on normal exit. File allocation varies by system.
