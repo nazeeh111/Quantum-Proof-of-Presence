@@ -14,7 +14,7 @@ Stream a Bell position test, stop at the first authorized crossing and independe
 
 All 320 scheduled jobs passed the predeclared service comparison on **simulated inputs**. The adaptive side used actual cold delivery times. The symmetric side received free computation and link time. The [report and failure cases](docs/broadcast.md) distinguish the empirical result from the finite probability bound.
 
-**Verification in progress.** The two archives are closed. Their joins, checksums, all recorded clocks and an exact example replay passed. Regeneration from every seed and the separate replay of each primary prefix are pending. Treat these results as provisional until those checks complete.
+A fresh run from the registered seeds reproduced all 576 histories, totaling 34.56 billion slots. The [offline checker](memory_check.py) verifies recovered certificates without the issuer. The portable Python replay of each of the 320 primary decisions is in progress.
 
 ## Plan for a new return channel
 
@@ -25,6 +25,8 @@ All 320 scheduled jobs passed the predeclared service comparison on **simulated 
 The [planner](docs/channel.md) searches for a score and verifies its acquisition deadline with a separate rational checker. Try `./channel --case cutoff` and then `./channel --case cutoff --lag 2` to see how one extra slot of delay changes what can be certified. Use `--case drift` for ranges of parameters. All examples are hypothetical broadcasts. The result concerns a specified honest model and a class of calibrated scores.
 
 For an unfamiliar recording run `./channel learn --demo`. The [pilot guide](docs/pilot.md) shows how to recover the lag, score and orientation without a fitted channel model. A reserved suffix bounds the forecast under a stated transfer condition. The example also checks how much deterioration would leave the deadline unsupported.
+
+When several models are plausible, `./channel portfolio --demo` computes [one stopping rule for all five](docs/portfolio.md). It shares a single risk allowance and certifies the smallest worst delay for these fixed bounds, including predictable blackouts. The low-visibility case is covered by this follow-up analysis and remains a failure of the frozen pilot experiment.
 
 ## Replay a decision
 

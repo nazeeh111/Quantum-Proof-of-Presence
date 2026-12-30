@@ -6,6 +6,8 @@ The planner takes a point or interval for each channel parameter. It searches fo
 
 If only an ordered pilot is available, [learn from the recording](pilot.md). Try `./channel learn --demo`. The learner can decline to forecast. It also reports the change in conditions that would make the deadline unsupported.
 
+If several families are credible and none can be selected reliably, [share one risk budget](portfolio.md) with `./channel portfolio --demo`. The five-family example permits complete predictable blackouts as well as arbitrary within-slot loss coupling.
+
 ## Start in one command
 
 Run from this checkout on a POSIX host with standard-library Python 3.10 or later.
