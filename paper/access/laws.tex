@@ -1,0 +1,58 @@
+\pagetopic{What can be learned from the pilot}\label{sec:model}
+An initially fair hidden sign marks the stronger port. The sign
+switches independently with probability $7/32$ per transition.
+Conditional on the sign path the pilot slots are independent. In each,
+draw independent fair bits $x,u,v,z$ and put $y=u\oplus v$. The two
+replies $b,c$ are the common intended bit $z$ times independent
+reception indicators, with probabilities $h=63/64$ and $l=1173/2048$
+in strong and weak order. Write
+\[
+ a=z\oplus(xy)\oplus E,\qquad
+ \Pr(E=1\mid y)=\tfrac12(1-\mathcal V t_y),\qquad
+ (t_0,t_1)=(12/13,5/13).
+\]
+The error draw is fresh and independent of the other variables given
+$y$. Visibility $\mathcal V$ is $63/64$ under $H$ and $15/16$
+under $L$. The records other than $a$ have exactly the same law.
+We assume no other information on visibility.
+
+\lead{Why these errors.}
+Use one neutral pilot and the reset continuations $\mathsf D,\mathsf F$
+of~\cite[Secs.~19--23]{broadcast}. The deadlines include the pilot.
+The following are uniform conditional bounds given the pilot. They
+use the specified independent innovations and the reset of the
+predictor. Reversing the initial port labels leaves the score law
+unchanged.
+\begin{center}
+\small
+\begin{tabular}{@{}lcrrr@{}}
+\toprule
+Law & Choice & Deadline & Correct miss $\epsilon_i$ & Wrong hit $A_i$\\
+\midrule
+$H$ & $\mathsf D$ & 3.2 s & $0.000006155767714$ & $0.000333481646418$\\
+$L$ & $\mathsf F$ & 120 s & $0.000000003785202$ & $0.000000000000085$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Let $\eta=0.97725$ and let $e_i$ be the unconditional probability of a
+wrong choice under law $i$. The success probability lies between
+$1-e_i-\epsilon_i$ and $1-e_i(1-A_i)$. Thus
+\[
+ \underbrace{e_i\le u_i=1-\eta-\epsilon_i}_{\text{selector limit}}
+ \quad\Longrightarrow\quad
+ \Pr_i(\text{timely hit})\ge\eta
+ \quad\Longrightarrow\quad
+ e_i\le \frac{1-\eta}{1-A_i}.
+\]
+The first limits are $u_H=0.022743844232286$ and
+$u_L=0.022749996214798$.
+
+\lead{Scope.}
+The previous analysis establishes the smallest feasible maximum count
+$N$ for this two-score deadline problem. We keep that cap. The
+current query model permits any randomized strategy reading individual
+pilot bits, with no side channel from the apparatus. In particular a
+request for an aggregate count is outside the model. Scored outcomes
+are still needed in full through the eventual crossing or timeout.
+Timing here is acquisition at 250 kHz with 50 ms looks. Retrieval
+latency and certificate delivery lie outside the deadline calculation.

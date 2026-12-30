@@ -324,7 +324,7 @@ The literature reviewer noted that a party allowed to return the total count cou
 
 A separate mathematical reader checked the two signal levels, the delayed information argument, the pilot query lower bound and the integer witnesses. The reviewer independently matched all 32 entries of the directed, plain and faint tables. They also found that rounding the matrix after rounding its roots would invalidate four of the five displayed inequalities. Sections 11 and 20 now specify that the roots are rounded upward and the weighted sums are exact. Section 5 specifies independent fresh draws conditional on the hidden sign path in the fixed laws. Section 24 gives the four-way cover's extra tick and the minimum Python version.
 
-We compiled the revised source archive, compared the resulting PDF byte for byte, and inspected all 25 rendered pages. The final source, distributed paper, arithmetic reader and plans passed the integrity check in packet `95dbc7e8da373c13d0749b72934123c707e911b0aec5e64fb57eab86db192935`. An integrity check only identifies the reviewed files. It cannot validate the optical model or the clocks.
+We compiled the revised source archive, compared the resulting PDF byte for byte, and inspected all 25 rendered pages. The [archived source, distributed paper, arithmetic reader and plans](https://github.com/nazeeh111/Quantum-Proof-of-Presence/tree/9f01dbe57c32ab0bd95048c4c67de25cadb24c79) passed the integrity check in packet `95dbc7e8da373c13d0749b72934123c707e911b0aec5e64fb57eab86db192935`. An integrity check only identifies the reviewed files. It cannot validate the optical model or the clocks.
 
 ## Adaptive pilot access
 

@@ -123,6 +123,7 @@ The [campaign monitor](docs/honest.md) checks whether paired recordings support 
 
 | Manuscript | Scope | Bundle |
 |---|---|---|
+| [Adaptive access to a Bell-test pilot](output/pdf/pilot-access.pdf) | [Expected query counts](docs/adaptive-pilot.md), near-optimality under two error limits and when to use a single request | [LaTeX](output/pilot-access-source.zip) |
 | [Predicting the stronger return](output/pdf/broadcast-memory.pdf) | [Finite acquisition guarantees](docs/broadcast.md), changing losses, measured software delivery and the individual pilot query limit | [LaTeX](output/broadcast-memory-source.zip) |
 | [Stopping a Bell position test](output/pdf/bell-position.pdf) | Conditional soundness, adaptive calibration, geometry, endpoint reconstruction and measured delivery | [LaTeX](output/bell-position-source.zip) |
 | [Shared settings](output/pdf/shared-settings.pdf) | Exact [local fractions and robustness](docs/shared-robustness.md) for parallel CHSH strings | [LaTeX](output/shared-settings-source.zip) |
@@ -135,6 +136,7 @@ The [campaign monitor](docs/honest.md) checks whether paired recordings support 
 |---|---|
 | `./audit --compact --node` | Offline evidence audit with both certificate readers. Add `--workbook raw/fig4.xlsx` to recheck every published label. |
 | `./replay --node` | Both standalone readers on two crossings and a rejected change |
+| `./pilot-bits adaptive --price 50 --simulate normal` | Verify a batch schedule and check the first crossing in memory. Use `python3 -IBS scripts/query_paper.py` for all tabulated costs. |
 | `./clock-check` | All 18 measured panels and the [offline delivery report](docs/checking-times.md) |
 | `python3 -I scripts/receipt_clocks.py --sensitivity` | Independent reaggregation of 44,971 empirical timing steps |
 | `./advance-check` | The [614-slot guarantee](docs/advance.md), its one-slot boundary and 15 historical ranges |

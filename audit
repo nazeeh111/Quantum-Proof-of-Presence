@@ -68,6 +68,8 @@ if [ "$complete" = yes ]; then
   ./scripts/port_paper.sh --verify
   ./scripts/calendar_paper.sh --verify
   "$PYTHON" -IBS scripts/compile_paper.py broadcast-memory --verify
+  "$PYTHON" -IBS scripts/query_paper.py
+  "$PYTHON" -IBS scripts/compile_paper.py pilot-access --verify
   "$PYTHON" -I formal/check.py
   ./replay --node
   ./look-replay --node

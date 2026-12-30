@@ -8,6 +8,8 @@ A receiver can close a 12,500-slot pilot before it has obtained all the isolated
 
 Here one request costs as much as retrieving 50 individual outcomes. That is an **input to a cost model**. The reader can query groups of outcomes, with the same cost per group regardless of size. It never sends a request to an external party. All the scored observations are still required.
 
+Read the [eight-page note](../output/pdf/pilot-access.pdf) or its [LaTeX source](../output/pilot-access-source.zip). The offline command `python3 -IBS scripts/query_paper.py` rederives the numerical witnesses, every point in the figure and all rows below.
+
 ## What is fixed
 
 This follow-up uses the [two visibility laws](visibility-design.md), the same neutral pilot, a maximum of [1,803 individual outcomes](pilot-bits.md), the same D and F score tables and the same 3.2 s and 120 s acquisition deadlines. The goal is at least 97.725% honest acceptance in each case. The settings, illustrative survey, loss convention, 50 ms looks, 240 s cap, one attempt, risk $2^{-64}$ and 480 units of conditional standard robustness do not change. Scoring starts from a neutral state. None of the pilot outcomes earns evidence.
@@ -58,6 +60,8 @@ python3 -IBS query_check.py sample/plan.json --evidence sample \
 ~~~
 
 The normal synthetic demonstration uses seed 9613 from the [individual query example](pilot-bits.md). The decision comes at answer 1,646 and closes the fourth request with 1,717 outcomes. The test crosses at 425,000 slots counting the pilot. The scored bytes match the old example. This is an integration test on a known fixture. No timing measurement, parameter selection on held-out data or new estimate of power is involved.
+
+With `--simulate faint` and the same seed, the decision comes at answer 1,247. The second request brings the total to 1,423. The scored stream crosses at 10,812,500 slots, within the assigned 30,000,000. These examples are separate from the 64 reserved pairs.
 
 Try a different workload with `./pilot-bits adaptive --price 100 --normal-ppm 800000`. Use `--save NEW_FILE` to retain a plan. The standalone verifier accepts a plan alone to rederive the analytical bounds, as in `python3 -IBS query_check.py data/adaptive-pilot.json`. When a receipt is supplied it also requires the externally registered plan digest.
 

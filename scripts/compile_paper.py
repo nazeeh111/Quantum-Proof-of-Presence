@@ -17,6 +17,11 @@ sys.path.insert(0, str(ROOT))
 from scripts.check_release import paper, require
 
 PAPERS = {
+    "pilot-access": (
+        Path("paper/access"),
+        1798588800,
+        "main laws lower upper access batches survival costs reading",
+    ),
     "broadcast-memory": (
         Path("paper/memory"),
         1798588800,

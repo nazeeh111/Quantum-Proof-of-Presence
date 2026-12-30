@@ -1,0 +1,55 @@
+\pagetopic{From a lottery to a finite experiment}\label{sec:real}
+Use the first $N$ pilot positions with $y=0$ and $b\lor c=1$, in
+order. If fewer exist, choose $\mathsf F$ without querying. The
+eligibility probability is $s=(h+l-hl)/4$ in either orientation.
+Conditional on the hidden path the indicators are independent with
+this same probability. Thus the shortage probability is bounded
+by~\cite{hoeffding}
+\[
+ \delta\le \exp\{-2(12500s-N)^2/12500\}<10^{-60}.
+\]
+At each eligible position $z=1$, so the error is $1-a$. Conditional
+on eligibility these errors have exactly the oracle law. Read the
+first 48 shares $u$ as a little-endian integer. The shares are fair and
+independent of all parities, eligibility and eligible errors.
+Assign consecutive integer intervals in table order with the stated
+lengths. Ignore the individual shares thereafter.
+
+\lead{Exact forward check.}
+Fix a law with error probability $p/416$ and a branch of weight $m$.
+Start with live mass $m$ at $(0,0)$. At each step send $416-p$
+times each live mass to the same count and $p$ times to the next.
+Absorb the two decision sets and multiply previously absorbed masses
+by 416. Sum over branches. Denote by $M_n$ the total still live
+after $n$ steps and by $B_N$ the final mass absorbed on the wrong side.
+Then on sufficient supply
+\[
+ e^{\rm full}=\frac{B_N}{2^{48}\cdot416^N},\qquad
+ \E^{\rm full}T=\sum_{n=0}^{N-1}\frac{M_n}{2^{48}\cdot416^n}.
+\]
+The terminal live mass is zero. An independent computation counts
+terminal words before weighting them by probability, as in exact
+Bernoulli recursion~\cite{causey}. The limits have the following slack.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Law & $\lfloor10^{21}e^{\rm full}\rfloor$ & $10^{18}(u_i-e^{\rm full})$ exceeds\\
+\midrule
+$H$ &22743844232285997882&2.117\\
+$L$ &22749996214797998135&1.864\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Both slacks cover shortage. Zero queries on shortage can only reduce
+the means. Both full means lie between $1341.8246533683673$ and
+$1341.8246533683674$. Equation~\eqref{eq:dual} now completes
+Theorem~\ref{thm:main}.
+
+\lead{How the weights were found.}
+For each pure rule compute both means and errors. Solve four linear
+equations setting total probability to one, the two means equal and
+each error to $u_i-2\cdot10^{-18}$. Round the four weights to nearest
+integer after scaling by $2^{48}$, correcting branch zero to sum
+exactly. The verification above uses the resulting integers directly.

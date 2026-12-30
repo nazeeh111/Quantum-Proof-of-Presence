@@ -238,6 +238,7 @@ if __name__ == "__main__":
     paper(Path("paper/calendar"), "finite-delivery")
     paper(Path("paper/ports"), "ordered-ports")
     paper(Path("paper/memory"), "broadcast-memory")
+    paper(Path("paper/access"), "pilot-access")
     for args in (
         ["scripts/broadcast_paper.py"],
         ["scripts/broadcast_explorer.py", "--check"],

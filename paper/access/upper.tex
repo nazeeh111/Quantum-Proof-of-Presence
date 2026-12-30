@@ -1,0 +1,58 @@
+\pagetopic{Checking the prices and constructing the policy}\label{sec:policy}
+Multiply the three prices $(w,\lambda_H,\lambda_L)$ by $10^{15}$
+to obtain the integers below. Use the first column with $u_i$ and the
+second with the necessary deadline limits.
+\begin{center}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+& Selector limits & Deadline limits\\
+\midrule
+$w$ &974639097148050&960000000000000\\
+$\lambda_H$ &1994595125752598710252&1370312000000000000000\\
+$\lambda_L$ &1741235744499791121849&1196257000000000000000\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $j\ge102$ even an all-nonerror suffix ends with
+$\lambda_L R_{N,j}\ge\lambda_H$. All completions prefer $\mathsf F$,
+so set $V_{nj}=\lambda_H$ throughout this region. For each remaining
+row use $S=10^{52}$ and start at
+$\lfloor S(388/397)^n\rfloor$. Within the row multiply by
+$28\cdot397/(19\cdot388)$ and floor after each step. These integers
+bound $SR_{nj}$ below. Evaluate \eqref{eq:bellman} in units of
+$1/(10^{15} S)$, flooring the division by $416$. All updates are
+monotone. Subtract the two exact penalties in \eqref{eq:dual}.
+The resulting lower bounds exceed $1341.8246533683598$ and
+$1319.261961$ respectively.
+
+\lead{Making a nearby witness.}
+To fix every action reproducibly, run the same recursion with
+\[
+ 10^8(w,\lambda_H,\lambda_L)
+  =(97464000,\ 199459800000000,\ 174123825364578).
+\]
+Here use $S=10^{56}$. Start at $\lfloor S(388/397)^N\rfloor$
+and multiply the first entry by $397/388$, flooring once per row
+as $n$ decreases. For $j\le\min(n,101)$ prefer $\mathsf D$,
+then $\mathsf F$, then continuation in ties. Let $a_n$ be the largest
+$j$ selecting $\mathsf D$ and $b_n$ the smallest selecting
+$\mathsf F$, with defaults $-1$ and $102$. The base rule uses
+$\mathsf D$ at $j\le a_n$, $\mathsf F$ at $j\ge b_n$, and continues
+elsewhere. These intervals define the rule. Its verification does
+not require the prices to have found a particular optimum.
+
+\begin{center}\small
+\begin{tabular}{@{}cllr@{}}
+\toprule
+Branch & Override of base & Action & Weight in $2^{48}$ units\\
+\midrule
+0 & None & Base & 53073364783643\\
+1 & $(1086,81)$ & $\mathsf F$ &173382495860955\\
+2 & $(1362,61)$ & $\mathsf D$ &6237393137006\\
+3 & $(1802,100)$ & $\mathsf D$ &48781722929052\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent
+Each modified branch changes one continuation into a decision.

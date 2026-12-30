@@ -1,0 +1,46 @@
+\pagetopic{A lower certificate for adaptive policies}\label{sec:lower}
+Give the selector an oracle returning independent errors at parity
+zero. Their probabilities under $H$ and $L$ are $19/416$ and $28/416$.
+The oracle can simulate every allowed selector. Generate the hidden
+signs, intended bits, challenges and reception indicators from their
+common law. For a new request at $y=0$ use one oracle draw. At $y=1$
+flip a fresh oracle draw independently with probability $7/24$.
+The error contrast is then multiplied by $1-2(7/24)=5/12=t_1/t_0$.
+Recover $a$ as in Section~\ref{sec:model}. Cache repeated requests.
+This simulation preserves the conditional law on each adaptive branch
+and never uses more oracle draws than actual queries. It is a
+comparison of experiments~\cite{blackwell} with a pathwise cost bound.
+
+For a word of $n$ oracle answers containing $j$ errors put
+\[
+ R_{nj}=(28/19)^j(388/397)^{n-j}.
+\]
+This is the likelihood under $L$ divided by that under $H$.
+Let $w\in[0,1]$ and let $\lambda_H,\lambda_L\ge0$. Price a procedure by
+\[
+ w\E_H T+(1-w)\E_L T+\lambda_H e_H+\lambda_L e_L.
+\]
+In units of the probability of a word under $H$, the minimum remaining
+price is given by backward recursion. With $R=R_{nj}$, put
+\begin{align}
+ V_{nj}=\min\Big\{&\lambda_L R,\ \lambda_H,\nonumber\\
+ &w+(1-w)R+(397 V_{n+1,j}+19 V_{n+1,j+1})/416\Big\}.
+ \label{eq:bellman}
+\end{align}
+Omit continuation at $n=N$. The first two alternatives choose
+$\mathsf D$ and $\mathsf F$. The third pays for a query and averages
+the two successor values. Conditioning on any auxiliary randomness
+cannot improve on the minimum. Induction proves the recursion over
+all histories, including policies that keep more state than $(n,j)$.
+
+For either vector of caps $c$ in Section~\ref{sec:model}, every feasible
+procedure satisfies the weak dual bound
+\[
+ \max(\E_H T,\E_L T)\ \ge\
+ V_{00}-\lambda_H c_H-\lambda_L c_L .\tag{2}\label{eq:dual}
+\]
+The inequality also holds for the actual pilot by the simulation.
+No assertion of strong duality or optimality of the prices is needed.
+Cost recursions and minimax sequential tests have an extensive
+history~\cite{fauss}. The numerical issue here is certifying both
+sides for the finite pilot, including its supply of eligible positions.

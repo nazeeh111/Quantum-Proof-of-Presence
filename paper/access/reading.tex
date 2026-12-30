@@ -1,0 +1,69 @@
+\pagetopic{Evidence, implementation and limits}\label{sec:reading}
+The pilot selects a table after its gates close and resets the
+predictor. It never changes the measurements. Under the physical
+premises of~\cite{nature,broadcast}, each subsequent predictable
+factor $G_i$ has conditional mean at most $1+c_iR_i$ under the null,
+where $R_i$ is conditional standard robustness at the specified cut.
+Then $\prod_{i\le t}G_i\exp(-c_iR_i)$ is a nonnegative
+supermartingale. A crossing of
+\[
+ \sum_{i\le t}\log G_i-480\max_{i\le t}c_i\ \ge\ 64\log 2
+\]
+with $\sum_{i\le t}R_i\le480$ implies a hit of $2^{64}$ by that
+process. The joint event has probability at most $2^{-64}$. Every
+branch pays the full debit. This argument uses one attempt and does
+not infer honest power from an adversary model.
+
+\lead{Running the check.}
+In the \href{https://github.com/nazeeh111/Quantum-Proof-of-Presence/tree/0b9b3fbf1ae07209333a4e38b8d10a091389e920}{archived implementation}
+use \texttt{./pilot-bits adaptive -{}-price 50 -{}-simulate normal}
+with Python 3.10 or later. The independent reader
+\texttt{query\_check.py} verifies prices, boundaries, batch costs,
+the declared answer order, the chosen table and the scored prefix. A receipt
+binds the plan, declared queries, replies, ordered test data, debit,
+region, time window and assumptions. It cannot establish physical
+isolation, authentic acquisition, absence of extra reads or the
+external attempt ledger.
+
+\lead{Two implementation examples.}
+On two simulations with seed 9613 the decisions came at reads 1646
+and 1247, with 1717 and 1423 charged at price 50. The scores crossed at
+425,000 and 10,812,500 slots including the pilot. These are software
+checks on known examples. No result in this note measures a live
+channel, communications latency or general message length.
+
+\begingroup
+\small
+\raggedright
+\setlength\parskip{0pt}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}
+\bibitem{nature}
+G.~A. Kavuri et al. Quantum position verification with remote
+untrusted devices. \emph{Nature} \textbf{659}, 933--939 (2026).
+\doi{10.1038/s41586-026-11247-3}.
+\bibitem{broadcast}
+\href{https://github.com/nazeeh111/Quantum-Proof-of-Presence/blob/9f01dbe57c32ab0bd95048c4c67de25cadb24c79/output/pdf/broadcast-memory.pdf}{Predicting the stronger return in a Bell position test}.
+Companion manuscript (2026), Sections 2--5 and 19--24.
+\bibitem{blackwell}
+D.~Blackwell. Equivalent comparisons of experiments.
+\emph{Ann. Math. Statist.} \textbf{24}, 265--272 (1953).
+\doi{10.1214/aoms/1177729032}.
+\bibitem{fauss}
+M.~Fau{\ss}, A.~M. Zoubir and H.~V. Poor. Minimax optimal sequential
+hypothesis tests for Markov processes. \emph{Ann. Statist.}
+\textbf{48}, 2599--2621 (2020). \doi{10.1214/19-AOS1899}.
+\bibitem{hoeffding}
+W.~Hoeffding. Probability inequalities for sums of bounded random
+variables. \emph{J. Amer. Statist. Assoc.} \textbf{58}, 13--30 (1963).
+\doi{10.1080/01621459.1963.10500830}.
+\bibitem{causey}
+B.~D. Causey. \href{https://www.census.gov/content/dam/Census/library/working-papers/1985/adrm/rr8501.pdf}{Exact calculations for sequential tests based on Bernoulli trials}.
+U.S. Bureau of the Census, CENSUS/SRD/RR-85/01 (1985), Section 2.
+\bibitem{baas}
+S.~Baas, J.~ter Schure and J.~van Rosmalen. Adaptive clinical
+trials based on design-optimal e-values with automatic curtailment:
+An application to single-arm trials with binary data.
+\arxiv{2605.28653v1} (2026), Appendix A.1.
+\end{thebibliography}
+\endgroup

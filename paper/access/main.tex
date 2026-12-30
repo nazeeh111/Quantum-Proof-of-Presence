@@ -1,0 +1,103 @@
+\documentclass[11pt,letterpaper]{article}
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,top=0.95in,bottom=0.98in,left=1.02in,right=1.02in,footskip=30pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Adaptive access to a Bell-test pilot under a hard query cap},
+pdfauthor={},pdfsubject={Finite minimax bounds and the cost of grouped requests}}
+\definecolor{ink}{RGB}{25,49,64}
+\definecolor{teal}{RGB}{0,101,91}
+\definecolor{brick}{RGB}{155,61,24}
+\definecolor{quiet}{RGB}{79,98,108}
+\definecolor{faint}{RGB}{202,213,215}
+\newcommand{\E}{\mathbb E}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\NN}{\mathcal N}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\kl}{\operatorname{kl}}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\1}{\mathbf 1}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{\texttt{doi:#1}}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\lead}[1]{\par\medskip\noindent{\bfseries\color{ink}#1}\enspace}
+\newcommand{\pagetopic}[1]{\clearpage\section{#1}}
+\newcommand{\note}[1]{{\small\color{quiet}#1\par}}
+\newcommand{\up}[1]{\lceil #1\rceil}
+\newcommand{\dn}[1]{\lfloor #1\rfloor}
+\setlength\parindent{1.1em}
+\setlength\emergencystretch{1.25em}
+\setlength\abovedisplayskip{8pt plus 2pt}
+\setlength\belowdisplayskip{8pt plus 2pt}
+\setlength\abovedisplayshortskip{4pt plus 2pt}
+\setlength\belowdisplayshortskip{6pt plus 2pt}
+\renewcommand{\arraystretch}{1.12}
+\raggedbottom
+\clubpenalty=9000
+\widowpenalty=9000
+\begin{document}
+\begin{center}
+{\LARGE\bfseries\color{ink}Adaptive access to a Bell-test pilot\\[3pt]
+under a hard query cap\par}
+\end{center}
+\begin{abstract}
+Two optical models can give the same law for the complete receiver
+record and still favor different choices from a pair of Bell scores. We study the number of individual
+outcomes needed from a third station to choose between the scores.
+With at most 1803 queries, specified error limits and arbitrary adaptive
+choice of positions, we enclose the minimum of the larger expected
+count under the two models in an interval of width less than
+$8\cdot10^{-12}$. Its value is about 1341.825. The lower certificate
+prices a more informative sequential experiment. A lottery among four
+stopping rules attains the upper bound on a finite pilot. Relative to
+stopping as soon as the earlier fixed-sample decision cannot change,
+the larger conditional mean falls by $24.74\%$. We also determine
+when the cost of requesting another batch eliminates the gain.
+All comparisons concern access to outcomes under specified laws.
+\end{abstract}
+
+\section{One decision, two kinds of stopping}
+A Bell position test~\cite{nature} can use an initial sequence of
+observations to select a score. That sequence earns no evidence.
+Once the score is fixed, an independent reader can verify the first
+crossing on a subsequent stream. This paper studies an earlier stopping
+time. How much of the initial sequence must the selector read?
+
+Use the two continuations and honest models of~\cite{broadcast}.
+The initial sequence is a pilot of $12\,500$ slots. Its challenge bits
+and both receiver records are available. A query returns one isolated
+outcome at one chosen pilot position. One may choose positions
+adaptively, randomize and stop, then commit to one continuation,
+$\mathsf D$ or $\mathsf F$. Write $T$ for the number queried,
+$H,L$ for the normal and faint laws, and $N=1803$ for the hard cap.
+Let $V_*$ be the infimum of $\max(\E_H T,\E_L T)$ under the two
+selector limits in Section~\ref{sec:model}, with $T\le N$ on every path.
+
+\begin{theorem}\label{thm:main}
+For this experiment,
+\[
+ \boxed{1341.8246533683598 \ \le V_* \le\ 1341.8246533683674.}
+\]
+With only the two deadline requirements at honest success $0.97725$,
+the maximum of the two expected counts is at least $1319.261961$.
+\end{theorem}
+\noindent
+The two error limits suffice for the deadlines. The narrow interval
+applies to the stronger requirement. Its precision measures a
+calculation on exact input probabilities. It conveys no estimate of
+uncertainty in a measured channel.
+\input{laws}
+\input{lower}
+\input{upper}
+\input{access}
+\input{batches}
+\input{costs}
+\input{reading}
+\end{document}

@@ -1,0 +1,52 @@
+\pagetopic{The cost of retaining or grouping answers}\label{sec:group}
+For this section condition on sufficient eligible positions.
+
+\lead{Keeping the original decision.}
+The fixed rule of~\cite{broadcast} chooses $\mathsf D$ if at most
+$t$ of the $N$ answers are errors, using $t=100$ or $101$ with
+probabilities $1003/1024$ and $21/1024$. A fair baseline allows the
+earliest decision forced by the observed answers. Stop at error
+$t+1$ or nonerror $N-t$, whichever comes first. Every earlier word
+has completions giving opposite choices. This is an instance of
+curtailment~\cite{baas}.
+
+Given $j$ errors among all $N$ bits, their positions form a uniform subset.
+A uniform subset of size $m$ leaves $m+1$ exchangeable gaps, so its
+$k$th element has mean $k(N+1)/(m+1)$. Thus the expected stopping
+count given $j,t$ is
+\[
+ (N+1)\begin{cases}
+ (N-t)/(N-j+1), & j\le t,\\
+ (t+1)/(j+1), & j>t.
+ \end{cases}
+\]
+Average with the binomial mass and the two tie weights. The resulting
+means are $1782.850200$ under $H$ and $1499.369470$ under $L$ to six
+decimals. The new rule reduces the larger mean by about $24.74\%$.
+It can change the decision on individual tapes.
+
+\input{survival}
+
+\lead{Choosing batch endpoints.}
+Fix a workload weight $\pi$ on $H$. Let $S_i=\pi\Pr_H(T>i)
++(1-\pi)\Pr_L(T>i)$ under the new individual rule. Take a common
+precommitted grid $0=i_0<i_1<\cdots<i_m=N$. Every delivered outcome
+costs one and each request costs an additional $c\ge0$. Request the
+next group precisely when no decision has occurred. Finish at the
+first endpoint covering $T$. Charge the entire last group, including
+answers ignored by the rule. The weighted expected cost is
+\[
+ \sum_{k=1}^m S_{i_{k-1}}(i_k-i_{k-1}+c).
+\]
+This formula follows by summing the costs over the events that each
+batch is reached. Since every grouping keeps the same decision, the
+survival probabilities are independent of the grid. The minimum cost
+over shared grids is $D_N$, with
+\[
+ D_0=0,\qquad D_j=\min_{0\le i<j}\{D_i+S_i(j-i+c)\}.
+ \tag{3}\label{eq:grid}
+\]
+The state $j$ describes the last endpoint of a partial grid.
+The formula uses no optimality assumption on the individual rule.
+Schedules depending on earlier answers or lottery branches are
+outside this grid comparison.

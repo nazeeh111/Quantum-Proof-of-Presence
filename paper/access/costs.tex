@@ -1,0 +1,54 @@
+\pagetopic{When a single request wins}\label{sec:cost}
+\begin{proposition}
+For a rule with $S_0=1$ and $S_{N-1}>0$, the single request is
+optimal on the shared grids exactly when
+\[
+ c\ \ge\ c_*=\max_{1\le i<N}\frac{(N-i)(1-S_i)}{S_i}.
+\]
+\end{proposition}
+\begin{proof}
+Construct any grid by successively inserting cuts from left to right.
+If the previous cut was $a$, the next insertion at $i$ splits the
+last interval $(a,N]$. Its saving is
+$(N-i)(S_a-S_i)-cS_i$. Since $S_a\le1$, no insertion helps when
+$c\ge c_*$. Below $c_*$, a single split at a maximizer saves cost.
+\end{proof}
+With equal workload weights the maximum occurs at $i=1706$ and
+$c_*\simeq786.700108$. At $c=786.700$ the best two-batch plan saves
+only about $0.000012$ units. At $786.701$ one request is optimal.
+
+\begin{center}
+\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Overhead $c$ & Maximum batches & Mean batches & Mean reads & Cost\\
+\midrule
+0&1803&1341.825&1341.825&1341.825\\
+10&13&5.166&1393.103&1444.761\\
+50&5&2.463&1459.337&1582.466\\
+100&4&1.980&1494.574&1692.586\\
+200&3&1.540&1555.401&1863.399\\
+500&2&1.234&1642.951&2260.058\\
+787&1&1.000&1803.000&2590.000\\
+\bottomrule
+\end{tabular}
+\end{center}
+\noindent\note{Equal weights, conditional on availability. Compute
+with exact probabilities before rounding each column independently.
+At zero overhead the table uses individual queries.}
+
+\lead{A concrete schedule.}
+At $c=50$ the cumulative endpoints are
+$1175,1423,1594,1717,1803$. The conditional expected counts are
+about $1459.43$ and $1459.24$. The expected cost $1582.47$ compares
+with $1853$ for one request. At $c=100$ changing the normal workload
+fraction from $1/2$ to $4/5$ moves the third of four endpoints
+from $1717$ to $1728$. Neither change affects either error limit.
+
+\lead{Checking optimality.}
+For each $i$ the candidate in \eqref{eq:grid} is a line in $j$ with
+slope $S_i$. The designer keeps their lower envelope in decreasing
+slope order. A separate reverse recursion considers all next endpoints.
+It discards candidates only if their downward-rounded cost already
+exceeds the current exact best cost. Exact integer comparisons decide
+the remaining cases. The two calculations must give the same value.

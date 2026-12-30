@@ -139,6 +139,7 @@ def main():
         ("ports", "ordered-ports"),
         ("calendar", "finite-delivery"),
         ("memory", "broadcast-memory"),
+        ("access", "pilot-access"),
     ):
         paper(Path("paper") / folder, name)
     print("Compact audit passed. Physical premises and clock truth remain external.")
