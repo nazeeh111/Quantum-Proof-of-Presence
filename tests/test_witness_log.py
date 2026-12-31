@@ -7,6 +7,7 @@ import os
 import secrets
 import shutil
 import subprocess
+import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
@@ -25,8 +26,22 @@ class Witness(unittest.TestCase):
     def setUpClass(cls):
         from scripts.witness_demo import exercise
 
+        # Isolate every tag, journal and mutation, including partial setup.
+        root = ROOT / "build"
+        root.mkdir(exist_ok=True)
+        scratch = tempfile.TemporaryDirectory(dir=root, ignore_cleanup_errors=True)
+        parent = Path(scratch.name)
+
+        def cleanup():
+            scratch.cleanup()
+            if any(p.is_file() for p in parent.rglob("*")):
+                raise AssertionError("temporary witness files survived cleanup")
+
+        cls.addClassCleanup(cleanup)
         with redirect_stdout(io.StringIO()):
-            base, command, cls.report = exercise()
+            base, command, cls.report = exercise(parent=parent)
+        if base.parent != parent:
+            raise AssertionError("witness demo escaped the test directory")
         cls.command_python = command[0]
         cls.base = base
         cls.file = base / "witness.jsonl"

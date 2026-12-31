@@ -72,12 +72,12 @@ class Control:
         self.lines.append(encode({"event": item, "signature": signature.hex()}))
 
 
-def exercise(variant="original"):
+def exercise(variant="original", *, parent=None):
     ctrl = Control()
     count = 1 if variant in job_demo.SINGLE else 3
     if count == 1:
         ctrl.order = (*ctrl.order[:3], ("checkpoint", 1))
-    base = job_demo.demonstrate(ctrl.observe, variant)
+    base = job_demo.demonstrate(ctrl.observe, variant, parent=parent)
     challenge = secrets.token_hex(32)
     ctrl.observe("checkpoint", count, ctrl.head, challenge)
     journal = base / "witness.jsonl"

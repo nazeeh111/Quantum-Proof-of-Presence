@@ -116,9 +116,11 @@ def single_control(variant):
     return p, raw
 
 
-def demonstrate(observer=None, variant="original"):
-    (ROOT / "build").mkdir(exist_ok=True)
-    base = Path(tempfile.mkdtemp(prefix="synthetic-job-", dir=ROOT / "build"))
+def demonstrate(observer=None, variant="original", *, parent=None):
+    if parent is None:
+        parent = ROOT / "build"
+        parent.mkdir(exist_ok=True)
+    base = Path(tempfile.mkdtemp(prefix="synthetic-job-", dir=parent))
     first, reg, events, raw = [
         base / k for k in ("first.plan", "registration.json", "events", "originals")
     ]
