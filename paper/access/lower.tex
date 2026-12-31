@@ -42,5 +42,15 @@ procedure satisfies the weak dual bound
 The inequality also holds for the actual pilot by the simulation.
 No assertion of strong duality or optimality of the prices is needed.
 Cost recursions and minimax sequential tests have an extensive
-history~\cite{fauss}. The numerical issue here is certifying both
-sides for the finite pilot, including its supply of eligible positions.
+history~\cite{fauss}.
+
+\lead{Related problems.}
+The Bernoulli Kiefer--Weiss problem minimizes the worst mean over
+a parameter family~\cite{kw}. Here only two specified laws enter
+the maximum. A hard cap and a finite supply of informative positions
+constrain the decision. In sequentially planned sampling, the next
+group size can depend on answers already received~\cite{groups}.
+Sections~\ref{sec:group}--\ref{sec:robust} keep the individual
+selector fixed and commit to a schedule before seeing any answers.
+Our certificates quantify the cost for this particular observation
+model and these two choices of score.

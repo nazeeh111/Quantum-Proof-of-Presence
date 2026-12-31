@@ -87,6 +87,65 @@ number of reads. Markers every 20 reads compare
     return ("\n".join(out) + "\n").encode("ascii")
 
 
+def verify_workload(survival, guide):
+    h, l = survival
+    low = app.minimax(618227)
+    high = app.minimax(618228)
+    require(
+        low["endpoints"] == [1633, 1803] and high["endpoints"] == [1803],
+        "minimax switch",
+    )
+    stats = reader.verify(high)[1]
+    require(
+        stats["cut"] == 1633 and reader.decimal(stats["switch"], 9) == "618.227842005",
+        "workload boundary",
+    )
+    for s, k in ((h, 215674), (l, 170448)):
+        require(round(F(10**6 * s[1633], s[0])) == k, "switch probability")
+    fifty = app.minimax(50000)
+    require(
+        fifty["mix"] == 55681469886905 and digest(wire(fifty)) in guide, "grid lottery"
+    )
+    require(
+        fifty["endpoints"] == [1175, 1423, 1594, 1717, 1803]
+        and fifty["alternate"] == [1127, 1378, 1566, 1706, 1803],
+        "supporting grids",
+    )
+    info = reader.verify(fifty)[1]
+    require(
+        round(10**6 * info["optimum"]) == 1583149370
+        and 0 <= info["cost"] - info["optimum"] < F(1, 10**14),
+        "minimax cost",
+    )
+    average = app.proposal(700000)
+    result = reader.verify(average)[1]
+    a, b = result["batch"][0]
+    require(
+        average["endpoints"] == [1683, 1803]
+        and round(100 * result["cost"]) == 249304
+        and round(100 * (a + 700 * b)) == 251891,
+        "balanced cost under stress",
+    )
+    robust = reader.verify(app.minimax(700000))[1]
+    require(robust["optimum"] == robust["cost"] == 2503, "worst workload")
+    note = text("workload")
+    for literal in (
+        "1633",
+        "618.227842005",
+        "0.215674",
+        "0.170448",
+        "1683",
+        "2493.04",
+        "2518.91",
+        "2503",
+        "55681469886905",
+        "1127,1378,1566,1706,1803",
+        "1583.149370",
+    ):
+        require(literal in note, "minimax text " + literal)
+    print("Verified both workload objectives and the independent scheduling lottery.")
+
+
 def verify():
     plan, raw = check.single(reader.DEFAULT)
     require(raw == wire(app.rebuild()), "reconstructed policy")
@@ -169,6 +228,7 @@ def verify():
     changed = app.proposal(100000, 800000)
     reader.verify(changed)
     require(changed["endpoints"] == [1270, 1553, 1728, 1803], "workload")
+    verify_workload(survival, guide)
     print(
         "Verified every grouped cost, the two adjacent prices and a changed workload."
     )

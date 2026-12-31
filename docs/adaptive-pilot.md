@@ -8,7 +8,7 @@ A receiver can close a 12,500-slot pilot before it has obtained all the isolated
 
 Here one request costs as much as retrieving 50 individual outcomes. That is an **input to a cost model**. The reader can query groups of outcomes, with the same cost per group regardless of size. It never sends a request to an external party. All the scored observations are still required.
 
-Read the [eight-page note](../output/pdf/pilot-access.pdf) or its [LaTeX source](../output/pilot-access-source.zip). The offline command `python3 -IBS scripts/query_paper.py` rederives the numerical witnesses, every point in the figure and all rows below.
+Read the [nine-page note](../output/pdf/pilot-access.pdf) or its [LaTeX source](../output/pilot-access-source.zip). The offline command `python3 -IBS scripts/query_paper.py` rederives the numerical witnesses, every point in the figure and all rows below.
 
 ## What is fixed
 

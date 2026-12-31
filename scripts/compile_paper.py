@@ -20,7 +20,7 @@ PAPERS = {
     "pilot-access": (
         Path("paper/access"),
         1798588800,
-        "main laws lower upper access batches survival costs reading",
+        "main laws lower upper access batches survival costs workload reading",
     ),
     "broadcast-memory": (
         Path("paper/memory"),

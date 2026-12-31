@@ -15,9 +15,9 @@ branch pays the full debit. This argument uses one attempt and does
 not infer honest power from an adversary model.
 
 \lead{Running the check.}
-In the \href{https://github.com/nazeeh111/Quantum-Proof-of-Presence/tree/0b9b3fbf1ae07209333a4e38b8d10a091389e920}{archived implementation}
+In the \href{https://github.com/nazeeh111/Quantum-Proof-of-Presence/tree/827bd1a7470be5e44ccbc5d23cf1925fce9fbdad}{archived implementation}
 use \texttt{./pilot-bits adaptive -{}-price 50 -{}-simulate normal}
-with Python 3.10 or later. The independent reader
+with Python 3.10 or later. Add \texttt{-{}-minimax} for unknown workload. The independent reader
 \texttt{query\_check.py} verifies prices, boundaries, batch costs,
 the declared answer order, the chosen table and the scored prefix. A receipt
 binds the plan, declared queries, replies, ordered test data, debit,
@@ -26,18 +26,18 @@ isolation, authentic acquisition, absence of extra reads or the
 external attempt ledger.
 
 \lead{Two implementation examples.}
-On two simulations with seed 9613 the decisions came at reads 1646
-and 1247, with 1717 and 1423 charged at price 50. The scores crossed at
-425,000 and 10,812,500 slots including the pilot. These are software
-checks on known examples. No result in this note measures a live
-channel, communications latency or general message length.
+With equal weights, price 50 and seed 9613 the normal and faint
+simulations decided at reads 1646 and 1247, charging 1717 and 1423.
+They crossed at 425,000 and 10,812,500 slots including the pilot.
+The minimax normal example charged 1706 for the same crossing.
+These are software checks. They measure no optical or network latency.
 
 \begingroup
 \small
 \raggedright
 \setlength\parskip{0pt}
 \begin{thebibliography}{9}
-\setlength{\itemsep}{2pt}
+\setlength{\itemsep}{1pt}
 \bibitem{nature}
 G.~A. Kavuri et al. Quantum position verification with remote
 untrusted devices. \emph{Nature} \textbf{659}, 933--939 (2026).
@@ -53,6 +53,14 @@ D.~Blackwell. Equivalent comparisons of experiments.
 M.~Fau{\ss}, A.~M. Zoubir and H.~V. Poor. Minimax optimal sequential
 hypothesis tests for Markov processes. \emph{Ann. Statist.}
 \textbf{48}, 2599--2621 (2020). \doi{10.1214/19-AOS1899}.
+\bibitem{kw}
+Andrey Novikov, Andrei Novikov and F.~Farkhshatov.
+A computational approach to the Kiefer--Weiss problem for sampling
+from a Bernoulli population. \arxiv{2110.04802v1} (2021).
+\bibitem{groups}
+A.~Novikov. Group sequential hypothesis tests with variable group sizes:
+optimal design and performance evaluation.
+\arxiv{2210.07203v2} (2023), Section 2.1.
 \bibitem{hoeffding}
 W.~Hoeffding. Probability inequalities for sums of bounded random
 variables. \emph{J. Amer. Statist. Assoc.} \textbf{58}, 13--30 (1963).

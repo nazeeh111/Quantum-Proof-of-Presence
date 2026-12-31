@@ -1,0 +1,52 @@
+\pagetopic{Design without a workload forecast}\label{sec:robust}
+Assume either fixed law, with sufficient eligible positions. A
+lottery may choose among the grids of Section~\ref{sec:group}
+independently of the model, answers and stopping branch.
+Write $C_i(g)$ for the expected cost of grid $g$ under law $i$.
+We seek to minimize the larger of the two expected costs. For any
+workload fraction $\pi$ a lower bound on this minimax value is
+\[
+ \min_g\{\pi C_H(g)+(1-\pi)C_L(g)\}.
+\]
+Indeed a maximum dominates an average, and a lottery cannot make
+the latter smaller than its minimum over pure grids.
+
+\lead{A certificate with two schedules.}
+Suppose two minimizing grids at the same $\pi$ have cost pairs
+$(h_a,l_a)$ and $(h_b,l_b)$, where $s=h_a-l_a\ge0$ and
+$t=l_b-h_b>0$. Their lines in $\pi$ intersect at
+$(l_b-l_a)/(s+t)$. Choosing $a$ with probability $t/(s+t)$
+equalizes the two costs at that lower bound. This proves optimality
+over arbitrary independent lotteries. A single grid also suffices
+if it minimizes cost under a law on which its cost is largest.
+At equal costs either law can supply this certificate.
+
+Start with minimizing grids at $\pi=0,1$. If neither gives the
+single-grid certificate, intersect their two lines. Reprice all grids
+there by \eqref{eq:grid}. If a lower line appears, use its slope sign
+to replace the corresponding endpoint grid, keeping a nonnegative
+slope on the left. This strictly narrows the bracket between the
+workloads at which the current grids were optimal. Finitely many lines
+give finitely many possible intersections. The implementation may
+first propose grids with shorter integers. The verifier rederives
+the supporting fraction and checks the minimum on the exact laws.
+
+\lead{An unknown mix changes the switch.}
+For $H$ alone the maximum in Proposition~\ref{prop:single} occurs at 1633, giving
+$c_H\simeq618.227842005$. At this cut $S_H\simeq0.215674$
+exceeds $S_L\simeq0.170448$. Thus below $c_H$ this split improves
+both laws. At or above it a single request is minimax since it
+minimizes the $H$ cost and costs the same under both laws.
+At $c=700$, the equal-weight solution splits at 1683. Its mean
+is $2493.04$ but it costs $2518.91$ under $H$. One request costs
+$2503$ under either law.
+
+\lead{An implementable lottery.}
+At $c=50$ use the five endpoints of Section~\ref{sec:cost} with probability
+$55681469886905/2^{48}$ and the grid $(1127,1378,1566,1706,1803)$
+otherwise. The minimax value is approximately $1583.149370$.
+Use shares $u$ numbered 49 through 96 for the schedule and round
+its probability to the nearest multiple of $2^{-48}$. Below the
+switch the rounding costs at most $1803(1+c_H)/2^{49}<2\cdot10^{-9}$
+units, since even 1803 separate requests cost at most $1803(1+c_H)$.
+At or above the switch a single request needs no rounding.
