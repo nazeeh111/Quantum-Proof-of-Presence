@@ -243,3 +243,86 @@ def proposal(price=0, prior=500000):
         plan["endpoints"] = optimize(x, price)
     plan.update(price_milli=price, prior_ppm=prior)
     return plan
+
+
+def minimax_grids(h, l, price):
+    """Find two supporting grids by intersecting active cost lines.
+
+    h and l use the same arbitrary positive scaling. This is a finite
+    search. Each unsuccessful intersection strictly narrows the interval
+    between two known workload weights.
+    """
+
+    def solve(x):
+        endpoints = optimize(x, price)
+        values = []
+        for law in (h, l):
+            total = last = 0
+            for j in endpoints:
+                total += ((j - last) * 1000 + price) * law[last]
+                last = j
+            values.append(total)
+        return endpoints, values[1], values[0] - values[1]
+
+    a = solve(l)
+    if a[2] <= 0:
+        return a[0], []
+    b = solve(h)
+    if b[2] >= 0:
+        return b[0], []
+    while True:
+        den = a[2] - b[2]
+        num = b[1] - a[1]
+        require(0 <= num <= den, "workload bracket")
+        new = solve([num * u + (den - num) * v for u, v in zip(h, l, strict=True)])
+        bound = den * a[1] + num * a[2]
+        value = den * new[1] + num * new[2]
+        require(value <= bound, "inconsistent active support")
+        if value == bound:
+            return a[0], b[0]
+        if new[2] >= 0:
+            a = new
+        else:
+            b = new
+
+
+def blended(base, h, l, fee, a, b):
+    """Use the true integer costs for the mixing probability."""
+
+    def slope(ends):
+        last = 0
+        cost = 0
+        for e in ends:
+            cost += ((e - last) * 1000 + fee) * (h[last] - l[last])
+            last = e
+        return cost
+
+    plan = {k: v for k, v in base.items() if k != "prior_ppm"}
+    mix = Q
+    if b:
+        first, second = slope(a), slope(b)
+        require(first >= 0 > second, "grid cost ordering")
+        mix = round(F(-second * Q, first - second))
+    plan.update(
+        schema="adaptive-minimax/1", price_milli=fee, endpoints=a, alternate=b, mix=mix
+    )
+    return plan
+
+
+def minimax(price):
+    plan = proposal()
+    require(type(price) is int and 0 <= price <= 10**9, "price out of range")
+    h, l = tails(plan)
+    # Small integers only propose a pair. The checker must certify the
+    # exact intersection and the original distributions. Retry at full
+    # precision if the preview cannot identify exact supporting grids.
+    for shift in (h[0].bit_length() - 128, 0):
+        a, b = minimax_grids([x >> shift for x in h], [x >> shift for x in l], price)
+        try:
+            chosen = blended(plan, h, l, price, a, b)
+            reader.verify(chosen)
+            return chosen
+        except ValueError:
+            if not shift:
+                raise
+    raise ValueError("no certified workload profile")

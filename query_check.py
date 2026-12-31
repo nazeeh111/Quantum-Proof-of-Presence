@@ -176,43 +176,128 @@ def verify(plan, pin=None):
     return copy.deepcopy(_verified(raw))
 
 
-@lru_cache(maxsize=4)
-def _verified(raw):
-    plan = check.decode(raw)
-    basic.fields(
-        plan, "schema scope parent knots weights prior_ppm price_milli endpoints"
-    )
-    ensure(
-        plan["schema"] == "adaptive-pilot/1" and plan["scope"] == SCOPE,
-        "query contract",
-    )
-    cost = basic.whole(plan["price_milli"], 0, 10**9)
-    prior = basic.whole(plan["prior_ppm"], 0, PPM)
-    ends = plan["endpoints"]
-    ensure(type(ends) is list and 1 <= len(ends) <= CAP, "number of batches")
-    check.vector(ends, len(ends), 1, CAP)
-    ensure(ends == sorted(set(ends)) and ends[-1] == CAP, "batch order")
-    tables, h, l, errs, hi, lo, gen = _bounds(
-        *(canonical(plan[k]) for k in ("parent", "knots", "weights"))
-    )
-    x = [prior * a + (PPM - prior) * b for a, b in zip(h, l, strict=True)]
-    queries, rounds = billing(x, ends)
-    total = queries * 1000 + cost * rounds
-    ensure(total == optimal_cost(x, cost), "suboptimal fixed batches")
+def grid(xs):
+    ensure(type(xs) is list and 1 <= len(xs) <= CAP, "number of batches")
+    check.vector(xs, len(xs), 1, CAP)
+    ensure(xs == sorted(set(xs)) and xs[-1] == CAP, "batch order")
+
+
+def transition(x):
     cut = 1
     for i in range(2, CAP):
         if (CAP - i) * (x[0] - x[i]) * x[cut] > (CAP - cut) * (x[0] - x[cut]) * x[i]:
             cut = i
-    return copy.deepcopy(tables), {
-        "errors": errs,
-        "upper": hi,
-        "lower": lo,
-        "general": gen,
-        "cost": F(total, 1000 * x[0]),
-        "switch": F((CAP - cut) * (x[0] - x[cut]), x[cut]),
+    return cut, F((CAP - cut) * (x[0] - x[cut]), x[cut])
+
+
+def supporting_law(h, l, fee, high, low):
+    """For a tied pure schedule either workload endpoint can certify it."""
+    if high >= low and optimal_cost(h, fee) == high:
+        return 1
+    if low >= high and optimal_cost(l, fee) == low:
+        return 0
+    raise ValueError("unproved single schedule")
+
+
+def robust_cost(plan, h, l, fee):
+    """Prove the exact randomized optimum and bound the dyadic implementation."""
+    a = plan["endpoints"]
+    b = plan["alternate"]
+    k = basic.whole(plan["mix"], 0, COINS)
+    ensure(type(b) is list, "alternate schedule")
+    if b:
+        grid(b)
+    else:
+        ensure(k == COINS, "missing schedule")
+    summary = []
+    charges = []
+    for x in (h, l):
+        first = billing(x, a)
+        second = billing(x, b or a)
+        charges.append([1000 * u + fee * v for u, v in (first, second)])
+        summary.append(
+            [
+                F(k * u + (COINS - k) * v, COMMON * COINS)
+                for u, v in zip(first, second, strict=True)
+            ]
+        )
+    (ha, hb), (la, lb) = charges
+    if b:
+        # Opposite slopes, equal cost at a supporting workload. Reprice
+        # every possible schedule there with a separate reverse recursion.
+        pos, neg = ha - la, lb - hb
+        d = pos + neg
+        t = lb - la
+        ensure(pos >= 0 and neg > 0 and 0 <= t <= d, "grid intersection")
+        ensure(k == round(F(neg * COINS, d)), "wrong mixing weight")
+        x = [t * u + (d - t) * v for u, v in zip(h, l, strict=True)]
+        target = ha * neg + hb * pos
+        ensure(
+            target
+            == la * neg + lb * pos
+            == t * ha + (d - t) * la
+            == t * hb + (d - t) * lb,
+            "unbalanced optimum",
+        )
+        ensure(optimal_cost(x, fee) == target, "not supporting the optimum")
+    else:
+        d, t = 1, supporting_law(h, l, fee, ha, la)
+        target = max(ha, la)
+    ideal = F(target, 1000 * d * COMMON)
+    realized = max(u + v * F(fee, 1000) for u, v in summary)
+    ensure(ideal <= realized < ideal + F(2, 10**9), "workload regret")
+    # For these curves H is limiting. The cut maximizing the single
+    # split saving threshold under H helps L as well.
+    cut, change = transition(h)
+    ensure(h[cut] >= l[cut], "no uniform threshold proof")
+    return {
+        "batch": summary,
+        "cost": realized,
+        "optimum": ideal,
+        "support": F(t, d),
         "cut": cut,
-        "batch": [[F(v, COMMON) for v in billing(s, ends)] for s in (h, l)],
+        "switch": change,
     }
+
+
+@lru_cache(maxsize=4)
+def _verified(raw):
+    plan = check.decode(raw)
+    ensure(
+        type(plan) is dict
+        and plan.get("schema") in ("adaptive-minimax/1", "adaptive-pilot/1"),
+        "query schema",
+    )
+    robust = plan["schema"] == "adaptive-minimax/1"
+    basic.fields(
+        plan,
+        "schema scope parent knots weights price_milli endpoints "
+        + ("alternate mix" if robust else "prior_ppm"),
+    )
+    ensure(plan["scope"] == SCOPE, "query contract")
+    cost = basic.whole(plan["price_milli"], 0, 10**9)
+    ends = plan["endpoints"]
+    grid(ends)
+    tables, h, l, errs, hi, lo, gen = _bounds(
+        *(canonical(plan[k]) for k in ("parent", "knots", "weights"))
+    )
+    stats = {"errors": errs, "upper": hi, "lower": lo, "general": gen}
+    if robust:
+        stats.update(robust_cost(plan, h, l, cost))
+    else:
+        prior = basic.whole(plan["prior_ppm"], 0, PPM)
+        x = [prior * a + (PPM - prior) * b for a, b in zip(h, l, strict=True)]
+        queries, rounds = billing(x, ends)
+        total = queries * 1000 + cost * rounds
+        ensure(total == optimal_cost(x, cost), "suboptimal fixed batches")
+        cut, switch = transition(x)
+        stats.update(
+            cost=F(total, 1000 * x[0]),
+            cut=cut,
+            switch=switch,
+            batch=[[F(v, COMMON) for v in billing(s, ends)] for s in (h, l)],
+        )
+    return copy.deepcopy(tables), stats
 
 
 def selection(plan, receivers, answers):
@@ -224,10 +309,18 @@ def selection(plan, receivers, answers):
     while coin >= plan["weights"][idx]:
         coin -= plan["weights"][idx]
         idx += 1
+    extra = {}
+    ends = plan["endpoints"]
+    if plan["schema"] == "adaptive-minimax/1":
+        coin2 = sum(((receivers[j + 48] >> 1) & 1) << j for j in range(48))
+        extra["grid"] = int(coin2 >= plan["mix"])
+        if extra["grid"]:
+            ends = plan["alternate"]
     value = int.from_bytes(answers, "little")
     if len(ids) < CAP:
         ensure(not answers, "shortage requests no answers")
         return {
+            **extra,
             "score": "F",
             "branch": idx,
             "decisive": 0,
@@ -243,13 +336,14 @@ def selection(plan, receivers, answers):
         a, b = thresholds(plan["knots"], n, idx)
         if a < failures < b:
             continue
-        r = bisect.bisect_left(plan["endpoints"], n)
-        end = plan["endpoints"][r]
+        r = bisect.bisect_left(ends, n)
+        end = ends[r]
         ensure(
             len(answers) == (end + 7) // 8 and value < 1 << end,
             "answer length or padding",
         )
         return {
+            **extra,
             "score": "D" if failures <= a else "F",
             "branch": idx,
             "decisive": n,
@@ -298,16 +392,33 @@ def report(plan, results):
         decimal(results["general"], 6),
         "on this criterion.",
     )
-    print(
-        "Batches use a precommitted schedule. Costs below condition on sufficient pilot slots."
-    )
+    print("Costs condition on enough eligible slots. Grids are fixed before answers.")
     fee = F(plan["price_milli"], 1000)
-    print(
-        "Normal weight",
-        str(F(plan["prior_ppm"], PPM)),
-        "   overhead per batch",
-        str(fee),
-    )
+    robust = "optimum" in results
+    if robust:
+        print(
+            "Unknown workload. Optimize the higher of two costs using an independent grid lottery."
+        )
+        print(
+            "Minimax value for this selector in ["
+            + decimal(results["optimum"], 10)
+            + ", "
+            + decimal(results["optimum"], 10, up=True)
+            + "]."
+        )
+        print(
+            "First grid weight",
+            str(plan["mix"]) + "/" + str(COINS),
+            "   overhead per batch",
+            str(fee),
+        )
+    else:
+        print(
+            "Normal weight",
+            str(F(plan["prior_ppm"], PPM)),
+            "   overhead per batch",
+            str(fee),
+        )
     for name, (calls, turns) in zip(("normal", "faint"), results["batch"], strict=True):
         print(
             name,
@@ -317,9 +428,13 @@ def report(plan, results):
             decimal(turns, 6, up=True),
         )
     print(
-        "Optimal fixed-schedule cost for this selector <=",
+        "Worst expected cost of implementation <="
+        if robust
+        else "Optimal fixed-schedule cost for this selector <=",
         decimal(results["cost"], 6, up=True),
-        "   single request optimal at or above",
+        "   single request minimax at or above"
+        if robust
+        else "   single request optimal at or above",
         decimal(results["switch"], 6, up=True),
     )
     print(

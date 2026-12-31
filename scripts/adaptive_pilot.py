@@ -51,9 +51,19 @@ def batches(plan, pilot):
         upto += size
         if coin < upto:
             break
+    ends = plan["endpoints"]
+    extra = {}
+    if "mix" in plan:
+        lottery = 0
+        for v in reversed(pilot[48:96]):
+            lottery = 2 * lottery + ((v // 2) % 2)
+        extra["grid"] = int(lottery >= plan["mix"])
+        if extra["grid"]:
+            ends = plan["alternate"]
     if len(ids) < policy.N:
         return (
             {
+                **extra,
                 "score": "F",
                 "branch": branch,
                 "decisive": 0,
@@ -66,7 +76,7 @@ def batches(plan, pilot):
         )
     rules = policy.policies(plan["knots"], branch)
     n = errors = 0
-    for batch, end in enumerate(plan["endpoints"], 1):
+    for batch, end in enumerate(ends, 1):
         bits = yield ids[n:end]
         require(
             len(bits) == end - n and all(type(b) is int and b in (0, 1) for b in bits),
@@ -79,6 +89,7 @@ def batches(plan, pilot):
             if errors <= lo or errors >= hi:
                 return (
                     {
+                        **extra,
                         "score": "F" if errors >= hi else "D",
                         "branch": branch,
                         "decisive": n,
@@ -197,7 +208,13 @@ def main(argv):
         type=price,
         help="batch overhead in units of one read, up to 3 decimals",
     )
-    cli.add_argument(
+    workload = cli.add_mutually_exclusive_group()
+    workload.add_argument(
+        "--minimax",
+        action="store_true",
+        help="optimize the worse of the two expected costs without assuming their frequencies",
+    )
+    workload.add_argument(
         "--normal-ppm", type=int, help="normal workload weight, default 500000"
     )
     cli.add_argument("--save", type=Path, help="new file for the plan")
@@ -218,7 +235,13 @@ def main(argv):
     opt = cli.parse_args(argv)
     require((opt.use is None) == (opt.pin is None), "supply both --use and --pin")
     require(
-        not opt.use or (opt.price is None and opt.normal_ppm is None and not opt.save),
+        not opt.use
+        or (
+            opt.price is None
+            and opt.normal_ppm is None
+            and not opt.save
+            and not opt.minimax
+        ),
         "no plan changes on replay",
     )
     require(
@@ -228,6 +251,8 @@ def main(argv):
     require(not opt.export or opt.simulate or opt.replay, "export needs an input")
     if opt.use:
         plan = check.single(opt.use)[0]
+    elif opt.minimax:
+        plan = policy.minimax(opt.price or 0)
     else:
         plan = policy.proposal(
             opt.price or 0, 500000 if opt.normal_ppm is None else opt.normal_ppm
@@ -241,11 +266,15 @@ def main(argv):
     if opt.save:
         channel.save(opt.save, wire(plan))
     reader.report(plan, result)
-    ends = plan["endpoints"]
-    print(
-        "Cumulative batch endpoints",
-        *ends if len(ends) <= 24 else [*ends[:7], "...", ends[-1]],
-    )
+    for key in ("endpoints", "alternate"):
+        ends = plan.get(key)
+        if ends:
+            print(
+                "Cumulative batch endpoints"
+                if key == "endpoints"
+                else "Alternate endpoints",
+                *ends if len(ends) <= 24 else [*ends[:7], "...", ends[-1]],
+            )
     print("Plan SHA-256", pin, flush=True)
     if not (opt.simulate or opt.replay):
         return

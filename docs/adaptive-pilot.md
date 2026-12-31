@@ -50,6 +50,21 @@ At price 50 the cumulative endpoints are **1,175, 1,423, 1,594, 1,717 and 1,803*
 
 These results condition on having enough eligible positions. The schedule is common to all four policies and all possible answer strings. The controller can finish at an earlier endpoint. It cannot change where the next endpoint would be. A controller allowed to choose the next size from the current count solves a different problem. The cost excludes payload format, setup, routing, contention, overlap with ongoing acquisition and the time to score or issue a certificate. No optical or host delivery advantage follows from this table.
 
+## When the workload mix is unknown
+
+~~~sh
+./pilot-bits adaptive --minimax --price 50 --simulate normal
+./pilot-bits adaptive --minimax --price 700
+~~~
+
+Use `--minimax` when no normal fraction is defensible. It minimizes the **larger** of the two expected costs, allowing a random choice of predeclared schedules. Every schedule has the same pilot decision rule. Neither the schedule nor its random choice can depend on the visibility, answers, eligibility pattern or choice of stopping rule. A device whose visibility depends on the scheduling coins lies outside the two honest laws.
+
+The distinction matters at price **700**. Equal weighting chooses a split at 1,683 reads and an average cost of about 2,493.04. Under normal visibility it costs 2,518.91. A single request costs 2,503 in either case and is minimax. In fact a single request becomes minimax at **618.227842…**. Below that point the split at 1,633 beats one request under both laws. This split witnesses an improvement. Other schedules can do better.
+
+At price **50** there are two schedules. Use endpoints (1,175, 1,423, 1,594, 1,717, 1,803) with probability $55681469886905/2^{48}$ and (1,127, 1,378, 1,566, 1,706, 1,803) otherwise. The worst expected cost is below 1,583.149370. The plan digest is `3607901617806498b1c1180e4b63aa053618dacfb7780be9e1568bf2bb7caadf`. Model-specific expected read counts can differ even when the total costs coincide.
+
+The checker derives the exact optimum among independent lotteries on the shared grids. For two schedules it finds a workload fraction at which they tie, then proves no other grid is cheaper there. A mixture that equalizes the two conditional costs attains that lower bound. The implementation rounds its probability to the nearest multiple of $2^{-48}$, with a checked loss below two billionths of a cost unit. The first 48 pilot shares choose the individual stopping policy. The next 48, from zero-based indices 48 through 95, choose the schedule. Both integers use the u shares in little-endian order. These groups are independent under the stated laws. A receipt records which schedule ran. This comparison holds the individual selector fixed and does not optimize over answer-dependent batch sizes.
+
 ## Reproduce a decision
 
 ~~~sh

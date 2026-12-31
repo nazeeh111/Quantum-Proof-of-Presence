@@ -254,6 +254,101 @@ class AdaptivePilot(unittest.TestCase):
                         reader.optimal_cost(t + [0], fee), loss_plain(t + [0], fee)
                     )
 
+    def test_robust_supports_on_small_instances(self):
+        # Enumerate all grids and all pairwise cost-line crossings.
+        # Include repeated survival values and a terminal atom of zero.
+        for h, l in (
+            ([20, 17, 13, 10, 0], [20, 20, 4, 2, 0]),
+            ([14, 14, 12, 6, 5, 0], [14, 10, 8, 7, 6, 0]),
+            ([15, 7, 7, 0, 0], [15, 14, 4, 0, 0]),
+            ([8, 7, 5, 0], [8, 7, 5, 0]),
+            ([3, 0], [3, 0]),
+        ):
+            n = len(h) - 1
+            grids = [
+                [i + 1 for i, t in enumerate(flags) if t] + [n]
+                for flags in itertools.product((0, 1), repeat=n - 1)
+            ]
+            for fee in (0, 1, 300, 1000, 1700, 5000):
+
+                def value(g, fee=fee, h=h, l=l):
+                    result = []
+                    for law in (h, l):
+                        x, y = reader.billing(law, g)
+                        result.append(1000 * x + fee * y)
+                    return tuple(result)
+
+                pts = [value(g) for g in grids]
+
+                def minimax(points):
+                    best = min(max(p) for p in points)
+                    for (x, y), (u, v) in itertools.combinations(points, 2):
+                        if (x - y) * (u - v) >= 0:
+                            continue
+                        prob = F(v - u, x - y + v - u)
+                        best = min(best, prob * x + (1 - prob) * u)
+                    return best
+
+                a, b = policy.minimax_grids(h, l, fee)
+                actual = minimax([value(a), value(b or a)])
+                self.assertEqual(actual, minimax(pts))
+
+    def test_equal_cost_with_only_one_supporting_law(self):
+        h, l = [10, 5, 2, 1, 0], [10, 5, 3, 1, 0]
+        self.assertEqual(policy.minimax_grids(h, l, 1000), ([1, 3, 4], []))
+        self.assertEqual(reader.optimal_cost(h, 1000), 36000)
+        self.assertEqual(reader.optimal_cost(l, 1000), 37000)
+        self.assertEqual(reader.supporting_law(h, l, 1000, 37000, 37000), 0)
+        self.assertEqual(reader.supporting_law(l, h, 1000, 37000, 37000), 1)
+        with self.assertRaises(ValueError):
+            reader.supporting_law(h, l, 1000, 38000, 37000)
+
+    def test_unreported_workload(self):
+        plan = policy.minimax(50000)
+        info = reader.verify(plan)[1]
+        self.assertTrue(0 < plan["mix"] < 1 << 48)
+        self.assertEqual(info["cut"], 1633)
+        self.assertEqual(reader.decimal(info["switch"], 6), "618.227842")
+        self.assertTrue(0 <= info["cost"] - info["optimum"] < F(1, 10**14))
+        self.assertGreater(info["support"], F(1, 2))
+        self.assertLess(info["support"], 1)
+        for no, key in enumerate(("endpoints", "alternate")):
+            pilot = bytearray(all_clicks(0))
+            coin = plan["mix"] - 1 + no
+            for j in range(48):
+                if coin >> j & 1:
+                    pilot[48 + j] |= 6
+            r = bytes(pilot)
+            self.assertEqual(
+                app.resume(plan, r, [], True)[1], list(range(plan[key][0]))
+            )
+            sel = observed(plan, r, [0] * 1803)
+            self.assertEqual(sel["grid"], no)
+            self.assertEqual(sel["decisive"], 29)
+            self.assertEqual(sel["requested"], plan[key][0])
+            self.assertEqual(sel["branch"], 0)
+        for field, v in (
+            ("mix", plan["mix"] + 1),
+            ("mix", True),
+            ("alternate", []),
+            ("alternate", plan["endpoints"]),
+            ("alternate", [0, 1803]),
+        ):
+            with self.assertRaises(ValueError):
+                reader.verify({**plan, field: v})
+        with self.assertRaises(ValueError):
+            reader.verify({**plan, "prior_ppm": 0})
+
+    def test_unknown_workload_above_switch(self):
+        plan = policy.minimax(700000)
+        self.assertEqual(plan["endpoints"], [1803])
+        self.assertEqual(plan["alternate"], [])
+        stats = reader.verify(plan)[1]
+        self.assertEqual(stats["cost"], stats["optimum"])
+        self.assertEqual(stats["cost"], 2503)
+        self.assertLess(stats["switch"], 700)
+        self.assertGreater(self.summary["switch"], 700)
+
 
 def loss_plain(xs, fee):
     u, v = reader.billing(xs, policy.optimize(xs, fee))
