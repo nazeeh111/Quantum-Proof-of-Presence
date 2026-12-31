@@ -14,6 +14,28 @@ Run `./memory-check --replay 10000` for a [checked primary prefix](broadcast.md)
 
 Use `./pilot-bits adaptive --price 50 --simulate normal` for the checked [adaptive query example](adaptive-pilot.md) without storing the prefix. The default broadcast audit uses the no-prior variant, `./pilot-bits adaptive --minimax --price 50 --simulate normal`. Both commands include an independent recomputation of the schedule costs and the scored prefix. Use `python3 -IBS scripts/query_paper.py` to regenerate the four policies, compare all survival probabilities between two calculations, audit the figure and recompute the full cost table. The table check includes a changed workload, the unknown-workload optimum, and adjacent prices at both one-batch transitions. Use `python3 -IBS scripts/compile_paper.py pilot-access --verify` to compile the [LaTeX bundle](../output/pilot-access-source.zip) and check the bytes against the [nine-page paper](../output/pdf/pilot-access.pdf).
 
+## Check original recordings without expanded slot files
+
+On a POSIX system with `/dev/stdin`, run the following command from a checkout with local copies. Supply at least one input and give each flag only once. The program never downloads a missing recording or starts a timing experiment.
+
+~~~sh
+./audit --recordings --colorado raw --march raw/midas-2017 --workbook raw/fig4.xlsx --node
+~~~
+
+* **Colorado** uses the five compressed rounds under `curby/` and their [signed records](beacon.md) under `beacon/`. It checks 27 signatures and all five commitments, fits from the first round and reconstructs the remaining four rounds. All five score rules and the zero-output timeout are checked, along with the identities and timing summary of [2,048 archived deliveries](ingest-results.md).
+* **March 2017** uses the [fourteen NIST binaries and checksum files](march2017-results.md#file-custody-and-decoding). The reader checks the first four development files, then fits from the first five million trials of the reserved files and verifies the result against the frozen fit. It applies the five rules to the remaining 55,110,210 slots, including the shorter terminal packet.
+* **Workbook** rechecks [335 endpoint decisions](endpoints.md) using the original XML decimal scores. Workbook-only mode needs just Python 3.10+ and omits `--node`.
+
+For either recording use Python with NumPy 2.3.5. Colorado also needs cryptography. The optional `--node` adds independent JavaScript decoding of the original files and a second certificate reader using Node 18+. Both full recordings are two-party controls. They use synthetic challenge shares and one copied return. None supplies the [2024 position trials](nist-2024.md).
+
+### Storage and checks
+
+The [recording audit](../scripts/recording_audit.py) processes one source at a time. It keeps converted packets in RAM and sends each reader only the bytes through that rule's stopping point. The charge stays at 480 units through every prefix. A complete source audit still decodes the suffix for the endpoint rule and checks every packet commitment. No score can use the unseen suffix for selection.
+
+The ordinary [signed export](ingest-results.md#reproduce) can write two 60,000,000-byte slot files. The [March export](march2017-results.md#reproduction) can write another 55,110,210 bytes. This audit avoids those **175,110,210 bytes** of expanded files. That number excludes input files and metadata. It keeps up to 120 million bytes of converted packets in memory for Colorado, plus source decoding buffers, arrays and runtime overhead. Short plans, count traces and certificates use a private temporary directory under `build/`. Successful exit requires their removal. Some hosts may leave empty directories. The final report goes to standard output. Use the export commands if you want persistent copies.
+
+On the supplied recordings the two readers reproduced ten crossings and the timeout. The March fitted average stopped at 29,750,000 trials and the early-stopped reference at 37,000,000. The fixed average stopped at the same point as the adaptive average. These are pathwise results. They cannot establish a population success rate, a security bound or a live speedup.
+
 ## Compact offline audit
 
 Run `./audit --compact` from the project root with standard-library Python 3.10+ on POSIX. This mode never installs a dependency or downloads data. The only retained experiment output is the small [replay](../README.md#replay-a-decision) directory printed as `Artifacts`. It used 64 KiB on the test Mac. Temporary certificates are removed on normal exit. File allocation varies by system.

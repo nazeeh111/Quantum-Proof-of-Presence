@@ -7,6 +7,10 @@ export PYTHON
 resume=""
 complete=no
 for option in "$@"; do
+  if [ "$option" = --recordings ] && [ "$1" != --recordings ]; then
+    echo "Use --recordings as the first mode, on its own." >&2
+    exit 2
+  fi
   if [ "$option" = --compact ] && [ "$1" != --compact ]; then
     echo "Use --compact as the first mode, on its own." >&2
     exit 2
@@ -23,6 +27,10 @@ if [ "${1:-}" = --all-checks ]; then
   esac
 fi
 case "${1:-}" in
+  --recordings)
+    shift
+    exec "$PYTHON" -IBu scripts/recording_audit.py "$@"
+    ;;
   --compact)
     shift
     exec "$PYTHON" -IBSu scripts/compact_audit.py "$@"
@@ -30,6 +38,8 @@ case "${1:-}" in
   -h|--help)
     printf '%s\n' 'Usage: ./audit [--all-checks] [--full | --resume RUN_NAME] [--workers N] [--source DIR] [--fetch]' \
       '       ./audit --compact [--node] [--workbook FILE]' \
+      '       ./audit --recordings [--colorado DIR] [--march DIR] [--workbook FILE] [--node]' \
+      'Recording mode checks original files offline without writing expanded slot recordings.' \
       'Compact mode rechecks public releases offline with standard-library Python. It retains the two small demo certificates and traces.' \
       'The default checks saved results. --full regenerates the original studies. --resume is for interrupted offline audits.' \
       'Use ./broadcast-check --full separately to regenerate both broadcast studies.' \

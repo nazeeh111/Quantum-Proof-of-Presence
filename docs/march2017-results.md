@@ -40,7 +40,9 @@ The C program implements only the two registered scalar seeds and packet format,
 
 ## Reproduction
 
-From a clean checkout, the first command needs Python 3.10+ and Node 18+. It checks the released counts only. The second downloads about 1.44 GB to a local directory and needs Python 3.12 with NumPy 2.3.5. Omit `--fetch` when all 14 binaries and sidecars are present. Use an unused export directory.
+With local copies, run `./audit --recordings --march raw/midas-2017 --node` to [check all packets and decisions](reproduce.md#check-original-recordings-without-expanded-slot-files) without writing the 55,110,210-byte slot file.
+
+In the block below, the first command needs Python 3.10+ and Node 18+. It checks the released counts only. The second downloads about 1.44 GB to a local directory and needs Python 3.12 with NumPy 2.3.5. Omit `--fetch` when all 14 binaries and sidecars are present. Use an unused export directory.
 
 ```sh
 python3 -I scripts/march2017.py --node

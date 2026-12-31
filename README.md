@@ -58,6 +58,8 @@ Python 3.10+ is enough. The command writes two new traces and certificates under
 
 **To check the broader evidence with little disk space**, run [`./audit --compact`](docs/reproduce.md#compact-offline-audit) on a POSIX host. It checks the two replays, example region, five March decisions, all 49,000 earlier receipt steps, 270 projected timing comparisons and the broadcast study. It needs no downloads. A passing audit includes the three failed March deadline tests.
 
+**Have the original files?** [Recheck the recordings](docs/reproduce.md#check-original-recordings-without-expanded-slot-files) with `./audit --recordings --colorado raw --march raw/midas-2017 --node`. Either source works on its own. The two readers check the raw prefixes without writing 175 MB of expanded slot files.
+
 For a registered input, use `./stream PLAN INPUT NEW_OUTPUT --pin SHA256 --ledger REGISTRY`. The [laboratory guide](docs/laboratory.md#stream-one-registered-attempt) explains the independent pin, persistent register, clock requirements and per-format checkers. Use a separate authenticated acquisition log for physical evidence.
 
 [![Simulation of a bounded Bell test. The net score increases from 63.306 bits to 64.426 at block 122, crossing the 64-bit gate.](output/first-crossing.svg)](output/inspector.html)

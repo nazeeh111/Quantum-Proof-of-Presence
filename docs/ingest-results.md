@@ -55,4 +55,6 @@ For on-demand delivery, mean authentication, numerical library startup and build
 
 ## Reproduce
 
+For a [low-disk check](reproduce.md#check-original-recordings-without-expanded-slot-files) with the original recordings, run `./audit --recordings --colorado raw --node`. The verifier pipes the consumed prefixes directly to both readers and keeps no expanded slot files.
+
 Run `./signed-check --node` with Python 3.10+ on POSIX and Node 18+. Omit `--node` for the standard-library audit. It pins the [full record](../results/ingest.json.gz) and [result](../results/ingest-summary.json), checks all deadlines, paired differences and decisions and exports independently checked count transcripts under `build/`. An [independent integer inversion](../scripts/family.py) checks both error allocations. The summary also includes all acceptance step functions. With the [original files](beacon.md) and numerical dependencies, run `./signed-check --source raw --node` to reauthenticate the source, refit each plan and check the packed prefixes. Replaying cannot reproduce clock readings or certify host integrity.
